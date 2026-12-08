@@ -1,0 +1,886 @@
+[
+ {
+  "id": "29cm",
+  "body": 16.0,
+  "body_lh": 1.5,
+  "type_n": 7,
+  "min": 10.0,
+  "max": 40.0,
+  "radius": [
+   2.0,
+   4.0,
+   10.0
+  ],
+  "btn_h": [
+   44.0
+  ],
+  "btn_r": [
+   4.0
+  ],
+  "card_r": [],
+  "input_h": [
+   36.0
+  ],
+  "spacing": [
+   2.0,
+   4.0,
+   8.0,
+   16.0,
+   24.0,
+   28.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard Variable"
+ },
+ {
+  "id": "baemin",
+  "body": 16.0,
+  "body_lh": 1.5,
+  "type_n": 6,
+  "min": 14.0,
+  "max": 60.0,
+  "radius": [
+   8.0,
+   12.0,
+   16.0
+  ],
+  "btn_h": [
+   52.0,
+   40.0
+  ],
+  "btn_r": [
+   8.0,
+   20.0
+  ],
+  "card_r": [
+   12.0
+  ],
+  "input_h": [],
+  "spacing": [
+   6.0,
+   8.0,
+   12.0,
+   16.0,
+   20.0,
+   24.0,
+   32.0
+  ],
+  "gray_n": 0,
+  "font": "BAEMINWORK"
+ },
+ {
+  "id": "banksalad",
+  "body": 16.0,
+  "body_lh": 1.5,
+  "type_n": 3,
+  "min": 14.0,
+  "max": 20.0,
+  "radius": [
+   6.0,
+   16.0,
+   24.0
+  ],
+  "btn_h": [
+   41.0
+  ],
+  "btn_r": [
+   41.0
+  ],
+  "card_r": [
+   24.0,
+   24.0
+  ],
+  "input_h": [],
+  "spacing": [
+   8.0,
+   12.0,
+   16.0,
+   24.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard"
+ },
+ {
+  "id": "class101",
+  "body": 18.0,
+  "body_lh": 1.67,
+  "type_n": 5,
+  "min": 16.0,
+  "max": 40.0,
+  "radius": [
+   4.0,
+   8.0,
+   12.0
+  ],
+  "btn_h": [
+   50.0,
+   38.0
+  ],
+  "btn_r": [
+   8.0,
+   12.0,
+   8.0
+  ],
+  "card_r": [],
+  "input_h": [],
+  "spacing": [
+   4.0,
+   8.0,
+   12.0,
+   24.0,
+   36.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard Variable"
+ },
+ {
+  "id": "coupang",
+  "body": 16.0,
+  "body_lh": 1.5,
+  "type_n": 4,
+  "min": 11.0,
+  "max": 16.0,
+  "radius": [
+   0.0
+  ],
+  "btn_h": [],
+  "btn_r": [],
+  "card_r": [],
+  "input_h": [
+   37.0
+  ],
+  "spacing": [
+   1.0,
+   5.0,
+   10.0,
+   12.0,
+   14.0,
+   16.0,
+   20.0,
+   24.0
+  ],
+  "gray_n": 0,
+  "font": null
+ },
+ {
+  "id": "hyundai",
+  "body": 16.0,
+  "body_lh": 1.15,
+  "type_n": 2,
+  "min": 16.0,
+  "max": 44.0,
+  "radius": [
+   0.0,
+   6.0
+  ],
+  "btn_h": [],
+  "btn_r": [],
+  "card_r": [],
+  "input_h": [],
+  "spacing": [],
+  "gray_n": 0,
+  "font": "HyundaiSansHeadKR"
+ },
+ {
+  "id": "hyundaicard",
+  "body": null,
+  "body_lh": null,
+  "type_n": 4,
+  "min": 16.0,
+  "max": 54.0,
+  "radius": [
+   3.0,
+   5.0
+  ],
+  "btn_h": [
+   56.0
+  ],
+  "btn_r": [
+   8.0
+  ],
+  "card_r": [
+   0.0
+  ],
+  "input_h": [],
+  "spacing": [
+   20.0,
+   29.0
+  ],
+  "gray_n": 0,
+  "font": "YouandiNewKr"
+ },
+ {
+  "id": "kakao",
+  "body": 14.0,
+  "body_lh": 1.5,
+  "type_n": 6,
+  "min": 12.0,
+  "max": 53.82,
+  "radius": [
+   12.0,
+   16.0,
+   18.0,
+   24.0,
+   30.0
+  ],
+  "btn_h": [
+   32.0
+  ],
+  "btn_r": [
+   16.0
+  ],
+  "card_r": [],
+  "input_h": [
+   36.0
+  ],
+  "spacing": [
+   4.0,
+   6.0,
+   8.0,
+   16.0,
+   20.0
+  ],
+  "gray_n": 0,
+  "font": "KakaoBig"
+ },
+ {
+  "id": "kakaobank",
+  "body": 16.0,
+  "body_lh": 1.5,
+  "type_n": 6,
+  "min": 14.0,
+  "max": 90.0,
+  "radius": [
+   6.0,
+   16.0
+  ],
+  "btn_h": [],
+  "btn_r": [],
+  "card_r": [],
+  "input_h": [],
+  "spacing": [
+   8.0,
+   12.0,
+   16.0,
+   24.0,
+   40.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard Variable"
+ },
+ {
+  "id": "karrot",
+  "body": 16.0,
+  "body_lh": null,
+  "type_n": 6,
+  "min": 14.0,
+  "max": 48.0,
+  "radius": [
+   6.0,
+   8.0
+  ],
+  "btn_h": [],
+  "btn_r": [],
+  "card_r": [
+   0.0
+  ],
+  "input_h": [
+   60.0,
+   18.0
+  ],
+  "spacing": [
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   64.0
+  ],
+  "gray_n": 0,
+  "font": "System"
+ },
+ {
+  "id": "krds",
+  "body": 19.0,
+  "body_lh": 1.5,
+  "type_n": 9,
+  "min": 13.0,
+  "max": 60.0,
+  "radius": [
+   4.0,
+   6.0,
+   8.0
+  ],
+  "btn_h": [
+   48.0,
+   48.0,
+   48.0
+  ],
+  "btn_r": [
+   6.0,
+   6.0,
+   6.0
+  ],
+  "card_r": [],
+  "input_h": [
+   56.0
+  ],
+  "spacing": [
+   2.0,
+   4.0,
+   8.0,
+   16.0,
+   24.0,
+   32.0,
+   40.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard GOV"
+ },
+ {
+  "id": "kream",
+  "body": 16.0,
+  "body_lh": null,
+  "type_n": 3,
+  "min": 13.0,
+  "max": 24.0,
+  "radius": [
+   0.0,
+   6.0,
+   8.0,
+   16.0,
+   30.0
+  ],
+  "btn_h": [
+   36.0
+  ],
+  "btn_r": [
+   8.0,
+   0.0
+  ],
+  "card_r": [
+   6.0,
+   16.0
+  ],
+  "input_h": [
+   44.0,
+   29.0
+  ],
+  "spacing": [
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   12.0,
+   24.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard Variable"
+ },
+ {
+  "id": "kurly",
+  "body": null,
+  "body_lh": null,
+  "type_n": 3,
+  "min": 14.0,
+  "max": 18.0,
+  "radius": [
+   2.0,
+   4.0
+  ],
+  "btn_h": [],
+  "btn_r": [
+   3.0
+  ],
+  "card_r": [],
+  "input_h": [],
+  "spacing": [
+   2.0,
+   4.0,
+   8.0,
+   16.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard"
+ },
+ {
+  "id": "kyobobook",
+  "body": 16.0,
+  "body_lh": 1.5,
+  "type_n": 7,
+  "min": 10.0,
+  "max": 32.0,
+  "radius": [
+   4.0,
+   8.0,
+   16.0,
+   24.0
+  ],
+  "btn_h": [
+   38.0,
+   38.0,
+   38.0,
+   50.0,
+   50.0
+  ],
+  "btn_r": [
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "card_r": [],
+  "input_h": [],
+  "spacing": [
+   9.0,
+   11.0,
+   13.0,
+   14.0,
+   16.0,
+   36.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard"
+ },
+ {
+  "id": "musinsa",
+  "body": 14.0,
+  "body_lh": 1.5,
+  "type_n": 2,
+  "min": 14.0,
+  "max": 16.0,
+  "radius": [
+   0.0,
+   2.0,
+   4.0
+  ],
+  "btn_h": [
+   28.0,
+   32.0
+  ],
+  "btn_r": [
+   0.0,
+   4.0
+  ],
+  "card_r": [],
+  "input_h": [
+   36.0,
+   18.0
+  ],
+  "spacing": [
+   4.0,
+   6.0,
+   8.0,
+   24.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard"
+ },
+ {
+  "id": "naver",
+  "body": null,
+  "body_lh": null,
+  "type_n": 5,
+  "min": 14.7,
+  "max": 21.0,
+  "radius": [
+   4.0,
+   8.0,
+   12.0
+  ],
+  "btn_h": [
+   36.0,
+   56.0,
+   41.0
+  ],
+  "btn_r": [
+   4.0
+  ],
+  "card_r": [
+   12.0
+  ],
+  "input_h": [
+   58.0,
+   58.0
+  ],
+  "spacing": [
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   20.0
+  ],
+  "gray_n": 0,
+  "font": "System"
+ },
+ {
+  "id": "naverpay",
+  "body": null,
+  "body_lh": null,
+  "type_n": 8,
+  "min": 13.0,
+  "max": 53.0,
+  "radius": [
+   8.0,
+   10.0,
+   12.0
+  ],
+  "btn_h": [],
+  "btn_r": [],
+  "card_r": [
+   12.0
+  ],
+  "input_h": [],
+  "spacing": [
+   10.0,
+   12.0,
+   15.0,
+   16.0,
+   29.0,
+   37.0
+  ],
+  "gray_n": 0,
+  "font": "NanumSquare"
+ },
+ {
+  "id": "ohouse",
+  "body": 15.0,
+  "body_lh": 1.0,
+  "type_n": 4,
+  "min": 14.0,
+  "max": 30.0,
+  "radius": [
+   0.0,
+   4.0,
+   24.0
+  ],
+  "btn_h": [],
+  "btn_r": [],
+  "card_r": [],
+  "input_h": [],
+  "spacing": [
+   6.0,
+   12.0,
+   16.0,
+   20.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard Variable"
+ },
+ {
+  "id": "oliveyoung",
+  "body": 14.0,
+  "body_lh": 1.43,
+  "type_n": 2,
+  "min": 14.0,
+  "max": 25.2,
+  "radius": [
+   4.0,
+   5.0,
+   12.0
+  ],
+  "btn_h": [],
+  "btn_r": [],
+  "card_r": [],
+  "input_h": [
+   38.0
+  ],
+  "spacing": [
+   10.0,
+   14.0
+  ],
+  "gray_n": 0,
+  "font": "Montserrat"
+ },
+ {
+  "id": "samsung",
+  "body": 16.0,
+  "body_lh": 1.33,
+  "type_n": 3,
+  "min": 14.0,
+  "max": 24.0,
+  "radius": [
+   0.0,
+   20.0,
+   40.0
+  ],
+  "btn_h": [
+   40.0,
+   40.0,
+   21.0,
+   40.0,
+   40.0
+  ],
+  "btn_r": [
+   20.0,
+   20.0,
+   20.0,
+   0.0
+  ],
+  "card_r": [
+   20.0
+  ],
+  "input_h": [],
+  "spacing": [
+   12.0,
+   24.0,
+   32.0
+  ],
+  "gray_n": 0,
+  "font": "Samsung Sharp Sans"
+ },
+ {
+  "id": "socar",
+  "body": 16.0,
+  "body_lh": 1.5,
+  "type_n": 4,
+  "min": 14.0,
+  "max": 26.0,
+  "radius": [
+   4.0,
+   12.0,
+   14.0,
+   48.0
+  ],
+  "btn_h": [
+   52.0
+  ],
+  "btn_r": [
+   0.0
+  ],
+  "card_r": [
+   14.0,
+   16.0
+  ],
+  "input_h": [
+   24.0
+  ],
+  "spacing": [
+   4.0,
+   10.0,
+   14.0,
+   16.0,
+   20.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard"
+ },
+ {
+  "id": "toss",
+  "body": 16.0,
+  "body_lh": 1.5,
+  "type_n": 21,
+  "min": 11.0,
+  "max": 36.0,
+  "radius": [
+   4.0,
+   6.0,
+   8.0,
+   10.0,
+   14.0,
+   16.0
+  ],
+  "btn_h": [
+   56.0
+  ],
+  "btn_r": [
+   16.0
+  ],
+  "card_r": [],
+  "input_h": [],
+  "spacing": [
+   4.0,
+   6.0,
+   8.0,
+   16.0,
+   24.0,
+   32.0
+  ],
+  "gray_n": 10,
+  "font": "Toss Product Sans"
+ },
+ {
+  "id": "tossbank",
+  "body": 16.0,
+  "body_lh": 1.5,
+  "type_n": 4,
+  "min": 11.0,
+  "max": 48.0,
+  "radius": [
+   0.0,
+   20.0,
+   40.0
+  ],
+  "btn_h": [
+   28.0
+  ],
+  "btn_r": [
+   40.0,
+   40.0
+  ],
+  "card_r": [
+   20.0
+  ],
+  "input_h": [],
+  "spacing": [
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   32.0
+  ],
+  "gray_n": 0,
+  "font": "Toss Product Sans"
+ },
+ {
+  "id": "upbit",
+  "body": 14.0,
+  "body_lh": 1.5,
+  "type_n": 2,
+  "min": 12.0,
+  "max": 14.0,
+  "radius": [
+   0.0,
+   4.0
+  ],
+  "btn_h": [],
+  "btn_r": [
+   0.0
+  ],
+  "card_r": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "input_h": [
+   42.0,
+   38.0
+  ],
+  "spacing": [
+   8.0
+  ],
+  "gray_n": 0,
+  "font": null
+ },
+ {
+  "id": "wanted",
+  "body": 14.0,
+  "body_lh": 1.43,
+  "type_n": 4,
+  "min": 12.0,
+  "max": 22.0,
+  "radius": [
+   8.0,
+   12.0,
+   16.0
+  ],
+  "btn_h": [
+   36.0,
+   48.0,
+   32.0,
+   48.0
+  ],
+  "btn_r": [
+   8.0,
+   12.0,
+   8.0,
+   12.0
+  ],
+  "card_r": [],
+  "input_h": [],
+  "spacing": [
+   4.0,
+   8.0,
+   14.0,
+   20.0,
+   40.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard Variable"
+ },
+ {
+  "id": "yanolja",
+  "body": 16.0,
+  "body_lh": 1.19,
+  "type_n": 5,
+  "min": 12.0,
+  "max": 32.0,
+  "radius": [
+   8.0,
+   16.0
+  ],
+  "btn_h": [
+   48.0,
+   32.0
+  ],
+  "btn_r": [
+   16.0,
+   16.0,
+   8.0,
+   5.0
+  ],
+  "card_r": [],
+  "input_h": [
+   22.0
+  ],
+  "spacing": [
+   2.0,
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   20.0,
+   24.0,
+   32.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard"
+ },
+ {
+  "id": "yeogiotte",
+  "body": 14.0,
+  "body_lh": 1.4286,
+  "type_n": 5,
+  "min": 12.0,
+  "max": 32.0,
+  "radius": [
+   2.0,
+   4.0,
+   8.0,
+   12.0,
+   20.0
+  ],
+  "btn_h": [
+   48.0,
+   40.0,
+   40.0,
+   40.0
+  ],
+  "btn_r": [
+   8.0,
+   10.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "card_r": [
+   12.0
+  ],
+  "input_h": [
+   48.0
+  ],
+  "spacing": [
+   2.0,
+   4.0,
+   8.0,
+   16.0,
+   24.0,
+   32.0,
+   48.0,
+   64.0
+  ],
+  "gray_n": 0,
+  "font": "Pretendard"
+ }
+]

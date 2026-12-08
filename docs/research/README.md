@@ -18,9 +18,9 @@ oh-my-design.kr의 DESIGN.md를 받아 같은 항목을 뽑아 비교하고, 옷
 | 교육·채용·콘텐츠 | wanted | class101, kyobobook |
 | 대기업·공공 | samsung, krds | |
 
-(균형용 추가 6곳의 ID는 사이트에서 확인 후 수정)
 
 ## 산출물
 
-- `comparison.md`: 항목별 표 (중앙값, 범위)
+- [`comparison.md`](comparison.md): 요약, 옷본 기본값 제안, 서비스별 값 (완료 2026-12-08)
+- `extract.py`, `rows.json`: 값을 뽑는 스크립트와 결과
 - 이 결과를 근거로 ADR-0002(토큰 이름 규칙)와 Phase 1 기본값을 정한다.
