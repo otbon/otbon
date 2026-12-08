@@ -1,0 +1,14 @@
+.button {
+  height: var(--ob-button-size-md-height);
+  padding: 0 var(--ob-button-size-md-padding-x);
+  border-radius: var(--ob-button-radius);
+  background: var(--ob-button-primary-bg);
+  color: var(--ob-button-primary-fg);
+  font-size: var(--ob-button-size-md-type-font-size);
+  font-weight: var(--ob-button-size-md-type-font-weight);
+  box-shadow: none;
+  z-index: 1;
+  border: 0;
+  margin: 0 auto;
+  max-width: 640px;
+}

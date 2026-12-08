@@ -1,0 +1,21 @@
+{
+  "name": "@otbon/lint-config",
+  "version": "0.0.0",
+  "description": "옷본 린트 규칙: 컴포넌트·화면 CSS에서 색·크기 값을 직접 쓰지 못하게 막는다",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "https://github.com/otbon/otbon.git", "directory": "packages/lint-config" },
+  "exports": {
+    "./stylelint": "./stylelint.js"
+  },
+  "files": ["stylelint.js"],
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "peerDependencies": {
+    "stylelint": ">=16"
+  },
+  "devDependencies": {
+    "stylelint": "^18.2.0"
+  }
+}
