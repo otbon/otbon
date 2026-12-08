@@ -1,6 +1,6 @@
 # ADR-0007: 라이선스는 MIT로 한다
 
-- 상태: 제안
+- 상태: 확정
 - 날짜: 2026-12-08
 
 ## 상황
@@ -19,7 +19,7 @@
 
 - 옷본의 코드·토큰·문서는 **MIT 라이선스**로 공개한다. 저장소 루트에 `LICENSE`를 두고, 각 패키지의 `package.json`에 `"license": "MIT"`를 적는다.
 - @otbon/icons에는 Phosphor(와 쓴 경우 Tabler)의 MIT 라이선스 원문을 `THIRD_PARTY_LICENSES`로 함께 넣는다.
-- 저작권 표기: `Copyright (c) 2026 <이름>`.
+- 저작권 표기: `Copyright (c) 2026 Yunji Choi (https://github.com/yunjichoi9151)`. 영문 실명(이름-성 순)과 GitHub 주소를 함께 적는다.
 
 ## 검토한 대안
 
