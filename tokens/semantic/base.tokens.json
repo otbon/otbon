@@ -1,0 +1,215 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "여백 역할 토큰. 화면·컴포넌트는 이것만 쓴다.",
+    "2xs": {
+      "$value": "{dimension.2}"
+    },
+    "xs": {
+      "$value": "{dimension.4}"
+    },
+    "sm": {
+      "$value": "{dimension.8}"
+    },
+    "md": {
+      "$value": "{dimension.12}"
+    },
+    "lg": {
+      "$value": "{dimension.16}"
+    },
+    "xl": {
+      "$value": "{dimension.24}"
+    },
+    "2xl": {
+      "$value": "{dimension.32}"
+    },
+    "3xl": {
+      "$value": "{dimension.48}"
+    }
+  },
+  "size": {
+    "icon": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{dimension.16}"
+      },
+      "md": {
+        "$value": "{dimension.20}"
+      },
+      "lg": {
+        "$value": "{dimension.24}"
+      }
+    },
+    "touch-min": {
+      "$type": "dimension",
+      "$value": "{dimension.44}",
+      "$description": "앱에서 누를 수 있는 요소의 최소 크기"
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "default": {
+      "$value": "{border-width.1}"
+    },
+    "strong": {
+      "$value": "{border-width.2}"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": {
+      "$value": "{opacity.40}"
+    },
+    "overlay": {
+      "$value": "{opacity.50}"
+    }
+  },
+  "z": {
+    "$type": "number",
+    "$description": "쌓임 순서",
+    "dropdown": {
+      "$value": 1000
+    },
+    "sticky": {
+      "$value": 1100
+    },
+    "overlay": {
+      "$value": 1200
+    },
+    "modal": {
+      "$value": 1300
+    },
+    "toast": {
+      "$value": 1400
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "fast": {
+        "$value": "{duration.100}"
+      },
+      "normal": {
+        "$value": "{duration.200}"
+      },
+      "slow": {
+        "$value": "{duration.300}"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": "{easing.standard}"
+      },
+      "enter": {
+        "$value": "{easing.enter}"
+      },
+      "exit": {
+        "$value": "{easing.exit}"
+      }
+    }
+  },
+  "type": {
+    "$type": "typography",
+    "$description": "글자 역할. 숫자는 Phase 1에서 화면을 보며 조정한다.",
+    "display-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.40}",
+        "fontWeight": "{font-weight.bold}",
+        "lineHeight": "{line-height.tight}",
+        "letterSpacing": "{letter-spacing.0}"
+      }
+    },
+    "display-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.32}",
+        "fontWeight": "{font-weight.bold}",
+        "lineHeight": "{line-height.tight}",
+        "letterSpacing": "{letter-spacing.0}"
+      }
+    },
+    "title-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.24}",
+        "fontWeight": "{font-weight.semibold}",
+        "lineHeight": "{line-height.snug}",
+        "letterSpacing": "{letter-spacing.0}"
+      }
+    },
+    "title-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.20}",
+        "fontWeight": "{font-weight.semibold}",
+        "lineHeight": "{line-height.snug}",
+        "letterSpacing": "{letter-spacing.0}"
+      }
+    },
+    "title-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.18}",
+        "fontWeight": "{font-weight.semibold}",
+        "lineHeight": "{line-height.snug}",
+        "letterSpacing": "{letter-spacing.0}"
+      }
+    },
+    "body-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.18}",
+        "fontWeight": "{font-weight.regular}",
+        "lineHeight": "{line-height.normal}",
+        "letterSpacing": "{letter-spacing.0}"
+      }
+    },
+    "body-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.16}",
+        "fontWeight": "{font-weight.regular}",
+        "lineHeight": "{line-height.normal}",
+        "letterSpacing": "{letter-spacing.0}"
+      }
+    },
+    "body-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.14}",
+        "fontWeight": "{font-weight.regular}",
+        "lineHeight": "{line-height.normal}",
+        "letterSpacing": "{letter-spacing.0}"
+      }
+    },
+    "label-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.14}",
+        "fontWeight": "{font-weight.medium}",
+        "lineHeight": "{line-height.snug}",
+        "letterSpacing": "{letter-spacing.0}"
+      }
+    },
+    "label-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.12}",
+        "fontWeight": "{font-weight.medium}",
+        "lineHeight": "{line-height.snug}",
+        "letterSpacing": "{letter-spacing.0}"
+      }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.12}",
+        "fontWeight": "{font-weight.regular}",
+        "lineHeight": "{line-height.snug}",
+        "letterSpacing": "{letter-spacing.0}"
+      }
+    }
+  }
+}

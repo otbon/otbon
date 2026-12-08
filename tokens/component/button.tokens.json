@@ -1,0 +1,145 @@
+{
+  "button": {
+    "$description": "버튼. docs/specs/button.md(Phase 3)와 함께 본다.",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}"
+    },
+    "primary": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.bg.accent}"
+      },
+      "bg-hover": {
+        "$value": "{color.bg.accent-hover}"
+      },
+      "bg-pressed": {
+        "$value": "{color.bg.accent-pressed}"
+      },
+      "fg": {
+        "$value": "{color.fg.on-accent}"
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.bg.accent-subtle}"
+      },
+      "bg-hover": {
+        "$value": "{color.bg.accent-subtle-pressed}"
+      },
+      "bg-pressed": {
+        "$value": "{color.bg.accent-subtle-pressed}"
+      },
+      "fg": {
+        "$value": "{color.fg.accent-subtle}"
+      }
+    },
+    "outline": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.bg.surface}"
+      },
+      "bg-hover": {
+        "$value": "{color.bg.subtle}"
+      },
+      "bg-pressed": {
+        "$value": "{color.bg.subtle}"
+      },
+      "fg": {
+        "$value": "{color.fg.default}"
+      },
+      "border": {
+        "$value": "{color.border.default}"
+      }
+    },
+    "ghost": {
+      "$type": "color",
+      "bg-hover": {
+        "$value": "{color.bg.subtle}"
+      },
+      "bg-pressed": {
+        "$value": "{color.bg.subtle}"
+      },
+      "fg": {
+        "$value": "{color.fg.default}"
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.bg.danger}"
+      },
+      "fg": {
+        "$value": "{color.fg.on-danger}"
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.bg.subtle}"
+      },
+      "fg": {
+        "$value": "{color.fg.disabled}"
+      }
+    },
+    "size": {
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "{space.md}"
+        },
+        "type": {
+          "$type": "typography",
+          "$value": "{type.label-sm}"
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "{space.lg}"
+        },
+        "type": {
+          "$type": "typography",
+          "$value": "{type.label-md}"
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "{dimension.20}"
+        },
+        "type": {
+          "$type": "typography",
+          "$value": "{type.label-md}"
+        }
+      },
+      "xl": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.xl}"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "{space.xl}"
+        },
+        "type": {
+          "$type": "typography",
+          "$value": "{type.title-sm}"
+        }
+      }
+    }
+  }
+}

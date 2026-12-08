@@ -1,0 +1,328 @@
+{
+  "$extensions": {
+    "com.otbon.brand": {
+      "name": "default",
+      "brandColor": "#3088ff",
+      "grayTemperature": "neutral",
+      "font": [],
+      "shape": "rounded",
+      "density": "default",
+      "note": "tokens/brands/default.config.json에서 만든 파일. 직접 고치지 않는다."
+    }
+  },
+  "color": {
+    "brand": {
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9373,
+            0.9725,
+            1
+          ],
+          "hex": "#eff8ff"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8667,
+            0.9333,
+            1
+          ],
+          "hex": "#ddeeff"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7373,
+            0.8667,
+            1
+          ],
+          "hex": "#bcddff"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5765,
+            0.7725,
+            1
+          ],
+          "hex": "#93c5ff"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3686,
+            0.651,
+            1
+          ],
+          "hex": "#5ea6ff"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1843,
+            0.5294,
+            0.9961
+          ],
+          "hex": "#2f87fe"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.4039,
+            0.8588
+          ],
+          "hex": "#0067db"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.3176,
+            0.7255
+          ],
+          "hex": "#0051b9"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.2471,
+            0.5804
+          ],
+          "hex": "#003f94"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.1804,
+            0.4275
+          ],
+          "hex": "#002e6d"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.1098,
+            0.2902
+          ],
+          "hex": "#001c4a"
+        }
+      },
+      "$type": "color",
+      "$description": "브랜드 색 #3088ff에서 만든 단계"
+    },
+    "gray": {
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647,
+            0.9686,
+            0.9686
+          ],
+          "hex": "#f6f7f7"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9255,
+            0.9294,
+            0.9294
+          ],
+          "hex": "#eceded"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8549,
+            0.8588,
+            0.8627
+          ],
+          "hex": "#dadbdc"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7569,
+            0.7608,
+            0.7686
+          ],
+          "hex": "#c1c2c4"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6431,
+            0.651,
+            0.6627
+          ],
+          "hex": "#a4a6a9"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5373,
+            0.5451,
+            0.5569
+          ],
+          "hex": "#898b8e"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4196,
+            0.4275,
+            0.4392
+          ],
+          "hex": "#6b6d70"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3373,
+            0.3451,
+            0.3569
+          ],
+          "hex": "#56585b"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2667,
+            0.2706,
+            0.2784
+          ],
+          "hex": "#444547"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1882,
+            0.1961,
+            0.2
+          ],
+          "hex": "#303233"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1176,
+            0.1216,
+            0.1255
+          ],
+          "hex": "#1e1f20"
+        }
+      },
+      "$type": "color",
+      "$description": "회색 (neutral)"
+    }
+  },
+  "font": {
+    "family": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": [
+          "Pretendard Variable",
+          "Pretendard",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "system-ui",
+          "Roboto",
+          "Apple SD Gothic Neo",
+          "Noto Sans KR",
+          "Malgun Gothic",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Consolas",
+          "monospace"
+        ]
+      }
+    }
+  },
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": "{radius.8}"
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "{radius.12}"
+    },
+    "sheet": {
+      "$type": "dimension",
+      "$value": "{radius.16}"
+    }
+  },
+  "size": {
+    "control": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{dimension.32}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{dimension.40}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{dimension.48}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{dimension.56}"
+      }
+    }
+  }
+}

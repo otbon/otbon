@@ -1,0 +1,284 @@
+{
+  "color": {
+    "bg": {
+      "$type": "color",
+      "canvas": {
+        "$value": "{color.gray.950}",
+        "$description": "페이지 바닥"
+      },
+      "surface": {
+        "$value": "{color.gray.900}",
+        "$description": "카드·시트"
+      },
+      "surface-raised": {
+        "$value": "{color.gray.800}",
+        "$description": "떠 있는 면"
+      },
+      "subtle": {
+        "$value": "{color.gray.900}",
+        "$description": "구분 띠, 보조 버튼"
+      },
+      "inverse": {
+        "$value": "{color.gray.50}"
+      },
+      "overlay": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.64,
+          "hex": "#000000"
+        },
+        "$description": "모달 뒤 딤"
+      },
+      "accent": {
+        "$value": "{color.brand.600}"
+      },
+      "accent-hover": {
+        "$value": "{color.brand.700}"
+      },
+      "accent-pressed": {
+        "$value": "{color.brand.800}"
+      },
+      "accent-subtle": {
+        "$value": "{color.brand.950}"
+      },
+      "accent-subtle-pressed": {
+        "$value": "{color.brand.900}"
+      },
+      "success": {
+        "$value": "{color.green.600}"
+      },
+      "success-subtle": {
+        "$value": "{color.green.950}"
+      },
+      "warning": {
+        "$value": "{color.orange.600}"
+      },
+      "warning-subtle": {
+        "$value": "{color.orange.950}"
+      },
+      "danger": {
+        "$value": "{color.red.600}"
+      },
+      "danger-subtle": {
+        "$value": "{color.red.950}"
+      },
+      "info": {
+        "$value": "{color.blue.600}"
+      },
+      "info-subtle": {
+        "$value": "{color.blue.950}"
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.gray.50}"
+      },
+      "secondary": {
+        "$value": "{color.gray.200}"
+      },
+      "tertiary": {
+        "$value": "{color.gray.300}"
+      },
+      "disabled": {
+        "$value": "{color.gray.600}"
+      },
+      "inverse": {
+        "$value": "{color.gray.900}"
+      },
+      "accent": {
+        "$value": "{color.brand.300}"
+      },
+      "accent-subtle": {
+        "$value": "{color.brand.300}"
+      },
+      "on-accent": {
+        "$value": "{color.white}"
+      },
+      "success": {
+        "$value": "{color.green.300}"
+      },
+      "on-success": {
+        "$value": "{color.white}"
+      },
+      "warning": {
+        "$value": "{color.orange.300}"
+      },
+      "on-warning": {
+        "$value": "{color.white}"
+      },
+      "danger": {
+        "$value": "{color.red.300}"
+      },
+      "on-danger": {
+        "$value": "{color.white}"
+      },
+      "info": {
+        "$value": "{color.blue.300}"
+      },
+      "on-info": {
+        "$value": "{color.white}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.gray.700}"
+      },
+      "subtle": {
+        "$value": "{color.gray.800}"
+      },
+      "strong": {
+        "$value": "{color.gray.400}",
+        "$description": "입력창 테두리 등 눈에 띄어야 하는 경계"
+      },
+      "focus": {
+        "$value": "{color.brand.400}"
+      },
+      "accent": {
+        "$value": "{color.brand.300}"
+      },
+      "success": {
+        "$value": "{color.green.500}"
+      },
+      "warning": {
+        "$value": "{color.orange.500}"
+      },
+      "danger": {
+        "$value": "{color.red.500}"
+      },
+      "info": {
+        "$value": "{color.blue.500}"
+      }
+    }
+  },
+  "elevation": {
+    "0": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "1": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.4,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 3,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "2": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.48,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 4,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 12,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "3": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.56,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 12,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 32,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "$type": "shadow",
+    "$description": "그림자. Android는 elevation 값으로 바꾼다."
+  }
+}

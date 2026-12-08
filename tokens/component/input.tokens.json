@@ -1,0 +1,63 @@
+{
+  "input": {
+    "$description": "입력창(TextField, TextArea, Select 공통)",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}"
+    },
+    "default": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.bg.surface}"
+      },
+      "fg": {
+        "$value": "{color.fg.default}"
+      },
+      "placeholder": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "border": {
+        "$value": "{color.border.strong}"
+      },
+      "border-hover": {
+        "$value": "{color.fg.secondary}"
+      },
+      "border-focus": {
+        "$value": "{color.border.focus}"
+      },
+      "border-error": {
+        "$value": "{color.border.danger}"
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.bg.subtle}"
+      },
+      "fg": {
+        "$value": "{color.fg.disabled}"
+      },
+      "border": {
+        "$value": "{color.border.default}"
+      }
+    },
+    "size": {
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}"
+        }
+      }
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    }
+  }
+}
