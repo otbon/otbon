@@ -50,6 +50,19 @@ StyleDictionary.registerFormat({
 StyleDictionary.registerFormat({ name: 'otbon/js', format: ({ dictionary }) => formatJs(dictionary.allTokens) });
 StyleDictionary.registerFormat({ name: 'otbon/dts', format: ({ dictionary }) => formatDts(dictionary.allTokens) });
 
+// 웹 글자 크기는 rem으로: 사용자가 브라우저 기본 글자 크기를 바꾸면 함께 커진다(접근성). 여백 등은 px 유지.
+StyleDictionary.registerTransform({
+  name: 'otbon/font-size/rem',
+  type: 'value',
+  transitive: true,
+  filter: (t) => t.$type === 'dimension' && (t.path[0] === 'font-size' || t.path.at(-1) === 'fontSize'),
+  transform: (t) => {
+    const v = t.$value;
+    const px = typeof v === 'object' ? v.value : parseFloat(v);
+    return `${px / 16}rem`;
+  },
+});
+
 rmSync(DIST, { recursive: true, force: true });
 
 const cssBlocks = {};
@@ -61,6 +74,7 @@ for (const mode of MODES) {
     platforms: {
       css: {
         transformGroup: 'css',
+        transforms: [...StyleDictionary.hooks.transformGroups.css, 'otbon/font-size/rem'],
         prefix: 'ob',
         expand: { include: ['typography'] },
         buildPath: `${DIST}tmp/`,
