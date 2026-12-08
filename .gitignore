@@ -1,0 +1,29 @@
+# 의존성
+node_modules/
+.pnpm-store/
+
+# 빌드 결과 (토큰 출력은 매번 다시 만든다)
+dist/
+build/
+.turbo/
+packages/tokens/generated/
+
+# Flutter
+flutter/**/.dart_tool/
+flutter/**/build/
+flutter/**/.flutter-plugins*
+
+# Expo
+.expo/
+ios/
+android/
+
+# 환경·OS·편집기
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/

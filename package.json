@@ -1,0 +1,10 @@
+{
+  "name": "otbon-monorepo",
+  "private": true,
+  "description": "옷본(Otbon): 웹·React Native·Flutter가 함께 쓰는 테마 교체형 디자인 시스템",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {}
+}

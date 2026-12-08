@@ -1,0 +1,59 @@
+# 옷본 (Otbon)
+
+> 본은 하나, 옷은 여러 벌.
+> 웹·React Native·Flutter가 함께 쓰는 테마 교체형 디자인 시스템.
+
+옷본은 옷을 재단할 때 대는 종이 본입니다. 본 하나로 원단만 바꿔 여러 벌을 만들듯,
+옷본은 하나의 뼈대(토큰·컴포넌트 스펙)에 브랜드 값 다섯 개만 바꿔 서로 다른 서비스를 만듭니다.
+
+## 원칙
+
+- 원본은 `tokens/`의 DTCG JSON 하나. 나머지(CSS·TS·Dart·Figma 변수·DESIGN.md)는 모두 생성물이다.
+- 화면과 컴포넌트는 의미(semantic) 토큰만 쓴다. 색·크기 값을 직접 쓰지 않는다.
+- 브랜드가 바꾸는 값은 다섯 개뿐이다: 브랜드 색, 회색 온도, 글꼴, 모서리 스타일, 밀도.
+
+## 구조
+
+```
+otbon/
+├── tokens/                 원본. DTCG JSON (*.tokens.json)
+│   ├── primitive/          색 단계, 크기 단계, 모션
+│   ├── semantic/           light / dark
+│   ├── component/          button, input …
+│   └── brands/             default, client-a … (다섯 값만)
+├── packages/
+│   ├── tokens/             @otbon/tokens        Style Dictionary 빌드 → CSS 변수, SCSS, TS, Dart
+│   ├── theme-cli/          @otbon/cli           브랜드 입력 → 테마 생성, 대비 검사
+│   ├── react/              @otbon/react         웹 컴포넌트 (CSS Modules + CSS 변수)
+│   ├── react-native/       @otbon/react-native  RN 컴포넌트 (Expo 호환)
+│   ├── icons/              @otbon/icons         SVG → React, RN, Flutter
+│   └── lint-config/        @otbon/lint-config   값 직접 입력 금지 규칙
+├── flutter/otbon_flutter/  Flutter 패키지 (ThemeExtension)
+├── apps/
+│   ├── docs/               문서 사이트 + Storybook
+│   └── playground-expo/    RN 확인용 앱
+├── starters/               next, vite-react, expo, flutter 시작 템플릿
+└── docs/
+    ├── adr/                결정 기록
+    ├── research/           Phase 0 조사 (서비스 27곳 비교)
+    └── specs/              컴포넌트 스펙 (세 플랫폼 공통)
+```
+
+## 진행 상황
+
+| Phase | 내용 | 상태 |
+| --- | --- | --- |
+| 0 | 조사와 결정 | 진행 중 |
+| 1 | 토큰 파이프라인과 기반 | 예정 |
+| 2 | 테마 엔진과 CLI | 예정 |
+| 3 | 컴포넌트 스펙과 Figma 라이브러리 | 예정 |
+| 4 | 웹 컴포넌트 | 예정 |
+| 5 | React Native 컴포넌트 | 예정 |
+| 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 예정 |
+| 7 | Flutter | 예정 |
+| 8 | 2차 컴포넌트, 패턴, 화면 템플릿 | 예정 |
+| 9 | 검증과 v1.0 | 예정 |
+
+## 라이선스
+
+미정 (ADR로 결정 예정).
