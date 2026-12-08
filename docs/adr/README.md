@@ -28,5 +28,5 @@
 | [0003](0003-web-headless-library.md) | 웹 헤드리스 라이브러리: React Aria Components | 확정 |
 | [0004](0004-icon-set.md) | 아이콘 원본: Phosphor Icons | 확정 |
 | [0005](0005-default-font.md) | 기본 글꼴: Pretendard | 확정 |
-| 0006 | 패키지 이름과 공개 범위 | 예정 (Phase 0) |
-| 0007 | 라이선스 | 예정 (Phase 0) |
+| [0006](0006-packages-and-visibility.md) | 패키지 이름과 공개 범위 | 제안 |
+| [0007](0007-license.md) | 라이선스: MIT | 제안 |
