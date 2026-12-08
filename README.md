@@ -12,6 +12,23 @@
 - 화면과 컴포넌트는 의미(semantic) 토큰만 쓴다. 색·크기 값을 직접 쓰지 않는다.
 - 브랜드가 바꾸는 값은 다섯 개뿐이다: 브랜드 색, 회색 온도, 글꼴, 모서리 스타일, 밀도.
 
+## 시작하기
+
+```bash
+corepack enable          # package.json 의 pnpm 버전을 자동으로 사용
+pnpm install
+pnpm build               # 토큰 빌드 (packages/tokens/dist)
+pnpm test                # WCAG AA 대비 검사, 타입 검사, 린트 규칙 검사
+open packages/tokens/dist/preview/index.html   # 토큰 미리보기
+```
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `pnpm tokens:generate` | 색 단계(OKLCH)와 브랜드 토큰을 다시 만든다 (`scripts/`) |
+| `pnpm build` | 모든 패키지 빌드 (Turborepo) |
+| `pnpm test` | 모든 검사 |
+| `pnpm changeset` | 패키지 변경 기록 남기기 (배포 전) |
+
 ## 구조
 
 ```
@@ -33,6 +50,7 @@ otbon/
 │   ├── docs/               문서 사이트 + Storybook
 │   └── playground-expo/    RN 확인용 앱
 ├── starters/               next, vite-react, expo, flutter 시작 템플릿
+├── scripts/                색 단계·브랜드 토큰 생성기 (테마 CLI가 재사용)
 └── docs/
     ├── adr/                결정 기록
     ├── research/           Phase 0 조사 (서비스 27곳 비교)
@@ -44,7 +62,7 @@ otbon/
 | Phase | 내용 | 상태 |
 | --- | --- | --- |
 | 0 | 조사와 결정 | 완료 (ADR 0001~0007) |
-| 1 | 토큰 파이프라인과 기반 | 예정 |
+| 1 | 토큰 파이프라인과 기반 | 진행 중 (빌드·대비 검사·미리보기·린트·CI 완료, 기본값 화면 검토 남음) |
 | 2 | 테마 엔진과 CLI | 예정 |
 | 3 | 컴포넌트 스펙과 Figma 라이브러리 | 예정 |
 | 4 | 웹 컴포넌트 | 예정 |

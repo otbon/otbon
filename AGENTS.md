@@ -8,3 +8,4 @@ AI 코딩 에이전트(Claude Code, Codex, Cursor 등)가 이 저장소에서 �
 4. 중요한 결정은 `docs/adr/`에 ADR로 남긴다. 기존 ADR은 고치지 않고 새 ADR로 대체한다.
 5. 문서와 주석은 한국어로 쓴다. 코드 식별자는 영어.
 6. 패키지 매니저는 pnpm이다.
+7. 토큰을 고친 뒤에는 `pnpm build && pnpm test`로 대비 검사(WCAG AA)를 통과하는지 확인한다. `tokens/primitive/color.tokens.json`과 `tokens/brands/*.tokens.json`은 생성 파일이므로 `pnpm tokens:generate`로만 바꾼다.
