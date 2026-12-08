@@ -25,7 +25,7 @@
 | --- | --- | --- |
 | [0001](0001-system-name-otbon.md) | 시스템 이름을 옷본(Otbon)으로 한다 | 확정 |
 | [0002](0002-token-naming.md) | 토큰 이름 규칙 | 확정 |
-| [0003](0003-web-headless-library.md) | 웹 헤드리스 라이브러리: React Aria Components | 제안 |
+| [0003](0003-web-headless-library.md) | 웹 헤드리스 라이브러리: React Aria Components | 확정 |
 | 0004 | 아이콘 세트 | 예정 (Phase 0) |
 | 0005 | 기본 글꼴 | 예정 (Phase 0) |
 | 0006 | 패키지 이름과 공개 범위 | 예정 (Phase 0) |
