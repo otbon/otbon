@@ -27,3 +27,9 @@ android/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# 에이전트 번들 (oh-my-design). 약 50MB, 다른 회사 DESIGN.md 참고자료 포함 → 커밋하지 않음
+# 새 컴퓨터에서는 저장소 루트에서 `npx oh-my-design-cli@latest`로 다시 설치
+.agents/
+.claude/
+.codex/
