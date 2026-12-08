@@ -33,3 +33,6 @@ android/
 .agents/
 .claude/
 .codex/
+
+# 토큰 미리보기 등 생성물
+packages/*/dist/
