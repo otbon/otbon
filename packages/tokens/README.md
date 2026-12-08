@@ -1,6 +1,57 @@
 # @otbon/tokens
 
-DTCG 토큰(`/tokens`)을 Style Dictionary v5로 빌드해 플랫폼별 출력을 만든다.
+옷본 디자인 토큰. 원본은 저장소의 `tokens/`(W3C DTCG 2025.10 JSON)이고, 이 패키지는 그것을 Style Dictionary v5로 빌드한 결과다.
 
-- 출력: CSS 변수, SCSS 변수, TypeScript 객체(타입 포함), Dart 클래스
-- 시작 시점: Phase 1
+## 출력
+
+| 경로 | 쓰는 곳 | 내용 |
+| --- | --- | --- |
+| `@otbon/tokens/css` | 웹 (모든 스타일 방식) | CSS 변수 `--ob-*`. 라이트는 `:root`, 다크는 `[data-mode="dark"]`, 시스템 다크 모드 자동 대응 |
+| `@otbon/tokens/scss` | SCSS | `$ob-*` 변수 (CSS 변수를 가리켜 모드 전환이 그대로 동작) |
+| `@otbon/tokens` | CSS-in-JS (styled-components 등) | `vars.color.bg.surface` → `'var(--ob-color-bg-surface)'` |
+| `@otbon/tokens/native` | React Native | `light`, `dark` 두 벌의 실제 값. 크기는 숫자, 줄 높이는 px, 그림자는 `boxShadow` 문자열 |
+| `@otbon/tokens/dart` | Flutter | `OtbonColors.light/dark`, `OtbonSpace`, `OtbonType` 등 상수 |
+| `@otbon/tokens/json/light`, `/dark` | 도구 | 해석된 값 전체 (대비 검사·미리보기가 사용) |
+
+## 사용 예
+
+```css
+/* 웹: 앱 진입점에서 한 번 */
+@import '@otbon/tokens/css';
+
+.card {
+  padding: var(--ob-space-lg);
+  border-radius: var(--ob-radius-card);
+  background: var(--ob-color-bg-surface);
+}
+```
+
+```html
+<!-- 다크 모드 고정: data-mode="dark", 라이트 고정: data-mode="light", 생략하면 시스템 설정을 따른다 -->
+<html data-mode="dark">
+```
+
+```ts
+// React Native
+import { light, dark } from '@otbon/tokens/native';
+const styles = StyleSheet.create({
+  card: { padding: light.space.lg, borderRadius: light.radius.card, backgroundColor: light.color.bg.surface },
+});
+```
+
+## 빌드와 검사
+
+```bash
+pnpm --filter @otbon/tokens build   # dist/ 생성 + 미리보기 페이지
+pnpm --filter @otbon/tokens test    # WCAG AA 대비 검사 + 타입 검사
+OTBON_BRAND=default pnpm --filter @otbon/tokens build   # 브랜드 지정 (기본 default)
+```
+
+빌드 후 `dist/preview/index.html`을 브라우저로 열면 색·글자·여백·버튼 예시를 라이트·다크로 볼 수 있다.
+
+## 토큰을 고칠 때
+
+- 의미·컴포넌트 토큰: `tokens/semantic/*.tokens.json`, `tokens/component/*.tokens.json`을 직접 고친다.
+- 색 단계: `scripts/palette.mjs`(밝기·채도 곡선)나 `scripts/generate-palette.mjs`(색상)를 고치고 `pnpm tokens:generate`.
+- 브랜드: `tokens/brands/<이름>.config.json`을 고치고 `pnpm tokens:generate`. `.tokens.json`은 직접 고치지 않는다.
+- 고친 뒤 `pnpm test`로 대비 검사를 통과하는지 확인한다.

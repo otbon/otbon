@@ -1,0 +1,38 @@
+{
+  "name": "@otbon/tokens",
+  "version": "0.0.0",
+  "description": "옷본 디자인 토큰: CSS 변수, SCSS, TypeScript, Dart",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/otbon/otbon.git",
+    "directory": "packages/tokens"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/contrast.mjs && tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "culori": "^4.0.2",
+    "style-dictionary": "^5.8.0",
+    "typescript": "^7.0.2"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/js/index.d.ts",
+      "default": "./dist/js/index.js"
+    },
+    "./native": {
+      "types": "./dist/native/index.d.ts",
+      "default": "./dist/native/index.js"
+    },
+    "./css": "./dist/css/tokens.css",
+    "./scss": "./dist/scss/_tokens.scss",
+    "./json/*": "./dist/json/*.json",
+    "./dart": "./dist/dart/otbon_tokens.dart"
+  }
+}
