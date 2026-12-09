@@ -1,0 +1,29 @@
+/* docs/specs/empty-state.md · 실측 component-metrics 7·13절(29CM: 아이콘 + 제목 16 굵게 + 본문 14 회색 + 작은 버튼) */
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: var(--ob-empty-state-max-width);
+  margin: 0 auto;
+  padding: var(--ob-empty-state-padding-y) var(--ob-space-lg);
+  text-align: center;
+}
+.icon { display: inline-flex; margin-bottom: var(--ob-space-md); font-size: var(--ob-empty-state-icon); color: var(--ob-empty-state-color-icon); }
+.icon > svg { width: 1em; height: 1em; }
+.title {
+  margin: 0;
+  font-size: var(--ob-empty-state-title-type-font-size);
+  line-height: var(--ob-empty-state-title-type-line-height);
+  letter-spacing: var(--ob-empty-state-title-type-letter-spacing);
+  font-weight: var(--ob-empty-state-title-type-font-weight);
+  color: var(--ob-empty-state-color-title);
+}
+.description {
+  margin: var(--ob-empty-state-gap) 0 0;
+  font-size: var(--ob-empty-state-body-type-font-size);
+  line-height: var(--ob-empty-state-body-type-line-height);
+  letter-spacing: var(--ob-empty-state-body-type-letter-spacing);
+  color: var(--ob-empty-state-color-body);
+}
+.action { margin-top: var(--ob-space-lg); }

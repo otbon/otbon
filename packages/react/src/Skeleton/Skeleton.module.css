@@ -1,0 +1,38 @@
+/* docs/specs/skeleton.md · 실측 component-metrics 13절(Seed: 회색 바탕 위로 흰 띠) */
+.root {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--ob-skeleton-radius);
+  background: var(--ob-skeleton-color-bg);
+  /* 짧게 끝나면 보이지 않게 Spinner와 같은 지연 */
+  animation: appear 0s var(--ob-spinner-delay) both;
+}
+.root[data-variant="text"] {
+  height: calc(var(--_lh, 1.4) * 1em);
+  /* 글자 줄과 같은 높이에 막대만 조금 얇게 */
+  transform: scaleY(0.72);
+}
+.root[data-variant="circle"] { border-radius: var(--ob-radius-full); }
+.root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, transparent 0%, var(--ob-skeleton-color-highlight) 46%, var(--ob-skeleton-color-highlight) 54%, transparent 100%);
+  opacity: var(--ob-opacity-64);
+  transform: translateX(-100%);
+  animation: shimmer var(--ob-skeleton-duration) ease-in-out infinite;
+}
+.lines { display: flex; flex-direction: column; }
+.lines > :last-child:not(:first-child) { width: 60%; }
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root::after { animation: none; display: none; }
+}

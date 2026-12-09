@@ -1,0 +1,61 @@
+/* docs/specs/toast.md · 실측 component-metrics 4·13절(Seed snackbar: 진한 면·14/19·최소 44, Montage 모서리 12) */
+.region {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--ob-toast-offset) + env(safe-area-inset-bottom, 0px) + var(--otbon-toast-bottom, 0px));
+  z-index: var(--ob-z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ob-space-sm);
+  padding: 0 var(--ob-space-lg);
+  outline: none;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--ob-toast-gap);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ob-toast-max-width);
+  min-height: var(--ob-size-touch-min);
+  padding: var(--ob-toast-padding-y) var(--ob-toast-padding-x);
+  border-radius: var(--ob-toast-radius);
+  background: var(--ob-toast-color-bg);
+  box-shadow: var(--ob-toast-elevation);
+  color: var(--ob-toast-color-fg);
+  font-size: var(--ob-toast-type-font-size);
+  line-height: var(--ob-toast-type-line-height);
+  letter-spacing: var(--ob-toast-type-letter-spacing);
+  pointer-events: auto;
+  outline: none;
+  animation: rise var(--ob-motion-duration-normal) var(--ob-motion-easing-enter);
+}
+.toast[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+.icon { display: inline-flex; flex: none; font-size: var(--ob-size-icon-md); }
+.icon > svg { width: 1em; height: 1em; }
+.content { flex: 1; min-width: 0; }
+.action {
+  flex: none;
+  margin: 0 calc(var(--ob-space-xs) * -1) 0 0;
+  padding: var(--ob-space-xs);
+  border: 0;
+  border-radius: var(--ob-radius-4);
+  background: none;
+  color: var(--ob-toast-color-fg);
+  font: inherit;
+  font-weight: var(--ob-font-weight-semibold);
+  cursor: pointer;
+  outline: none;
+}
+.action[data-hovered] { text-decoration: underline; }
+.action[data-pressed] { opacity: var(--ob-opacity-64); }
+.action[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(var(--ob-space-lg)); } }
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation-name: fade; }
+}
+@keyframes fade { from { opacity: 0; } }

@@ -24,6 +24,8 @@ export interface ButtonProps {
   type?: 'button' | 'submit' | 'reset';
   /** 폼 밖에 있는 form과 연결할 때 */
   form?: string;
+  /** 처음 열린 창에서 포커스를 받을 버튼 */
+  autoFocus?: boolean;
   className?: string;
   ref?: Ref<HTMLButtonElement>;
 }
@@ -42,6 +44,7 @@ export function Button({
   accessibilityLabel,
   type = 'button',
   form,
+  autoFocus,
   className,
   ref,
 }: ButtonProps) {
@@ -50,6 +53,7 @@ export function Button({
       ref={ref}
       type={type}
       form={form}
+      autoFocus={autoFocus}
       isDisabled={isDisabled}
       isPending={isPending}
       onPress={onPress}

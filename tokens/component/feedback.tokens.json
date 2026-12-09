@@ -83,9 +83,10 @@
     "max-width": {
       "$type": "dimension",
       "$value": {
-        "value": 400,
+        "value": 320,
         "unit": "px"
-      }
+      },
+      "$description": "확인·경고 창. Seed alert 272, Montage alert 320(component-metrics 13절)"
     },
     "max-width-lg": {
       "$type": "dimension",
@@ -146,7 +147,7 @@
         "$value": "{color.bg.subtle}"
       },
       "highlight": {
-        "$value": "{color.border.subtle}"
+        "$value": "{color.bg.shimmer}"
       }
     }
   },

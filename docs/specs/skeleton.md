@@ -19,7 +19,7 @@ Skeleton 컴포넌트는 덩어리 하나다. 화면별 Skeleton(예: 상품 카
 
 ## 동작
 
-- 바탕 `skeleton.color.bg` 위로 밝은 띠(`highlight`)가 왼쪽에서 오른쪽으로 `skeleton.duration`(1.5초)마다 지나간다. 동작 줄이기면 띠 없이 바탕만(또는 천천히 밝아졌다 어두워지기).
+- 바탕 `skeleton.color.bg` 위로 밝은 띠(`highlight` = `bg.shimmer`, 라이트 흰색·다크 gray.700)가 왼쪽에서 오른쪽으로 `skeleton.duration`(1.5초)마다 지나간다. 동작 줄이기면 띠 없이 바탕만(또는 천천히 밝아졌다 어두워지기).
 - 0.3초 안에 불러오면 보이지 않도록, Spinner와 같은 지연(`spinner.delay`)을 둔다.
 - 불러오면 Skeleton이 실제 내용으로 바로 바뀐다(교차 페이드 `motion.duration.fast`).
 - 무한 스크롤에서 더 불러올 때는 목록 끝에 Skeleton 항목 2~3개.

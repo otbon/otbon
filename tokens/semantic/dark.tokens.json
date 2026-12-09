@@ -65,6 +65,10 @@
       "selected": {
         "$value": "{color.gray.700}",
         "$description": "고른 항목의 연한 면(사이드 내비 등). 진한 선택은 bg.inverse"
+      },
+      "shimmer": {
+        "$value": "{color.gray.700}",
+        "$description": "Skeleton 위를 지나가는 밝은 띠. 바탕(bg.subtle)보다 밝다"
       }
     },
     "fg": {

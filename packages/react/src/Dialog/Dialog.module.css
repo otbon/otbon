@@ -1,0 +1,73 @@
+/* docs/specs/dialog.md · 실측 component-metrics 4·13절 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ob-z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--ob-dialog-margin);
+  background: var(--ob-dialog-color-overlay);
+}
+.overlay[data-entering] { animation: fade var(--ob-motion-duration-normal) var(--ob-motion-easing-enter); }
+.overlay[data-exiting] { animation: fade var(--ob-motion-duration-fast) var(--ob-motion-easing-exit) reverse; }
+.modal {
+  display: flex;
+  width: 100%;
+  max-width: var(--ob-dialog-max-width);
+  max-height: 100%;
+}
+.modal[data-size="lg"] { max-width: var(--ob-dialog-max-width-lg); }
+.modal[data-entering] { animation: zoom var(--ob-motion-duration-normal) var(--ob-motion-easing-enter); }
+.modal[data-exiting] { animation: zoom var(--ob-motion-duration-fast) var(--ob-motion-easing-exit) reverse; }
+.dialog {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 100%;
+  border-radius: var(--ob-dialog-radius);
+  background: var(--ob-dialog-color-bg);
+  box-shadow: var(--ob-dialog-elevation);
+  outline: none;
+}
+.header { padding: var(--ob-dialog-padding) var(--ob-dialog-padding) 0; }
+.title {
+  margin: 0;
+  font-size: var(--ob-dialog-title-type-font-size);
+  line-height: var(--ob-dialog-title-type-line-height);
+  letter-spacing: var(--ob-dialog-title-type-letter-spacing);
+  font-weight: var(--ob-dialog-title-type-font-weight);
+  color: var(--ob-dialog-color-title);
+}
+/* 높이가 넘치면 본문만 스크롤한다(제목·버튼은 고정) */
+.body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--ob-dialog-gap) var(--ob-dialog-padding) 0;
+}
+.description {
+  margin: 0;
+  font-size: var(--ob-dialog-body-type-font-size);
+  line-height: var(--ob-dialog-body-type-line-height);
+  letter-spacing: var(--ob-dialog-body-type-letter-spacing);
+  color: var(--ob-dialog-color-body);
+  white-space: pre-line;
+}
+.content:not(:first-child) { margin-top: var(--ob-space-lg); }
+.footer {
+  display: flex;
+  gap: var(--ob-dialog-actions-gap);
+  padding: var(--ob-space-xl) var(--ob-dialog-padding) var(--ob-dialog-padding);
+}
+/* 두 버튼을 가로로 반씩. 넓은 창(lg)은 오른쪽 정렬, 내용 너비 */
+.footer > * { flex: 1; }
+.modal[data-size="lg"] .footer { justify-content: flex-end; }
+.modal[data-size="lg"] .footer > * { flex: none; }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes zoom { from { opacity: 0; transform: scale(0.96); } }
+@media (prefers-reduced-motion: reduce) {
+  .modal[data-entering], .modal[data-exiting] { animation-name: fade; }
+}

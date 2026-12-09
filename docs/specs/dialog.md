@@ -32,7 +32,7 @@
 
 ## 크기
 
-최대 너비 `dialog.max-width`(400, 내용이 있는 경우 `max-width-lg` 560), 화면 가장자리와 최소 `dialog.margin`. 여백 `padding`(24), 모서리 `radius.sheet`(rounded 20), 그림자 `elevation.3`. 제목 `title-md`(18px, bold), 본문 `body-md`(15px) `fg.secondary`. 버튼은 `lg`.
+최대 너비 `dialog.max-width`(320, 넓은 창 `max-width-lg` 560), 화면 가장자리와 최소 `dialog.margin`. 여백 `padding`(24), 모서리 `radius.sheet`(rounded 20), 그림자 `elevation.3`. 제목 `title-md`(18px, bold), 본문 `body-md`(15px) `fg.secondary`. 버튼은 `lg`.
 높이가 화면을 넘으면 본문만 스크롤한다(제목과 버튼은 고정).
 
 ## 동작
