@@ -21,6 +21,21 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  apps/screens:
+    devDependencies:
+      '@otbon/cli':
+        specifier: workspace:*
+        version: link:../../packages/theme-cli
+      '@otbon/lint-config':
+        specifier: workspace:*
+        version: link:../../packages/lint-config
+      '@otbon/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+      stylelint:
+        specifier: ^18.2.0
+        version: 18.2.0
+
   packages/lint-config:
     devDependencies:
       stylelint:

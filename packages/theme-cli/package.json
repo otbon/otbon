@@ -9,7 +9,8 @@
   "exports": {
     ".": "./src/brand.mjs",
     "./palette": "./src/palette.mjs",
-    "./check": "./src/check.mjs"
+    "./check": "./src/check.mjs",
+    "./preview": "./src/preview.mjs"
   },
   "files": ["bin", "src"],
   "scripts": {

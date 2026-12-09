@@ -26,6 +26,7 @@ open packages/tokens/dist/preview/index.html   # 토큰 미리보기
 | --- | --- |
 | `pnpm otbon theme create` | 새 브랜드 테마 만들기 (질문으로 입력, 대비 검사) |
 | `pnpm otbon theme preview` | 테마 비교 페이지 만들기 |
+| `pnpm --filter @otbon/screens build` | 화면 3개 시안 만들기 (`apps/screens/dist/index.html`) |
 | `pnpm tokens:generate` | 색 단계(OKLCH)와 브랜드 토큰을 다시 만든다 (`scripts/`) |
 | `pnpm build` | 모든 패키지 빌드 (Turborepo) |
 | `pnpm test` | 모든 검사 |
@@ -66,7 +67,7 @@ otbon/
 | 0 | 조사와 결정 | 완료 (ADR 0001~0007) |
 | 1 | 토큰 파이프라인과 기반 | 진행 중 (빌드·대비 검사·미리보기·린트·CI 완료, 기본값 화면 검토 남음) |
 | 2 | 테마 엔진과 CLI | 완료 (ADR-0008) |
-| 3 | 컴포넌트 스펙과 Figma 라이브러리 | 진행 중 (스펙 26개 초안, Figma 남음) |
+| 3 | 컴포넌트 스펙과 화면 시안 | 진행 중 (스펙 26개 초안, 화면 3개 시안 `apps/screens`). Figma 라이브러리는 v1.0으로 미룸 |
 | 4 | 웹 컴포넌트 | 예정 |
 | 5 | React Native 컴포넌트 | 예정 |
 | 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 예정 |

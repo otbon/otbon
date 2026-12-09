@@ -1,0 +1,17 @@
+{
+  "name": "@otbon/screens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "토큰과 스펙으로 그린 화면 3개(로그인, 목록, 설정). 테마·다크 전환을 한 페이지에서 확인한다",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "stylelint \"src/**/*.css\""
+  },
+  "devDependencies": {
+    "@otbon/cli": "workspace:*",
+    "@otbon/lint-config": "workspace:*",
+    "@otbon/tokens": "workspace:*",
+    "stylelint": "^18.2.0"
+  }
+}

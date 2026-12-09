@@ -16,7 +16,8 @@ export function scopeCss(css, name) {
     .replace('[data-mode="dark"] {', `${t}[data-mode="dark"] {`);
 }
 
-export function buildThemesPreview(configs, rootUrl, outFile) {
+/** 테마마다 토큰을 빌드해 [data-theme] 범위 CSS를 만든다. 화면 미리보기(apps/screens)도 쓴다. */
+export function buildScopedThemes(configs, rootUrl) {
   const tokensPkg = fileURLToPath(new URL('packages/tokens/', rootUrl));
   const tmp = mkdtempSync(join(tmpdir(), 'otbon-themes-'));
   const blocks = [];
@@ -33,6 +34,11 @@ export function buildThemesPreview(configs, rootUrl, outFile) {
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
+  return blocks;
+}
+
+export function buildThemesPreview(configs, rootUrl, outFile) {
+  const blocks = buildScopedThemes(configs, rootUrl);
 
   const card = ({ config, report }, mode) => `
     <div class="theme" data-theme="${config.name}" data-mode="${mode}">
