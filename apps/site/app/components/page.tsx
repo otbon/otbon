@@ -17,7 +17,7 @@ export default function Components() {
       title="컴포넌트"
       lead={
         <p>
-          웹(@otbon/react)·React Native(@otbon/react-native)가 같은 스펙을 따른다. 컴포넌트마다 스펙 한 장이 원본이고, 구현이 스펙과 다르면 구현을 고친다. 값은 국내 서비스를 직접 재서 정했다.
+          웹(@otbon/react)과 React Native(@otbon/react-native)가 같은 스펙을 따라요. 컴포넌트마다 언제 쓰는지, 어떤 모양과 상태가 있는지, 어떻게 접근성을 지키는지 정리했어요.
         </p>
       }
       toc={[...SPEC_GROUPS.map((g) => ({ id: `g-${g}`, text: g })), ...headings(common)]}

@@ -1,6 +1,7 @@
 // @otbon/tokens 빌드 결과(dist/json)에서 기초 문서의 표를 만든다. 값을 손으로 옮겨 적지 않는다(ADR-0013).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { userText } from '@otbon/tokens/user-text';
 import { REPO } from './content';
 
 interface Dim { value: number; unit: string }
@@ -23,7 +24,7 @@ const all = () => (cache ??= { light: load('light'), dark: load('dark') });
 export function tokens(prefix: string, { exact = false } = {}): Token[] {
   return Object.entries(all().light)
     .filter(([k]) => (exact ? k === prefix : k.startsWith(prefix + '.')))
-    .map(([path, t]) => ({ path, ...t }));
+    .map(([path, t]) => ({ path, ...t, description: userText(t.description) || undefined }));
 }
 
 export const darkOf = (path: string) => all().dark[path];

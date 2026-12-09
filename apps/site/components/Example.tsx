@@ -8,7 +8,7 @@ export function Example({ children, code }: { children: ReactNode; code: ReactNo
     <figure className="example" aria-label="미리보기">
       <div className="example-stage">{children}</div>
       <figcaption className="example-bar">
-        <span>위쪽 팔레트 단추로 브랜드 테마를, 해·달 단추로 밝기를 바꿔 보세요</span>
+        <span>위쪽 팔레트 단추로 테마를, 그 옆 단추로 밝기를 바꿔 보세요</span>
       </figcaption>
       <div className="example-code">{code}</div>
     </figure>

@@ -3,7 +3,7 @@
 import { Bell, Heart } from '@phosphor-icons/react';
 import { Badge, Button, Card, CardBody, CardMeta, CardTitle, IconButton, Switch, Tag, TagGroup, TextField, toast } from '@otbon/react';
 
-/** 첫 화면 견본. 위쪽에서 테마를 바꾸면 같은 컴포넌트가 다른 브랜드가 된다 */
+/** 첫 화면 견본. 위쪽에서 테마를 바꾸면 같은 컴포넌트가 다른 브랜드의 옷을 입는다 */
 export function Showcase() {
   return (
     <div className="showcase">

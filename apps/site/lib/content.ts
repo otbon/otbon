@@ -1,6 +1,7 @@
 // 저장소 문서를 읽는다(빌드할 때만). 원본: docs/specs, docs/adr, apps/site/content (ADR-0013)
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, posix, resolve } from 'node:path';
+import { userText } from '@otbon/tokens/user-text';
 
 export const REPO = resolve(process.cwd(), '../..');
 export const GITHUB = 'https://github.com/otbon/otbon';
@@ -24,6 +25,16 @@ function split(md: string) {
 }
 
 // ── 컴포넌트 스펙 ──────────────────────────────────────────────
+/** 만드는 사람용 절(플랫폼별 구현 메모, 남은 질문)은 사이트에서 뺀다. 원본 스펙에는 그대로 있다 */
+const MAINTAINER_SECTIONS = ['플랫폼별 구현', '남은 질문'];
+function forUsers(body: string) {
+  return withoutBasis(body)
+    .split(/^(?=## )/m)
+    .filter((part) => !MAINTAINER_SECTIONS.some((t) => part.startsWith(`## ${t}`)))
+    .join('')
+    .trim();
+}
+
 export interface Spec {
   slug: string;
   name: string;
@@ -50,7 +61,7 @@ export function getSpecs(): Spec[] {
   return specOrder().map(({ group, slug }) => {
     const source = `docs/specs/${slug}.md`;
     const { title, meta, intro, body } = split(read(source));
-    return { slug, name: title, group, status: meta['상태'] ?? '', tokens: meta['토큰']?.replace(/`/g, ''), intro, body, source };
+    return { slug, name: title, group, status: meta['상태'] ?? '', tokens: meta['토큰']?.replace(/`/g, ''), intro: withoutBasis(intro), body: forUsers(body), source };
   });
 }
 
@@ -60,33 +71,38 @@ export const getSpec = (slug: string) => getSpecs().find((s) => s.slug === slug)
 export function getSpecCommon() {
   const md = read('docs/specs/README.md');
   const i = md.indexOf('### 여러 스펙에 걸친 결정');
-  return i < 0 ? '' : md.slice(i).replace(/^### /gm, '## ').replace(/^#### /gm, '### ');
+  return i < 0 ? '' : withoutBasis(md.slice(i).replace(/^### /gm, '## ').replace(/^#### /gm, '### '));
 }
 
 export const SPEC_GROUPS = ['행동', '입력', '표시', '피드백', '겹침', '탐색'];
 
-// ── 결정 기록 ──────────────────────────────────────────────────
-export interface Adr {
-  slug: string;
-  number: string;
-  title: string;
-  status: string;
-  date: string;
-  intro: string;
-  body: string;
-  source: string;
-}
-
-export function getAdrs(): Adr[] {
-  return readdirSync(join(REPO, 'docs/adr'))
-    .filter((f) => /^\d{4}-.+\.md$/.test(f) && !f.startsWith('0000'))
-    .sort()
-    .map((f) => {
-      const source = `docs/adr/${f}`;
-      const { title, meta, intro, body } = split(read(source));
-      const m = /^ADR-(\d{4}): (.*)$/.exec(title);
-      return { slug: f.replace(/\.md$/, ''), number: m?.[1] ?? '', title: (m?.[2] ?? title).replace(/`/g, ''), status: meta['상태'] ?? '', date: meta['날짜'] ?? '', intro, body, source };
-    });
+/**
+ * 값을 정한 근거(참고한 서비스, 조사 문서)를 뺀다. 쓰는 사람에게는 '무엇을 어떻게 쓰는가'만 보인다.
+ * 원본 스펙에는 근거가 그대로 남는다.
+ */
+function withoutBasis(md: string) {
+  let inCode = false;
+  return md
+    .split('\n')
+    .flatMap((raw) => {
+      let line = raw;
+      if (line.startsWith('```')) inCode = !inCode;
+      if (inCode || line.startsWith('```')) return [line];
+      if (line.startsWith('|'))
+        return [
+          line
+            .split(' | ')
+            .map((cell) => userText(cell) || (cell.startsWith('|') ? '|' : cell.endsWith('|') ? '|' : ' '))
+            .join(' | '),
+        ];
+      // 결정 기록은 사이트에 싣지 않으므로 '(ADR-0008)' 같은 꼬리표도 뺀다
+      line = line.replace(/\[(ADR-\d{4})\]\([^)]*\)/g, '$1').replace(/\s?\([^()]*\bADR-\d{4}[^()]*\)/g, '');
+      const m = /^(\s*(?:[-*]|\d+\.)\s+|\s*)(.*)$/.exec(line)!;
+      if (!m[2]) return [line];
+      const kept = userText(m[2]);
+      return kept ? [m[1] + kept] : [];
+    })
+    .join('\n');
 }
 
 // ── 안내 글 ────────────────────────────────────────────────────
@@ -115,7 +131,6 @@ export function rewriteHref(href: string, sourceFile: string): string {
   const suffix = hash ? `#${hash}` : '';
   let m: RegExpExecArray | null;
   if ((m = /^docs\/specs\/([\w-]+)\.md$/.exec(rel))) return m[1] === 'README' ? `/components/${suffix}` : `/components/${m[1]}/${suffix}`;
-  if ((m = /^docs\/adr\/([\w-]+)\.md$/.exec(rel))) return m[1] === 'README' ? `/decisions/${suffix}` : `/decisions/${m[1]}/${suffix}`;
   if ((m = /^apps\/site\/content\/([\w-]+)\.md$/.exec(rel)) && contentSlugs().includes(m[1])) return `/${m[1]}/${suffix}`;
   const isDir = !/\.[a-z0-9]+$/i.test(rel);
   return `${GITHUB}/${isDir ? 'tree' : 'blob'}/main/${rel}${suffix}`;

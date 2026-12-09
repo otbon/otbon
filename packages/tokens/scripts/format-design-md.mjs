@@ -1,3 +1,4 @@
+import { userText } from './user-text.mjs';
 // DESIGN.md 만들기. 코딩 에이전트(Claude Code, Cursor, Stitch 등)가 옷본 테마로 화면을 만들 때 읽는 한 장짜리 설명서.
 // 형식: google-labs-code/design.md 명세(YAML front matter 토큰 + 정해진 순서의 ## 절).
 // 값은 빌드에서 해석된 토큰(라이트)을 쓰고, 다크 값은 본문 표에 같이 적는다.
@@ -135,7 +136,7 @@ export function formatDesignMd(resolved, { brand, config }) {
   const front = {
     version: 'alpha',
     name: brand === 'default' ? '옷본(Otbon) 기본 테마' : `${brand} 디자인 시스템 (옷본 기반)`,
-    description: '국내 서비스 실측을 근거로 만든 웹·앱 공용 디자인 시스템. 중립 베이스에 브랜드 색 하나를 얹는다.',
+    description: '웹·앱 공용 디자인 시스템. 중립 베이스에 브랜드 색 하나를 얹는다.',
     colors,
     typography,
     rounded,
@@ -145,20 +146,20 @@ export function formatDesignMd(resolved, { brand, config }) {
   };
 
   // ── 본문
-  const row = (p) => `| \`${colorName(p)}\` | ${hex(v(p))} | ${hex(v(p, D))} | ${(L[p]?.description ?? '').replace(/\|/g, '/').replace(/\n/g, ' ')} |`;
+  const row = (p) => `| \`${colorName(p)}\` | ${hex(v(p))} | ${hex(v(p, D))} | ${userText(L[p]?.description).replace(/\|/g, '/').replace(/\n/g, ' ')} |`;
   const pick = (re) => colorPaths.filter((p) => re.test(p));
   const cfg = config ?? {};
   const typeRow = (k) => {
     const t = typography[k];
-    return `| \`${k}\` | ${t.fontSize} / ${Math.round(parseFloat(t.fontSize) * t.lineHeight)}px | ${t.fontWeight} | ${(L[`type.${k}`]?.description ?? '').replace(/\|/g, '/')} |`;
+    return `| \`${k}\` | ${t.fontSize} / ${Math.round(parseFloat(t.fontSize) * t.lineHeight)}px | ${t.fontWeight} | ${userText(L[`type.${k}`]?.description).replace(/\|/g, '/')} |`;
   };
 
   const body = `# ${front.name}
 
 ## Overview
 
-옷본은 외주·개인 서비스 어디에나 붙이는 범용 디자인 시스템이다. 바탕은 무채색에 가까운 중립 회색(${cfg.grayTemperature ?? 'cool'})이고, 브랜드 색(${hex(v('color.bg.accent'))})은 주요 버튼·선택 표시처럼 꼭 필요한 곳에만 쓴다.
-값은 원티드·오늘의집·당근(Seed)·토스·무신사·29CM 같은 국내 서비스를 실제로 재서 정했다. 분위기는 **깔끔하고 친근하며 정보가 잘 읽히는 화면**: 테두리보다 면, 큰 글자보다 또렷한 위계, 장식보다 여백.
+옷본은 브랜드 값만 바꿔 여러 서비스에 입히는 디자인 시스템이다. 바탕은 무채색에 가까운 중립 회색(${cfg.grayTemperature ?? 'cool'})이고, 브랜드 색(${hex(v('color.bg.accent'))})은 주요 버튼·선택 표시처럼 꼭 필요한 곳에만 쓴다.
+분위기는 **깔끔하고 친근하며 정보가 잘 읽히는 화면**: 테두리보다 면, 큰 글자보다 또렷한 위계, 장식보다 여백.
 
 - 글꼴은 Pretendard 하나. 화면 글자는 줄 높이 1.375, 길게 읽는 글만 1.6.
 - 모서리는 높이에 비례해 커진다(작은 컨트롤 ${rounded.control}, 큰 버튼 ${rounded['control-lg']}, 카드 ${rounded.card}).
@@ -214,7 +215,7 @@ ${Object.keys(typography).map(typeRow).join('\n')}
 
 | 단계 | 값 (라이트) | 쓰는 곳 |
 | --- | --- | --- |
-${['1', '2', '3'].filter((k) => has(`elevation.${k}`)).map((k) => `| \`elevation-${k}\` | \`${shadow(v(`elevation.${k}`))}\` | ${(L[`elevation.${k}`]?.description ?? '').replace(/\|/g, '/')} |`).join('\n')}
+${['1', '2', '3'].filter((k) => has(`elevation.${k}`)).map((k) => `| \`elevation-${k}\` | \`${shadow(v(`elevation.${k}`))}\` | ${userText(L[`elevation.${k}`]?.description).replace(/\|/g, '/')} |`).join('\n')}
 
 - 그림자는 떠 있는 것(메뉴·시트·Toast·확인 창)에만. 카드는 기본으로 그림자도 테두리도 없이 이미지만 둥글게 둔다.
 - 다크 모드에서는 그림자 대신 한 단계 밝은 면(\`bg-surface-raised\`)과 옅은 테두리로 띄운다.

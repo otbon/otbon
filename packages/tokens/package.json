@@ -38,7 +38,11 @@
     "./json/*": "./dist/json/*.json",
     "./dart": "./dist/dart/otbon_tokens.dart",
     "./design.md": "./dist/design/DESIGN.md",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./user-text": {
+      "types": "./scripts/user-text.d.mts",
+      "default": "./scripts/user-text.mjs"
+    }
   },
   "dependencies": {
     "culori": "^4.0.2",

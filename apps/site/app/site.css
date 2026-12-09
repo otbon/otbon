@@ -152,7 +152,7 @@ a {
 
   .sidebar {
     display: block;
-    flex: 0 0 240px;
+    flex: 0 0 260px;
     position: sticky;
     top: 56px;
     align-self: flex-start;
@@ -179,15 +179,21 @@ a {
 
 /* ── 옆 메뉴 ─────────────────────────────── */
 .navgroup + .navgroup {
-  margin-top: var(--ob-space-lg);
+  margin-top: var(--ob-space-xl);
 }
 
 .navgroup h2 {
-  margin: 0 0 var(--ob-space-2xs);
+  margin: 0 0 var(--ob-space-xs);
   padding: 0 var(--ob-space-md);
-  font-size: var(--ob-type-label-sm-font-size);
-  font-weight: var(--ob-font-weight-semibold);
-  color: var(--ob-color-fg-tertiary);
+  font-size: var(--ob-type-label-md-font-size);
+  font-weight: var(--ob-font-weight-bold);
+  color: var(--ob-color-fg-default);
+}
+
+.navgroup ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-2xs);
 }
 
 .navgroup ul {
@@ -198,11 +204,11 @@ a {
 
 .navgroup a {
   display: block;
-  padding: var(--ob-space-xs) var(--ob-space-md);
+  padding: var(--ob-space-sm) var(--ob-space-md);
   border-radius: var(--ob-radius-control);
   text-decoration: none;
-  font-size: var(--ob-type-body-sm-font-size);
-  line-height: var(--ob-type-body-sm-line-height);
+  font-size: var(--ob-type-body-md-font-size);
+  line-height: var(--ob-type-body-md-line-height);
   color: var(--ob-color-fg-secondary);
 }
 
@@ -549,7 +555,7 @@ html[data-mode='dark'] .code span {
   color: var(--ob-color-fg-tertiary);
 }
 
-.pager a:last-child {
+.pager .pager-next {
   margin-left: auto;
   text-align: right;
 }
@@ -641,6 +647,10 @@ html[data-mode='dark'] .code span {
 }
 
 @media (min-width: 900px) {
+  .home-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .hero {
     grid-template-columns: 1fr 400px;
     padding-top: var(--ob-space-3xl);

@@ -14,7 +14,7 @@ import themes from '@/lib/themes.json';
 
 export const metadata: Metadata = {
   title: { default: '옷본(Otbon) 디자인 시스템', template: '%s · 옷본' },
-  description: '브랜드 값 다섯 개로 웹·앱 화면을 입히는 디자인 시스템. 국내 서비스 실측을 근거로 만들었다.',
+  description: '본 하나로 여러 벌을 짓듯, 브랜드 값 다섯 개로 웹과 앱 화면에 옷을 입히는 디자인 시스템이에요.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

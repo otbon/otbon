@@ -15,6 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const v = (path: string) => `var(${cssVar(path)})`;
+// 그림자처럼 긴 값은 줄을 바꾸고, 짧은 값은 한 줄로
+const valueStyle = (t: Token): CSSProperties => (t.type === 'shadow' ? { minWidth: 220 } : { whiteSpace: 'nowrap' });
 
 // ── 표 ──────────────────────────────────────────────────────────
 function Table({ rows, preview, prefix, dark = false }: { rows: Token[]; preview?: (t: Token) => ReactNode; prefix: string; dark?: boolean }) {
@@ -40,9 +42,9 @@ function Table({ rows, preview, prefix, dark = false }: { rows: Token[]; preview
                   <code>{leaf(t.path, prefix)}</code>
                   <div style={{ marginTop: 'var(--ob-space-2xs)', fontSize: 'var(--ob-type-caption-font-size)', color: 'var(--ob-color-fg-tertiary)', fontFamily: 'var(--ob-font-family-mono)' }}>{cssVar(t.path)}</div>
                 </td>
-                <td style={{ whiteSpace: 'nowrap' }}>{format(t)}</td>
-                {dark && <td style={{ whiteSpace: 'nowrap' }}>{d ? format(d) : ''}</td>}
-                <td style={{ color: 'var(--ob-color-fg-secondary)' }}>{t.description ?? (t.ref ? `${t.ref} 값` : '')}</td>
+                <td style={valueStyle(t)}>{format(t)}</td>
+                {dark && <td style={valueStyle(t)}>{d ? format(d) : ''}</td>}
+                <td style={{ minWidth: 200, color: 'var(--ob-color-fg-secondary)' }}>{t.description ?? (t.ref ? `${t.ref} 값` : '')}</td>
               </tr>
             );
           })}
@@ -91,7 +93,7 @@ function Section({ id, title, children, note }: { id: string; title: string; not
 const PAGES: Record<Slug, { title: string; lead: string; sections: { id: string; title: string; note?: ReactNode; body: ReactNode }[] }> = {
   color: {
     title: '색',
-    lead: '화면과 컴포넌트는 의미 토큰(배경·글자·테두리)만 쓴다. 의미 토큰은 테마와 밝기에 따라 기본 색 단계를 가리킨다. 견본은 지금 고른 테마의 색이고, 값은 기본 테마의 값이다.',
+    lead: '화면과 컴포넌트는 역할 이름이 붙은 색(배경·글자·테두리)만 써요. 같은 이름도 테마와 밝기에 따라 다른 색을 가리켜요. 견본은 지금 고른 테마의 색이고, 값은 기본 테마 기준이에요.',
     sections: [
       { id: 'bg', title: '배경', body: <Table rows={tokens('color.bg')} prefix="color.bg" dark preview={(t) => <Swatch path={t.path} />} /> },
       { id: 'fg', title: '글자와 아이콘', body: <Table rows={tokens('color.fg')} prefix="color.fg" dark preview={(t) => <Swatch path={t.path} />} /> },
@@ -99,13 +101,13 @@ const PAGES: Record<Slug, { title: string; lead: string; sections: { id: string;
       {
         id: 'state',
         title: '상태 층',
-        note: <p>누를 수 있는 요소의 hover·pressed는 원래 배경 위에 이 반투명 층을 겹친다. 색마다 hover 색을 따로 두지 않는다.</p>,
+        note: <p>누를 수 있는 요소에 마우스를 올리거나 누르면, 원래 배경 위에 이 반투명 층을 겹쳐요. 그래서 색마다 hover 색을 따로 두지 않아요.</p>,
         body: <Table rows={tokens('color.state')} prefix="color.state" dark preview={(t) => <Swatch path={t.path} />} />,
       },
       {
         id: 'ramps',
         title: '기본 색 단계',
-        note: <p>50~950 단계. OKLCH 밝기를 고르게 나눠 만들었다. brand는 테마의 브랜드 색으로 만든 단계이고, 입력한 색이 그대로 한 단계에 들어 있다.</p>,
+        note: <p>50부터 950까지, 눈에 보이는 밝기가 고르게 달라지도록 나눴어요. brand는 테마의 브랜드 색으로 만든 단계이고, 입력한 색이 그대로 한 단계에 들어 있어요.</p>,
         body: (
           <>
             {['brand', 'gray', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple'].map((n) => (
@@ -118,7 +120,7 @@ const PAGES: Record<Slug, { title: string; lead: string; sections: { id: string;
   },
   typography: {
     title: '글자',
-    lead: '글자 스타일은 크기·굵기·줄 높이·자간을 한 묶음으로 쓴다. 기본 글꼴은 Pretendard이고, 테마에서 브랜드 글꼴을 앞에 둘 수 있다.',
+    lead: '글자 스타일은 크기·굵기·줄 높이·자간을 한 묶음으로 써요. 기본 글꼴은 Pretendard이고, 테마에서 브랜드 글꼴을 앞에 둘 수 있어요.',
     sections: [
       {
         id: 'styles',
@@ -144,20 +146,20 @@ const PAGES: Record<Slug, { title: string; lead: string; sections: { id: string;
   },
   spacing: {
     title: '간격과 배치',
-    lead: '간격은 4의 배수를 기본으로 이름 붙인 단계만 쓴다. 화면 배치는 기기 폭에 따른 바깥 여백과 최대 너비로 정한다.',
+    lead: '간격은 4의 배수를 기본으로, 이름 붙인 단계만 써요. 화면 배치는 기기 폭에 따른 바깥 여백과 최대 너비로 정해요.',
     sections: [
       {
         id: 'space',
         title: '간격',
         body: <Table rows={tokens('space')} prefix="space" preview={(t) => <span style={{ display: 'block', width: v(t.path), height: 16, borderRadius: 2, background: 'var(--ob-color-bg-accent)' }} />} />,
       },
-      { id: 'size', title: '크기', note: <p>컨트롤 높이는 테마의 밀도(compact·default·comfortable)에 따라 바뀐다.</p>, body: <Table rows={tokens('size')} prefix="size" /> },
-      { id: 'layout', title: '화면 배치', note: <p>자세한 기준은 ADR-0010(화면 배치와 반응형 기준)에 있다.</p>, body: <Table rows={tokens('layout')} prefix="layout" /> },
+      { id: 'size', title: '크기', note: <p>버튼·입력 칸 높이는 테마의 밀도(compact·default·comfortable)에 따라 달라져요.</p>, body: <Table rows={tokens('size')} prefix="size" /> },
+      { id: 'layout', title: '화면 배치', note: <p>모바일·태블릿·데스크톱마다 바깥 여백과 칸 수가 달라요.</p>, body: <Table rows={tokens('layout')} prefix="layout" /> },
     ],
   },
   shape: {
     title: '모양',
-    lead: '모서리는 용도 이름(control, card, sheet …)으로 쓴다. 숫자는 테마의 모양(sharp·rounded·pill)이 정한다.',
+    lead: '모서리는 용도 이름(control, card, sheet …)으로 써요. 실제 숫자는 테마의 모양(sharp·rounded·pill)이 정해요.',
     sections: [
       {
         id: 'radius',
@@ -176,7 +178,7 @@ const PAGES: Record<Slug, { title: string; lead: string; sections: { id: string;
   },
   elevation: {
     title: '높이',
-    lead: '그림자는 네 단계뿐이다. 목록·카드는 그림자보다 테두리와 면 색으로 나눈다. 겹쳐 뜨는 것(메뉴, 토스트, 시트)만 그림자를 쓴다.',
+    lead: '그림자는 네 단계뿐이에요. 목록과 카드는 그림자보다 테두리와 면 색으로 나누고, 위로 떠오르는 것(메뉴, 토스트, 시트)에만 그림자를 써요.',
     sections: [
       {
         id: 'shadow',
@@ -195,7 +197,7 @@ const PAGES: Record<Slug, { title: string; lead: string; sections: { id: string;
   },
   motion: {
     title: '움직임',
-    lead: '움직임은 상태가 바뀐 것을 알려 주는 데만 쓴다. 기기의 ‘동작 줄이기’ 설정이 켜져 있으면 움직임 대신 투명도만 바꾼다.',
+    lead: '움직임은 무언가 바뀌었다는 것을 알려 줄 때만 써요. 기기의 ‘동작 줄이기’ 설정이 켜져 있으면 움직이는 대신 서서히 나타나고 사라져요.',
     sections: [
       { id: 'duration', title: '시간', body: <Table rows={tokens('motion.duration')} prefix="motion.duration" /> },
       { id: 'easing', title: '가속', body: <Table rows={tokens('motion.easing')} prefix="motion.easing" /> },
