@@ -24,6 +24,8 @@ open packages/tokens/dist/preview/index.html   # 토큰 미리보기
 
 | 명령 | 하는 일 |
 | --- | --- |
+| `pnpm otbon theme create` | 새 브랜드 테마 만들기 (질문으로 입력, 대비 자동 조정·검사) |
+| `pnpm otbon theme preview` | 테마 비교 페이지 만들기 |
 | `pnpm tokens:generate` | 색 단계(OKLCH)와 브랜드 토큰을 다시 만든다 (`scripts/`) |
 | `pnpm build` | 모든 패키지 빌드 (Turborepo) |
 | `pnpm test` | 모든 검사 |
@@ -37,7 +39,7 @@ otbon/
 │   ├── primitive/          색 단계, 크기 단계, 모션
 │   ├── semantic/           light / dark
 │   ├── component/          button, input …
-│   └── brands/             default, client-a … (다섯 값만)
+│   └── brands/             default, example-* (테마마다 폴더 하나, config.json만 사람이 고침)
 ├── packages/
 │   ├── tokens/             @otbon/tokens        Style Dictionary 빌드 → CSS 변수, SCSS, TS, Dart
 │   ├── theme-cli/          @otbon/cli           브랜드 입력 → 테마 생성, 대비 검사
@@ -50,7 +52,7 @@ otbon/
 │   ├── docs/               문서 사이트 + Storybook
 │   └── playground-expo/    RN 확인용 앱
 ├── starters/               next, vite-react, expo, flutter 시작 템플릿
-├── scripts/                색 단계·브랜드 토큰 생성기 (테마 CLI가 재사용)
+├── scripts/                토큰 생성 스크립트 (packages/theme-cli 의 생성기를 호출)
 └── docs/
     ├── adr/                결정 기록
     ├── research/           Phase 0 조사 (서비스 27곳 비교)
@@ -63,7 +65,7 @@ otbon/
 | --- | --- | --- |
 | 0 | 조사와 결정 | 완료 (ADR 0001~0007) |
 | 1 | 토큰 파이프라인과 기반 | 진행 중 (빌드·대비 검사·미리보기·린트·CI 완료, 기본값 화면 검토 남음) |
-| 2 | 테마 엔진과 CLI | 예정 |
+| 2 | 테마 엔진과 CLI | 완료 (ADR-0008 확정 대기) |
 | 3 | 컴포넌트 스펙과 Figma 라이브러리 | 예정 |
 | 4 | 웹 컴포넌트 | 예정 |
 | 5 | React Native 컴포넌트 | 예정 |

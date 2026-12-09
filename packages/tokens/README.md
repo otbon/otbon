@@ -53,5 +53,6 @@ OTBON_BRAND=default pnpm --filter @otbon/tokens build   # 브랜드 지정 (기�
 
 - 의미·컴포넌트 토큰: `tokens/semantic/*.tokens.json`, `tokens/component/*.tokens.json`을 직접 고친다.
 - 색 단계: `scripts/palette.mjs`(밝기·채도 곡선)나 `scripts/generate-palette.mjs`(색상)를 고치고 `pnpm tokens:generate`.
-- 브랜드: `tokens/brands/<이름>.config.json`을 고치고 `pnpm tokens:generate`. `.tokens.json`은 직접 고치지 않는다.
+- 브랜드: `pnpm otbon theme create`로 만들거나 `tokens/brands/<이름>/config.json`을 고치고 `pnpm tokens:generate`. `*.tokens.json`은 직접 고치지 않는다.
+- 브랜드 색과 관련된 의미 토큰(`color.bg.accent*`, `color.fg.accent*`, `color.fg.on-accent`, `color.border.focus`, `color.border.accent`)은 `tokens/semantic`이 아니라 테마 폴더의 `light/dark.tokens.json`에 있다. 대비를 맞춰 자동으로 정해지기 때문이다.
 - 고친 뒤 `pnpm test`로 대비 검사를 통과하는지 확인한다.
