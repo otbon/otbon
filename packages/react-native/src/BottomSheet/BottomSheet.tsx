@@ -71,8 +71,10 @@ export function BottomSheet({ isOpen, onOpenChange, title, accessibilityLabel, h
     }),
   ).current;
 
+  // 띄운 시트(inset>0)는 화면 끝에서 inset만큼, 붙은 시트(inset 0)는 아래에 붙인다. 홈 표시줄은 시트 안쪽 여백으로 비킨다
   const inset = b.inset;
-  const bottom = Math.max(inset, insets.bottom);
+  const safe = Math.max(0, insets.bottom - inset);
+  const bottomRadius = inset > 0 ? b.radius : 0;
   const maxH = winH * b.maxHeight - insets.top;
   const Body = scrollable ? ScrollView : View;
   return (
@@ -88,10 +90,14 @@ export function BottomSheet({ isOpen, onOpenChange, title, accessibilityLabel, h
           onLayout={(e) => (sheetH.current = e.nativeEvent.layout.height)}
           style={{
             width: Math.min(winW - inset * 2, b.maxWidth),
+            paddingBottom: safe,
             maxHeight: maxH,
             height: height === 'full' ? maxH : undefined,
-            marginBottom: bottom,
-            borderRadius: b.radius,
+            marginBottom: inset,
+            borderTopLeftRadius: b.radius,
+            borderTopRightRadius: b.radius,
+            borderBottomLeftRadius: bottomRadius,
+            borderBottomRightRadius: bottomRadius,
             backgroundColor: b.color.bg,
             boxShadow: b.elevation,
             transform: [{ translateY: y }],

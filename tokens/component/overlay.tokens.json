@@ -50,8 +50,8 @@
     },
     "inset": {
       "$type": "dimension",
-      "$value": "{dimension.10}",
-      "$description": "화면 양옆·아래에서 띄우는 거리(토스 10). 0이면 아래에 붙는 시트"
+      "$value": "{dimension.0}",
+      "$description": "화면 양옆·아래에서 띄우는 거리. 기본 0(아래에 붙음: 원티드·오늘의집·Seed). 토스처럼 띄우려면 테마에서 10"
     },
     "max-height": {
       "$type": "number",

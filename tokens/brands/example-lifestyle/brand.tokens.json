@@ -320,11 +320,11 @@
     },
     "sheet": {
       "$type": "dimension",
-      "$value": "{radius.24}"
+      "$value": "{radius.20}"
     },
     "sheet-bottom": {
       "$type": "dimension",
-      "$value": "{radius.28}"
+      "$value": "{radius.24}"
     }
   },
   "size": {

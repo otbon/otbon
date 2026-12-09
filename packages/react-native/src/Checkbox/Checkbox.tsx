@@ -68,7 +68,7 @@ export function Checkbox({ children, description, isSelected, defaultSelected, o
             {isIndeterminate ? <MinusIcon size={14} color={disabled ? s.color.disabled : s.color.mark} /> : checked ? <CheckIcon size={14} color={disabled ? s.color.disabled : s.color.mark} /> : null}
             {focusVisible && <View style={{ position: 'absolute', top: -4, right: -4, bottom: -4, left: -4, borderRadius: s.checkboxRadius + 4, borderWidth: t.focusRing.width, borderColor: t.color.border.focus }} />}
           </View>
-          <View style={{ flex: 1 }}>
+          <View style={{ flexShrink: 1 }}>
             <Text style={[text(s.labelType), { color: disabled ? t.color.fg.disabled : t.color.fg.default }]}>{children}</Text>
             {typeof description === 'string' ? <Text style={[text(t.type.bodyXs), { color: t.color.fg.tertiary }]}>{description}</Text> : description}
           </View>

@@ -18,7 +18,7 @@
 
 ## 크기
 
-높이 `badge.height`(20px), 좌우 여백 `badge.padding-x`(6px), 글자 `label-sm`(12px), 굵기 `badge.font-weight`(700, 토스), 모서리 `badge.radius`(완전히 둥글게, 토스). `count`는 한 자리일 때 정원(20×20), 길어지면 가로로 늘어난다. 크기 변형은 없다.
+높이 `badge.height`(20px), 좌우 여백 `badge.padding-x`(6px), 글자 `label-sm`(12px), 굵기 `badge.font-weight`(700, 토스), 모서리 `badge.radius`(4, 오늘의집·무신사). `count`는 한 자리일 때 정원(20×20), 길어지면 가로로 늘어난다. 크기 변형은 없다.
 
 ## 동작
 

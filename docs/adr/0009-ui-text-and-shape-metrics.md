@@ -37,6 +37,8 @@
 
 - 2026-12-09 토스 쪽으로 다시 맞춤(component-metrics 17절): rounded 테마 모서리 control 8→10, control-lg 12→14, 새 control-xl 16, sheet 20→24(pill 24→28). 버튼 글자 md 15·lg 16·xl 17(새 `label-2xl`), 회색 면 Button `neutral`. 기본 테마 회색은 cool. Toast 알약 모양, Badge 완전히 둥글게·굵게, ListItem 제목 16·설명 14, 입력 라벨 14·도움말 13, Menu 항목 끝까지, BottomSheet는 띄운 모양.
 
+- 2026-12-09 토스 색을 덜어 냄(component-metrics 18절): 토스만 쓰는 모양(띄운 시트, 알약 Toast·Badge, 확인 창 모서리 24, 버튼 md 15)을 다른 국내 서비스 값으로 되돌렸다. rounded 테마 sheet 24→20, sheet-bottom 28→24.
+
 ## 검토한 대안
 
 - **숫자를 그대로 두고 화면 CSS만 손보기**: 앱(RN·Flutter)과 다른 화면에서 같은 어색함이 반복된다. 원인이 토큰 기본값에 있다.

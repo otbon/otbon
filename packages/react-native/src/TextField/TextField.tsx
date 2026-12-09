@@ -107,7 +107,8 @@ export function TextField(props: TextFieldProps) {
             setFocused(false);
             onBlur?.();
           }}
-          style={[text(i.valueType), { flex: 1, color: fg, paddingVertical: 0, height: '100%' }]}
+          // iOS 한 줄 TextInput에 lineHeight를 주면 글자가 아래로 내려간다. 한 줄 입력은 글자 크기만 주고 세로 가운데에 둔다
+          style={[{ ...text(i.valueType), lineHeight: undefined }, { flex: 1, color: fg, paddingVertical: 0, height: '100%', textAlignVertical: 'center' }]}
         />
         {isClearable && !!value && !isDisabled && !isReadOnly && (
           <Pressable role="button" aria-label="지우기" hitSlop={12} onPress={() => setValue('')}>

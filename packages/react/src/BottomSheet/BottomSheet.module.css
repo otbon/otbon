@@ -18,8 +18,9 @@
   width: calc(100% - var(--ob-bottom-sheet-inset) * 2);
   max-width: var(--ob-bottom-sheet-max-width);
   max-height: calc(var(--ob-bottom-sheet-max-height) * 100dvh);
-  margin: 0 var(--ob-bottom-sheet-inset) max(var(--ob-bottom-sheet-inset), env(safe-area-inset-bottom, 0%));
-  border-radius: var(--ob-bottom-sheet-radius);
+  margin: 0 var(--ob-bottom-sheet-inset) var(--ob-bottom-sheet-inset);
+  /* 아래에 붙으면(inset 0) 아래 두 모서리는 각지게: min(모서리, inset×100)은 inset이 0일 때만 0 */
+  border-radius: var(--ob-bottom-sheet-radius) var(--ob-bottom-sheet-radius) min(var(--ob-bottom-sheet-radius), var(--ob-bottom-sheet-inset) * 100) min(var(--ob-bottom-sheet-radius), var(--ob-bottom-sheet-inset) * 100);
   background: var(--ob-bottom-sheet-color-bg);
   box-shadow: var(--ob-bottom-sheet-elevation);
   transform: translateY(var(--_drag, 0));
@@ -95,12 +96,12 @@
 }
 /* 머리가 없으면 손잡이 영역만큼 띄운다 */
 .dialog:not(:has(.header)) .body { padding-top: var(--ob-bottom-sheet-header-padding-top); }
-.dialog:not(:has(.footer)) .body { padding-bottom: var(--ob-bottom-sheet-padding-bottom); }
+.dialog:not(:has(.footer)) .body { padding-bottom: calc(var(--ob-bottom-sheet-padding-bottom) + max(0%, env(safe-area-inset-bottom, 0%) - var(--ob-bottom-sheet-inset))); }
 .footer {
   flex: none;
   display: flex;
   gap: var(--ob-space-sm);
-  padding: var(--ob-bottom-sheet-footer-padding-top) var(--ob-bottom-sheet-padding-x) var(--ob-bottom-sheet-padding-bottom);
+  padding: var(--ob-bottom-sheet-footer-padding-top) var(--ob-bottom-sheet-padding-x) calc(var(--ob-bottom-sheet-padding-bottom) + max(0%, env(safe-area-inset-bottom, 0%) - var(--ob-bottom-sheet-inset)));
 }
 .footer > * { flex: 1; }
 

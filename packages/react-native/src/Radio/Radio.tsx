@@ -86,7 +86,7 @@ export function Radio({ value, children, description, isDisabled }: RadioProps) 
             {checked && <View style={{ width: s.box * 0.4, height: s.box * 0.4, borderRadius: s.box, backgroundColor: disabled ? s.color.disabled : s.color.mark }} />}
             {focusVisible && <View style={{ position: 'absolute', top: -4, right: -4, bottom: -4, left: -4, borderRadius: s.box, borderWidth: t.focusRing.width, borderColor: t.color.border.focus }} />}
           </View>
-          <View style={{ flex: 1 }}>
+          <View style={{ flexShrink: 1 }}>
             <Text style={[text(s.labelType), { color: disabled ? t.color.fg.disabled : t.color.fg.default }]}>{children}</Text>
             {typeof description === 'string' ? <Text style={[text(t.type.bodyXs), { color: t.color.fg.tertiary }]}>{description}</Text> : description}
           </View>

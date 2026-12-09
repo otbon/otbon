@@ -3,8 +3,8 @@
     "$description": "docs/specs/toast.md",
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.full}",
-      "$description": "알약 모양(토스 r100)"
+      "$value": "{radius.control-lg}",
+      "$description": "원티드 12, Seed 8. 토스(알약)는 따르지 않는다"
     },
     "padding-x": {
       "$type": "dimension",

@@ -29,7 +29,7 @@
 
 ## 크기
 
-화면 양옆·아래에서 `bottom-sheet.inset`(10)만큼 띄운 시트(토스 방식, 0이면 아래에 붙는다), 네 모서리 `bottom-sheet.radius`(28), 내용 좌우 여백 `padding-x`(20), 아래 여백 `padding-bottom`(16) + 기기 안전 영역. 손잡이 36×4(`handle-*`)는 위에서 `handle-top`(6). 머리는 위 `header-padding-top`(24)·아래 `header-padding-bottom`(16), 손잡이는 머리 위 여백 안에 떠 있다. 하단 고정 버튼 위 `footer-padding-top`(12). 넓은 화면에서는 가운데 최대 `bottom-sheet.max-width`(480). 실측 component-metrics 14·16절. 모서리는 테마 모양을 따른다(`radius.sheet-bottom`: rounded 28, pill 32, sharp 8).
+기본은 아래에 붙은 시트(`bottom-sheet.inset` 0). 테마에서 inset을 주면 화면 양옆·아래에서 띄운 시트(토스 방식)가 된다. 위 모서리 `bottom-sheet.radius`(rounded 24), 띄우면 아래 모서리도 둥글게, 내용 좌우 여백 `padding-x`(20), 아래 여백 `padding-bottom`(16) + 기기 안전 영역. 손잡이 36×4(`handle-*`)는 위에서 `handle-top`(6). 머리는 위 `header-padding-top`(24)·아래 `header-padding-bottom`(16), 손잡이는 머리 위 여백 안에 떠 있다. 하단 고정 버튼 위 `footer-padding-top`(12). 넓은 화면에서는 가운데 최대 `bottom-sheet.max-width`(480). 실측 component-metrics 14·16절. 모서리는 테마 모양을 따른다(`radius.sheet-bottom`: rounded 24, pill 32, sharp 8). 홈 표시줄(안전 영역)은 시트 안쪽 아래 여백으로 비킨다(component-metrics 18절).
 
 ## 동작
 

@@ -27,7 +27,7 @@
 
 - 앱·좁은 웹: 화면 아래 가운데. TabBar·하단 고정 버튼 위로 `toast.offset`만큼 띄운다. 좌우는 화면 여백만큼 비우고 너비를 채운다.
 - 넓은 웹: 아래 가운데, 최대 너비 `toast.max-width`.
-- 모서리 `toast.radius`(알약 모양, 토스), 여백 `padding-x`·`padding-y`(16·12), 글자 `label-lg`(15 medium), 그림자 `elevation.3`. 바탕은 진한 면을 유지한다(원티드·오늘의집·Seed. 토스의 흰 Toast는 따르지 않음).
+- 모서리 `toast.radius`(`control-lg`, rounded 14. 원티드 12·Seed 8), 여백 `padding-x`·`padding-y`(16·12), 글자 `label-lg`(15 medium), 그림자 `elevation.3`. 바탕은 진한 면을 유지한다(원티드·오늘의집·Seed. 토스의 흰 Toast는 따르지 않음).
 
 ## 동작
 
