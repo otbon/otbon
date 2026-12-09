@@ -69,6 +69,16 @@ add('tag.color.fg-selected', 'tag.color.bg-selected', TEXT);
 add('avatar.color.fg', 'avatar.color.bg', TEXT);
 add('list-item.color.title', 'list-item.color.bg-selected', TEXT);
 add('list-item.color.description', 'list-item.color.bg-pressed', TEXT);
+add('toast.color.fg', 'toast.color.bg', TEXT);
+add('tooltip.color.fg', 'tooltip.color.bg', TEXT);
+add('dialog.color.body', 'dialog.color.bg', TEXT);
+add('empty-state.color.body', 'color.bg.canvas', TEXT);
+add('spinner.color.default', 'color.bg.surface', UI);
+for (const f of ['item-fg', 'item-fg-danger', 'item-check', 'section']) add(`menu.color.${f}`, 'menu.color.bg', TEXT);
+add('menu.color.item-fg', 'menu.color.item-bg-hover', TEXT);
+add('tab-bar.color.fg', 'tab-bar.color.bg', TEXT);
+add('tabs.color.fg', 'color.bg.surface', TEXT);
+add('tabs.color.indicator', 'color.bg.surface', UI);
 
 const hex = (t) => t.value.hex ?? t.value;
 let failed = 0;

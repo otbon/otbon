@@ -1,0 +1,43 @@
+{
+  "top-bar": {
+    "$description": "docs/specs/top-bar.md",
+    "height": { "$type": "dimension", "$value": "{dimension.56}" },
+    "padding-x": { "$type": "dimension", "$value": "{space.xs}", "$description": "양 끝 IconButton(lg 48)이 터치 영역을 갖도록 작게" },
+    "title-type": { "$type": "typography", "$value": "{type.title-sm}" },
+    "large-title-type": { "$type": "typography", "$value": "{type.title-lg}" },
+    "color": {
+      "$type": "color",
+      "bg": { "$value": "{color.bg.surface}" },
+      "fg": { "$value": "{color.fg.default}" },
+      "border": { "$value": "{color.border.subtle}" }
+    }
+  },
+  "tab-bar": {
+    "$description": "앱 하단 탭. docs/specs/tab-bar.md",
+    "height": { "$type": "dimension", "$value": "{dimension.56}", "$description": "기기 안전 영역(홈 표시줄)은 따로 더한다" },
+    "icon": { "$type": "dimension", "$value": "{size.icon.lg}" },
+    "gap": { "$type": "dimension", "$value": "{space.2xs}" },
+    "label-type": { "$type": "typography", "$value": "{type.label-sm}" },
+    "color": {
+      "$type": "color",
+      "bg": { "$value": "{color.bg.surface}" },
+      "border": { "$value": "{color.border.subtle}" },
+      "fg": { "$value": "{color.fg.tertiary}" },
+      "fg-selected": { "$value": "{color.fg.default}" }
+    }
+  },
+  "tabs": {
+    "$description": "화면 안 탭. docs/specs/tabs.md",
+    "height": { "$type": "dimension", "$value": "{dimension.48}" },
+    "padding-x": { "$type": "dimension", "$value": "{space.lg}" },
+    "indicator": { "$type": "dimension", "$value": "{border-width.2}" },
+    "type": { "$type": "typography", "$value": "{type.label-md}" },
+    "color": {
+      "$type": "color",
+      "fg": { "$value": "{color.fg.tertiary}" },
+      "fg-selected": { "$value": "{color.fg.default}" },
+      "indicator": { "$value": "{color.bg.accent-strong}" },
+      "border": { "$value": "{color.border.subtle}" }
+    }
+  }
+}

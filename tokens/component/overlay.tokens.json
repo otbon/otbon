@@ -1,0 +1,62 @@
+{
+  "bottom-sheet": {
+    "$description": "docs/specs/bottom-sheet.md",
+    "radius": { "$type": "dimension", "$value": "{radius.sheet}" },
+    "padding-x": { "$type": "dimension", "$value": "{space.lg}" },
+    "padding-bottom": { "$type": "dimension", "$value": "{space.lg}", "$description": "기기 안전 영역(홈 표시줄)에 더한다" },
+    "handle-width": { "$type": "dimension", "$value": "{dimension.36}" },
+    "handle-height": { "$type": "dimension", "$value": "{dimension.4}" },
+    "handle-area": { "$type": "dimension", "$value": "{dimension.24}" },
+    "header-height": { "$type": "dimension", "$value": "{dimension.56}" },
+    "title-type": { "$type": "typography", "$value": "{type.title-sm}" },
+    "max-height": { "$type": "number", "$value": 0.9, "$description": "화면 높이 대비" },
+    "max-width": { "$type": "dimension", "$value": { "value": 640, "unit": "px" } },
+    "elevation": { "$type": "shadow", "$value": "{elevation.3}" },
+    "color": {
+      "$type": "color",
+      "bg": { "$value": "{color.bg.surface-raised}" },
+      "handle": { "$value": "{color.border.default}" },
+      "overlay": { "$value": "{color.bg.overlay}" }
+    }
+  },
+  "tooltip": {
+    "$description": "docs/specs/tooltip.md",
+    "radius": { "$type": "dimension", "$value": "{radius.4}" },
+    "padding-x": { "$type": "dimension", "$value": "{space.sm}" },
+    "padding-y": { "$type": "dimension", "$value": "{space.xs}" },
+    "offset": { "$type": "dimension", "$value": "{space.xs}" },
+    "max-width": { "$type": "dimension", "$value": { "value": 240, "unit": "px" } },
+    "type": { "$type": "typography", "$value": "{type.label-sm}" },
+    "delay": { "$type": "duration", "$value": { "value": 500, "unit": "ms" } },
+    "color": {
+      "$type": "color",
+      "bg": { "$value": "{color.bg.inverse}" },
+      "fg": { "$value": "{color.fg.inverse}" }
+    }
+  },
+  "menu": {
+    "$description": "Menu와 Select 목록 공통. docs/specs/menu.md",
+    "radius": { "$type": "dimension", "$value": "{radius.card}" },
+    "padding-y": { "$type": "dimension", "$value": "{space.xs}" },
+    "min-width": { "$type": "dimension", "$value": { "value": 160, "unit": "px" } },
+    "max-height": { "$type": "dimension", "$value": { "value": 320, "unit": "px" } },
+    "item-height": { "$type": "dimension", "$value": "{size.control.md}" },
+    "item-padding-x": { "$type": "dimension", "$value": "{space.md}" },
+    "item-gap": { "$type": "dimension", "$value": "{space.sm}" },
+    "item-type": { "$type": "typography", "$value": "{type.body-md}" },
+    "icon": { "$type": "dimension", "$value": "{size.icon.md}" },
+    "section-type": { "$type": "typography", "$value": "{type.label-sm}" },
+    "elevation": { "$type": "shadow", "$value": "{elevation.2}" },
+    "color": {
+      "$type": "color",
+      "bg": { "$value": "{color.bg.surface-raised}" },
+      "border": { "$value": "{color.border.default}" },
+      "item-fg": { "$value": "{color.fg.default}" },
+      "item-bg-hover": { "$value": "{color.bg.subtle}" },
+      "item-fg-danger": { "$value": "{color.fg.danger}" },
+      "item-fg-disabled": { "$value": "{color.fg.disabled}" },
+      "item-check": { "$value": "{color.fg.accent}" },
+      "section": { "$value": "{color.fg.tertiary}" }
+    }
+  }
+}
