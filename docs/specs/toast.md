@@ -27,6 +27,9 @@
 
 - 앱·좁은 웹: 화면 아래 가운데. TabBar·하단 고정 버튼 위로 `toast.offset`만큼 띄운다. 좌우는 화면 여백만큼 비우고 너비를 채운다.
 - 넓은 웹: 아래 가운데, 최대 너비 `toast.max-width`.
+- **화면 키보드가 올라와 있으면 키보드 위로** `toast.offset`만큼 띄운다. 키보드와 하단 고정 영역(안전 영역·TabBar·하단 버튼) 가운데 높은 쪽 위에 놓인다. 입력하고 '추가'를 누른 결과가 키보드에 가려 보이지 않으면 안 되기 때문이다.
+  - 근거: 토스 TDS의 `higherThanCTA`(하단 고정 버튼 위로), Seed의 `SnackbarAvoidOverlap`(감싼 하단 영역과 겹치지 않게 위치 조정). 두 문서 모두 Toast가 화면 아래 고정 요소를 가리지 않게 하고, 키보드를 따로 다루지는 않는다. 옷본은 키보드도 같은 하단 고정 요소로 본다(component-metrics 19절).
+  - 앱: iOS는 키보드가 움직이기 시작할 때, Android는 다 올라온 뒤 위치를 바꾼다. 웹: `visualViewport`로 키보드가 가린 높이를 잰다(모바일 브라우저는 `position: fixed`의 아래 기준을 키보드 위로 옮기지 않는다).
 - 모서리 `toast.radius`(`control-lg`, rounded 14. 원티드 12·Seed 8), 여백 `padding-x`·`padding-y`(16·12), 글자 `label-lg`(15 medium), 그림자 `elevation.3`. 바탕은 진한 면을 유지한다(원티드·오늘의집·Seed. 토스의 흰 Toast는 따르지 않음).
 
 ## 동작

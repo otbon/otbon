@@ -58,9 +58,9 @@ function Home() {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: t.space['3xl'] }}>
         <View style={[styles.add, { paddingHorizontal: t.layout.margin.mobile, paddingVertical: t.space.lg, gap: t.space.sm }]}>
           <View style={styles.grow}>
-            <TextField label="새 할 일" isLabelHidden placeholder="할 일을 입력하세요" size="md" value={draft} onChange={setDraft} onSubmit={add} />
+            <TextField label="새 할 일" isLabelHidden placeholder="할 일을 입력하세요" value={draft} onChange={setDraft} onSubmit={add} />
           </View>
-          <Button onPress={add} isDisabled={!draft.trim()}>
+          <Button size="lg" onPress={add} isDisabled={!draft.trim()}>
             추가
           </Button>
         </View>

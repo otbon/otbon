@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { AccessibilityInfo, Animated, Pressable, Text, View } from 'react-native';
+import { AccessibilityInfo, Animated, Keyboard, Platform, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { WarningIcon } from '../icons/internal';
@@ -58,6 +58,7 @@ function ToastView({ item, bottomOffset }: { item: Item; bottomOffset: number })
   const a = useRef(new Animated.Value(0)).current;
   const [leaving, setLeaving] = useState(false);
   const tt = t.toast;
+  const keyboard = useKeyboardHeight();
   useEffect(() => {
     Animated.timing(a, { toValue: 1, duration: t.motion.duration.normal, useNativeDriver: true }).start();
     const ms = item.duration ?? (item.action ? tt.durationAction : tt.duration);
@@ -78,7 +79,7 @@ function ToastView({ item, bottomOffset }: { item: Item; bottomOffset: number })
       item.icon
     );
   return (
-    <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: insets.bottom + tt.offset + bottomOffset, alignItems: 'center', paddingHorizontal: t.layout.margin.mobile, zIndex: t.z.toast }}>
+    <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: tt.offset + Math.max(insets.bottom + bottomOffset, keyboard), alignItems: 'center', paddingHorizontal: t.layout.margin.mobile, zIndex: t.z.toast }}>
       <Animated.View
         role={item.icon === 'error' ? 'alert' : undefined}
         aria-live="polite"
@@ -115,4 +116,22 @@ function ToastView({ item, bottomOffset }: { item: Item; bottomOffset: number })
       </Animated.View>
     </View>
   );
+}
+
+/**
+ * 화면 키보드 높이. 키보드가 올라와 있으면 Toast를 그 위로 띄운다(가려서 안 보이는 일이 없게).
+ * iOS는 키보드가 움직이기 시작할 때(will), Android는 다 움직인 뒤(did) 알려 준다.
+ */
+function useKeyboardHeight() {
+  const [height, setHeight] = useState(() => (Keyboard.isVisible() ? (Keyboard.metrics()?.height ?? 0) : 0));
+  useEffect(() => {
+    const ios = Platform.OS === 'ios';
+    const show = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', (e) => setHeight(e.endCoordinates.height));
+    const hide = Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', () => setHeight(0));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  return height;
 }

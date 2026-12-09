@@ -1,4 +1,5 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import { Keyboard, StyleSheet } from 'react-native';
 import Svg from 'react-native-svg';
 import { Button, Dialog, EmptyState, IconButton, Menu, TabBar, TabPanel, Tabs, ToastProvider, TopBar, toast } from '../src';
 import { renderOb } from './setup';
@@ -14,6 +15,29 @@ describe('피드백', () => {
     expect(screen.queryByText('저장했어요')).toBeNull();
     expect(screen.getByRole('button', { name: '실행 취소' })).toBeTruthy();
     await act(async () => toast.dismiss());
+  });
+  it('Toast: 키보드가 올라와 있으면 키보드 위로 뜬다', async () => {
+    const listeners: Record<string, (e: { endCoordinates: { height: number } }) => void> = {};
+    const spy = jest.spyOn(Keyboard, 'addListener').mockImplementation(((name: string, fn: never) => {
+      listeners[name] = fn;
+      return { remove: () => {} };
+    }) as never);
+    await renderOb(<ToastProvider />);
+    await act(async () => void toast.show({ message: '추가했어요' }));
+    const bottomOf = () => {
+      let node = screen.getByText('추가했어요').parent;
+      while (node && StyleSheet.flatten(node.props.style)?.position !== 'absolute') node = node.parent;
+      return StyleSheet.flatten(node?.props.style).bottom as number;
+    };
+    const before = bottomOf();
+    const showEvent = Object.keys(listeners).find((k) => k.endsWith('Show'))!;
+    await act(async () => listeners[showEvent]({ endCoordinates: { height: 336 } }));
+    expect(bottomOf()).toBe(before + 336);
+    const hideEvent = Object.keys(listeners).find((k) => k.endsWith('Hide'))!;
+    await act(async () => listeners[hideEvent]({ endCoordinates: { height: 0 } }));
+    expect(bottomOf()).toBe(before);
+    await act(async () => toast.dismiss());
+    spy.mockRestore();
   });
   it('Dialog: 확인이 Promise면 끝날 때까지 열려 있다', async () => {
     let resolve!: () => void;

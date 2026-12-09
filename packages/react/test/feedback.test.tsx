@@ -74,6 +74,24 @@ describe('Toast', () => {
   });
 });
 
+describe('Toast 키보드', () => {
+  it('화면 키보드가 아래를 가리면 그 높이만큼 위로 띄운다', async () => {
+    const vv = Object.assign(new EventTarget(), { height: window.innerHeight, offsetTop: 0, scale: 1 });
+    vi.stubGlobal('visualViewport', vv);
+    render(<ToastProvider />);
+    act(() => void toast.show({ message: '추가했어요' }));
+    const region = (await screen.findByText('추가했어요')).closest('[role="region"]') as HTMLElement;
+    expect(region.style.getPropertyValue('--otbon-toast-keyboard')).toBe('0px');
+    act(() => {
+      vv.height = window.innerHeight - 336;
+      vv.dispatchEvent(new Event('resize'));
+    });
+    expect(region.style.getPropertyValue('--otbon-toast-keyboard')).toBe('336px');
+    act(() => toast.dismiss());
+    vi.unstubAllGlobals();
+  });
+});
+
 describe('Skeleton·EmptyState', () => {
   it('Skeleton은 스크린리더에서 숨긴다', () => {
     const { container } = render(<Skeleton lines={3} />);

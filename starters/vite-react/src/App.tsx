@@ -35,8 +35,8 @@ export function App() {
             add();
           }}
         >
-          <TextField label="새 할 일" isLabelHidden placeholder="할 일을 입력하세요" value={draft} onChange={setDraft} />
-          <Button type="submit" isDisabled={!draft.trim()}>
+          <TextField label="새 할 일" isLabelHidden placeholder="할 일을 입력하세요" size="lg" value={draft} onChange={setDraft} />
+          <Button type="submit" size="lg" isDisabled={!draft.trim()}>
             추가
           </Button>
         </form>

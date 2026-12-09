@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Button, Text, UNSTABLE_Toast as AriaToast, UNSTABLE_ToastContent as ToastContent, UNSTABLE_ToastQueue as ToastQueue, UNSTABLE_ToastRegion as ToastRegion } from 'react-aria-components/Toast';
 import { WarningIcon } from '../icons/internal';
 import { readMs } from '../utils/tokens';
+import { useKeyboardInset } from '../utils/useKeyboardInset';
 import styles from './Toast.module.css';
 
 // React Aria의 Toast는 아직 불안정(UNSTABLE) API다. 여기서 한 겹 감싸 바뀌어도 옷본 API는 그대로 둔다.
@@ -47,10 +48,11 @@ function SuccessIcon() {
 
 /** 앱 최상단에 한 번 둔다. 화면 아래 가운데에 Toast가 뜬다 */
 export function ToastProvider({ children }: { children?: ReactNode }) {
+  const keyboard = useKeyboardInset();
   return (
     <>
       {children}
-      <ToastRegion queue={queue} className={styles.region} aria-label="알림">
+      <ToastRegion queue={queue} className={styles.region} aria-label="알림" style={{ '--otbon-toast-keyboard': `${keyboard}px` } as CSSProperties}>
         {({ toast: t }) => {
           const { message, icon, action, tone } = t.content;
           const iconNode = icon === 'success' ? <SuccessIcon /> : icon === 'error' ? <WarningIcon /> : icon;

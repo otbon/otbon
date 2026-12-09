@@ -3,7 +3,8 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: calc(var(--ob-toast-offset) + env(safe-area-inset-bottom, 0px) + var(--otbon-toast-bottom, 0px));
+  /* 키보드가 올라와 있으면 키보드 위로 띄운다(하단 고정 영역·안전 영역보다 키보드가 높을 때) */
+  bottom: calc(var(--ob-toast-offset) + max(env(safe-area-inset-bottom, 0px) + var(--otbon-toast-bottom, 0px), var(--otbon-toast-keyboard, 0px)));
   z-index: var(--ob-z-toast);
   display: flex;
   flex-direction: column;
