@@ -302,13 +302,21 @@
       "$type": "dimension",
       "$value": "{radius.8}"
     },
+    "control-lg": {
+      "$type": "dimension",
+      "$value": "{radius.12}"
+    },
+    "thumbnail": {
+      "$type": "dimension",
+      "$value": "{radius.8}"
+    },
     "card": {
       "$type": "dimension",
       "$value": "{radius.12}"
     },
     "sheet": {
       "$type": "dimension",
-      "$value": "{radius.16}"
+      "$value": "{radius.20}"
     }
   },
   "size": {

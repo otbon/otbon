@@ -3,7 +3,8 @@
     "$description": "버튼. docs/specs/button.md(Phase 3)와 함께 본다.",
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.control}"
+      "$value": "{radius.control}",
+      "$description": "크기별 모서리는 button.size.(크기).radius. 이 값은 sm·md와 같다"
     },
     "primary": {
       "$type": "color",
@@ -95,7 +96,7 @@
         },
         "type": {
           "$type": "typography",
-          "$value": "{type.label-sm}"
+          "$value": "{type.body-xs}"
         },
         "gap": {
           "$type": "dimension",
@@ -104,6 +105,10 @@
         "icon": {
           "$type": "dimension",
           "$value": "{size.icon.sm}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control}"
         }
       },
       "md": {
@@ -126,6 +131,10 @@
         "icon": {
           "$type": "dimension",
           "$value": "{size.icon.md}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control}"
         }
       },
       "lg": {
@@ -139,7 +148,7 @@
         },
         "type": {
           "$type": "typography",
-          "$value": "{type.label-md}"
+          "$value": "{type.label-lg}"
         },
         "gap": {
           "$type": "dimension",
@@ -148,6 +157,10 @@
         "icon": {
           "$type": "dimension",
           "$value": "{size.icon.md}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control-lg}"
         }
       },
       "xl": {
@@ -161,7 +174,7 @@
         },
         "type": {
           "$type": "typography",
-          "$value": "{type.title-sm}"
+          "$value": "{type.label-lg}"
         },
         "gap": {
           "$type": "dimension",
@@ -170,6 +183,10 @@
         "icon": {
           "$type": "dimension",
           "$value": "{size.icon.lg}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control-lg}"
         }
       }
     },

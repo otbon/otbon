@@ -69,6 +69,11 @@
 - **터치 영역은 최소 44×44**(`size.touch-min`). 눈에 보이는 크기가 작으면(sm 32px 등) 누르는 영역만 넓힌다: 웹 `::before` 가상 요소, RN `hitSlop`, Flutter `MaterialTapTargetSize.padded`에 해당하는 여백.
 - 글자 크기를 시스템 설정으로 키워도(최대 200%) 잘리지 않는다. 높이는 최소값이고 글자에 맞춰 늘어난다.
 
+### 글자
+
+- 화면 글자(버튼·목록·입력·라벨)는 줄 높이 `snug`(1.375), 길게 읽는 글만 `body-reading`(1.6). 18px 이상 제목은 자간을 좁히고 굵기 700(ADR-0009).
+- 메타 정보(날짜·위치)는 `body-xs` 13px.
+
 ### 움직임
 
 - 시간은 `motion.duration.*`, 곡선은 `motion.easing.*`만 쓴다.

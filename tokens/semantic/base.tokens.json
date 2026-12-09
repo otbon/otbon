@@ -128,7 +128,7 @@
         "fontSize": "{font-size.40}",
         "fontWeight": "{font-weight.bold}",
         "lineHeight": "{line-height.tight}",
-        "letterSpacing": "{letter-spacing.0}"
+        "letterSpacing": "{letter-spacing.tight-xl}"
       }
     },
     "display-md": {
@@ -137,42 +137,45 @@
         "fontSize": "{font-size.32}",
         "fontWeight": "{font-weight.bold}",
         "lineHeight": "{line-height.tight}",
-        "letterSpacing": "{letter-spacing.0}"
+        "letterSpacing": "{letter-spacing.tight-lg}"
       }
     },
     "title-lg": {
       "$value": {
         "fontFamily": "{font.family.sans}",
         "fontSize": "{font-size.24}",
-        "fontWeight": "{font-weight.semibold}",
-        "lineHeight": "{line-height.snug}",
-        "letterSpacing": "{letter-spacing.0}"
-      }
+        "fontWeight": "{font-weight.bold}",
+        "lineHeight": "{line-height.tight}",
+        "letterSpacing": "{letter-spacing.tight-md}"
+      },
+      "$description": "화면 큰 제목"
     },
     "title-md": {
       "$value": {
         "fontFamily": "{font.family.sans}",
         "fontSize": "{font-size.20}",
-        "fontWeight": "{font-weight.semibold}",
+        "fontWeight": "{font-weight.bold}",
         "lineHeight": "{line-height.snug}",
-        "letterSpacing": "{letter-spacing.0}"
-      }
+        "letterSpacing": "{letter-spacing.tight-sm}"
+      },
+      "$description": "Dialog·BottomSheet 제목"
     },
     "title-sm": {
       "$value": {
         "fontFamily": "{font.family.sans}",
         "fontSize": "{font-size.18}",
-        "fontWeight": "{font-weight.semibold}",
+        "fontWeight": "{font-weight.bold}",
         "lineHeight": "{line-height.snug}",
-        "letterSpacing": "{letter-spacing.0}"
-      }
+        "letterSpacing": "{letter-spacing.tight-xs}"
+      },
+      "$description": "TopBar 제목, 카드 묶음 제목"
     },
     "body-lg": {
       "$value": {
         "fontFamily": "{font.family.sans}",
         "fontSize": "{font-size.18}",
         "fontWeight": "{font-weight.regular}",
-        "lineHeight": "{line-height.normal}",
+        "lineHeight": "{line-height.snug}",
         "letterSpacing": "{letter-spacing.0}"
       }
     },
@@ -181,18 +184,50 @@
         "fontFamily": "{font.family.sans}",
         "fontSize": "{font-size.16}",
         "fontWeight": "{font-weight.regular}",
-        "lineHeight": "{line-height.normal}",
+        "lineHeight": "{line-height.snug}",
         "letterSpacing": "{letter-spacing.0}"
-      }
+      },
+      "$description": "목록 제목, 입력 글자. 화면 글자"
     },
     "body-sm": {
       "$value": {
         "fontFamily": "{font.family.sans}",
         "fontSize": "{font-size.14}",
         "fontWeight": "{font-weight.regular}",
-        "lineHeight": "{line-height.normal}",
+        "lineHeight": "{line-height.snug}",
         "letterSpacing": "{letter-spacing.0}"
-      }
+      },
+      "$description": "설명, 보조 글"
+    },
+    "body-xs": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.13}",
+        "fontWeight": "{font-weight.regular}",
+        "lineHeight": "{line-height.snug}",
+        "letterSpacing": "{letter-spacing.0}"
+      },
+      "$description": "메타 정보(날짜·위치), 목록 설명"
+    },
+    "body-reading": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.16}",
+        "fontWeight": "{font-weight.regular}",
+        "lineHeight": "{line-height.relaxed}",
+        "letterSpacing": "{letter-spacing.0}"
+      },
+      "$description": "길게 읽는 본문(글 상세, 약관)"
+    },
+    "label-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.16}",
+        "fontWeight": "{font-weight.medium}",
+        "lineHeight": "{line-height.snug}",
+        "letterSpacing": "{letter-spacing.0}"
+      },
+      "$description": "입력창 라벨"
     },
     "label-md": {
       "$value": {

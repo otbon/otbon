@@ -34,6 +34,7 @@
 | `md` | 36 / **40** / 44 | `body-md` 16px | 기본, 웹 |
 | `lg` | 44 / **48** / 52 | `body-md` 16px | 모바일 폼 |
 
+- 모서리: `md`는 `input.size.md.radius`(= `radius.control`), `lg`는 `input.size.lg.radius`(= `radius.control-lg`).
 - 입력 글자는 언제나 16px 이상이다. iOS Safari는 16px보다 작은 입력창에 포커스하면 화면을 확대한다.
 - 좌우 여백 `input.padding-x`, 라벨·도움말 간격 `input.label.gap`.
 
@@ -107,4 +108,4 @@
 
 ## 남은 질문
 
-- 라벨 글자(`label-md` 14px, medium)가 입력 글자(16px)보다 작아 위계가 맞는지 화면에서 확인.
+- (정함) 라벨은 `label-lg` 16px medium으로 입력 글자와 같은 크기다(Seed와 같음, docs/research/component-metrics.md 4).

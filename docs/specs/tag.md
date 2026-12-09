@@ -28,7 +28,7 @@
 
 | 상태 | 배경 | 테두리 | 글자 |
 | --- | --- | --- | --- |
-| 기본 | `tag.color.bg` | `tag.color.border` | `tag.color.fg` |
+| 기본 | `tag.color.bg` (연한 회색 면) | 없음(면과 같은 색) | `tag.color.fg` |
 | hover·pressed | `bg-hover` | | |
 | 선택됨 | `bg-selected` (진한 회색, 다크 모드는 밝은 회색) | 없음 | `fg-selected` |
 | disabled | | | `fg-disabled` |

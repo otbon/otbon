@@ -19,21 +19,21 @@ const themeTags = configs
   .join('\n      ');
 
 const GOODS = [
-  { kind: 'photo', icon: 'cards', title: '시즌 포토카드 세트 A', price: '12,000원', discount: '20%', badge: ['accent', '할인'] },
-  { kind: 'album', icon: 'vinyl-record', title: '정규 3집 앨범 (랜덤)', price: '18,500원' },
-  { kind: 'season', icon: 'calendar-blank', title: '2027 시즌그리팅', price: '35,000원', badge: ['danger', '품절'] },
-  { kind: 'photo', icon: 'cards', title: '팬미팅 한정 포토카드', price: '8,000원', liked: true },
-  { kind: 'album', icon: 'vinyl-record', title: '미니 앨범 포토북 버전', price: '15,900원', badge: ['success', '오늘 출발'] },
+  { kind: 'photo', icon: 'cards', title: '시즌 포토카드 세트 A', meta: '역삼동 · 3분 전', price: '12,000원', discount: '20%', badge: ['accent', '할인'] },
+  { kind: 'album', icon: 'vinyl-record', title: '정규 3집 앨범 (랜덤)', meta: '성수동 · 12분 전', price: '18,500원' },
+  { kind: 'season', icon: 'calendar-blank', title: '2027 시즌그리팅', meta: '합정동 · 1시간 전', price: '35,000원', badge: ['danger', '품절'] },
+  { kind: 'photo', icon: 'cards', title: '팬미팅 한정 포토카드', meta: '망원동 · 2시간 전', price: '8,000원', liked: true },
+  { kind: 'album', icon: 'vinyl-record', title: '미니 앨범 포토북 버전', meta: '판교동 · 어제', price: '15,900원', badge: ['success', '오늘 출발'] },
 ];
 const card = (g) => `
           <article class="ob-card" data-kind="${g.kind}" tabindex="0">
-            <div class="ob-card-media"><i class="ph ph-${g.icon}"></i>
+            <div class="ob-card-media"><i class="ph ph-${g.icon}"></i>${g.badge ? `<span class="ob-badge" data-tone="${g.badge[0]}">${g.badge[1]}</span>` : ''}
               <button class="ob-icon-button" data-like aria-pressed="${!!g.liked}" aria-label="찜"><i class="ob-icon ${g.liked ? 'ph-fill' : 'ph'} ph-heart"></i></button>
             </div>
             <div class="ob-card-body">
-              ${g.badge ? `<span><span class="ob-badge" data-tone="${g.badge[0]}">${g.badge[1]}</span></span>` : ''}
               <h3 class="ob-card-title">${g.title}</h3>
               <span class="ob-card-price">${g.discount ? `<span class="ob-discount">${g.discount}</span>` : ''}${g.price}</span>
+              <span class="ob-card-meta">${g.meta}</span>
             </div>
           </article>`;
 const skeleton = `

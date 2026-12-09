@@ -1,103 +1,246 @@
 {
   "badge": {
     "$description": "docs/specs/badge.md",
-    "height": { "$type": "dimension", "$value": "{dimension.20}" },
-    "padding-x": { "$type": "dimension", "$value": "{space.xs}" },
-    "radius": { "$type": "dimension", "$value": "{radius.4}" },
-    "type": { "$type": "typography", "$value": "{type.label-sm}" },
-    "dot": { "$type": "dimension", "$value": "{dimension.8}" },
+    "height": {
+      "$type": "dimension",
+      "$value": "{dimension.20}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.4}"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.label-sm}"
+    },
+    "dot": {
+      "$type": "dimension",
+      "$value": "{dimension.8}"
+    },
     "count": {
       "$type": "color",
-      "bg": { "$value": "{color.bg.danger}" },
-      "fg": { "$value": "{color.fg.on-danger}" }
+      "bg": {
+        "$value": "{color.bg.danger}"
+      },
+      "fg": {
+        "$value": "{color.fg.on-danger}"
+      }
     },
     "neutral": {
       "$type": "color",
-      "bg": { "$value": "{color.bg.subtle}" },
-      "fg": { "$value": "{color.fg.secondary}" }
+      "bg": {
+        "$value": "{color.bg.subtle}"
+      },
+      "fg": {
+        "$value": "{color.fg.secondary}"
+      }
     },
     "accent": {
       "$type": "color",
-      "bg": { "$value": "{color.bg.accent-subtle}" },
-      "fg": { "$value": "{color.fg.accent-subtle}" }
+      "bg": {
+        "$value": "{color.bg.accent-subtle}"
+      },
+      "fg": {
+        "$value": "{color.fg.accent-subtle}"
+      }
     }
   },
   "tag": {
     "$description": "docs/specs/tag.md",
-    "height": { "$type": "dimension", "$value": "{size.control.sm}" },
-    "padding-x": { "$type": "dimension", "$value": "{space.md}" },
-    "gap": { "$type": "dimension", "$value": "{space.xs}" },
-    "radius": { "$type": "dimension", "$value": "{radius.full}" },
-    "type": { "$type": "typography", "$value": "{type.label-md}" },
-    "icon": { "$type": "dimension", "$value": "{size.icon.sm}" },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.control.sm}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.label-md}"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}"
+    },
     "color": {
       "$type": "color",
-      "bg": { "$value": "{color.bg.surface}" },
-      "border": { "$value": "{color.border.default}" },
-      "fg": { "$value": "{color.fg.secondary}" },
-      "bg-hover": { "$value": "{color.bg.subtle}" },
-      "bg-selected": { "$value": "{color.bg.inverse}" },
-      "fg-selected": { "$value": "{color.fg.inverse}" },
-      "fg-disabled": { "$value": "{color.fg.disabled}" }
+      "bg": {
+        "$value": "{color.bg.subtle}",
+        "$description": "테두리 대신 연한 면(docs/research/component-metrics.md 3)"
+      },
+      "border": {
+        "$value": "{color.bg.subtle}"
+      },
+      "fg": {
+        "$value": "{color.fg.secondary}"
+      },
+      "bg-hover": {
+        "$value": "{color.border.subtle}"
+      },
+      "bg-selected": {
+        "$value": "{color.bg.inverse}"
+      },
+      "fg-selected": {
+        "$value": "{color.fg.inverse}"
+      },
+      "fg-disabled": {
+        "$value": "{color.fg.disabled}"
+      }
     }
   },
   "avatar": {
     "$description": "docs/specs/avatar.md",
     "size": {
       "$type": "dimension",
-      "xs": { "$value": "{dimension.24}" },
-      "sm": { "$value": "{dimension.32}" },
-      "md": { "$value": "{dimension.40}" },
-      "lg": { "$value": "{dimension.56}" },
-      "xl": { "$value": "{dimension.80}" }
+      "xs": {
+        "$value": "{dimension.24}"
+      },
+      "sm": {
+        "$value": "{dimension.32}"
+      },
+      "md": {
+        "$value": "{dimension.40}"
+      },
+      "lg": {
+        "$value": "{dimension.56}"
+      },
+      "xl": {
+        "$value": "{dimension.80}"
+      }
     },
-    "radius": { "$type": "dimension", "$value": "{radius.full}" },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
     "color": {
       "$type": "color",
-      "bg": { "$value": "{color.bg.subtle}" },
-      "fg": { "$value": "{color.fg.secondary}" },
-      "border": { "$value": "{color.border.subtle}" },
-      "ring": { "$value": "{color.bg.surface}" }
+      "bg": {
+        "$value": "{color.bg.subtle}"
+      },
+      "fg": {
+        "$value": "{color.fg.secondary}"
+      },
+      "border": {
+        "$value": "{color.border.subtle}"
+      },
+      "ring": {
+        "$value": "{color.bg.surface}"
+      }
     }
   },
   "card": {
     "$description": "docs/specs/card.md",
-    "radius": { "$type": "dimension", "$value": "{radius.card}" },
-    "padding": { "$type": "dimension", "$value": "{space.lg}" },
-    "gap": { "$type": "dimension", "$value": "{space.md}" },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
     "color": {
       "$type": "color",
-      "bg": { "$value": "{color.bg.surface}" },
-      "border": { "$value": "{color.border.default}" },
-      "bg-pressed": { "$value": "{color.bg.subtle}" }
+      "bg": {
+        "$value": "{color.bg.surface}"
+      },
+      "border": {
+        "$value": "{color.border.default}"
+      },
+      "bg-pressed": {
+        "$value": "{color.bg.subtle}"
+      }
     },
-    "elevation": { "$type": "shadow", "$value": "{elevation.1}" }
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.1}"
+    },
+    "media-radius": {
+      "$type": "dimension",
+      "$value": "{radius.thumbnail}",
+      "$description": "카드·목록 이미지 모서리"
+    }
   },
   "list-item": {
     "$description": "docs/specs/list-item.md",
-    "min-height": { "$type": "dimension", "$value": "{dimension.56}" },
-    "min-height-compact": { "$type": "dimension", "$value": "{dimension.48}" },
-    "padding-x": { "$type": "dimension", "$value": "{space.lg}" },
-    "padding-y": { "$type": "dimension", "$value": "{space.md}" },
-    "gap": { "$type": "dimension", "$value": "{space.md}" },
-    "title-type": { "$type": "typography", "$value": "{type.body-md}" },
-    "description-type": { "$type": "typography", "$value": "{type.body-sm}" },
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{dimension.56}"
+    },
+    "min-height-compact": {
+      "$type": "dimension",
+      "$value": "{dimension.48}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.body-md}"
+    },
+    "description-type": {
+      "$type": "typography",
+      "$value": "{type.body-xs}"
+    },
     "color": {
       "$type": "color",
-      "title": { "$value": "{color.fg.default}" },
-      "description": { "$value": "{color.fg.tertiary}" },
-      "bg-pressed": { "$value": "{color.bg.subtle}" },
-      "bg-selected": { "$value": "{color.bg.accent-subtle}" }
+      "title": {
+        "$value": "{color.fg.default}"
+      },
+      "description": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "bg-pressed": {
+        "$value": "{color.bg.subtle}"
+      },
+      "bg-selected": {
+        "$value": "{color.bg.accent-subtle}"
+      }
     }
   },
   "divider": {
     "$description": "docs/specs/divider.md",
-    "width": { "$type": "dimension", "$value": "{border-width.1}" },
-    "thick": { "$type": "dimension", "$value": "{dimension.8}" },
+    "width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}"
+    },
+    "thick": {
+      "$type": "dimension",
+      "$value": "{dimension.8}"
+    },
     "color": {
       "$type": "color",
-      "default": { "$value": "{color.border.subtle}" },
-      "thick": { "$value": "{color.bg.subtle}" }
+      "default": {
+        "$value": "{color.border.subtle}"
+      },
+      "thick": {
+        "$value": "{color.bg.subtle}"
+      }
     }
   }
 }

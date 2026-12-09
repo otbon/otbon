@@ -38,14 +38,15 @@
 
 높이는 밀도에 따라 달라진다(compact / **default** / comfortable).
 
-| size | 높이 | 좌우 여백 | 글자 | 아이콘 | 아이콘-글자 간격 | 쓰는 곳 |
-| --- | --- | --- | --- | --- | --- | --- |
-| `sm` | 28 / **32** / 36 | 12 | `label-sm` 12px | 16 | 4 | 표·카드 안의 작은 행동 |
-| `md` | 36 / **40** / 44 | 16 | `label-md` 14px | 20 | 4 | 기본 |
-| `lg` | 44 / **48** / 52 | 20 | `label-md` 14px | 20 | 8 | 폼 제출, 모바일 주요 행동 |
-| `xl` | 52 / **56** / 60 | 24 | `title-sm` 18px | 24 | 8 | 모바일 하단 고정 버튼 |
+| size | 높이 | 좌우 여백 | 글자 | 모서리(rounded) | 아이콘 | 아이콘-글자 간격 | 쓰는 곳 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sm` | 28 / **32** / 36 | 12 | `body-xs` 13px | 8 | 16 | 4 | 표·카드 안의 작은 행동 |
+| `md` | 36 / **40** / 44 | 16 | `label-md` 14px | 8 | 20 | 4 | 기본 |
+| `lg` | 44 / **48** / 52 | 20 | `label-lg` 16px | 12 | 20 | 8 | 폼 제출, 모바일 주요 행동 |
+| `xl` | 52 / **56** / 60 | 24 | `label-lg` 16px | 12 | 24 | 8 | 모바일 하단 고정 버튼 |
 
 - 글자 굵기는 크기와 관계없이 `button.font-weight`(semibold 600).
+- 모서리는 높이에 따라 커진다: sm·md는 `radius.control`, lg·xl은 `radius.control-lg`(ADR-0009). 숫자는 테마의 모양(sharp·rounded·pill)에 따라 바뀐다.
 - 너비: 기본은 내용에 맞춤. `isFullWidth`면 부모 너비를 채운다.
 - 32px 이하 버튼도 터치 영역은 44×44로 넓힌다(README '크기와 터치').
 
@@ -85,7 +86,7 @@
 | 비활성 | `button.disabled.bg`, `button.disabled.fg` |
 | 높이·여백·글자 | `button.size.{size}.height`, `.padding-x`, `.type`, `.gap`, `.icon` |
 | 글자 굵기 | `button.font-weight` |
-| 모서리 | `button.radius` (= `radius.control`, 테마의 모양에 따라 2·8·완전히 둥글게) |
+| 모서리 | `button.size.{size}.radius` (sm·md `radius.control`, lg·xl `radius.control-lg`) |
 | 포커스 링 | `focus-ring.width`, `focus-ring.offset`, `color.border.focus` |
 | 움직임 | 색 바뀜 `motion.duration.fast` + `motion.easing.standard` |
 
@@ -120,6 +121,5 @@
 
 ## 남은 질문
 
-- `xl`의 글자가 `title-sm`(18px)인데 다른 크기보다 너무 커 보이지 않는지 화면에서 확인.
 - secondary의 hover와 pressed가 같은 색이다. 구분이 필요한지 화면에서 확인.
 - danger에 hover·pressed 색이 없다(`bg.danger` 하나). 의미 토큰에 `bg.danger-hover`를 추가할지.

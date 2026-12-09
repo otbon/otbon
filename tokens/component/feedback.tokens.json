@@ -1,81 +1,231 @@
 {
   "toast": {
     "$description": "docs/specs/toast.md",
-    "radius": { "$type": "dimension", "$value": "{radius.control}" },
-    "padding-x": { "$type": "dimension", "$value": "{space.lg}" },
-    "padding-y": { "$type": "dimension", "$value": "{space.md}" },
-    "gap": { "$type": "dimension", "$value": "{space.md}" },
-    "max-width": { "$type": "dimension", "$value": { "value": 480, "unit": "px" } },
-    "offset": { "$type": "dimension", "$value": "{space.lg}", "$description": "화면 가장자리·TabBar에서 띄우는 거리" },
-    "type": { "$type": "typography", "$value": "{type.body-sm}" },
-    "elevation": { "$type": "shadow", "$value": "{elevation.3}" },
-    "duration": { "$type": "duration", "$value": { "value": 4000, "unit": "ms" }, "$description": "행동 버튼이 없을 때 보이는 시간. 버튼이 있으면 6000" },
-    "duration-action": { "$type": "duration", "$value": { "value": 6000, "unit": "ms" } },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control-lg}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 480,
+        "unit": "px"
+      }
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "화면 가장자리·TabBar에서 띄우는 거리"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.body-sm}"
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.3}"
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": {
+        "value": 4000,
+        "unit": "ms"
+      },
+      "$description": "행동 버튼이 없을 때 보이는 시간. 버튼이 있으면 6000"
+    },
+    "duration-action": {
+      "$type": "duration",
+      "$value": {
+        "value": 6000,
+        "unit": "ms"
+      }
+    },
     "color": {
       "$type": "color",
-      "bg": { "$value": "{color.bg.inverse}" },
-      "fg": { "$value": "{color.fg.inverse}" }
+      "bg": {
+        "$value": "{color.bg.inverse}"
+      },
+      "fg": {
+        "$value": "{color.fg.inverse}"
+      }
     }
   },
   "dialog": {
     "$description": "docs/specs/dialog.md",
-    "radius": { "$type": "dimension", "$value": "{radius.sheet}" },
-    "padding": { "$type": "dimension", "$value": "{space.xl}" },
-    "gap": { "$type": "dimension", "$value": "{space.sm}" },
-    "actions-gap": { "$type": "dimension", "$value": "{space.sm}" },
-    "max-width": { "$type": "dimension", "$value": { "value": 400, "unit": "px" } },
-    "max-width-lg": { "$type": "dimension", "$value": { "value": 560, "unit": "px" } },
-    "margin": { "$type": "dimension", "$value": "{space.xl}", "$description": "화면 가장자리와 최소 거리" },
-    "title-type": { "$type": "typography", "$value": "{type.title-sm}" },
-    "body-type": { "$type": "typography", "$value": "{type.body-md}" },
-    "elevation": { "$type": "shadow", "$value": "{elevation.3}" },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sheet}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.xl}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "actions-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 400,
+        "unit": "px"
+      }
+    },
+    "max-width-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 560,
+        "unit": "px"
+      }
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "화면 가장자리와 최소 거리"
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.title-md}"
+    },
+    "body-type": {
+      "$type": "typography",
+      "$value": "{type.body-md}"
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.3}"
+    },
     "color": {
       "$type": "color",
-      "bg": { "$value": "{color.bg.surface-raised}" },
-      "title": { "$value": "{color.fg.default}" },
-      "body": { "$value": "{color.fg.secondary}" },
-      "overlay": { "$value": "{color.bg.overlay}" }
+      "bg": {
+        "$value": "{color.bg.surface-raised}"
+      },
+      "title": {
+        "$value": "{color.fg.default}"
+      },
+      "body": {
+        "$value": "{color.fg.secondary}"
+      },
+      "overlay": {
+        "$value": "{color.bg.overlay}"
+      }
     }
   },
   "skeleton": {
     "$description": "docs/specs/skeleton.md",
-    "radius": { "$type": "dimension", "$value": "{radius.4}" },
-    "duration": { "$type": "duration", "$value": { "value": 1500, "unit": "ms" } },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.4}"
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": {
+        "value": 1500,
+        "unit": "ms"
+      }
+    },
     "color": {
       "$type": "color",
-      "bg": { "$value": "{color.bg.subtle}" },
-      "highlight": { "$value": "{color.border.subtle}" }
+      "bg": {
+        "$value": "{color.bg.subtle}"
+      },
+      "highlight": {
+        "$value": "{color.border.subtle}"
+      }
     }
   },
   "spinner": {
     "$description": "docs/specs/spinner.md",
     "size": {
       "$type": "dimension",
-      "sm": { "$value": "{size.icon.sm}" },
-      "md": { "$value": "{size.icon.lg}" },
-      "lg": { "$value": "{dimension.40}" }
+      "sm": {
+        "$value": "{size.icon.sm}"
+      },
+      "md": {
+        "$value": "{size.icon.lg}"
+      },
+      "lg": {
+        "$value": "{dimension.40}"
+      }
     },
-    "duration": { "$type": "duration", "$value": { "value": 800, "unit": "ms" } },
-    "delay": { "$type": "duration", "$value": "{duration.300}", "$description": "이보다 빨리 끝나면 보이지 않는다" },
+    "duration": {
+      "$type": "duration",
+      "$value": {
+        "value": 800,
+        "unit": "ms"
+      }
+    },
+    "delay": {
+      "$type": "duration",
+      "$value": "{duration.300}",
+      "$description": "이보다 빨리 끝나면 보이지 않는다"
+    },
     "color": {
       "$type": "color",
-      "default": { "$value": "{color.fg.tertiary}" },
-      "track": { "$value": "{color.border.subtle}" }
+      "default": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "track": {
+        "$value": "{color.border.subtle}"
+      }
     }
   },
   "empty-state": {
     "$description": "docs/specs/empty-state.md",
-    "icon": { "$type": "dimension", "$value": "{dimension.48}" },
-    "gap": { "$type": "dimension", "$value": "{space.sm}" },
-    "padding-y": { "$type": "dimension", "$value": "{space.3xl}" },
-    "max-width": { "$type": "dimension", "$value": { "value": 320, "unit": "px" } },
-    "title-type": { "$type": "typography", "$value": "{type.title-sm}" },
-    "body-type": { "$type": "typography", "$value": "{type.body-sm}" },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{dimension.48}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.3xl}"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      }
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.title-sm}"
+    },
+    "body-type": {
+      "$type": "typography",
+      "$value": "{type.body-sm}"
+    },
     "color": {
       "$type": "color",
-      "icon": { "$value": "{color.fg.disabled}" },
-      "title": { "$value": "{color.fg.default}" },
-      "body": { "$value": "{color.fg.tertiary}" }
+      "icon": {
+        "$value": "{color.fg.disabled}"
+      },
+      "title": {
+        "$value": "{color.fg.default}"
+      },
+      "body": {
+        "$value": "{color.fg.tertiary}"
+      }
     }
   }
 }

@@ -15,9 +15,9 @@
 └──────────────────────────────────────────┘
 ```
 
-- **시작** (선택): 아이콘(24), Avatar(`md`), 썸네일(48, `radius.control`), Checkbox·Radio.
+- **시작** (선택): 아이콘(24), Avatar(`md`), 썸네일(48, `radius.thumbnail`), Checkbox·Radio.
 - **제목** (필수): `body-md`, `fg.default`.
-- **설명** (선택): `body-sm`, `fg.tertiary`. 날짜·부가 정보.
+- **설명** (선택): `body-xs`(13px), `fg.tertiary`. 날짜·부가 정보.
 - **끝** (선택): 하나만. `CaretRight`(이동), Switch, 값 글자("한국어"), Badge, IconButton(⋯), 시간.
 
 ## 크기
@@ -45,7 +45,7 @@
 
 ## 쓰는 토큰
 
-`list-item.*`, 아이콘 `size.icon.lg`, 썸네일 모서리 `radius.control`.
+`list-item.*`, 아이콘 `size.icon.lg`, 썸네일 모서리 `radius.thumbnail`.
 
 ## props
 

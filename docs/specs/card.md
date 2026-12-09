@@ -24,7 +24,8 @@ Card는 **틀**만 정한다. 안쪽 내용은 다른 컴포넌트와 글자 토
 
 | variant | 모양 | 쓰는 곳 |
 | --- | --- | --- |
-| `outline` (기본) | 바탕 `bg.surface` + 테두리 `border.default` | 대부분 |
+| `plain` (기본) | 상자 없음. 이미지만 `card.media-radius`로 둥글리고 글자는 맨바탕에 | 상품·게시글처럼 반복되는 목록. 국내 서비스는 목록 카드에 테두리를 두르지 않는다(docs/research/component-metrics.md 3) |
+| `outline` | 바탕 `bg.surface` + 테두리 `border.default` | 대시보드 구역, 설정 묶음 |
 | `elevated` | 바탕 + 그림자 `elevation.1`, 테두리 없음 | 회색 바탕(`bg.canvas`가 회색인 테마) 위 |
 | `filled` | 바탕 `bg.subtle`, 테두리·그림자 없음 | 카드 안의 카드, 요약 상자 |
 
@@ -53,7 +54,7 @@ Card는 **틀**만 정한다. 안쪽 내용은 다른 컴포넌트와 글자 토
 
 | 이름 | 타입 | 기본값 | 설명 | 플랫폼 |
 | --- | --- | --- | --- | --- |
-| `variant` | `'outline' \| 'elevated' \| 'filled'` | `'outline'` | | 모두 |
+| `variant` | `'plain' \| 'outline' \| 'elevated' \| 'filled'` | `'plain'` | | 모두 |
 | `onPress` | `() => void` | | 있으면 버튼 카드 | 모두 |
 | `href` | string | | 있으면 링크 카드 | 모두 |
 | `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | `none`은 미디어만 있는 카드 | 모두 |

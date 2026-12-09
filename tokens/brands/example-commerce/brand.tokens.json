@@ -302,6 +302,14 @@
       "$type": "dimension",
       "$value": "{radius.full}"
     },
+    "control-lg": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "thumbnail": {
+      "$type": "dimension",
+      "$value": "{radius.12}"
+    },
     "card": {
       "$type": "dimension",
       "$value": "{radius.20}"
