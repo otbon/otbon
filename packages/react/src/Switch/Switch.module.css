@@ -1,15 +1,26 @@
 /* docs/specs/switch.md · 실측 component-metrics 10절 */
-.field { display: flex; flex-direction: column; min-width: 0; }
+/* 줄 하나: [라벨 / 설명] [스위치]. 설명이 있으면 스위치는 두 줄 가운데에 온다(Seed list·iOS 설정과 같다, component-metrics 12절) */
+.field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "label track" "description track";
+  column-gap: var(--ob-space-md);
+  row-gap: var(--ob-space-2xs);
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--ob-list-item-min-height);
+  padding: var(--ob-list-item-padding-y) 0;
+}
+.label { grid-area: label; align-self: end; }
+.field:not(:has(.description)) .label { align-self: center; }
 .button {
   --_w: var(--ob-switch-size-md-track-width);
   --_h: var(--ob-switch-size-md-track-height);
   --_thumb: var(--ob-switch-size-md-thumb);
 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ob-space-md);
-  min-height: var(--ob-size-touch-min);
+  /* 라벨과 트랙을 줄 격자에 바로 놓는다. 누르기는 label 요소가 그대로 맡는다 */
+  display: contents;
   font-size: var(--ob-selection-label-type-font-size);
   line-height: var(--ob-selection-label-type-line-height);
   letter-spacing: var(--ob-selection-label-type-letter-spacing);
@@ -23,6 +34,7 @@
   --_thumb: var(--ob-switch-size-lg-thumb);
 }
 .track {
+  grid-area: track;
   position: relative;
   flex: none;
   width: var(--_w);
@@ -63,11 +75,13 @@
 .spinner { width: 70%; height: 70%; }
 
 .description {
-  margin-top: calc(var(--ob-space-xs) * -1);
-  font-size: var(--ob-input-description-type-font-size);
-  line-height: var(--ob-input-description-type-line-height);
-  letter-spacing: var(--ob-input-description-type-letter-spacing);
-  color: var(--ob-input-description-fg);
+  grid-area: description;
+  align-self: start;
+  /* 줄로 쓰이므로 ListItem 설명과 같은 글자 */
+  font-size: var(--ob-list-item-description-type-font-size);
+  line-height: var(--ob-list-item-description-type-line-height);
+  letter-spacing: var(--ob-list-item-description-type-letter-spacing);
+  color: var(--ob-list-item-color-description);
 }
 
 @media (prefers-reduced-motion: reduce) {

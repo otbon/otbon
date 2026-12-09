@@ -15,6 +15,7 @@
 
 - 설정 화면에서는 [ListItem](list-item.md)의 끝 자리에 넣는다. 줄 전체를 눌러도 바뀐다.
 - 라벨은 왼쪽, 스위치는 오른쪽 끝. 앱 설정 화면의 관례를 따른다.
+- 한 줄은 ListItem과 같은 크기다: 위아래 `list-item.padding-y`(12), 최소 높이 `list-item.min-height`(56). 설명이 있으면 [라벨 / 설명] 묶음 옆에 스위치를 두고 묶음 **가운데**에 맞춘다(Seed list·iOS 설정, component-metrics 12절). 설명 글자는 ListItem 설명과 같다.
 
 ## 크기
 

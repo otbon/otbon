@@ -26,7 +26,7 @@ Card는 **틀**만 정한다. 안쪽 내용은 다른 컴포넌트와 글자 토
 | --- | --- | --- |
 | `plain` (기본) | 상자 없음. 이미지만 `card.media-radius`로 둥글리고 글자는 맨바탕에 | 상품·게시글처럼 반복되는 목록. 국내 서비스는 목록 카드에 테두리를 두르지 않는다(docs/research/component-metrics.md 3) |
 | `outline` | 바탕 `bg.surface` + 테두리 `border.default` | 대시보드 구역, 설정 묶음 |
-| `elevated` | 바탕 + 그림자 `elevation.1`, 테두리 없음 | 회색 바탕(`bg.canvas`가 회색인 테마) 위 |
+| `elevated` | 바탕 + 그림자 `elevation.1`(둘레 1px 고리 + 아래 그림자), 테두리 없음 | 회색 바탕 위, 흰 바탕에서 띄워야 할 때 |
 | `filled` | 바탕 `bg.subtle`, 테두리·그림자 없음 | 카드 안의 카드, 요약 상자 |
 
 다크 모드에서는 그림자가 잘 보이지 않으므로 `elevated`도 테두리를 그린다.

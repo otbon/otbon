@@ -27,7 +27,7 @@ export function Switch({ children, description, isPending, size = 'md', classNam
   return (
     <SwitchField {...props} isReadOnly={isPending} ref={ref} className={cx(styles.field, className)}>
       <SwitchButton className={styles.button} data-size={size} data-pending={isPending || undefined} aria-busy={isPending || undefined}>
-        <span>{children}</span>
+        <span className={styles.label}>{children}</span>
         <span className={styles.track} aria-hidden="true">
           <span className={styles.thumb}>{isPending && <Spinner size="sm" color="current" accessibilityLabel="저장 중" className={styles.spinner} />}</span>
         </span>
