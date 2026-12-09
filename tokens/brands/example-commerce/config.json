@@ -1,0 +1,9 @@
+{
+  "name": "example-commerce",
+  "brandColor": "#ff5a1f",
+  "grayTemperature": "neutral",
+  "font": [],
+  "shape": "pill",
+  "density": "compact",
+  "onAccent": "auto"
+}

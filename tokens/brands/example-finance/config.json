@@ -1,0 +1,9 @@
+{
+  "name": "example-finance",
+  "brandColor": "#2457c5",
+  "grayTemperature": "cool",
+  "font": [],
+  "shape": "sharp",
+  "density": "default",
+  "onAccent": "auto"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "example-lifestyle",
+  "brandColor": "#5b8c51",
+  "grayTemperature": "warm",
+  "font": [],
+  "shape": "rounded",
+  "density": "comfortable",
+  "onAccent": "auto"
+}
