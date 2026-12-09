@@ -220,6 +220,16 @@
       },
       "$description": "길게 읽는 본문(글 상세, 약관)"
     },
+    "label-xl": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.16}",
+        "fontWeight": "{font-weight.medium}",
+        "lineHeight": "{line-height.snug}",
+        "letterSpacing": "{letter-spacing.tight-xs}"
+      },
+      "$description": "가장 큰 버튼(하단 고정)"
+    },
     "label-lg": {
       "$value": {
         "fontFamily": "{font.family.sans}",

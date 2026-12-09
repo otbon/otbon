@@ -43,7 +43,7 @@
 | `sm` | 28 / **32** / 36 | 12 | `body-xs` 13px | 8 | 16 | 4 | 표·카드 안의 작은 행동 |
 | `md` | 36 / **40** / 44 | 16 | `label-md` 14px | 8 | 20 | 4 | 기본 |
 | `lg` | 44 / **48** / 52 | 20 | `label-lg` 15px | 12 | 20 | 8 | 폼 제출, 모바일 주요 행동 |
-| `xl` | 52 / **56** / 60 | 24 | `label-lg` 15px | 12 | 24 | 8 | 모바일 하단 고정 버튼 |
+| `xl` | 52 / **56** / 60 | 24 | `label-xl` 16px | 12 | 24 | 8 | 모바일 하단 고정 버튼 |
 
 - 글자 굵기는 크기와 관계없이 `button.font-weight`(semibold 600).
 - 모서리는 높이에 따라 커진다: sm·md는 `radius.control`, lg·xl은 `radius.control-lg`(ADR-0009). 숫자는 테마의 모양(sharp·rounded·pill)에 따라 바뀐다.

@@ -156,7 +156,7 @@
         },
         "type": {
           "$type": "typography",
-          "$value": "{type.label-lg}"
+          "$value": "{type.label-xl}"
         },
         "gap": {
           "$type": "dimension",
