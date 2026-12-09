@@ -27,6 +27,7 @@ open packages/tokens/dist/preview/index.html   # 토큰 미리보기
 | `pnpm otbon theme create` | 새 브랜드 테마 만들기 (질문으로 입력, 대비 검사) |
 | `pnpm otbon theme preview` | 테마 비교 페이지 만들기 |
 | `pnpm --filter @otbon/screens build` | 화면 시안 만들기, 모바일·데스크톱 (`apps/screens/dist/index.html`) |
+| `pnpm --filter @otbon/site dev` | 문서 사이트 (http://localhost:3100) |
 | `pnpm --filter @otbon/docs dev` | Storybook(웹 컴포넌트, 테마·다크 전환, 상태 점검표) |
 | `pnpm --filter @otbon/native-preview start` | React Native 미리보기 앱(Expo, 기기·시뮬레이터에서 QR로 열기) |
 | `pnpm starter:vite` | 시작 템플릿 실행. 옷본 패키지를 먼저 빌드한다 (`starter:next`, `starter:expo`도 같다) |
@@ -73,7 +74,8 @@ otbon/
 │   └── lint-config/        @otbon/lint-config   값 직접 입력 금지 규칙
 ├── flutter/otbon_flutter/  Flutter 패키지 (ThemeExtension)
 ├── apps/
-│   ├── docs/               문서 사이트 + Storybook
+│   ├── site/               문서 사이트 (Next.js 정적 사이트, 옷본으로 그림)
+│   ├── docs/               Storybook (웹 컴포넌트 상태 점검표)
 │   ├── native/             RN 미리보기 앱 (Expo)
 │   └── screens/            토큰으로 그린 화면 시안
 ├── starters/               vite-react, next, expo 시작 템플릿 (flutter는 Phase 7)
@@ -94,7 +96,7 @@ otbon/
 | 3 | 컴포넌트 스펙과 화면 시안 | 진행 중 (스펙 26개 초안, 화면 시안 모바일 3개·데스크톱 3개 `apps/screens`). Figma 라이브러리는 v1.0으로 미룸 |
 | 4 | 웹 컴포넌트 | 완료 (`@otbon/react` 27개, 스펙 26개 전부: 행동 4개, 입력 7개, 표시 6개, 피드백 4개, 겹침 3개, 탐색 3개. 컴포넌트마다 레퍼런스 실측 후 값 확정. Storybook `apps/docs`) |
 | 5 | React Native 컴포넌트 | 완료 (ADR-0011: Expo SDK 58·RN 0.88, StyleSheet + 토큰. `@otbon/react-native` 26개, 미리보기 앱 `apps/native`, iOS 기기 확인. Android 확인은 Phase 9) |
-| 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 진행 중 (DESIGN.md 생성: `@otbon/tokens/design.md`. 고객 프로젝트 `otbon init`·`otbon build`, ADR-0012. 시작 템플릿 vite-react·next·expo와 `npm create otbon-app`. 남은 것: 문서 사이트) |
+| 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 완료 (DESIGN.md 생성: `@otbon/tokens/design.md`. 고객 프로젝트 `otbon init`·`otbon build`, ADR-0012. 시작 템플릿 vite-react·next·expo와 `npm create otbon-app`. 문서 사이트 `apps/site`, ADR-0013. 배포는 npm 첫 배포와 함께) |
 | 7 | Flutter | 예정 |
 | 8 | 2차 컴포넌트, 패턴, 화면 템플릿 | 예정 |
 | 9 | 검증과 v1.0 | 예정 |

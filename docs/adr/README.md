@@ -35,3 +35,4 @@
 | [0010](0010-layout-and-responsive.md) | 화면 배치와 반응형 기준 | 확정 |
 | [0011](0011-react-native-stack.md) | React Native: Expo SDK 58, StyleSheet + 토큰 | 확정 |
 | [0012](0012-client-project-setup.md) | 고객 프로젝트: `otbon init`으로 브랜드 토큰과 DESIGN.md 만들기 | 확정 |
+| [0013](0013-docs-site.md) | 문서 사이트: Next.js 정적 사이트, 옷본 컴포넌트로 그림 | 확정 |

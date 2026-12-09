@@ -1,0 +1,5 @@
+.next/
+out/
+next-env.d.ts
+app/themes.css
+lib/themes.json
