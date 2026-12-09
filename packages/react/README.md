@@ -1,6 +1,34 @@
 # @otbon/react
 
-웹용 React 컴포넌트. 헤드리스 라이브러리(동작·접근성) 위에 CSS Modules + CSS 변수로 모양을 입힌다.
-테마는 `data-theme`, `data-mode` 속성으로 교체한다.
+옷본 웹 컴포넌트. 동작·접근성은 React Aria Components(ADR-0003), 모양은 CSS Modules + 옷본 토큰(CSS 변수)이다.
 
-- 시작 시점: Phase 4
+## 쓰기
+
+```tsx
+import '@otbon/tokens/css';        // 토큰(기본 테마). 다른 테마는 otbon build --brand 이름
+import '@otbon/react/styles.css';  // 컴포넌트 스타일
+import { Button } from '@otbon/react';
+
+<Button onPress={save}>저장</Button>
+```
+
+- 라이트·다크는 `data-mode="dark"`를 감싼 요소(보통 `<html>`)에 둔다.
+- 아이콘은 요소로 넘긴다(`iconStart={<Plus />}`). 크기와 색은 컴포넌트가 정한다. Phosphor 아이콘은 크기 기본값이 `1em`이라 그대로 맞는다.
+- 클래스 이름은 `ob-컴포넌트-부분`(예: `ob-Button-root`)으로 고정이다. 상태는 React Aria의 data 속성(`data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, `data-pending`, `data-selected`)과 `data-variant`, `data-size`로 나온다.
+
+## 컴포넌트
+
+| 컴포넌트 | 스펙 |
+| --- | --- |
+| Button | [button.md](../../docs/specs/button.md) |
+| IconButton | [icon-button.md](../../docs/specs/icon-button.md) |
+| TextButton | [text-button.md](../../docs/specs/text-button.md) |
+| Spinner | [spinner.md](../../docs/specs/spinner.md) |
+
+## 개발
+
+```sh
+pnpm --filter @otbon/react build   # dist/index.js, dist/otbon.css, 타입
+pnpm --filter @otbon/react test    # Vitest(jsdom) + axe 접근성 검사 + 타입 검사
+pnpm --filter @otbon/docs dev      # Storybook
+```

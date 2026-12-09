@@ -1,0 +1,26 @@
+{
+  "name": "@otbon/docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "옷본 Storybook(웹 컴포넌트 카탈로그). Phase 6에 문서 사이트를 더한다",
+  "type": "module",
+  "scripts": {
+    "themes": "node scripts/themes.mjs",
+    "dev": "node scripts/themes.mjs && storybook dev -p 6006",
+    "build": "node scripts/themes.mjs && storybook build -o dist --quiet"
+  },
+  "devDependencies": {
+    "@otbon/cli": "workspace:*",
+    "@otbon/react": "workspace:*",
+    "@otbon/tokens": "workspace:*",
+    "@phosphor-icons/react": "^2.1.10",
+    "pretendard": "^1.3.9",
+    "@storybook/react-vite": "^11.0.3",
+    "postcss": "^8.5.34",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

@@ -1,0 +1,109 @@
+/* docs/specs/button.md · 상태 규칙은 docs/specs/README.md '상태를 그리는 법' */
+.root {
+  --_height: var(--ob-button-size-md-height);
+  --_padding: var(--ob-button-size-md-padding-x);
+  --_gap: var(--ob-button-size-md-gap);
+  --_radius: var(--ob-button-size-md-radius);
+  --_icon: var(--ob-button-size-md-icon);
+  --_font: var(--ob-button-size-md-type-font-size);
+  --_line: var(--ob-button-size-md-type-line-height);
+  --_tracking: var(--ob-button-size-md-type-letter-spacing);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_gap);
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--_height);
+  margin: 0;
+  padding: 0 var(--_padding);
+  border: var(--ob-border-width-1) solid transparent;
+  border-radius: var(--_radius);
+  font-family: inherit;
+  font-size: var(--_font);
+  line-height: var(--_line);
+  letter-spacing: var(--_tracking);
+  font-weight: var(--ob-button-font-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, background-image, border-color, color;
+  transition-duration: var(--ob-motion-duration-fast);
+  transition-timing-function: var(--ob-motion-easing-standard);
+}
+.root[data-size="sm"] {
+  --_height: var(--ob-button-size-sm-height);
+  --_padding: var(--ob-button-size-sm-padding-x);
+  --_gap: var(--ob-button-size-sm-gap);
+  --_radius: var(--ob-button-size-sm-radius);
+  --_icon: var(--ob-button-size-sm-icon);
+  --_font: var(--ob-button-size-sm-type-font-size);
+  --_line: var(--ob-button-size-sm-type-line-height);
+  --_tracking: var(--ob-button-size-sm-type-letter-spacing);
+}
+.root[data-size="lg"] {
+  --_height: var(--ob-button-size-lg-height);
+  --_padding: var(--ob-button-size-lg-padding-x);
+  --_gap: var(--ob-button-size-lg-gap);
+  --_radius: var(--ob-button-size-lg-radius);
+  --_icon: var(--ob-button-size-lg-icon);
+  --_font: var(--ob-button-size-lg-type-font-size);
+  --_line: var(--ob-button-size-lg-type-line-height);
+  --_tracking: var(--ob-button-size-lg-type-letter-spacing);
+}
+.root[data-size="xl"] {
+  --_height: var(--ob-button-size-xl-height);
+  --_padding: var(--ob-button-size-xl-padding-x);
+  --_gap: var(--ob-button-size-xl-gap);
+  --_radius: var(--ob-button-size-xl-radius);
+  --_icon: var(--ob-button-size-xl-icon);
+  --_font: var(--ob-button-size-xl-type-font-size);
+  --_line: var(--ob-button-size-xl-type-line-height);
+  --_tracking: var(--ob-button-size-xl-type-letter-spacing);
+}
+.root[data-full-width] { display: flex; width: 100%; }
+
+/* 변형 */
+.root[data-variant="primary"] { background-color: var(--ob-button-primary-bg); color: var(--ob-button-primary-fg); }
+.root[data-variant="secondary"] { background-color: var(--ob-button-secondary-bg); color: var(--ob-button-secondary-fg); }
+.root[data-variant="outline"] { background-color: var(--ob-button-outline-bg); color: var(--ob-button-outline-fg); border-color: var(--ob-button-outline-border); }
+.root[data-variant="ghost"] { background-color: transparent; color: var(--ob-button-ghost-fg); }
+.root[data-variant="danger"] { background-color: var(--ob-button-danger-bg); color: var(--ob-button-danger-fg); }
+
+/* hover·pressed: primary는 브랜드 단계 색, 나머지는 상태 층. React Aria는 마우스 기기에서만 data-hovered를 붙인다 */
+.root[data-variant="primary"][data-hovered] { background-color: var(--ob-button-primary-bg-hover); }
+.root[data-variant="primary"][data-pressed] { background-color: var(--ob-button-primary-bg-pressed); }
+.root:not([data-variant="primary"])[data-hovered] { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); }
+.root:not([data-variant="primary"])[data-pressed] { background-image: linear-gradient(var(--ob-color-state-pressed) 0 0); }
+
+/* 포커스: 키보드로 왔을 때만, 바깥 2px */
+.root[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+
+/* 비활성: 면이 있던 모양만 비활성 면을 쓴다 */
+.root[data-disabled] { background-color: var(--ob-button-disabled-bg); background-image: none; color: var(--ob-button-disabled-fg); border-color: transparent; cursor: not-allowed; }
+.root[data-disabled][data-variant="outline"] { background-color: transparent; border-color: var(--ob-color-border-subtle); }
+.root[data-disabled][data-variant="ghost"] { background-color: transparent; }
+
+/* 처리 중: 색은 그대로, 반응 없음. 라벨은 자리만 남기고 가운데 스피너 */
+.root[data-pending] { cursor: progress; background-image: none; }
+.root[data-pending][data-variant="primary"] { background-color: var(--ob-button-primary-bg); }
+.root[data-pending] > .label,
+.root[data-pending] > .icon { opacity: 0; }
+
+.label { overflow: hidden; text-overflow: ellipsis; }
+.icon {
+  display: inline-flex;
+  flex: none;
+  font-size: var(--_icon);
+}
+.icon > svg { width: 1em; height: 1em; }
+.spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--_icon);
+  height: var(--_icon);
+}

@@ -1,0 +1,75 @@
+/* docs/specs/text-button.md */
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ob-space-2xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: var(--ob-text-button-size-md-type-font-size);
+  line-height: var(--ob-text-button-size-md-type-line-height);
+  letter-spacing: var(--ob-text-button-size-md-type-letter-spacing);
+  font-weight: var(--ob-text-button-size-md-type-font-weight);
+  color: var(--ob-text-button-accent-fg);
+  text-align: start;
+  text-decoration-line: none;
+  text-decoration-thickness: var(--ob-text-button-underline-thickness);
+  text-underline-offset: var(--ob-text-button-underline-offset);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: color, opacity;
+  transition-duration: var(--ob-motion-duration-fast);
+  transition-timing-function: var(--ob-motion-easing-standard);
+}
+.root[data-size="sm"] {
+  font-size: var(--ob-text-button-size-sm-type-font-size);
+  line-height: var(--ob-text-button-size-sm-type-line-height);
+  letter-spacing: var(--ob-text-button-size-sm-type-letter-spacing);
+  font-weight: var(--ob-text-button-size-sm-type-font-weight);
+}
+.root[data-variant="neutral"] { color: var(--ob-text-button-neutral-fg); }
+
+/* 터치 영역 44×44: 글자 둘레로 넓힌다 */
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: var(--ob-size-touch-min);
+  transform: translateY(-50%);
+}
+
+/* 문장 안 링크: 주변 글자를 따르고 밑줄은 늘 보인다 */
+.root[data-inline] {
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration-line: underline;
+}
+.root[data-inline]::before { content: none; }
+
+.root[data-hovered] { text-decoration-line: underline; }
+.root[data-variant="neutral"][data-hovered] { color: var(--ob-text-button-neutral-fg-hover); }
+.root[data-pressed] { opacity: var(--ob-opacity-64); }
+.root[data-focus-visible] {
+  outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus);
+  outline-offset: var(--ob-focus-ring-offset);
+  border-radius: var(--ob-radius-4);
+}
+.root[data-disabled] { color: var(--ob-text-button-disabled-fg); text-decoration-line: none; cursor: not-allowed; }
+
+.icon { display: inline-flex; flex: none; font-size: var(--ob-size-icon-sm); }
+.icon > svg { width: 1em; height: 1em; }
+
+/* 화면에는 안 보이고 스크린리더만 읽는다 */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

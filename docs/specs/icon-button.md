@@ -70,6 +70,7 @@ Button과 같다. 추가로 켜고 끄는 아이콘(좋아요, 북마크)은 **�
 | 이름 | 타입 | 기본값 | 설명 | 플랫폼 |
 | --- | --- | --- | --- | --- |
 | `icon` | 아이콘 | (필수) | | 모두 |
+| `selectedIcon` | 아이콘 | `icon` | 켠 상태의 아이콘(보통 채운 아이콘). 웹은 아이콘을 요소로 받으므로 따로 준다 | 모두 |
 | `accessibilityLabel` | string | (필수) | 행동 이름 | 모두 |
 | `variant` | Button과 같음 | `'ghost'` | | 모두 |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | | 모두 |
@@ -79,7 +80,7 @@ Button과 같다. 추가로 켜고 끄는 아이콘(좋아요, 북마크)은 **�
 
 ## 플랫폼별 구현
 
-- **웹**: 일반은 React Aria `Button`, 토글은 `ToggleButton`. 툴팁은 React Aria `TooltipTrigger`.
+- **웹**: 일반은 React Aria `Button`, 토글은 `ToggleButton`(토글에는 처리 중 상태가 없다). 툴팁은 React Aria `TooltipTrigger`(Tooltip 구현 때 붙인다).
 - **React Native**: Button과 같은 `Pressable`. 토글이면 `accessibilityState={{ selected }}`.
 - **Flutter**: Button과 같은 구성. Material `IconButton`을 감싸지 않는다.
 

@@ -1,0 +1,38 @@
+/* docs/specs/spinner.md */
+.root {
+  display: inline-flex;
+  flex: none;
+  width: var(--ob-spinner-size-md);
+  height: var(--ob-spinner-size-md);
+  color: var(--ob-spinner-color-default);
+  /* 짧은 처리에서 깜빡이지 않게, 늦게 나타난다. 자리는 처음부터 잡는다 */
+  animation: appear 0s var(--ob-spinner-delay) both;
+}
+.root[data-size="sm"] { width: var(--ob-spinner-size-sm); height: var(--ob-spinner-size-sm); }
+.root[data-size="lg"] { width: var(--ob-spinner-size-lg); height: var(--ob-spinner-size-lg); }
+.root[data-color="current"] { color: currentColor; }
+
+.svg {
+  width: 100%;
+  height: 100%;
+  animation: spin var(--ob-spinner-duration) linear infinite;
+}
+.track { stroke: var(--ob-spinner-color-track); }
+.root[data-color="current"] .track { stroke: color-mix(in srgb, currentColor 24%, transparent); }
+.arc { stroke: currentColor; }
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+/* 동작 줄이기: 돌지 않고 천천히 깜빡인다 */
+@keyframes blink {
+  50% { opacity: var(--ob-opacity-50); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svg { animation: blink calc(var(--ob-spinner-duration) * 2) ease-in-out infinite; }
+}
