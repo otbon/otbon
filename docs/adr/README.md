@@ -32,3 +32,4 @@
 | [0007](0007-license.md) | 라이선스: MIT | 확정 |
 | [0008](0008-brand-color-contrast.md) | 브랜드 색 위 글자와 대비 검사 기준 | 확정 |
 | [0009](0009-ui-text-and-shape-metrics.md) | 화면 글자와 모양의 기본값을 국내 서비스 실측에 맞춘다 | 확정 |
+| [0010](0010-layout-and-responsive.md) | 화면 배치와 반응형 기준 | 확정 |

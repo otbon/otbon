@@ -75,6 +75,20 @@
 - 크기는 촘촘하게: 목록 제목·설정 항목 `body-md` 15, 설명·상품 이름 `body-sm` 14, 메타 `body-xs` 13 또는 `caption` 12. 입력 글자만 16.
 - 자간: 13~16px은 −0.1~−0.2px, 18px 이상 제목은 더 좁힌다.
 
+### 화면 배치(웹·앱 공통)
+
+옷본은 모바일 앱, 모바일 웹, 데스크톱 웹을 모두 대상으로 한다. 스펙의 컴포넌트는 세 곳에서 같은 크기로 쓰고, 화면 배치만 너비에 따라 바꾼다(docs/research/component-metrics.md 8, ADR-0010).
+
+| 너비 | 이름 | 가장자리 여백 | 그리드 | 바뀌는 것 |
+| --- | --- | --- | --- | --- |
+| 600 미만 | 모바일 | `layout.margin.mobile` 16 | 4열 | 하단 TabBar, Select·Menu는 BottomSheet |
+| 600~1023 | 태블릿(`sm`·`md`) | `layout.margin.tablet` 24 | 8열 | Select·Menu는 팝오버 |
+| 1024 이상 | 데스크톱(`lg`) | `layout.margin.desktop` 32 | 12열 | 상단 머리글(Header 64)에 주 메뉴, TabBar 없음, hover 상태 |
+
+- 내용 최대 너비 `layout.container.default` 1200(넓게 `wide` 1280, 폼·글 `narrow` 640).
+- 글자 단계는 너비와 관계없이 하나다. 데스크톱 페이지 제목만 `display-*`를 쓸 수 있다.
+- hover 효과는 마우스가 있는 기기에서만(`@media (hover: hover)`). 터치 기기에서 hover가 눌린 채 남지 않게 한다.
+
 ### 움직임
 
 - 시간은 `motion.duration.*`, 곡선은 `motion.easing.*`만 쓴다.

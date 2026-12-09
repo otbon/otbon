@@ -259,5 +259,93 @@
       },
       "$description": "작은 메타, 배지"
     }
+  },
+  "layout": {
+    "$description": "화면 배치. 데스크톱 실측 10곳(docs/research/component-metrics.md 8)",
+    "breakpoint": {
+      "$type": "dimension",
+      "$description": "이 너비 이상에서 적용. sm 큰 폰·작은 태블릿, md 태블릿, lg 데스크톱, xl 넓은 데스크톱",
+      "sm": {
+        "$value": {
+          "value": 600,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 768,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 1024,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 1280,
+          "unit": "px"
+        }
+      }
+    },
+    "container": {
+      "$type": "dimension",
+      "$description": "내용 최대 너비",
+      "default": {
+        "$value": {
+          "value": 1200,
+          "unit": "px"
+        }
+      },
+      "wide": {
+        "$value": {
+          "value": 1280,
+          "unit": "px"
+        }
+      },
+      "narrow": {
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        }
+      }
+    },
+    "margin": {
+      "$type": "dimension",
+      "$description": "화면 가장자리 여백",
+      "mobile": {
+        "$value": "{space.lg}"
+      },
+      "tablet": {
+        "$value": "{space.xl}"
+      },
+      "desktop": {
+        "$value": "{space.2xl}"
+      }
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$description": "그리드 칸 사이",
+      "mobile": {
+        "$value": "{space.md}"
+      },
+      "desktop": {
+        "$value": "{space.xl}"
+      }
+    },
+    "columns": {
+      "$type": "number",
+      "mobile": {
+        "$value": 4
+      },
+      "tablet": {
+        "$value": 8
+      },
+      "desktop": {
+        "$value": 12
+      }
+    }
   }
 }

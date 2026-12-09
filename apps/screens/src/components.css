@@ -546,3 +546,98 @@
   .ob-root *, .ob-root *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
   .ob-sheet, .ob-toast, .ob-dialog { animation-name: ob-fade; }
 }
+
+/* ── Header (TopBar, 데스크톱 lg 이상) ── */
+.ob-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--ob-z-sticky);
+  height: var(--ob-top-bar-height-desktop);
+  border-bottom: var(--ob-border-width-1) solid var(--ob-top-bar-color-border);
+  background: var(--ob-top-bar-color-bg);
+}
+.ob-header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--ob-space-xl);
+  height: 100%;
+  max-width: calc(var(--ob-layout-container-default) + var(--ob-layout-margin-desktop) * 2);
+  margin: 0 auto;
+  padding: 0 var(--ob-layout-margin-desktop);
+}
+.ob-header-logo { font-size: var(--ob-type-title-sm-font-size); font-weight: var(--ob-font-weight-bold); letter-spacing: var(--ob-type-title-sm-letter-spacing); color: var(--ob-color-fg-default); text-decoration: none; }
+.ob-header-nav { display: flex; gap: var(--ob-space-2xs); }
+.ob-nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: var(--ob-size-control-md);
+  padding: 0 var(--ob-space-md);
+  border-radius: var(--ob-radius-control);
+  color: var(--ob-color-fg-secondary);
+  font-size: var(--ob-type-label-md-font-size);
+  font-weight: var(--ob-type-label-md-font-weight);
+  text-decoration: none;
+}
+.ob-nav-link:hover { background: var(--ob-color-bg-subtle); color: var(--ob-color-fg-default); }
+.ob-nav-link[aria-current="page"] { color: var(--ob-color-fg-default); font-weight: var(--ob-font-weight-bold); }
+.ob-header-end { display: flex; align-items: center; gap: var(--ob-space-xs); margin-left: auto; }
+
+/* ── Menu (팝오버, 데스크톱) ── */
+.ob-menu-anchor { position: relative; }
+.ob-menu {
+  position: absolute;
+  top: calc(100% + var(--ob-space-xs));
+  right: 0;
+  z-index: var(--ob-z-dropdown);
+  min-width: var(--ob-menu-min-width);
+  padding: var(--ob-menu-padding-y) 0;
+  border: var(--ob-border-width-1) solid var(--ob-menu-color-border);
+  border-radius: var(--ob-menu-radius);
+  background: var(--ob-menu-color-bg);
+  box-shadow: var(--ob-menu-elevation);
+  animation: ob-fade var(--ob-motion-duration-fast) var(--ob-motion-easing-enter);
+}
+.ob-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ob-menu-item-gap);
+  width: 100%;
+  height: var(--ob-menu-item-height);
+  padding: 0 var(--ob-menu-item-padding-x);
+  border: 0;
+  background: none;
+  color: var(--ob-menu-color-item-fg);
+  font-family: inherit;
+  font-size: var(--ob-menu-item-type-font-size);
+  letter-spacing: var(--ob-menu-item-type-letter-spacing);
+  text-align: left;
+  cursor: pointer;
+}
+.ob-menu-item .ob-icon { font-size: var(--ob-menu-icon); color: var(--ob-color-fg-secondary); }
+.ob-menu-item:hover, .ob-menu-item:focus-visible { background: var(--ob-menu-color-item-bg-hover); outline: 0; }
+.ob-menu-item[data-tone="danger"], .ob-menu-item[data-tone="danger"] .ob-icon { color: var(--ob-menu-color-item-fg-danger); }
+.ob-menu-item[aria-checked="true"]::after { content: ""; margin-left: auto; width: var(--ob-space-sm); height: var(--ob-space-sm); border-radius: var(--ob-radius-full); background: var(--ob-menu-color-item-check); }
+.ob-menu-separator { height: var(--ob-divider-width); margin: var(--ob-menu-padding-y) 0; border: 0; background: var(--ob-divider-color-default); }
+
+/* ── 데스크톱 hover ── */
+@media (hover: hover) {
+  .ob-card:hover .ob-card-title { text-decoration: underline; text-underline-offset: var(--ob-text-button-underline-offset); }
+  .ob-list-item:hover { background: var(--ob-list-item-color-bg-pressed); }
+}
+
+/* ── 세로 내비게이션(설정 사이드바) ── */
+.ob-side-nav { display: grid; gap: var(--ob-space-2xs); align-content: start; }
+.ob-side-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ob-space-md);
+  height: var(--ob-size-control-md);
+  padding: 0 var(--ob-space-md);
+  border-radius: var(--ob-radius-control);
+  color: var(--ob-color-fg-secondary);
+  font-size: var(--ob-type-body-sm-font-size);
+  text-decoration: none;
+}
+.ob-side-nav-item .ob-icon { font-size: var(--ob-size-icon-md); }
+.ob-side-nav-item:hover { background: var(--ob-color-bg-subtle); }
+.ob-side-nav-item[aria-current="page"] { background: var(--ob-color-bg-subtle); color: var(--ob-color-fg-default); font-weight: var(--ob-font-weight-semibold); }

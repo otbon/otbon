@@ -1,0 +1,134 @@
+<main class="page-desktop" data-for="desktop">
+
+  <!-- D1. 목록 -->
+  <section class="page-screen" aria-label="데스크톱 목록 화면">
+    <span class="page-screen-label">목록 (1280)</span>
+    <div class="browser">
+      <header class="ob-header">
+        <div class="ob-header-inner">
+          <a class="ob-header-logo" href="#">옷본 마켓</a>
+          <nav class="ob-header-nav" aria-label="주 메뉴">
+            <a class="ob-nav-link" href="#" aria-current="page">홈</a>
+            <a class="ob-nav-link" href="#">지도</a>
+            <a class="ob-nav-link" href="#">이벤트</a>
+            <a class="ob-nav-link" href="#">커뮤니티</a>
+          </nav>
+          <label class="ob-input d-search" data-variant="search"><i class="ob-icon ph ph-magnifying-glass"></i><input type="search" placeholder="어떤 굿즈를 찾으세요?" aria-label="굿즈 검색"></label>
+          <div class="ob-header-end">
+            <button class="ob-icon-button" aria-label="알림, 새 소식 있음"><i class="ob-icon ph ph-bell"></i><span class="ob-badge-dot"></span></button>
+            <div class="ob-menu-anchor">
+              <button class="ob-icon-button" aria-haspopup="menu" aria-expanded="false" data-menu-trigger aria-label="내 메뉴"><span class="ob-avatar d-avatar-sm">윤</span></button>
+              <div class="ob-menu" role="menu" hidden>
+                <button class="ob-menu-item" role="menuitem"><i class="ob-icon ph ph-user"></i>내 정보</button>
+                <button class="ob-menu-item" role="menuitem"><i class="ob-icon ph ph-heart"></i>찜한 굿즈</button>
+                <button class="ob-menu-item" role="menuitem"><i class="ob-icon ph ph-gear"></i>설정</button>
+                <hr class="ob-menu-separator">
+                <button class="ob-menu-item" role="menuitem" data-tone="danger"><i class="ob-icon ph ph-sign-out"></i>로그아웃</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="d-container">
+        <div class="d-heading">
+          <h2 class="d-title">인기 굿즈</h2>
+          <button class="ob-text-button" data-variant="neutral">전체 보기<i class="ph ph-caret-right"></i></button>
+        </div>
+        <div class="ob-tag-group d-filters" role="group" aria-label="분류">
+          <button class="ob-tag" aria-pressed="true">전체</button>
+          <button class="ob-tag" aria-pressed="false">포토카드</button>
+          <button class="ob-tag" aria-pressed="false">앨범</button>
+          <button class="ob-tag" aria-pressed="false">응원봉</button>
+          <button class="ob-tag" aria-pressed="false">시즌그리팅</button>
+          <button class="ob-tag" aria-pressed="false">키링</button>
+        </div>
+        <div class="d-grid"><!--DESKTOP_CARDS--></div>
+        <div class="d-more"><button class="ob-button" data-variant="outline" data-size="lg">더 보기</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D2. 로그인 -->
+  <section class="page-screen" aria-label="데스크톱 로그인 화면">
+    <span class="page-screen-label">로그인 (1280)</span>
+    <div class="browser d-canvas">
+      <header class="ob-header"><div class="ob-header-inner"><a class="ob-header-logo" href="#">옷본 마켓</a></div></header>
+      <div class="d-auth">
+        <div class="d-auth-card">
+          <h2 class="d-auth-title">로그인</h2>
+          <p class="d-auth-sub">옷본 마켓 계정으로 로그인해 주세요</p>
+          <div class="ob-field">
+            <label class="ob-field-label" for="d-email">이메일</label>
+            <div class="ob-input"><input id="d-email" type="email" placeholder="example@mail.com"></div>
+          </div>
+          <div class="ob-field">
+            <label class="ob-field-label" for="d-pw">비밀번호</label>
+            <div class="ob-input"><input id="d-pw" type="password"><button type="button" class="ob-icon-button" data-size="sm" aria-label="비밀번호 보기"><i class="ob-icon ph ph-eye"></i></button></div>
+          </div>
+          <div class="d-auth-row">
+            <label class="ob-checkbox"><input type="checkbox" checked><span class="ob-checkbox-box"><i class="ph-bold ph-check"></i></span>로그인 상태 유지</label>
+            <button class="ob-text-button" data-variant="neutral" data-size="sm">비밀번호 찾기</button>
+          </div>
+          <button class="ob-button" data-variant="primary" data-size="lg" data-full>로그인</button>
+          <div class="d-or"><hr class="ob-divider"><span>또는</span><hr class="ob-divider"></div>
+          <button class="ob-button" data-variant="outline" data-size="lg" data-full><i class="ob-icon ph ph-chat-circle"></i>카카오로 계속하기</button>
+          <button class="ob-button" data-variant="outline" data-size="lg" data-full><i class="ob-icon ph ph-apple-logo"></i>Apple로 계속하기</button>
+          <p class="d-auth-foot">계정이 없나요? <button class="ob-text-button" data-size="sm">회원가입</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D3. 설정 -->
+  <section class="page-screen" aria-label="데스크톱 설정 화면">
+    <span class="page-screen-label">설정 (1280)</span>
+    <div class="browser">
+      <header class="ob-header"><div class="ob-header-inner"><a class="ob-header-logo" href="#">옷본 마켓</a>
+        <div class="ob-header-end"><span class="ob-avatar d-avatar-sm">윤</span></div></div></header>
+      <div class="d-container d-settings">
+        <nav class="ob-side-nav" aria-label="설정 메뉴">
+          <a class="ob-side-nav-item" href="#"><i class="ob-icon ph ph-user"></i>내 정보</a>
+          <a class="ob-side-nav-item" href="#" aria-current="page"><i class="ob-icon ph ph-bell"></i>알림</a>
+          <a class="ob-side-nav-item" href="#"><i class="ob-icon ph ph-globe"></i>언어와 화면</a>
+          <a class="ob-side-nav-item" href="#"><i class="ob-icon ph ph-shield-check"></i>보안</a>
+        </nav>
+        <div class="d-settings-body">
+          <h2 class="d-title">알림</h2>
+          <ul class="ob-list d-panel">
+            <li><div class="ob-list-item" data-switch-row>
+              <span class="ob-list-item-text"><span class="ob-list-item-title" id="dsw1">알림 받기</span><span class="ob-list-item-description">새 굿즈와 이벤트 소식을 알려 드려요</span></span>
+              <button class="ob-switch" role="switch" aria-checked="true" aria-labelledby="dsw1"></button></div></li>
+            <li><div class="ob-list-item" data-switch-row>
+              <span class="ob-list-item-text"><span class="ob-list-item-title" id="dsw2">이메일로 받기</span><span class="ob-list-item-description">주문·배송 소식은 꺼도 보내 드려요</span></span>
+              <button class="ob-switch" role="switch" aria-checked="false" aria-labelledby="dsw2"></button></div></li>
+            <li><div class="ob-list-item">
+              <span class="ob-list-item-text"><span class="ob-list-item-title">알림 시간</span><span class="ob-list-item-description">이 시간에는 알림을 보내지 않아요</span></span>
+              <div class="ob-menu-anchor">
+                <button class="ob-button" data-variant="outline" data-size="sm" aria-haspopup="menu" aria-expanded="false" data-menu-trigger><span data-menu-value>밤 10시 ~ 아침 8시</span><i class="ph ph-caret-down"></i></button>
+                <div class="ob-menu" role="menu" hidden>
+                  <button class="ob-menu-item" role="menuitemradio" aria-checked="false">사용 안 함</button>
+                  <button class="ob-menu-item" role="menuitemradio" aria-checked="true">밤 10시 ~ 아침 8시</button>
+                  <button class="ob-menu-item" role="menuitemradio" aria-checked="false">밤 12시 ~ 아침 9시</button>
+                </div>
+              </div></div></li>
+          </ul>
+          <h3 class="d-subtitle">계정</h3>
+          <div class="d-panel d-danger">
+            <div class="ob-list-item"><span class="ob-list-item-text"><span class="ob-list-item-title">회원 탈퇴</span><span class="ob-list-item-description">찜한 굿즈와 작성한 글이 모두 지워져요</span></span>
+              <button class="ob-button" data-variant="outline" data-size="sm" id="d-open-withdraw">탈퇴하기</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="ob-overlay" data-kind="dialog" id="d-withdraw-dialog" hidden>
+        <div class="ob-dialog" role="alertdialog" aria-modal="true" aria-labelledby="d-dlg-title" aria-describedby="d-dlg-body">
+          <h3 class="ob-dialog-title" id="d-dlg-title">정말 탈퇴할까요?</h3>
+          <p class="ob-dialog-body" id="d-dlg-body">찜한 굿즈와 작성한 글이 모두 지워지고, 되돌릴 수 없어요.</p>
+          <div class="ob-dialog-actions">
+            <button class="ob-button" data-variant="outline" data-size="lg" data-close>취소</button>
+            <button class="ob-button" data-variant="danger" data-size="lg" data-close>탈퇴</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

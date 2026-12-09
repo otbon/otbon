@@ -18,6 +18,20 @@
 - **제목** (선택): 한 줄, 넘치면 말줄임.
 - **끝** (선택): IconButton 최대 2개, 또는 TextButton 하나("완료", "저장").
 
+## 데스크톱: Header
+
+너비 `layout.breakpoint.lg`(1024) 이상에서는 TopBar 대신 Header를 쓴다. 높이 `top-bar.height-desktop`(64), 아래 경계선은 늘 보인다.
+
+```
+[로고]  홈 지도 이벤트 커뮤니티   [검색창 360]          [🔔][아바타 ▾]
+```
+
+- 시작: 로고(홈 링크). 이어서 주 메뉴 링크(모바일 TabBar 항목과 같은 것). 지금 화면은 `aria-current="page"`로 굵게.
+- 가운데: 검색창(TextField `variant="search"`) 선택.
+- 끝: IconButton `md`와 계정 Menu(아바타 버튼 → 팝오버).
+- 내용은 `layout.container`에 맞춰 가운데 정렬한다.
+- 하위 화면의 뒤로 가기·제목은 Header 아래 본문 맨 위에 둔다(브라우저 뒤로 가기가 있으므로 뒤로 버튼은 선택).
+
 ## 변형
 
 | variant | 모양 | 쓰는 곳 |

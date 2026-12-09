@@ -39,9 +39,15 @@ const card = (g) => `
 const skeleton = `
           <div class="list-skeleton" aria-hidden="true"><div class="ob-skeleton"></div><div class="ob-skeleton"></div><div class="ob-skeleton"></div></div>`;
 
+const MORE = [
+  { kind: 'light', icon: 'flashlight', title: '공식 응원봉 ver.3', meta: '신림동 · 3시간 전', price: '42,000원' },
+  { kind: 'photo', icon: 'cards', title: '럭키드로우 포토카드 B', meta: '연남동 · 5시간 전', price: '6,500원', badge: ['success', '오늘 출발'] },
+  { kind: 'album', icon: 'vinyl-record', title: 'LP 한정판 (미개봉)', meta: '을지로 · 어제', price: '58,000원' },
+];
 const body = read('src/body.html')
   .replace('<!--THEME_TAGS-->', themeTags)
-  .replace('<!--CARDS-->', GOODS.map(card).join('') + skeleton);
+  .replace('<!--CARDS-->', GOODS.map(card).join('') + skeleton)
+  .replace('<!--DESKTOP-->', read('src/desktop.html').replace('<!--DESKTOP_CARDS-->', [...GOODS, ...MORE].map(card).join('')));
 
 const html = `<!doctype html>
 <html lang="ko">

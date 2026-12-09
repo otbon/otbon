@@ -14,6 +14,45 @@ const setMode = (mode) => {
   $('#dark-switch').setAttribute('aria-checked', String(mode === 'dark'));
 };
 $$('[data-theme-button]').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.themeButton)));
+$$('[data-view-button]').forEach((b) => b.addEventListener('click', () => {
+  stage.dataset.view = b.dataset.viewButton;
+  $$('[data-view-button]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+}));
+
+// 데스크톱 Menu: 버튼 아래 팝오버. 바깥을 누르거나 Esc로 닫는다
+const closeMenus = (except) => $$('[data-menu-trigger]').forEach((t) => {
+  if (t === except) return;
+  t.setAttribute('aria-expanded', 'false');
+  t.nextElementSibling.hidden = true;
+});
+$$('[data-menu-trigger]').forEach((t) => {
+  const menu = t.nextElementSibling;
+  t.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = menu.hidden;
+    closeMenus(t);
+    menu.hidden = !open;
+    t.setAttribute('aria-expanded', String(open));
+    if (open) $('[role^=menuitem]', menu)?.focus();
+  });
+  menu.addEventListener('click', (e) => {
+    const item = e.target.closest('[role^=menuitem]');
+    if (!item) return;
+    if (item.getAttribute('role') === 'menuitemradio') {
+      $$('[role=menuitemradio]', menu).forEach((i) => i.setAttribute('aria-checked', String(i === item)));
+      const v = $('[data-menu-value]', t);
+      if (v) v.textContent = item.textContent.trim();
+    }
+    menu.hidden = true; t.setAttribute('aria-expanded', 'false'); t.focus();
+  });
+  menu.addEventListener('keydown', (e) => {
+    const items = $$('[role^=menuitem]', menu), i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    if (e.key === 'Escape') { menu.hidden = true; t.setAttribute('aria-expanded', 'false'); t.focus(); }
+  });
+});
+document.addEventListener('click', () => closeMenus());
 $$('[data-mode-button]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.modeButton)));
 
 // Toast: 화면마다 하나, 4초 뒤 사라진다
@@ -54,6 +93,13 @@ $('#toggle-password').addEventListener('click', (e) => {
 
 // 2. 목록: 필터, 찜, 하단 탭
 const grid = $('#grid'), empty = $('#empty');
+$$('.d-grid').forEach((g) => g.addEventListener('click', (e) => {
+  const like = e.target.closest('[data-like]');
+  if (!like) return;
+  const on = like.getAttribute('aria-pressed') !== 'true';
+  like.setAttribute('aria-pressed', String(on));
+  $('i', like).className = `ob-icon ${on ? 'ph-fill' : 'ph'} ph-heart`;
+}));
 const applyFilter = (key) => {
   $$('#filters .ob-tag').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.filter === key)));
   const cards = $$('.ob-card', grid);
@@ -82,6 +128,7 @@ $$('.ob-tab-bar-item').forEach((tab) => tab.addEventListener('click', () => {
 // 스크롤하면 TopBar 아래 선
 $$('.phone-scroll').forEach((s) => s.addEventListener('scroll', () => {
   const bar = $('.ob-top-bar', s.closest('.phone'));
+  if (!bar) return;
   if (s.scrollTop > 0) bar.dataset.scrolled = ''; else delete bar.dataset.scrolled;
 }));
 
@@ -99,6 +146,7 @@ const open = (overlay, opener) => {
 const close = (overlay) => { overlay.hidden = true; overlay._opener?.focus(); };
 $('#open-language').addEventListener('click', (e) => open($('#language-sheet'), e.currentTarget));
 $('#open-withdraw').addEventListener('click', (e) => open($('#withdraw-dialog'), e.currentTarget));
+$('#d-open-withdraw').addEventListener('click', (e) => open($('#d-withdraw-dialog'), e.currentTarget));
 $$('.ob-overlay').forEach((o) => {
   o.addEventListener('click', (e) => { if (e.target === o && o.dataset.kind === 'sheet') close(o); });
   o.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(o); });
