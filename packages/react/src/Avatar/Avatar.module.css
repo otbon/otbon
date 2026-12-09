@@ -1,0 +1,56 @@
+/* docs/specs/avatar.md · 실측 component-metrics 11절 */
+.root {
+  --_size: var(--ob-avatar-size-md);
+  --_type: var(--ob-type-label-md-font-size);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--_size);
+  height: var(--_size);
+  overflow: hidden;
+  border-radius: var(--ob-avatar-radius);
+  background: var(--ob-avatar-color-bg);
+  color: var(--ob-avatar-color-fg);
+  font-size: var(--_type);
+  font-weight: var(--ob-font-weight-semibold);
+  line-height: 1;
+  user-select: none;
+}
+.root[data-size="xs"] { --_size: var(--ob-avatar-size-xs); --_type: var(--ob-type-label-sm-font-size); }
+.root[data-size="sm"] { --_size: var(--ob-avatar-size-sm); --_type: var(--ob-type-label-sm-font-size); }
+.root[data-size="lg"] { --_size: var(--ob-avatar-size-lg); --_type: var(--ob-type-title-sm-font-size); }
+.root[data-size="xl"] { --_size: var(--ob-avatar-size-xl); --_type: var(--ob-type-title-lg-font-size); }
+.root[data-shape="square"] { border-radius: var(--ob-radius-card); }
+
+/* 이미지 가장자리가 바탕과 섞이지 않게 안쪽 1px 선 */
+.root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: var(--ob-border-width-1) solid var(--ob-avatar-color-border);
+  outline-offset: calc(var(--ob-border-width-1) * -1);
+  pointer-events: none;
+}
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--ob-motion-duration-fast) var(--ob-motion-easing-standard);
+}
+.image[data-loaded] { opacity: 1; }
+.icon { width: 60%; height: 60%; }
+
+/* 겹친 묶음 */
+.group { display: inline-flex; align-items: center; }
+.group > * + * { margin-left: calc(var(--_size) / -4); }
+.group { --_size: var(--ob-avatar-size-md); }
+.group[data-size="xs"] { --_size: var(--ob-avatar-size-xs); }
+.group[data-size="sm"] { --_size: var(--ob-avatar-size-sm); }
+.group[data-size="lg"] { --_size: var(--ob-avatar-size-lg); }
+.group > * { outline: var(--ob-border-width-2) solid var(--ob-avatar-color-ring); }
+.more { font-weight: var(--ob-font-weight-semibold); }

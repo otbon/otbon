@@ -1,0 +1,42 @@
+/* docs/specs/badge.md · 실측 component-metrics 11절 */
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  height: var(--ob-badge-height);
+  min-width: var(--ob-badge-height);
+  padding: 0 var(--ob-badge-padding-x);
+  border-radius: var(--ob-badge-radius);
+  font-size: var(--ob-badge-type-font-size);
+  line-height: 1;
+  letter-spacing: var(--ob-badge-type-letter-spacing);
+  font-weight: var(--ob-badge-type-font-weight);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.root[data-tone="neutral"] { background: var(--ob-badge-neutral-bg); color: var(--ob-badge-neutral-fg); }
+.root[data-tone="accent"] { background: var(--ob-badge-accent-bg); color: var(--ob-badge-accent-fg); }
+.root[data-tone="success"] { background: var(--ob-color-bg-success-subtle); color: var(--ob-color-fg-success); }
+.root[data-tone="warning"] { background: var(--ob-color-bg-warning-subtle); color: var(--ob-color-fg-warning); }
+.root[data-tone="danger"] { background: var(--ob-color-bg-danger-subtle); color: var(--ob-color-fg-danger); }
+.root[data-tone="info"] { background: var(--ob-color-bg-info-subtle); color: var(--ob-color-fg-info); }
+
+/* 숫자: 빨간 면, 한 자리면 정원 */
+.root[data-variant="count"] {
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-badge-count-bg);
+  color: var(--ob-badge-count-fg);
+  font-weight: var(--ob-badge-count-font-weight);
+}
+.root[data-variant="dot"] {
+  width: var(--ob-badge-dot);
+  height: var(--ob-badge-dot);
+  min-width: 0;
+  padding: 0;
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-badge-count-bg);
+}
+/* 아이콘·Avatar 모서리에 붙일 때 바탕과 구분하는 테두리 */
+.root[data-outlined] { outline: var(--ob-border-width-2) solid var(--ob-color-bg-surface); }

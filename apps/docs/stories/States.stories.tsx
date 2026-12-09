@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Heart } from '@phosphor-icons/react';
-import { Button, Checkbox, IconButton, Radio, RadioGroup, Select, Switch, TextButton, TextField } from '@otbon/react';
+import { Button, Card, CardBody, CardMedia, CardTitle, Checkbox, IconButton, List, ListItem, Radio, RadioGroup, Select, Switch, Tag, TagGroup, TextButton, TextField } from '@otbon/react';
 import preview from '../.storybook/preview';
 
 // 컴포넌트×상태 점검표. hover·누름·포커스는 감싼 상자의 클래스로 고정해 그린다(.storybook/force-states.ts).
@@ -100,6 +100,40 @@ export const Inputs = meta.story({
           <tr key={name}>
             <th scope="row">{name}</th>
             {INPUT_STATES.map(([s]) => (
+              <td key={s}>{render(s)}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ),
+});
+
+// 표시 묶음
+const DISPLAY_ROWS: Array<[string, (s: State) => ReactNode]> = [
+  ['Tag', (s) => (s === 'pending' ? NA : force(s, <TagGroup label="종류" selectionMode="single" selectedKeys={s === 'selected' ? ['a'] : []}><Tag id="a" isDisabled={s === 'disabled'}>포토카드</Tag></TagGroup>))],
+  ['Tag 선택+누름', (s) => (s !== 'pressed' ? NA : force(s, <TagGroup label="종류" selectionMode="single" selectedKeys={['a']}><Tag id="a">포토카드</Tag></TagGroup>))],
+  ['ListItem', (s) => (s === 'pending' ? NA : force(s, <div style={{ width: 200, border: '1px dashed var(--ob-color-border-default)' }}><List aria-label="설정"><ListItem title="알림 설정" href="#" isSelected={s === 'selected'} isDisabled={s === 'disabled'} /></List></div>))],
+  ['Card', (s) => (['pending', 'selected', 'disabled'].includes(s) ? NA : force(s, <div style={{ width: 120 }}><Card href="#"><CardMedia src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" /><CardBody><CardTitle>시즌 포토카드</CardTitle></CardBody></Card></div>))],
+];
+
+export const Display = meta.story({
+  name: '표시',
+  render: () => (
+    <table className="sb-table">
+      <thead>
+        <tr>
+          <th />
+          {STATES.map(([, label]) => (
+            <th key={label} scope="col">{label}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {DISPLAY_ROWS.map(([name, render]) => (
+          <tr key={name}>
+            <th scope="row">{name}</th>
+            {STATES.map(([s]) => (
               <td key={s}>{render(s)}</td>
             ))}
           </tr>

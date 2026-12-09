@@ -30,6 +30,12 @@ import { Button } from '@otbon/react';
 | Checkbox, CheckboxGroup | [checkbox.md](../../docs/specs/checkbox.md) |
 | RadioGroup, Radio | [radio.md](../../docs/specs/radio.md) |
 | Switch | [switch.md](../../docs/specs/switch.md) |
+| Badge | [badge.md](../../docs/specs/badge.md) |
+| TagGroup, Tag | [tag.md](../../docs/specs/tag.md) |
+| Avatar, AvatarGroup | [avatar.md](../../docs/specs/avatar.md) |
+| Card, CardMedia, CardBody, CardTitle, CardMeta | [card.md](../../docs/specs/card.md) |
+| List, ListItem | [list-item.md](../../docs/specs/list-item.md) |
+| Divider | [divider.md](../../docs/specs/divider.md) |
 
 ## 개발
 

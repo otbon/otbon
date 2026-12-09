@@ -1,0 +1,90 @@
+/* docs/specs/card.md · 실측 component-metrics 3·4·7절 */
+.root {
+  --_padding: var(--ob-card-padding);
+  --_radius: var(--ob-card-radius);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--_radius);
+  color: var(--ob-color-fg-default);
+}
+.root[data-variant="outline"] { border: var(--ob-border-width-1) solid var(--ob-card-color-border); background: var(--ob-card-color-bg); overflow: hidden; }
+.root[data-variant="elevated"] { background: var(--ob-card-color-bg); box-shadow: var(--ob-card-elevation); overflow: hidden; }
+.root[data-variant="filled"] { background: var(--ob-color-bg-subtle); overflow: hidden; }
+/* 다크 모드에서는 그림자가 잘 보이지 않으므로 테두리를 그린다 */
+[data-mode="dark"] .root[data-variant="elevated"] { border: var(--ob-border-width-1) solid var(--ob-card-color-border); }
+
+/* plain: 상자 없이 이미지만 둥글리고 글자는 맨바탕에 */
+.root[data-variant="plain"] { --_padding: 0px; --_radius: var(--ob-card-media-radius); }
+
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--ob-color-bg-subtle);
+  aspect-ratio: var(--_ratio, 1 / 1);
+  transition: opacity var(--ob-motion-duration-fast) var(--ob-motion-easing-standard);
+}
+.root[data-variant="plain"] .media { border-radius: var(--ob-card-media-radius); }
+.media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-2xs);
+  padding: var(--_padding);
+}
+.root[data-padding="none"] .body { padding: 0; }
+.root[data-padding="md"]:not([data-variant="plain"]) .body { padding: var(--ob-space-md); }
+.root[data-variant="plain"] .media + .body { padding-top: var(--ob-space-sm); }
+.root:not([data-variant="plain"]) .body { gap: var(--ob-card-gap); }
+
+.title {
+  margin: 0;
+  font-size: var(--ob-type-body-sm-font-size);
+  line-height: var(--ob-type-body-sm-line-height);
+  letter-spacing: var(--ob-type-body-sm-letter-spacing);
+  font-weight: var(--ob-font-weight-regular);
+}
+.root:not([data-variant="plain"]) .title {
+  font-size: var(--ob-type-title-sm-font-size);
+  line-height: var(--ob-type-title-sm-line-height);
+  letter-spacing: var(--ob-type-title-sm-letter-spacing);
+  font-weight: var(--ob-type-title-sm-font-weight);
+}
+.action {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+}
+/* 제목 링크를 카드 전체로 넓힌다. 카드 안 다른 버튼과 겹치지 않게 그 버튼들은 위로 올린다 */
+.action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: var(--_radius);
+}
+.root :is(button, a):not(.action) { position: relative; z-index: 1; }
+
+/* 면이 없는 컴포넌트: hover는 제목 밑줄, pressed는 썸네일이 흐려진다 */
+.root:has(.action[data-hovered]) .title { text-decoration: underline; text-underline-offset: var(--ob-text-button-underline-offset); }
+.root:has(.action[data-pressed]) .media { opacity: var(--ob-opacity-64); }
+.action[data-focus-visible]::after { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+
+.meta {
+  margin: 0;
+  font-size: var(--ob-type-body-xs-font-size);
+  line-height: var(--ob-type-body-xs-line-height);
+  letter-spacing: var(--ob-type-body-xs-letter-spacing);
+  color: var(--ob-color-fg-tertiary);
+}

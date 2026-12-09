@@ -1,0 +1,16 @@
+/* docs/specs/divider.md */
+.root {
+  flex: none;
+  margin: 0;
+  border: 0;
+  background: var(--ob-divider-color-default);
+}
+.root[data-orientation="horizontal"] { height: var(--ob-divider-width); }
+.root[data-orientation="vertical"] { width: var(--ob-divider-width); align-self: stretch; }
+.root[data-variant="thick"] { height: var(--ob-divider-thick); background: var(--ob-divider-color-thick); }
+.root[data-inset="sm"] { margin-left: var(--ob-space-sm); }
+.root[data-inset="md"] { margin-left: var(--ob-space-md); }
+.root[data-inset="lg"] { margin-left: var(--ob-space-lg); }
+/* ListItem 시작 요소(아이콘 24·Avatar 40) 뒤부터 */
+.root[data-inset="list-icon"] { margin-left: calc(var(--ob-list-item-padding-x) + var(--ob-size-icon-lg) + var(--ob-list-item-gap)); }
+.root[data-inset="list-avatar"] { margin-left: calc(var(--ob-list-item-padding-x) + var(--ob-avatar-size-md) + var(--ob-list-item-gap)); }

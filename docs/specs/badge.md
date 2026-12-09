@@ -18,7 +18,7 @@
 
 ## 크기
 
-높이 `badge.height`(20px), 좌우 여백 `badge.padding-x`, 글자 `label-sm`, 모서리 `badge.radius`(4px). `count`는 한 자리일 때 정원(20×20), 길어지면 가로로 늘어난다. 크기 변형은 없다.
+높이 `badge.height`(20px), 좌우 여백 `badge.padding-x`(6px), 글자 `label-sm`(12px, `count`는 굵게 700), 모서리 `badge.radius`(4px). `count`는 한 자리일 때 정원(20×20), 길어지면 가로로 늘어난다. 크기 변형은 없다.
 
 ## 동작
 

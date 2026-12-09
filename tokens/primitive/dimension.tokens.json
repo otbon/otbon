@@ -18,6 +18,12 @@
         "unit": "px"
       }
     },
+    "6": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
     "8": {
       "$value": {
         "value": 8,

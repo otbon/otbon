@@ -7,7 +7,8 @@
     },
     "padding-x": {
       "$type": "dimension",
-      "$value": "{space.xs}"
+      "$value": "{dimension.6}",
+      "$description": "Seed medium·컬리 6(component-metrics 11절)"
     },
     "radius": {
       "$type": "dimension",
@@ -28,6 +29,11 @@
       },
       "fg": {
         "$value": "{color.fg.on-danger}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font-weight.bold}",
+        "$description": "채운 배지는 굵게(Seed solid 700)"
       }
     },
     "neutral": {
