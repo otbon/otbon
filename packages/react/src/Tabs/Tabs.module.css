@@ -1,0 +1,77 @@
+/* docs/specs/tabs.md · 실측 component-metrics 15절(Seed·Montage: 모두 굵게, 색으로 선택, 표시줄 2px 진한 색) */
+.root { display: flex; flex-direction: column; }
+.listWrap { position: relative; }
+/* 아래 경계선. 가로 스크롤해도 화면 너비 그대로 있고, 표시줄이 그 위에 겹친다 */
+.listWrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ob-border-width-1);
+  background: var(--ob-tabs-color-border);
+}
+.list {
+  --_h: var(--ob-tabs-height);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  outline: none;
+}
+.list[data-size="sm"] { --_h: var(--ob-tabs-height-sm); }
+.list[data-layout="scrollable"] {
+  padding: 0 var(--ob-tabs-list-padding-x);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.list[data-layout="scrollable"]::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ob-space-xs);
+  box-sizing: border-box;
+  min-height: var(--_h);
+  padding: 0 var(--ob-tabs-padding-x);
+  color: var(--ob-tabs-color-fg);
+  font-size: var(--ob-tabs-type-font-size);
+  line-height: var(--ob-tabs-type-line-height);
+  letter-spacing: var(--ob-tabs-type-letter-spacing);
+  font-weight: var(--ob-tabs-type-font-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--ob-motion-duration-fast) var(--ob-motion-easing-standard);
+}
+.list[data-size="sm"] .tab {
+  font-size: var(--ob-tabs-type-sm-font-size);
+  line-height: var(--ob-tabs-type-sm-line-height);
+  letter-spacing: var(--ob-tabs-type-sm-letter-spacing);
+  font-weight: var(--ob-tabs-type-sm-font-weight);
+}
+.list[data-layout="fixed"] .tab { flex: 1; min-width: 0; }
+.tab[data-hovered] { color: var(--ob-tabs-color-fg-selected); }
+.tab[data-selected] { color: var(--ob-tabs-color-fg-selected); }
+.tab[data-pressed] > :not(.indicator) { opacity: var(--ob-opacity-64); }
+.tab[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: calc(var(--ob-focus-ring-width) * -1); }
+.tab[data-disabled] { color: var(--ob-color-fg-disabled); cursor: not-allowed; }
+.label { overflow: hidden; text-overflow: ellipsis; }
+.count { color: var(--ob-color-fg-tertiary); }
+.indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ob-tabs-indicator);
+  background: var(--ob-tabs-color-indicator);
+  transition: translate var(--ob-motion-duration-normal) var(--ob-motion-easing-standard), width var(--ob-motion-duration-normal) var(--ob-motion-easing-standard);
+}
+/* fixed: 표시줄은 칸 너비에서 탭 여백만큼 들인다(Seed fill 16) */
+.list[data-layout="fixed"] .indicator { left: var(--ob-tabs-padding-x); right: var(--ob-tabs-padding-x); }
+.panel { outline: none; }
+.panel[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: calc(var(--ob-focus-ring-width) * -1); }
+@media (prefers-reduced-motion: reduce) {
+  .indicator { transition: none; }
+}

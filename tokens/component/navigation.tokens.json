@@ -17,7 +17,8 @@
     },
     "title-type": {
       "$type": "typography",
-      "$value": "{type.title-sm}"
+      "$value": "{type.title-md}",
+      "$description": "18 굵게. Seed 18/24 700, Montage 17/24 굵게(component-metrics 15절)"
     },
     "large-title-type": {
       "$type": "typography",
@@ -75,11 +76,23 @@
     "$description": "화면 안 탭. docs/specs/tabs.md",
     "height": {
       "$type": "dimension",
-      "$value": "{dimension.48}"
+      "$value": "{dimension.48}",
+      "$description": "md. Montage medium 48, 무신사 48, Seed medium 44"
+    },
+    "height-sm": {
+      "$type": "dimension",
+      "$value": "{dimension.40}",
+      "$description": "sm. Seed small 40, Montage small 40, 오늘의집 40"
     },
     "padding-x": {
       "$type": "dimension",
-      "$value": "{space.lg}"
+      "$value": "{space.md}",
+      "$description": "탭 하나의 좌우 여백(Montage 12, Seed 10)"
+    },
+    "list-padding-x": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "scrollable 목록 양 끝. 첫 탭 글자가 화면 여백 16에 맞는다"
     },
     "indicator": {
       "$type": "dimension",
@@ -87,7 +100,13 @@
     },
     "type": {
       "$type": "typography",
-      "$value": "{type.label-md}"
+      "$value": "{type.title-sm}",
+      "$description": "md 16 굵게. 선택과 상관없이 굵게 두고 색으로 구분한다(Seed·Montage·오늘의집 모두)"
+    },
+    "type-sm": {
+      "$type": "typography",
+      "$value": "{type.title-xs}",
+      "$description": "sm 14 굵게"
     },
     "color": {
       "$type": "color",
@@ -98,7 +117,8 @@
         "$value": "{color.fg.default}"
       },
       "indicator": {
-        "$value": "{color.bg.accent-strong}"
+        "$value": "{color.fg.default}",
+        "$description": "선택 표시줄. 글자와 같은 진한 색(Seed·Montage 검정)"
       },
       "border": {
         "$value": "{color.border.subtle}"

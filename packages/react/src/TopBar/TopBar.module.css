@@ -1,0 +1,51 @@
+/* docs/specs/top-bar.md · 실측 component-metrics 15절(Seed app-bar 56·아이콘 16 안쪽·제목 18/24 700) */
+.root {
+  position: sticky;
+  top: 0;
+  z-index: var(--ob-z-sticky);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0%);
+  background: var(--ob-top-bar-color-bg);
+  color: var(--ob-top-bar-color-fg);
+  border-bottom: var(--ob-border-width-1) solid transparent;
+  transition: border-color var(--ob-motion-duration-fast) var(--ob-motion-easing-standard), background-color var(--ob-motion-duration-fast) var(--ob-motion-easing-standard);
+}
+/* 스크롤하면 아래 경계선이 나타난다 */
+.root[data-scrolled] { border-bottom-color: var(--ob-top-bar-color-border); }
+.root[data-variant="transparent"]:not([data-scrolled]) { background: transparent; }
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+  align-items: center;
+  height: var(--ob-top-bar-height);
+  padding: 0 var(--ob-top-bar-padding-x);
+}
+.start { display: flex; align-items: center; justify-self: start; }
+.end { display: flex; align-items: center; justify-self: end; }
+.title {
+  margin: 0;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--ob-top-bar-title-type-font-size);
+  line-height: var(--ob-top-bar-title-type-line-height);
+  letter-spacing: var(--ob-top-bar-title-type-letter-spacing);
+  font-weight: var(--ob-top-bar-title-type-font-weight);
+}
+/* large: 큰 제목이 보이는 동안 막대 제목은 숨긴다 */
+.root[data-variant="large"]:not([data-large-hidden]) .title { opacity: 0; }
+.root[data-variant="large"] .title { transition: opacity var(--ob-motion-duration-fast) var(--ob-motion-easing-standard); }
+.largeTitle {
+  margin: 0;
+  padding: var(--ob-space-xs) var(--ob-space-lg) var(--ob-space-sm);
+  font-size: var(--ob-top-bar-large-title-type-font-size);
+  line-height: var(--ob-top-bar-large-title-type-line-height);
+  letter-spacing: var(--ob-top-bar-large-title-type-letter-spacing);
+  font-weight: var(--ob-top-bar-large-title-type-font-weight);
+  color: var(--ob-top-bar-color-fg);
+}
+.sentinel { height: var(--ob-border-width-1); margin-bottom: calc(var(--ob-border-width-1) * -1); }
+/* 아이콘 버튼이 아닌 것(TextButton, 로고)은 글자가 화면 여백 16에 오도록 */
+.start > :not([class*="IconButton"]) { margin-left: var(--ob-space-md); }
+.end > :not([class*="IconButton"]) { margin-right: var(--ob-space-md); }

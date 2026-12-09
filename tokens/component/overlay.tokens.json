@@ -16,6 +16,7 @@
       "$description": "기기 안전 영역(홈 표시줄)에 더한다"
     },
     "footer-padding-top": {
+      "$type": "dimension",
       "$value": "{space.md}",
       "$description": "하단 고정 버튼 위(Seed 12)"
     },
@@ -28,14 +29,17 @@
       "$value": "{dimension.4}"
     },
     "handle-top": {
+      "$type": "dimension",
       "$value": "{dimension.6}",
       "$description": "면 위 가장자리에서 손잡이까지(Seed 6)"
     },
     "header-padding-top": {
+      "$type": "dimension",
       "$value": "{space.xl}",
       "$description": "면 위에서 제목까지. 손잡이는 이 여백 안에 떠 있다(Seed 24)"
     },
     "header-padding-bottom": {
+      "$type": "dimension",
       "$value": "{space.lg}",
       "$description": "제목 아래(Seed 16)"
     },
@@ -112,6 +116,7 @@
       "$description": "마우스를 올린 뒤 나타나기까지(Montage 200). 한 번 뜬 뒤 옆 요소로 옮기면 바로"
     },
     "close-delay": {
+      "$type": "duration",
       "$value": {
         "value": 250,
         "unit": "ms"
@@ -149,6 +154,7 @@
       "$description": "Seed small 200, Montage 최소 140"
     },
     "max-width": {
+      "$type": "dimension",
       "$value": {
         "value": 320,
         "unit": "px"
@@ -174,6 +180,7 @@
       "$description": "메뉴 가장자리에서 글자까지(Seed 16)"
     },
     "item-radius": {
+      "$type": "dimension",
       "$value": "{radius.8}",
       "$description": "hover 면 모서리 = menu.radius − menu.padding"
     },

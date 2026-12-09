@@ -42,6 +42,9 @@ import { Button } from '@otbon/react';
 | Tooltip | [tooltip.md](../../docs/specs/tooltip.md) |
 | BottomSheet | [bottom-sheet.md](../../docs/specs/bottom-sheet.md) |
 | Menu | [menu.md](../../docs/specs/menu.md) |
+| TopBar | [top-bar.md](../../docs/specs/top-bar.md) |
+| TabBar | [tab-bar.md](../../docs/specs/tab-bar.md) |
+| Tabs, TabPanel | [tabs.md](../../docs/specs/tabs.md) |
 | Divider | [divider.md](../../docs/specs/divider.md) |
 
 ## 개발

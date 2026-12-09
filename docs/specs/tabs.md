@@ -10,7 +10,7 @@
 
 ```
   정보     리뷰 128    문의
- ━━━━━                          ← 선택 표시줄 2px (bg.accent-strong)
+ ━━━━━                          ← 선택 표시줄 2px (fg.default)
 ──────────────────────────────  ← 아래 경계선 border.subtle
  [탭 내용]
 ```
@@ -24,20 +24,21 @@
 
 ## 크기
 
-높이 `tabs.height`(48), 탭 좌우 여백 `padding-x`(scrollable), 글자 `label-md`, 선택 표시줄 `tabs.indicator`(2px). 탭 옆 개수는 같은 글자 크기, `fg.tertiary`.
+크기 `md`(기본): 높이 `tabs.height`(48), 글자 `tabs.type`(16 굵게). `sm`: 높이 `height-sm`(40), 글자 `type-sm`(14 굵게). 탭 좌우 여백 `padding-x`(12), scrollable 목록 양 끝 `list-padding-x`(4, 첫 글자가 화면 여백 16에 온다). 선택 표시줄 `tabs.indicator`(2px), fixed에서는 칸 너비에서 탭 여백만큼 들인다. 탭 옆 개수는 같은 글자 크기, `fg.tertiary`. 실측 component-metrics 15절.
 
 ## 상태
 
 | 상태 | 글자 | 표시줄 |
 | --- | --- | --- |
 | 기본 | `tabs.color.fg` | 없음 |
-| 선택됨 | `fg-selected`, semibold | `tabs.color.indicator` |
+| 선택됨 | `fg-selected` (굵기는 그대로) | `tabs.color.indicator` |
 | hover | `fg-selected` (포인터 기기만) | 없음 |
 | pressed | 글자 `opacity.64` | 없음 |
 | focus | 안쪽 2px 링 | |
 | disabled | `color.fg.disabled` | |
 
-- 선택 표시줄은 작은 컨트롤 규칙에 따라 `bg.accent-strong`이다(Checkbox 스펙). 글자는 브랜드 색이 아니라 `fg.default`.
+- 모든 탭을 굵게 두고 색으로만 선택을 가른다. 굵기가 바뀌면 글자 너비가 달라져 옆 탭이 밀린다(Seed·Montage·오늘의집 모두 같은 방식).
+- 선택 표시줄도 글자와 같은 진한 색(`fg.default`). 선택은 중립색 규칙(README '상태를 그리는 법')과 맞춘다.
 
 ## 동작
 
@@ -62,6 +63,7 @@
 | `items` | `{ id, label, count?, isDisabled? }[]` | (필수) | 모두 |
 | `selectedId`, `defaultSelectedId`, `onChange` | string | | 모두 |
 | `variant` | `'fixed' \| 'scrollable'` | `'fixed'` | 모두 |
+| `size` | `'md' \| 'sm'` | `'md'` | 모두 |
 | `children` | 탭 내용(`TabPanel`) | | 모두 |
 
 ## 플랫폼별 구현
