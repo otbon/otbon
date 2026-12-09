@@ -63,7 +63,7 @@
         }
       },
       "lg": {
-        "$description": "모바일 설정 목록. iOS 51×31, Material 52×32, Seed 52×32",
+        "$description": "모바일 설정 목록. Seed large 52×32, Montage medium 52×32",
         "track-width": {
           "$value": "{dimension.52}"
         },

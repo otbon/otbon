@@ -22,7 +22,7 @@
 | size | 트랙 | 손잡이 | 쓰는 곳 |
 | --- | --- | --- | --- |
 | `md` | 40×24 | 20 | 기본, 웹·폼 |
-| `lg` | 52×32 | 26 | 모바일 설정 목록(iOS 51×31, Material 52×32와 비슷하게) |
+| `lg` | 52×32 | 26 | 모바일 설정 목록(Seed large·Montage medium과 같은 52×32) |
 
 토큰 `switch.size.{size}.track-width`, `.track-height`, `.thumb`. 완전히 둥글다.
 누르는 영역은 최소 44×44, 라벨까지 포함.

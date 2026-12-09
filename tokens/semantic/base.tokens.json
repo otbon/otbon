@@ -281,7 +281,7 @@
     }
   },
   "layout": {
-    "$description": "화면 배치. 데스크톱 실측 10곳(docs/research/component-metrics.md 8)",
+    "$description": "화면 배치. 데스크톱 국내 실측 8곳(docs/research/component-metrics.md 8)",
     "breakpoint": {
       "$type": "dimension",
       "$description": "이 너비 이상에서 적용. sm 큰 폰·작은 태블릿, md 태블릿, lg 데스크톱, xl 넓은 데스크톱",

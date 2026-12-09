@@ -29,7 +29,7 @@
 
 ## 변경 기록
 
-- 2026-12-09 2차 실측(서비스 27곳, docs/research/component-metrics.md 7): 1차 결정이 대부분 맞았다. 두 가지를 더했다. rounded 테마의 `radius.card`를 12에서 16으로(면으로 된 덩어리 모서리 중앙값 16), 검색창은 테두리 없는 면 모양(TextField `variant="search"`). 커머스 피드는 줄 높이 1.2~1.3으로 더 촘촘하다. 밀도 compact에서 줄 높이를 좁히는 것은 남은 일로 둔다.
+- 2026-12-09 2차 실측(국내 서비스 25곳, docs/research/component-metrics.md 7): 1차 결정이 대부분 맞았다. 두 가지를 더했다. rounded 테마의 `radius.card`를 12에서 16으로(면으로 된 덩어리 모서리 중앙값 16), 검색창은 테두리 없는 면 모양(TextField `variant="search"`). 커머스 피드는 줄 높이 1.2~1.3으로 더 촘촘하다. 밀도 compact에서 줄 높이를 좁히는 것은 남은 일로 둔다.
 
 - 2026-12-09 촘촘한 글자 단계: 화면이 크고 눈에 덜 들어온다는 검토를 받았다. 1차 값이 국내 서비스 중 글자가 큰 편인 Seed(당근)에 기울어 있었다. 27곳의 가운데 값으로 한 단계씩 줄이고 크기 차이를 넓혔다: title-lg 24→22, title-md 20→18, title-sm 18→16, body-lg 18→16, body-md 16→15, label-lg 16→15. 본문 자간도 좁힌다(13px −0.1, 14~16px −0.2). 입력 글자만 16(`input.value-type`, iOS Safari 확대 방지), 입력 라벨은 14.
 

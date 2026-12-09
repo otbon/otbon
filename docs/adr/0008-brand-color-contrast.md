@@ -46,4 +46,4 @@ APCA 공식 구현(`apca-w3`)은 MIT가 아니다. WCAG를 위한 웹 콘텐츠 
 
 ## 바뀐 것
 
-- 2026-12-09 포커스 링 색(`color.border.focus`)을 브랜드에서 떼어 늘 파랑으로 둔다(라이트 `blue.500`, 다크 `blue.400`). 브랜드 색을 따르면 주황·초록 테마에서 링이 브랜드 색 버튼과 같은 계열이 되어 덜 보인다. Seed(당근)·GitHub·Atlassian도 브랜드와 관계없이 파랑을 쓴다(`docs/research/component-metrics.md` 9절). 테마 CLI는 이제 `border.accent`만 만든다.
+- 2026-12-09 포커스 링 색(`color.border.focus`)을 브랜드에서 떼어 늘 파랑으로 둔다(라이트 `blue.500`, 다크 `blue.400`). 브랜드 색을 따르면 주황·초록 테마에서 링이 브랜드 색 버튼과 같은 계열이 되어 덜 보인다. Seed·당근 웹도 브랜드(주황)와 관계없이 파랑을, 오늘의집도 하늘색을 쓴다(`docs/research/component-metrics.md` 9절). 테마 CLI는 이제 `border.accent`만 만든다.
