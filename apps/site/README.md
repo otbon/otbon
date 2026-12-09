@@ -3,7 +3,7 @@
 옷본 문서 사이트. Next.js 정적 사이트이고, 화면은 옷본 컴포넌트와 토큰으로만 그린다([ADR-0013](../../docs/adr/0013-docs-site.md)).
 
 ```bash
-pnpm --filter @otbon/site dev     # http://localhost:3100
+pnpm site                         # 저장소 루트에서. 옷본 패키지를 빌드하고 http://localhost:3100
 pnpm --filter @otbon/site build   # out/ 에 정적 파일
 ```
 

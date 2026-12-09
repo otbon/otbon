@@ -27,7 +27,7 @@ open packages/tokens/dist/preview/index.html   # 토큰 미리보기
 | `pnpm otbon theme create` | 새 브랜드 테마 만들기 (질문으로 입력, 대비 검사) |
 | `pnpm otbon theme preview` | 테마 비교 페이지 만들기 |
 | `pnpm --filter @otbon/screens build` | 화면 시안 만들기, 모바일·데스크톱 (`apps/screens/dist/index.html`) |
-| `pnpm --filter @otbon/site dev` | 문서 사이트 (http://localhost:3100) |
+| `pnpm site` | 문서 사이트 (http://localhost:3100). 옷본 패키지를 먼저 빌드한다 |
 | `pnpm --filter @otbon/docs dev` | Storybook(웹 컴포넌트, 테마·다크 전환, 상태 점검표) |
 | `pnpm --filter @otbon/native-preview start` | React Native 미리보기 앱(Expo, 기기·시뮬레이터에서 QR로 열기) |
 | `pnpm starter:vite` | 시작 템플릿 실행. 옷본 패키지를 먼저 빌드한다 (`starter:next`, `starter:expo`도 같다) |
