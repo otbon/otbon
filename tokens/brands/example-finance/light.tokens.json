@@ -11,7 +11,7 @@
         "pressed": 900,
         "fgAccent": 700,
         "fgAccentSubtle": 800,
-        "focus": 700
+        "borderAccent": 700
       },
       "notes": []
     }
@@ -52,9 +52,6 @@
     },
     "border": {
       "$type": "color",
-      "focus": {
-        "$value": "{color.brand.700}"
-      },
       "accent": {
         "$value": "{color.brand.700}"
       }

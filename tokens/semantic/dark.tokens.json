@@ -136,6 +136,10 @@
       },
       "info": {
         "$value": "{color.blue.500}"
+      },
+      "focus": {
+        "$value": "{color.blue.400}",
+        "$description": "키보드 포커스 링. 브랜드와 관계없이 늘 파랑(ADR-0008 보충). 모든 바탕 위 3:1 이상"
       }
     },
     "state": {

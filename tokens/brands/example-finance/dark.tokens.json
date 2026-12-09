@@ -11,7 +11,7 @@
         "pressed": 900,
         "fgAccent": 300,
         "fgAccentSubtle": 400,
-        "focus": 400
+        "borderAccent": 400
       },
       "notes": [
         "fg.accent: 브랜드 색(700)은 바탕 대비 1.49 → 글자는 300단계 사용"
@@ -54,9 +54,6 @@
     },
     "border": {
       "$type": "color",
-      "focus": {
-        "$value": "{color.brand.400}"
-      },
       "accent": {
         "$value": "{color.brand.400}"
       }

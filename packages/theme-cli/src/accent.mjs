@@ -104,6 +104,7 @@ export function mapAccent({ brand, anchorIndex, surfaces, onColors, onAccent = '
     // secondary 버튼 글자는 연한 배경, 그 위 hover 층, 눌린 단계 모두에서 읽혀야 한다
     const subtleBgs = [hex(subtle), hex(subtlePressed), overlay(hex(subtle), STATE_HOVER[mode])];
     const fgSubtle = searchFrom(clampI(a + far), (i) => minOn(hex(i), subtleBgs) >= TEXT);
+    // 브랜드 테두리(border.accent): 바탕 위 3:1. 포커스 링(border.focus)은 브랜드와 관계없이 파랑이라 여기서 만들지 않는다
     const focus = searchFrom(a, (i) => minOn(hex(i), bgs) >= UI);
 
     const ref = (i) => `{color.brand.${STEPS[i ?? (mode === 'light' ? 10 : 0)]}}`;
@@ -126,7 +127,6 @@ export function mapAccent({ brand, anchorIndex, surfaces, onColors, onAccent = '
           },
           border: {
             $type: 'color',
-            focus: { $value: ref(focus) },
             accent: { $value: ref(focus) },
           },
         },
@@ -134,7 +134,7 @@ export function mapAccent({ brand, anchorIndex, surfaces, onColors, onAccent = '
       notes,
       summary: {
         accent: STEPS[a], onAccent: on, contrast: standard, readable: readable(a), wcag: Number(wcag.toFixed(2)),
-        hover: STEPS[hover], pressed: STEPS[pressed], fgAccent: STEPS[fgAccent], fgAccentSubtle: STEPS[fgSubtle], focus: STEPS[focus],
+        hover: STEPS[hover], pressed: STEPS[pressed], fgAccent: STEPS[fgAccent], fgAccentSubtle: STEPS[fgSubtle], borderAccent: STEPS[focus],
       },
     };
   }

@@ -11,7 +11,7 @@
         "pressed": 700,
         "fgAccent": 600,
         "fgAccentSubtle": 700,
-        "focus": 500
+        "borderAccent": 500
       },
       "notes": [
         "참고: 버튼 글자 WCAG 2 대비 3.45 (4.5 미만). 공공·인증 프로젝트는 --contrast wcag2 로 검사한다",
@@ -55,9 +55,6 @@
     },
     "border": {
       "$type": "color",
-      "focus": {
-        "$value": "{color.brand.500}"
-      },
       "accent": {
         "$value": "{color.brand.500}"
       }
