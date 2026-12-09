@@ -55,9 +55,10 @@
 | 상태 | primary | secondary | outline | ghost | danger |
 | --- | --- | --- | --- | --- | --- |
 | 기본 | `bg.accent` | `bg.accent-subtle` | `bg.surface` + `border.default` | 투명 | `bg.danger` |
-| hover | `bg.accent-hover` | `bg.accent-subtle-pressed` | `bg.subtle` | `bg.subtle` | (기본과 같음) |
-| pressed | `bg.accent-pressed` | `bg.accent-subtle-pressed` | `bg.subtle` | `bg.subtle` | (기본과 같음) |
-| disabled | 모든 변형이 `bg.subtle` 배경 + `fg.disabled` 글자. ghost는 배경 없음 | | | | |
+| hover | `bg.accent-hover` | 기본 + `color.state.hover` | 기본 + `color.state.hover` | `color.state.hover` | 기본 + `color.state.hover` |
+| pressed | `bg.accent-pressed` | 기본 + `color.state.pressed` | 기본 + `color.state.pressed` | `color.state.pressed` | 기본 + `color.state.pressed` |
+| focus | 바깥 2px 링 (모든 변형) | | | | |
+| disabled | `bg.subtle` + `fg.disabled` | `bg.subtle` + `fg.disabled` | 배경 없음, `border.subtle` + `fg.disabled` | 배경 없음, `fg.disabled` | `bg.subtle` + `fg.disabled` |
 | pending | 기본 색 그대로. 라벨은 투명하게 자리만 두고 스피너를 겹친다 | | | | |
 
 - 처리 중(pending)은 비활성과 다르다: 포커스를 유지하고, 스크린리더가 "처리 중"을 읽고, 누름만 막는다. 두 번 누르는 것을 막는 용도로 쓴다.
@@ -82,7 +83,7 @@
 
 | 부분 | 토큰 |
 | --- | --- |
-| 배경·글자·테두리 | `button.{variant}.bg`, `-hover`, `-pressed`, `.fg`, `.border` (outline) |
+| 배경·글자·테두리 | `button.{variant}.bg`, `.fg`, `.border` (outline), primary만 `-hover`·`-pressed`. 그 밖의 hover·pressed는 `color.state.*` 층 |
 | 비활성 | `button.disabled.bg`, `button.disabled.fg` |
 | 높이·여백·글자 | `button.size.{size}.height`, `.padding-x`, `.type`, `.gap`, `.icon` |
 | 글자 굵기 | `button.font-weight` |
@@ -121,5 +122,3 @@
 
 ## 남은 질문
 
-- secondary의 hover와 pressed가 같은 색이다. 구분이 필요한지 화면에서 확인.
-- danger에 hover·pressed 색이 없다(`bg.danger` 하나). 의미 토큰에 `bg.danger-hover`를 추가할지.

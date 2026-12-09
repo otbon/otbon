@@ -31,7 +31,9 @@
 | 일부 선택 | 배경 `bg-checked` | 가로줄 `mark` |
 | invalid | 테두리 `border-error` | |
 | disabled | 테두리·표시 `disabled`, 배경 `bg-disabled` | 라벨 `fg.disabled` |
-| hover·pressed | 꺼짐이면 테두리 `color.fg.default`, 켜짐이면 변화 없음 | |
+| hover | 꺼짐이면 테두리 `color.fg.default`, 켜짐이면 변화 없음 | |
+| pressed | 상자 위 `color.state.pressed` | |
+| focus | 보이는 상자 바깥 2px 링(숨긴 실제 input이 아니라) | |
 
 - 켜진 상자 색은 `bg.accent`(브랜드 색 그대로)가 아니라 **`bg.accent-strong`**이다. 작은 컨트롤은 바탕과 3:1 이상이어야 알아볼 수 있는데, 노랑처럼 밝은 브랜드 색은 흰 바탕과 대비가 부족하기 때문이다(ADR-0008의 '바탕 위 브랜드 색' 규칙). Radio·Switch·Tabs 표시줄도 같다.
 

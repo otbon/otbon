@@ -23,7 +23,7 @@ Checkbox와 같다. 원 `selection.box`(20px), 켜지면 안쪽 점 8px.
 
 ## 상태
 
-Checkbox와 같은 색을 쓴다. 켜짐 = 원 배경 `selection.color.bg-checked` + 가운데 점 `selection.color.mark`. 일부 선택 상태는 없다.
+Checkbox와 같은 색을 쓴다. 켜짐 = 원 배경 `selection.color.bg-checked` + 가운데 점 `selection.color.mark`. 일부 선택 상태는 없다. hover·pressed·focus·disabled도 Checkbox와 같다(포커스 링은 원을 따른다).
 
 ## 동작
 

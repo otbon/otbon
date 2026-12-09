@@ -87,9 +87,6 @@
       "fg": {
         "$value": "{color.fg.secondary}"
       },
-      "bg-hover": {
-        "$value": "{color.border.subtle}"
-      },
       "bg-selected": {
         "$value": "{color.bg.inverse}"
       },
@@ -162,9 +159,6 @@
       },
       "border": {
         "$value": "{color.border.default}"
-      },
-      "bg-pressed": {
-        "$value": "{color.bg.subtle}"
       }
     },
     "elevation": {
@@ -215,11 +209,8 @@
       "description": {
         "$value": "{color.fg.tertiary}"
       },
-      "bg-pressed": {
-        "$value": "{color.bg.subtle}"
-      },
       "bg-selected": {
-        "$value": "{color.bg.accent-subtle}"
+        "$value": "{color.bg.selected}"
       }
     }
   },

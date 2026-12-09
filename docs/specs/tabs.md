@@ -32,7 +32,9 @@
 | --- | --- | --- |
 | 기본 | `tabs.color.fg` | 없음 |
 | 선택됨 | `fg-selected`, semibold | `tabs.color.indicator` |
-| hover·pressed | `fg-selected` | 없음 |
+| hover | `fg-selected` (포인터 기기만) | 없음 |
+| pressed | 글자 `opacity.64` | 없음 |
+| focus | 안쪽 2px 링 | |
 | disabled | `color.fg.disabled` | |
 
 - 선택 표시줄은 작은 컨트롤 규칙에 따라 `bg.accent-strong`이다(Checkbox 스펙). 글자는 브랜드 색이 아니라 `fg.default`.

@@ -29,8 +29,10 @@
 | 상태 | 배경 | 테두리 | 글자 |
 | --- | --- | --- | --- |
 | 기본 | `tag.color.bg` (연한 회색 면) | 없음(면과 같은 색) | `tag.color.fg` |
-| hover·pressed | `bg-hover` | | |
+| hover | 기본 + `color.state.hover` | | |
+| pressed | 기본 + `color.state.pressed` | | |
 | 선택됨 | `bg-selected` (진한 회색, 다크 모드는 밝은 회색) | 없음 | `fg-selected` |
+| 선택됨 + pressed | 위에 밝은 층(`fg-selected` 16%). hover는 없음 | | |
 | disabled | | | `fg-disabled` |
 
 - 선택됨은 브랜드 색이 아니라 **진한 중립색**이다. 필터가 여러 개 켜져도 화면이 브랜드 색으로 덮이지 않고, 주요 버튼과 겹쳐 보이지 않는다(당근·무신사 필터 칩과 같은 방식).

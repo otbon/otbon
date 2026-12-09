@@ -29,7 +29,8 @@
 | --- | --- | --- |
 | 기본 | 선 아이콘(Regular), `tab-bar.color.fg` | `fg` |
 | 선택됨 | **채운 아이콘(Fill)**, `fg-selected` | `fg-selected`, 굵게(semibold) |
-| pressed | 아이콘이 살짝 작아졌다 돌아옴(0.92, `motion.duration.fast`) | |
+| pressed | 아이콘·라벨 `opacity.64` (면이 없는 컴포넌트 규칙) | |
+| focus | 칸 안쪽 2px 링, 모서리 `radius.control` | |
 
 - 선택됨은 브랜드 색이 아니라 **진한 글자색**(`fg.default`)이다. 국내 주요 앱(토스·당근·카카오) 방식이고, 브랜드 색이 노랑·민트처럼 밝아도 흰 바탕에서 잘 보인다. 선택 상태는 색과 아이콘 모양 둘로 구분한다.
 - 테마가 브랜드 색 선택 표시를 원하면 컴포넌트 토큰 `tab-bar.color.fg-selected`를 `color.fg.accent`로 덮어쓴다(브랜드별 덮어쓰기).

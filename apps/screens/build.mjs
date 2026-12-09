@@ -1,6 +1,7 @@
 // 화면 미리보기 만들기: tokens/brands 의 테마를 모두 빌드해 한 페이지(dist/index.html)에 담는다.
 import { mkdirSync, readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { buildScopedThemes } from '@otbon/cli/preview';
+import { forcedCss, statesHtml } from './states.mjs';
 
 const root = new URL('../../', import.meta.url);
 const here = (p) => new URL(p, import.meta.url);
@@ -47,6 +48,7 @@ const MORE = [
 const body = read('src/body.html')
   .replace('<!--THEME_TAGS-->', themeTags)
   .replace('<!--CARDS-->', GOODS.map(card).join('') + skeleton)
+  .replace('<!--STATES-->', statesHtml())
   .replace('<!--DESKTOP-->', read('src/desktop.html').replace('<!--DESKTOP_CARDS-->', [...GOODS, ...MORE].map(card).join('')));
 
 const html = `<!doctype html>
@@ -63,6 +65,8 @@ const html = `<!doctype html>
 ${blocks.map((b) => b.css).join('\n')}
 ${read('src/components.css')}
 ${read('src/page.css')}
+/* 상태 점검표용: :hover 등을 data-force 로도 걸리게 복제 */
+${forcedCss(read('src/components.css'))}
 </style>
 </head>
 <body>

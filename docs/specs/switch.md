@@ -27,6 +27,9 @@
 | --- | --- | --- |
 | 꺼짐 | `switch.color.track-off` | `thumb-off`, 왼쪽 |
 | 켜짐 | `track-on` (`bg.accent-strong`, Checkbox와 같은 이유) | `thumb-on`, 오른쪽 |
+| hover | 트랙 위 `color.state.hover` (포인터 기기만) | |
+| pressed | 트랙 위 `color.state.pressed` | |
+| focus | 트랙 바깥 2px 링, 트랙 모양(`radius.full`)을 따른다 | |
 | disabled | `track-disabled` | `thumb-disabled` |
 | 처리 중 | 손잡이가 이미 움직인 상태에서 손잡이 안에 작은 Spinner | |
 

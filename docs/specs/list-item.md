@@ -28,9 +28,9 @@
 
 | 쓰임 | 누르면 | 끝 요소 | 상태 |
 | --- | --- | --- | --- |
-| 이동 | 다음 화면 | `CaretRight` | pressed `bg-pressed` |
+| 이동 | 다음 화면 | `CaretRight` | hover `color.state.hover`, pressed `color.state.pressed`, 포커스는 안쪽 링 |
 | 켜고 끄기 | Switch가 바뀐다(줄 어디를 눌러도) | Switch | |
-| 고르기 | 선택 | Checkbox·Radio 또는 ✓ | 선택됨 `bg-selected` |
+| 고르기 | 선택 | Checkbox·Radio 또는 ✓ | 선택됨 `bg-selected`(`bg.selected`) + 제목 semibold |
 | 정보만 | 없음 | 값 글자 | 누름 효과 없음 |
 
 - 구분: 항목 사이에 [Divider](divider.md)를 넣지 않는 것이 기본이다(여백만으로 구분). 정보가 빽빽한 목록에만 시작 요소 뒤부터 이어지는 들여쓴 구분선.

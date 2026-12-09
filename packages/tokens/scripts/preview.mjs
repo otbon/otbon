@@ -63,10 +63,10 @@ code { font-family: var(--ob-font-family-mono); font-size: var(--ob-type-label-s
 .primary { background: var(--ob-button-primary-bg); color: var(--ob-button-primary-fg); }
 .primary:hover { background: var(--ob-button-primary-bg-hover); } .primary:active { background: var(--ob-button-primary-bg-pressed); }
 .secondary { background: var(--ob-button-secondary-bg); color: var(--ob-button-secondary-fg); }
-.secondary:hover, .secondary:active { background: var(--ob-button-secondary-bg-pressed); }
+.secondary:hover { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); } .secondary:active { background-image: linear-gradient(var(--ob-color-state-pressed) 0 0); }
 .outline { background: var(--ob-button-outline-bg); color: var(--ob-button-outline-fg); box-shadow: inset 0 0 0 1px var(--ob-button-outline-border); }
-.outline:hover { background: var(--ob-button-outline-bg-hover); }
-.ghost { background: transparent; color: var(--ob-button-ghost-fg); } .ghost:hover { background: var(--ob-button-ghost-bg-hover); }
+.outline:hover { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); }
+.ghost { background: transparent; color: var(--ob-button-ghost-fg); } .ghost:hover { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); }
 .danger { background: var(--ob-button-danger-bg); color: var(--ob-button-danger-fg); }
 .btn:disabled { background: var(--ob-button-disabled-bg); color: var(--ob-button-disabled-fg); cursor: not-allowed; box-shadow: none; }
 .btn:focus-visible, .input:focus-visible { outline: 2px solid var(--ob-color-border-focus); outline-offset: 2px; }

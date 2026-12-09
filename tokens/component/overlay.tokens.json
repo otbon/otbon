@@ -173,9 +173,6 @@
       "item-fg": {
         "$value": "{color.fg.default}"
       },
-      "item-bg-hover": {
-        "$value": "{color.bg.subtle}"
-      },
       "item-fg-danger": {
         "$value": "{color.fg.danger}"
       },

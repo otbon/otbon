@@ -61,6 +61,10 @@
       "accent-strong": {
         "$value": "{color.fg.accent}",
         "$description": "작은 컨트롤(체크박스·스위치·탭 표시줄)의 브랜드 색. 바탕 대비 3:1 이상이 보장되는 단계"
+      },
+      "selected": {
+        "$value": "{color.gray.100}",
+        "$description": "고른 항목의 연한 면(사이드 내비 등). 진한 선택은 bg.inverse"
       }
     },
     "fg": {
@@ -132,6 +136,36 @@
       },
       "info": {
         "$value": "{color.blue.600}"
+      }
+    },
+    "state": {
+      "$type": "color",
+      "$description": "눌러서 반응하는 면 위에 얹는 반투명 층. 아래 면 색과 상관없이 같은 비율로 어두워(다크는 밝아)진다",
+      "hover": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.05,
+          "hex": "#000000"
+        },
+        "$description": "마우스를 올렸을 때(포인터 기기만)"
+      },
+      "pressed": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.1,
+          "hex": "#000000"
+        },
+        "$description": "누르는 동안"
       }
     }
   },

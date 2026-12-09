@@ -31,8 +31,8 @@
 
 | 상태 | 모양 |
 | --- | --- |
-| hover·키보드 포커스 | 배경 `item-bg-hover` (포커스 링 대신 배경. 목록 안 이동이기 때문). 면은 메뉴 가장자리에서 `menu.padding`만큼 떨어지고, 모서리는 메뉴 모서리 − `menu.padding`(바깥 모서리 규칙) |
-| pressed | hover와 같음 |
+| hover·키보드 포커스 | `color.state.hover` 층 (포커스 링 대신 면. 방향키로 옮겨 다니는 목록이기 때문). 면은 메뉴 가장자리에서 `menu.padding`만큼 떨어지고, 모서리는 메뉴 모서리 − `menu.padding`(바깥 모서리 규칙) |
+| pressed | `color.state.pressed` 층 |
 | danger | 글자·아이콘 `item-fg-danger` |
 | disabled | `item-fg-disabled` |
 

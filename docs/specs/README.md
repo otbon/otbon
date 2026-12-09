@@ -59,9 +59,64 @@
 | invalid | 입력 오류 | `-error`, `danger` | `[data-invalid]` |
 | selected | 선택됨 | `-selected` | `[data-selected]` |
 
-- **비활성은 투명도가 아니라 전용 색으로** 그린다(`fg.disabled`, `bg.subtle`). 투명도로 그리면 바탕색에 따라 대비가 달라진다.
-- **포커스 링**: `focus-ring.width`(2px) 굵기, `color.border.focus` 색, 요소 바깥 `focus-ring.offset`(2px). 모양은 요소의 모서리를 따른다. 키보드 포커스에만 보인다.
-- **누름 효과는 색 변화 하나**로 통일한다. Android 물결(ripple)·iOS 투명도 변화·Flutter InkWell 물결을 쓰지 않는다.
+### 상태를 그리는 법
+
+모든 컴포넌트가 아래 방식 중 하나로만 반응한다. 화면 시안 `apps/screens`의 '상태 점검표'에서 컴포넌트×상태를 한 번에 비교할 수 있다.
+
+**1. hover·pressed: 면이 있으면 상태 층, 없으면 내용**
+
+| 무엇 | 예 | hover | pressed |
+| --- | --- | --- | --- |
+| 브랜드 색 면 | Button primary | `bg.accent-hover` | `bg.accent-pressed` |
+| 그 밖의 면 | Button secondary·outline·ghost·danger, IconButton, Tag, ListItem, Menu 항목, 내비 항목, Switch | 면 위에 `color.state.hover` | 면 위에 `color.state.pressed` |
+| 진한 선택 면 | 선택된 Tag | 없음 | 면 위에 밝은 층(`fg-selected` 16%) |
+| 면이 없는 것 | TextButton, Tabs, TabBar, Card | 글자가 진해지거나(`fg.default`) 밑줄 | 내용이 흐려짐(`opacity.64`) |
+| 입력 틀 | TextField, Checkbox·Radio(꺼짐) | 테두리 `border-hover`·`fg.default` | (TextField 없음) 상자 위 `color.state.pressed` |
+
+- **상태 층**은 반투명 색이다(라이트: 검정 5%·10%, 다크: 흰색 6%·12%). 아래 면이 흰색이든 회색이든 브랜드 색이든 같은 비율로 어두워져서, 면마다 hover 색을 따로 만들지 않는다. 웹은 `background-image`로 얹고, React Native는 같은 모양의 덮개 View, Flutter는 `overlayColor`로 얹는다.
+- 상태 층의 모양은 **그 요소의 모서리**를 그대로 따른다. 둥근 상자 안에 있으면 '겹친 모서리' 규칙을 따른다.
+- **pressed는 hover보다 진하다.** 둘이 같으면 마우스로 눌렀을 때 반응이 없어 보인다.
+- hover는 마우스가 있는 기기에서만 붙는다(`@media (hover: hover)`, React Aria `isHovered`). 터치 기기에서 눌린 색이 남지 않게 한다.
+- 누를 때 물결(ripple)·확대 같은 효과는 쓰지 않는다. 세 플랫폼이 같은 반응을 보인다.
+
+**2. 포커스: 키보드로 왔을 때만, 하나의 선**
+
+| 무엇 | 모양 |
+| --- | --- |
+| 기본 | 요소 바깥 2px(`focus-ring.offset`)에 2px 선(`focus-ring.width`, `color.border.focus`). 모서리는 요소를 따른다 |
+| 입력창(TextField·TextArea·Select) | 링 없음. **바깥 틀의 테두리가 안쪽으로 2px** 포커스 색이 된다. 안쪽의 실제 입력 요소는 링을 그리지 않는다. 글자를 넣을 곳이므로 마우스로 눌러도 보인다 |
+| 이웃과 붙은 항목(ListItem, Tabs, TabBar) | 링을 **안쪽**에 그린다. 바깥은 상자에 잘리거나 이웃을 덮는다 |
+| 방향키로 옮겨 다니는 목록(Menu, Select 목록) | 링 대신 hover와 같은 면 |
+| 숨긴 실제 요소가 있는 것(Checkbox, Radio) | 보이는 상자에 링 |
+| 모서리 없는 것(TextButton, Card) | 링을 그릴 때만 모서리를 준다(TextButton `radius.4`, Card 썸네일 모서리) |
+
+- 한 요소에 선은 하나만 보인다. 테두리와 링이 겹쳐 두 겹으로 보이면 잘못이다.
+
+**3. 선택: 브랜드 색이 아니라 중립색** (위 '스펙 사이의 결정')
+
+| 세기 | 예 | 모양 |
+| --- | --- | --- |
+| 진함 | Tag 필터 | `bg.inverse` + `fg.inverse` |
+| 연함 | SideNav 현재 항목, 고른 ListItem | `bg.selected` + 글자 semibold |
+| 글자만 | Header 현재 링크, Tabs, TabBar | 글자 bold·`fg.default`(+ Tabs 표시줄, TabBar 채운 아이콘) |
+| 작은 컨트롤 | Checkbox, Radio, Switch | `bg.accent-strong` |
+
+- 선택된 항목에는 hover 층을 얹지 않는다. 선택과 hover가 섞여 보이지 않게 한다.
+
+**4. 비활성: 전용 색, 반응 없음**
+
+- 투명도가 아니라 전용 색으로 그린다(`fg.disabled`, `bg.subtle`). 투명도로 그리면 바탕색에 따라 대비가 달라진다.
+- 면이 있던 모양만 비활성 면(`bg.subtle`)을 쓴다. outline은 연한 테두리(`border.subtle`)만, ghost·TextButton은 글자만 흐려진다.
+- hover·pressed·커서 변화가 없다(웹 `cursor: not-allowed`). 처리 중(pending)도 반응하지 않지만 색은 기본 그대로다.
+
+**5. 겹칠 때의 순서**
+
+비활성 > 오류 > 포커스 > 누름 > hover > 선택 순으로 앞의 것이 이긴다. 예: 포커스된 입력창에 마우스를 올려도 테두리는 포커스 색, 오류인 입력창을 포커스하면 테두리는 오류 색 2px.
+
+**6. 대비**
+
+- hover 상태의 글자도 대비 검사(`pnpm --filter @otbon/tokens contrast`)에 넣는다. 반투명 층은 아래 면과 합성한 색으로 잰다.
+- 누르는 순간(pressed)은 잠깐이라 검사하지 않는다.
 
 ### 겹친 모서리
 

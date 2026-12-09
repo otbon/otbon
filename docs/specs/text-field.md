@@ -48,14 +48,15 @@
 | 상태 | 테두리 | 배경 | 그 밖 |
 | --- | --- | --- | --- |
 | 기본 | `input.default.border` | `input.default.bg` | |
-| hover | `border-hover` | | 포인터 기기만 |
-| focus | `border-focus`, 두께 2px | | 포커스 링 대신 테두리가 굵어진다(마우스로 눌러도 보인다) |
+| hover | `border-hover` | | 포인터 기기만. 포커스 중에는 바뀌지 않는다 |
+| focus | `border-focus`, 안쪽으로 2px | search는 `search.bg-focus` | 포커스 링 대신 테두리가 굵어진다(마우스로 눌러도 보인다). 안쪽 실제 입력 요소는 링을 그리지 않는다 |
+| invalid + focus | `border-error`, 안쪽으로 2px | | |
 | invalid | `border-error` | | 오류 문구 + 아이콘 `WarningCircle` |
 | disabled | `input.disabled.border` | `input.disabled.bg` | 글자 `input.disabled.fg` |
 | readOnly | `input.disabled.border` | `bg.surface` | 글자는 그대로, 복사 가능 |
 
 - 오류를 빨간 테두리로만 알리지 않는다. 오류 문구가 반드시 같이 나온다.
-- 테두리가 1px → 2px로 바뀔 때 내용이 밀리지 않게 안쪽 그림자(웹 `box-shadow: inset`)나 여백 보정으로 그린다.
+- 테두리가 1px → 2px로 바뀔 때 크기와 내용이 밀리지 않게, 1px 테두리 안쪽에 1px 선을 하나 더 그린다(웹 `outline` + 음수 `outline-offset`).
 
 ## 동작
 

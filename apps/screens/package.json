@@ -12,6 +12,7 @@
     "@otbon/cli": "workspace:*",
     "@otbon/lint-config": "workspace:*",
     "@otbon/tokens": "workspace:*",
+    "postcss": "^8.5.34",
     "stylelint": "^18.2.0"
   }
 }

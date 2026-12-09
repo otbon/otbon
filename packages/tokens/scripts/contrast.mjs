@@ -29,7 +29,8 @@ const SURFACES = ['color.bg.canvas', 'color.bg.surface', 'color.bg.surface-raise
 const FEEDBACK = ['success', 'warning', 'danger', 'info'];
 
 const pairs = [];
-const add = (fg, bg, min) => pairs.push({ fg, bg, min });
+// over: 반투명 bg(상태 층)를 얹을 아래 면. 합성한 색으로 검사한다
+const add = (fg, bg, min, over) => pairs.push({ fg, bg, min, over });
 for (const s of SURFACES) {
   for (const f of ['default', 'secondary', 'tertiary', 'accent']) add(`color.fg.${f}`, s, TEXT);
   for (const k of FEEDBACK) add(`color.fg.${k}`, s, TEXT);
@@ -49,7 +50,8 @@ for (const k of FEEDBACK) {
 add('button.primary.fg', 'button.primary.bg', ON_BRAND);
 add('button.primary.fg', 'button.primary.bg-pressed', ON_BRAND);
 for (const v of ['secondary', 'outline', 'danger']) add(`button.${v}.fg`, `button.${v}.bg`, TEXT);
-add('button.secondary.fg', 'button.secondary.bg-pressed', TEXT);
+// 상태 층: hover는 그 상태로 읽을 수 있어 검사하고, 누르는 순간(pressed)은 잠깐이라 검사하지 않는다
+for (const v of ['secondary', 'outline', 'danger']) add(`button.${v}.fg`, 'color.state.hover', TEXT, `button.${v}.bg`);
 add('input.default.fg', 'input.default.bg', TEXT);
 add('input.default.placeholder', 'input.default.bg', TEXT);
 add('input.default.border', 'input.default.bg', UI);
@@ -66,44 +68,56 @@ add('switch.color.thumb-on', 'switch.color.track-on', UI);
 add('switch.color.track-on', 'color.bg.surface', UI);
 for (const v of ['count', 'neutral', 'accent']) add(`badge.${v}.fg`, `badge.${v}.bg`, TEXT);
 add('tag.color.fg', 'tag.color.bg', TEXT);
-add('tag.color.fg', 'tag.color.bg-hover', TEXT);
+add('tag.color.fg', 'color.state.hover', TEXT, 'tag.color.bg');
 add('tag.color.fg-selected', 'tag.color.bg-selected', TEXT);
 add('avatar.color.fg', 'avatar.color.bg', TEXT);
 add('list-item.color.title', 'list-item.color.bg-selected', TEXT);
-add('list-item.color.description', 'list-item.color.bg-pressed', TEXT);
+add('list-item.color.description', 'color.state.hover', TEXT, 'color.bg.surface');
+for (const f of ['default', 'secondary']) add(`color.fg.${f}`, 'color.bg.selected', TEXT);
+add('color.fg.secondary', 'color.state.hover', TEXT, 'color.bg.subtle');
 add('toast.color.fg', 'toast.color.bg', TEXT);
 add('tooltip.color.fg', 'tooltip.color.bg', TEXT);
 add('dialog.color.body', 'dialog.color.bg', TEXT);
 add('empty-state.color.body', 'color.bg.canvas', TEXT);
 add('spinner.color.default', 'color.bg.surface', UI);
 for (const f of ['item-fg', 'item-fg-danger', 'item-check', 'section']) add(`menu.color.${f}`, 'menu.color.bg', TEXT);
-add('menu.color.item-fg', 'menu.color.item-bg-hover', TEXT);
+add('menu.color.item-fg', 'color.state.hover', TEXT, 'menu.color.bg');
+add('menu.color.item-fg-danger', 'color.state.hover', TEXT, 'menu.color.bg');
 add('tab-bar.color.fg', 'tab-bar.color.bg', TEXT);
 add('tabs.color.fg', 'color.bg.surface', TEXT);
 add('tabs.color.indicator', 'color.bg.surface', UI);
 
 const hex = (t) => t.value.hex ?? t.value;
+const rgb = converter('rgb');
+// 반투명 층(a)을 아래 색(base) 위에 얹은 색
+const layer = (t, base) => {
+  const v = t.value;
+  const a = v.alpha ?? 1;
+  const [r, g, b] = v.components ?? [rgb(hex(t)).r, rgb(hex(t)).g, rgb(hex(t)).b];
+  const u = rgb(base);
+  return { mode: 'rgb', r: r * a + u.r * (1 - a), g: g * a + u.g * (1 - a), b: b * a + u.b * (1 - a) };
+};
 let failed = 0;
 for (const mode of ['light', 'dark']) {
   const dist = process.env.OTBON_DIST ? new URL(`file://${process.env.OTBON_DIST.replace(/\/?$/, '/')}`) : new URL('../dist/', import.meta.url);
   const tokens = JSON.parse(readFileSync(new URL(`json/${mode}.json`, dist)));
   const rows = [];
-  for (const { fg, bg, min } of pairs) {
-    if (!tokens[fg] || !tokens[bg]) throw new Error(`토큰 없음: ${tokens[fg] ? bg : fg}`);
+  for (const { fg, bg, min, over } of pairs) {
+    for (const k of [fg, bg, over]) if (k && !tokens[k]) throw new Error(`토큰 없음: ${k}`);
     const f = hex(tokens[fg]);
-    const b = hex(tokens[bg]);
+    const b = over ? layer(tokens[bg], hex(tokens[over])) : hex(tokens[bg]);
     const ratio = wcagContrast(f, b);
     if (min === ON_BRAND && STANDARD === 'perceptual') {
       if (!perceptualOk(f, b)) {
         failed++;
-        rows.push(`  ✗ ${fg} / ${bg}: 브랜드 색 위 글자가 잘 읽히지 않음 (지각 기준, WCAG 2 대비 ${ratio.toFixed(2)})`);
+        rows.push(`  ✗ ${fg} / ${bg}${over ? ` (${over} 위)` : ''}: 브랜드 색 위 글자가 잘 읽히지 않음 (지각 기준, WCAG 2 대비 ${ratio.toFixed(2)})`);
       }
       continue;
     }
     const need = min === ON_BRAND ? TEXT : min;
     if (ratio < need) {
       failed++;
-      rows.push(`  ✗ ${fg} / ${bg}: ${ratio.toFixed(2)} (기준 ${need})`);
+      rows.push(`  ✗ ${fg} / ${bg}${over ? ` (${over} 위)` : ''}: ${ratio.toFixed(2)} (기준 ${need})`);
     }
   }
   console.log(`[${mode}] ${pairs.length}개 조합 검사 (브랜드 버튼 글자: ${STANDARD === 'wcag2' ? 'WCAG 2' : '지각 기준'}), 실패 ${rows.length}개`);

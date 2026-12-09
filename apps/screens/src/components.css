@@ -19,10 +19,6 @@
 
 .ob-root [hidden] { display: none !important; }
 
-.ob-root *:focus-visible {
-  outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus);
-  outline-offset: var(--ob-focus-ring-offset);
-}
 
 .ob-icon { display: inline-flex; font-size: var(--ob-size-icon-md); line-height: 1; }
 
@@ -53,19 +49,10 @@
 .ob-button[data-full] { width: 100%; }
 
 .ob-button[data-variant="primary"] { background: var(--ob-button-primary-bg); color: var(--ob-button-primary-fg); }
-.ob-button[data-variant="primary"]:hover { background: var(--ob-button-primary-bg-hover); }
-.ob-button[data-variant="primary"]:active { background: var(--ob-button-primary-bg-pressed); }
 .ob-button[data-variant="secondary"] { background: var(--ob-button-secondary-bg); color: var(--ob-button-secondary-fg); }
-.ob-button[data-variant="secondary"]:hover,
-.ob-button[data-variant="secondary"]:active { background: var(--ob-button-secondary-bg-pressed); }
 .ob-button[data-variant="outline"] { background: var(--ob-button-outline-bg); color: var(--ob-button-outline-fg); border-color: var(--ob-button-outline-border); }
-.ob-button[data-variant="outline"]:hover,
-.ob-button[data-variant="outline"]:active { background: var(--ob-button-outline-bg-pressed); }
 .ob-button[data-variant="ghost"] { background: transparent; color: var(--ob-button-ghost-fg); }
-.ob-button[data-variant="ghost"]:hover,
-.ob-button[data-variant="ghost"]:active { background: var(--ob-button-ghost-bg-pressed); }
 .ob-button[data-variant="danger"] { background: var(--ob-button-danger-bg); color: var(--ob-button-danger-fg); }
-.ob-button:disabled { background: var(--ob-button-disabled-bg); color: var(--ob-button-disabled-fg); border-color: transparent; cursor: not-allowed; }
 .ob-button[data-pending] { cursor: progress; }
 .ob-button[data-pending] > :not(.ob-spinner) { opacity: 0; }
 .ob-button[data-pending] > .ob-spinner { position: absolute; }
@@ -86,8 +73,6 @@
   cursor: pointer;
   position: relative;
 }
-.ob-icon-button:hover,
-.ob-icon-button:active { background: var(--ob-button-ghost-bg-pressed); }
 .ob-icon-button[data-size="lg"] { width: var(--ob-icon-button-size-lg-box); height: var(--ob-icon-button-size-lg-box); font-size: var(--ob-icon-button-size-lg-icon); }
 .ob-icon-button[data-size="sm"] { width: var(--ob-icon-button-size-sm-box); height: var(--ob-icon-button-size-sm-box); font-size: var(--ob-icon-button-size-sm-icon); }
 .ob-icon-button[aria-pressed="true"] { color: var(--ob-color-fg-accent); }
@@ -110,9 +95,7 @@
   text-decoration-thickness: var(--ob-text-button-underline-thickness);
   cursor: pointer;
 }
-.ob-text-button:hover { text-decoration-line: underline; }
 .ob-text-button[data-variant="neutral"] { color: var(--ob-text-button-neutral-fg); }
-.ob-text-button[data-variant="neutral"]:hover { color: var(--ob-text-button-neutral-fg-hover); }
 .ob-text-button[data-size="sm"] { font-size: var(--ob-text-button-size-sm-type-font-size); line-height: var(--ob-text-button-size-sm-type-line-height); }
 
 /* ── TextField ────────────────────────── */
@@ -135,12 +118,8 @@
   background: var(--ob-input-default-bg);
   color: var(--ob-input-default-fg);
 }
-.ob-input:hover { border-color: var(--ob-input-default-border-hover); }
-.ob-input:focus-within { border-color: var(--ob-input-default-border-focus); outline: var(--ob-border-width-1) solid var(--ob-input-default-border-focus); }
 .ob-input[data-variant="search"] { height: var(--ob-input-size-md-height); border-color: transparent; border-radius: var(--ob-input-search-radius); background: var(--ob-input-search-bg); }
-.ob-input[data-variant="search"]:focus-within { background: var(--ob-input-search-bg-focus); }
 .ob-input[data-invalid] { border-color: var(--ob-input-default-border-error); }
-.ob-input[data-invalid]:focus-within { outline-color: var(--ob-input-default-border-error); }
 .ob-input input {
   flex: 1;
   width: 0;
@@ -193,9 +172,9 @@
   color: transparent;
   font-size: var(--ob-size-icon-sm);
 }
-.ob-checkbox:hover .ob-checkbox-box { border-color: var(--ob-color-fg-default); }
 .ob-checkbox input:checked + .ob-checkbox-box { background: var(--ob-selection-color-bg-checked); border-color: var(--ob-selection-color-bg-checked); color: var(--ob-selection-color-mark); }
-.ob-checkbox input:focus-visible + .ob-checkbox-box { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+.ob-checkbox[data-kind="radio"] .ob-checkbox-box { border-radius: var(--ob-radius-full); }
+.ob-checkbox[data-kind="radio"] .ob-checkbox-box::after { content: ""; width: 40%; height: 40%; border-radius: var(--ob-radius-full); background: currentColor; }
 
 /* ── Switch ───────────────────────────── */
 .ob-switch {
@@ -289,7 +268,6 @@
   font-weight: var(--ob-tag-type-font-weight);
   cursor: pointer;
 }
-.ob-tag:hover { background: var(--ob-tag-color-bg-hover); }
 .ob-tag[aria-pressed="true"] { background: var(--ob-tag-color-bg-selected); border-color: var(--ob-tag-color-bg-selected); color: var(--ob-tag-color-fg-selected); }
 
 /* ── Avatar ───────────────────────────── */
@@ -317,7 +295,6 @@
   gap: var(--ob-space-sm);
   cursor: pointer;
 }
-.ob-card:active .ob-card-media { opacity: var(--ob-opacity-64); }
 .ob-card[data-variant="outline"] { padding-bottom: var(--ob-card-padding); border: var(--ob-border-width-1) solid var(--ob-card-color-border); border-radius: var(--ob-card-radius); background: var(--ob-card-color-bg); overflow: hidden; }
 .ob-card-media {
   position: relative;
@@ -364,7 +341,8 @@
   text-align: left;
   cursor: pointer;
 }
-.ob-list-item:active { background: var(--ob-list-item-color-bg-pressed); }
+.ob-list-item:is([aria-current="true"], [aria-selected="true"]) { background-color: var(--ob-list-item-color-bg-selected); }
+.ob-list-item:is([aria-current="true"], [aria-selected="true"]) .ob-list-item-title { font-weight: var(--ob-font-weight-semibold); }
 .ob-list-item-start { display: inline-flex; color: var(--ob-color-fg-secondary); font-size: var(--ob-size-icon-lg); }
 .ob-list-item-text { display: grid; flex: 1; min-width: 0; }
 .ob-list-item-title { font-size: var(--ob-list-item-title-type-font-size); line-height: var(--ob-list-item-title-type-line-height); color: var(--ob-list-item-color-title); }
@@ -453,6 +431,7 @@
   font-weight: var(--ob-tab-bar-label-type-font-weight);
   cursor: pointer;
 }
+.ob-tab-bar-item { border-radius: var(--ob-radius-control); }
 .ob-tab-bar-item .ob-icon { font-size: var(--ob-tab-bar-icon); }
 .ob-tab-bar-item[aria-selected="true"] { color: var(--ob-tab-bar-color-fg-selected); font-weight: var(--ob-font-weight-semibold); }
 .ob-tab-bar-item .ob-badge-count { top: var(--ob-space-2xs); right: calc(50% - var(--ob-space-xl)); }
@@ -512,7 +491,13 @@
 .ob-sheet-handle { display: flex; justify-content: center; align-items: center; height: var(--ob-bottom-sheet-handle-area); }
 .ob-sheet-handle::before { content: ""; width: var(--ob-bottom-sheet-handle-width); height: var(--ob-bottom-sheet-handle-height); border-radius: var(--ob-radius-full); background: var(--ob-bottom-sheet-color-handle); }
 .ob-sheet-title { margin: 0; display: flex; align-items: center; height: var(--ob-bottom-sheet-header-height); font-size: var(--ob-bottom-sheet-title-type-font-size); font-weight: var(--ob-bottom-sheet-title-type-font-weight); letter-spacing: var(--ob-bottom-sheet-title-type-letter-spacing); }
-.ob-sheet .ob-list-item { padding-left: 0; padding-right: 0; }
+.ob-sheet .ob-list-item {
+  /* 누름 면이 시트 가장자리까지 닿게 한다(글자 위치는 그대로) */
+  width: calc(100% + var(--ob-bottom-sheet-padding-x) * 2);
+  margin: 0 calc(var(--ob-bottom-sheet-padding-x) * -1);
+  padding-left: var(--ob-bottom-sheet-padding-x);
+  padding-right: var(--ob-bottom-sheet-padding-x);
+}
 .ob-sheet .ob-list-item[aria-checked="true"] .ob-list-item-title { font-weight: var(--ob-font-weight-semibold); }
 .ob-sheet .ob-list-item-end { color: var(--ob-menu-color-item-check); font-size: var(--ob-size-icon-md); }
 
@@ -578,7 +563,6 @@
   font-weight: var(--ob-type-label-md-font-weight);
   text-decoration: none;
 }
-.ob-nav-link:hover { background: var(--ob-color-bg-subtle); color: var(--ob-color-fg-default); }
 .ob-nav-link[aria-current="page"] { color: var(--ob-color-fg-default); font-weight: var(--ob-font-weight-bold); }
 .ob-header-end { display: flex; align-items: center; gap: var(--ob-space-xs); margin-left: auto; }
 
@@ -615,16 +599,10 @@
   cursor: pointer;
 }
 .ob-menu-item .ob-icon { font-size: var(--ob-menu-icon); color: var(--ob-color-fg-secondary); }
-.ob-menu-item:hover, .ob-menu-item:focus-visible { background: var(--ob-menu-color-item-bg-hover); outline: 0; }
 .ob-menu-item[data-tone="danger"], .ob-menu-item[data-tone="danger"] .ob-icon { color: var(--ob-menu-color-item-fg-danger); }
 .ob-menu-item[aria-checked="true"]::after { content: ""; margin-left: auto; width: var(--ob-space-sm); height: var(--ob-space-sm); border-radius: var(--ob-radius-full); background: var(--ob-menu-color-item-check); }
 .ob-menu-separator { height: var(--ob-divider-width); margin: var(--ob-menu-padding) calc(var(--ob-menu-padding) * -1); border: 0; background: var(--ob-divider-color-default); }
 
-/* ── 데스크톱 hover ── */
-@media (hover: hover) {
-  .ob-card:hover .ob-card-title { text-decoration: underline; text-underline-offset: var(--ob-text-button-underline-offset); }
-  .ob-list-item:hover { background: var(--ob-list-item-color-bg-pressed); }
-}
 
 /* ── 세로 내비게이션(설정 사이드바) ── */
 .ob-side-nav { display: grid; gap: var(--ob-space-2xs); align-content: start; }
@@ -640,5 +618,80 @@
   text-decoration: none;
 }
 .ob-side-nav-item .ob-icon { font-size: var(--ob-size-icon-md); }
-.ob-side-nav-item:hover { background: var(--ob-color-bg-subtle); }
-.ob-side-nav-item[aria-current="page"] { background: var(--ob-color-bg-subtle); color: var(--ob-color-fg-default); font-weight: var(--ob-font-weight-semibold); }
+.ob-side-nav-item[aria-current="page"] { background: var(--ob-color-bg-selected); color: var(--ob-color-fg-default); font-weight: var(--ob-font-weight-semibold); }
+
+/* ══ 상태 ══════════════════════════════════════════════════
+   docs/specs/README.md '상태' 규칙을 한곳에 모았다.
+   1. 면이 있는 것은 반투명 상태 층(color.state.*)을 면 위에 얹는다. 모양은 그 요소의 모서리를 따른다.
+   2. 면이 없는 것(글자 버튼, 탭, 하단 탭, 카드)은 층 대신 내용이 반응한다.
+   3. hover는 마우스 기기에서만, pressed는 hover보다 진하다.
+   4. 비활성·처리 중에는 어떤 반응도 없다.
+   ════════════════════════════════════════════════════════ */
+
+/* 바뀌는 속성은 짧게 옮겨 간다 */
+:is(.ob-button, .ob-icon-button, .ob-text-button, .ob-tag, .ob-list-item, .ob-menu-item, .ob-nav-link, .ob-side-nav-item, .ob-tab, .ob-tab-bar-item, .ob-input, .ob-checkbox-box, .ob-card-media) {
+  transition-property: background-color, background-image, border-color, box-shadow, color, opacity;
+  transition-duration: var(--ob-motion-duration-fast);
+  transition-timing-function: var(--ob-motion-easing-standard);
+}
+
+/* ── 포커스 링: 키보드로 옮겨 왔을 때만. 요소 바깥 2px, 모서리는 요소를 따른다 ── */
+.ob-root :focus-visible { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+.ob-root :focus:not(:focus-visible) { outline: 0; }
+/* 글자 버튼과 카드는 모서리가 없으니 링을 그릴 때만 모서리를 준다 */
+.ob-text-button:focus-visible { border-radius: var(--ob-radius-4); }
+.ob-card:focus-visible { border-radius: var(--ob-card-media-radius); }
+.ob-card[data-variant="outline"]:focus-visible { border-radius: var(--ob-card-radius); }
+/* 목록·탭처럼 이웃과 붙어 있거나 상자 끝에 닿는 항목은 링을 안쪽에 그린다(바깥은 잘리거나 이웃을 덮는다) */
+:is(.ob-list-item, .ob-tab, .ob-tab-bar-item):focus-visible { outline-offset: calc(var(--ob-focus-ring-width) * -1); }
+/* 메뉴 항목은 링 대신 hover와 같은 면으로 위치를 보인다(방향키로 옮겨 다니는 목록) */
+.ob-menu-item:focus-visible { outline: 0; }
+/* 입력창: 안쪽 실제 input은 링을 그리지 않고, 바깥 틀의 테두리가 안쪽으로 2px 포커스 색이 된다(크기는 그대로). 마우스로 눌러도 보인다(글자 넣을 곳이므로) */
+.ob-root .ob-input input { outline: 0; }
+.ob-input:focus-within { border-color: var(--ob-input-default-border-focus); outline: var(--ob-border-width-1) solid var(--ob-input-default-border-focus); outline-offset: calc(var(--ob-border-width-1) * -2); }
+.ob-input[data-variant="search"]:focus-within { background: var(--ob-input-search-bg-focus); border-color: var(--ob-input-default-border-focus); }
+.ob-input[data-invalid]:focus-within { border-color: var(--ob-input-default-border-error); outline-color: var(--ob-input-default-border-error); }
+/* 체크박스·라디오: 숨긴 input 대신 보이는 상자에 링 */
+.ob-checkbox input:focus-visible + .ob-checkbox-box { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+
+/* ── hover (마우스 기기만) ── */
+@media (hover: hover) {
+  :is(.ob-button:not([data-variant="primary"]), .ob-icon-button, .ob-tag:not([aria-pressed="true"]), .ob-list-item, .ob-menu-item, .ob-nav-link, .ob-side-nav-item):not(:disabled, [aria-disabled="true"], [data-pending]):hover,
+  .ob-menu-item:focus-visible {
+    background-image: linear-gradient(var(--ob-color-state-hover) 0 0);
+  }
+  .ob-button[data-variant="primary"]:not(:disabled, [data-pending]):hover { background-color: var(--ob-button-primary-bg-hover); }
+  .ob-text-button:not(:disabled):hover { text-decoration-line: underline; }
+  .ob-text-button[data-variant="neutral"]:not(:disabled):hover { color: var(--ob-text-button-neutral-fg-hover); }
+  :is(.ob-tab, .ob-tab-bar-item, .ob-nav-link, .ob-side-nav-item):not([aria-selected="true"], [aria-current="page"]):hover { color: var(--ob-color-fg-default); }
+  .ob-card:hover .ob-card-title { text-decoration: underline; text-underline-offset: var(--ob-text-button-underline-offset); }
+  .ob-input:not([data-variant="search"], [data-invalid], [data-disabled], :focus-within):hover { border-color: var(--ob-input-default-border-hover); }
+  .ob-checkbox:not([data-disabled]):hover input:not(:checked) + .ob-checkbox-box { border-color: var(--ob-color-fg-default); }
+  .ob-switch:not(:disabled):hover { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); }
+}
+
+/* ── pressed (누르는 동안, 모든 기기) ── */
+:is(.ob-button:not([data-variant="primary"]), .ob-icon-button, .ob-tag:not([aria-pressed="true"]), .ob-list-item, .ob-menu-item, .ob-nav-link, .ob-side-nav-item, .ob-switch):not(:disabled, [aria-disabled="true"], [data-pending]):active {
+  background-image: linear-gradient(var(--ob-color-state-pressed) 0 0);
+}
+.ob-button[data-variant="primary"]:not(:disabled, [data-pending]):active { background-color: var(--ob-button-primary-bg-pressed); }
+/* 진한 선택 칩 위에서는 어두운 층이 안 보이므로 밝은 층을 쓴다 */
+.ob-tag[aria-pressed="true"]:not(:disabled):active { background-image: linear-gradient(color-mix(in srgb, var(--ob-tag-color-fg-selected) 16%, transparent) 0 0); }
+/* 면이 없는 것: 내용이 흐려진다 */
+:is(.ob-text-button, .ob-tab, .ob-tab-bar-item):not(:disabled):active { opacity: var(--ob-opacity-64); }
+.ob-card:active .ob-card-media { opacity: var(--ob-opacity-64); }
+.ob-checkbox:not([data-disabled]):active .ob-checkbox-box { background-image: linear-gradient(var(--ob-color-state-pressed) 0 0); }
+
+/* ── 비활성: 전용 색으로, 반응 없음 ── */
+.ob-button:disabled { background: var(--ob-button-disabled-bg); color: var(--ob-button-disabled-fg); border-color: transparent; cursor: not-allowed; }
+/* 면이 없던 모양은 비활성에서도 면을 만들지 않는다: 테두리 버튼은 연한 테두리, 고스트는 글자만 */
+.ob-button[data-variant="outline"]:disabled { background: transparent; border-color: var(--ob-color-border-subtle); }
+.ob-button[data-variant="ghost"]:disabled { background: transparent; }
+:is(.ob-icon-button, .ob-text-button, .ob-tag, .ob-list-item, .ob-menu-item):is(:disabled, [aria-disabled="true"]) { color: var(--ob-color-fg-disabled); cursor: not-allowed; }
+.ob-input[data-disabled] { border-color: var(--ob-color-border-subtle); background: var(--ob-color-bg-subtle); color: var(--ob-color-fg-disabled); }
+.ob-input[data-disabled] input { cursor: not-allowed; }
+.ob-checkbox[data-disabled] { color: var(--ob-color-fg-disabled); cursor: not-allowed; }
+.ob-checkbox[data-disabled] .ob-checkbox-box { border-color: var(--ob-color-border-default); background: var(--ob-selection-color-bg-disabled); }
+.ob-checkbox[data-disabled] input:checked + .ob-checkbox-box { border-color: var(--ob-selection-color-disabled); background: var(--ob-selection-color-disabled); color: var(--ob-selection-color-bg); }
+.ob-switch:disabled { background: var(--ob-switch-color-track-disabled); cursor: not-allowed; }
+.ob-switch:disabled::after { background: var(--ob-switch-color-thumb-disabled); }

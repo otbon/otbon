@@ -5,6 +5,9 @@ import { STEPS, contrast, lightness, FLIP_L, MIN_DELTA_L } from './palette.mjs';
 const TEXT = 4.5;
 const UI = 3;
 const SURFACE_ROLES = ['canvas', 'surface', 'surface-raised', 'subtle'];
+// hover 상태 층(tokens/semantic 의 color.state.hover와 같은 값): 라이트는 검정, 다크는 흰색을 얹는다
+const STATE_HOVER = { light: [0, 0.05], dark: [255, 0.06] };
+const overlay = (bg, [c, a]) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(bg.slice(i, i + 2), 16) * (1 - a) + c * a).toString(16).padStart(2, '0')).join('');
 
 /**
  * 지각 기준: 배경 밝기가 기준보다 어두우면 밝은 글자, 밝으면 어두운 글자이고, 밝기 차가 충분한가.
@@ -98,7 +101,8 @@ export function mapAccent({ brand, anchorIndex, surfaces, onColors, onAccent = '
     const fgAccent = searchFrom(a, (i) => minOn(hex(i), bgs) >= TEXT);
     if (fgAccent === null) notes.push('fg.accent: 기준을 넘는 단계가 없음');
     else if (fgAccent !== a) notes.push(`fg.accent: 브랜드 색(${STEPS[a]})은 바탕 대비 ${minOn(hex(a), bgs).toFixed(2)} → 글자는 ${STEPS[fgAccent]}단계 사용`);
-    const subtleBgs = [hex(subtle), hex(subtlePressed)];
+    // secondary 버튼 글자는 연한 배경, 그 위 hover 층, 눌린 단계 모두에서 읽혀야 한다
+    const subtleBgs = [hex(subtle), hex(subtlePressed), overlay(hex(subtle), STATE_HOVER[mode])];
     const fgSubtle = searchFrom(clampI(a + far), (i) => minOn(hex(i), subtleBgs) >= TEXT);
     const focus = searchFrom(a, (i) => minOn(hex(i), bgs) >= UI);
 

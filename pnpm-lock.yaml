@@ -32,6 +32,9 @@ importers:
       '@otbon/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
+      postcss:
+        specifier: ^8.5.34
+        version: 8.5.34
       stylelint:
         specifier: ^18.2.0
         version: 18.2.0

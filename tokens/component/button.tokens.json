@@ -26,12 +26,6 @@
       "bg": {
         "$value": "{color.bg.accent-subtle}"
       },
-      "bg-hover": {
-        "$value": "{color.bg.accent-subtle-pressed}"
-      },
-      "bg-pressed": {
-        "$value": "{color.bg.accent-subtle-pressed}"
-      },
       "fg": {
         "$value": "{color.fg.accent-subtle}"
       }
@@ -40,12 +34,6 @@
       "$type": "color",
       "bg": {
         "$value": "{color.bg.surface}"
-      },
-      "bg-hover": {
-        "$value": "{color.bg.subtle}"
-      },
-      "bg-pressed": {
-        "$value": "{color.bg.subtle}"
       },
       "fg": {
         "$value": "{color.fg.default}"
@@ -56,12 +44,6 @@
     },
     "ghost": {
       "$type": "color",
-      "bg-hover": {
-        "$value": "{color.bg.subtle}"
-      },
-      "bg-pressed": {
-        "$value": "{color.bg.subtle}"
-      },
       "fg": {
         "$value": "{color.fg.default}"
       }

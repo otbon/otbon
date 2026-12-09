@@ -41,8 +41,8 @@
 | --- | --- |
 | 기본 | 색만. 문장 안 링크(`isInline`)는 밑줄 |
 | hover | 밑줄 (`text-button.underline.thickness` 1px, `offset` 2px). neutral은 글자도 `fg.default` |
-| pressed | hover와 같음 |
-| focus | 포커스 링(모서리 `radius.2`로 글자 둘레) |
+| pressed | 글자 `opacity.64` |
+| focus | 포커스 링(모서리 `radius.4`로 글자 둘레) |
 | disabled | `text-button.disabled.fg`, 밑줄 없음. 링크는 비활성으로 두지 않는다(아래 '하지 말 것') |
 
 ## 동작

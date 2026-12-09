@@ -51,8 +51,9 @@ body { min-height: 100vh; background: var(--ob-color-bg-subtle); }
 
 /* 데스크톱 시안 */
 .page-stage { background: var(--ob-color-bg-subtle); }
-.page-stage[data-view="mobile"] [data-for="desktop"],
-.page-stage[data-view="desktop"] [data-for="mobile"] { display: none; }
+.page-stage:not([data-view="mobile"]) [data-for="mobile"],
+.page-stage:not([data-view="desktop"]) [data-for="desktop"],
+.page-stage:not([data-view="states"]) [data-for="states"] { display: none; }
 .page-desktop { display: grid; justify-items: center; gap: var(--ob-space-3xl); padding: var(--ob-space-2xl) var(--ob-space-xl); }
 .browser {
   position: relative;
@@ -90,3 +91,18 @@ body { min-height: 100vh; background: var(--ob-color-bg-subtle); }
 .d-danger .ob-list-item { border-radius: var(--ob-radius-card); }
 .d-panel li + li { border-top: var(--ob-border-width-1) solid var(--ob-color-border-subtle); }
 .browser .ob-header { position: relative; }
+
+/* 상태 점검표 */
+.page-states { padding: var(--ob-space-2xl) var(--ob-space-xl); overflow-x: auto; }
+.states-note { margin: 0 0 var(--ob-space-lg); font-size: var(--ob-type-body-sm-font-size); color: var(--ob-color-fg-tertiary); }
+.states-table { border-collapse: separate; border-spacing: 0; background: var(--ob-color-bg-surface); border: var(--ob-border-width-1) solid var(--ob-color-border-subtle); border-radius: var(--ob-radius-card); }
+.states-table th { padding: var(--ob-space-sm) var(--ob-space-lg); font-size: var(--ob-type-label-sm-font-size); font-weight: var(--ob-font-weight-semibold); color: var(--ob-color-fg-tertiary); text-align: left; white-space: nowrap; }
+.states-table td { padding: var(--ob-space-md) var(--ob-space-lg); border-top: var(--ob-border-width-1) solid var(--ob-color-border-subtle); vertical-align: middle; }
+.states-table tbody th { border-top: var(--ob-border-width-1) solid var(--ob-color-border-subtle); color: var(--ob-color-fg-secondary); }
+.states-na { color: var(--ob-color-fg-disabled); }
+.states .ob-input { width: 220px; }
+.states-box { width: 220px; overflow: hidden; border: var(--ob-border-width-1) dashed var(--ob-color-border-default); }
+.states-menu { position: static; min-width: 160px; }
+.states-tabs { width: 120px; }
+.states-tab-bar { width: 88px; height: var(--ob-tab-bar-height); }
+.states-card { width: 120px; }
