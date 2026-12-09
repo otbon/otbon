@@ -37,7 +37,7 @@ export function ListItem({ title, description, start, end, onPress, hasChevron, 
           </Text>
         )}
       </View>
-      {typeof end === 'string' ? <Text style={[text(t.type.bodySm), { color: t.color.fg.tertiary }]}>{end}</Text> : end}
+      {typeof end === 'string' ? <Text style={[text(t.type.bodySm), { color: t.color.fg.tertiary }]}>{end}</Text> : end ? <View>{end}</View> : null}
       {hasChevron && (
         <Svg viewBox="0 0 256 256" width={t.size.icon.md} height={t.size.icon.md} fill={t.color.fg.tertiary}>
           <Path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z" />

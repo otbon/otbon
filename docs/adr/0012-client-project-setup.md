@@ -49,6 +49,13 @@
 - **고객 프로젝트에도 `tokens/brands/<이름>/` 구조 그대로**: 저장소 구조와 같아 설명이 쉽지만, 고객 프로젝트에는 브랜드가 하나뿐이라 폴더가 한 겹 더 생길 뿐이다.
 - **`otbon.config.js`(코드 설정)**: 주석과 계산을 쓸 수 있지만, 다른 도구(Flutter, 에이전트)가 읽기 어렵다. 값 몇 개라 JSON이면 충분하다.
 
+## 시작 템플릿 (추가 결정)
+
+- `starters/`에 vite-react, next, expo 템플릿을 둔다. 고객 프로젝트는 `npm create otbon-app`(패키지 `create-otbon-app`)으로 템플릿을 복사하고, 이어서 `otbon init`이 브랜드를 입힌다.
+- 템플릿은 `dev`·`build`(Expo는 `start`) 전에 `otbon build`를 자동으로 돌린다. 옷본 패키지를 업데이트한 뒤 토큰을 다시 만드는 일을 잊지 않게 하기 위해서다. CLI는 devDependency라 CI에도 설치되어 있다.
+- 템플릿마다 `AGENTS.md`를 둔다. 코딩 에이전트가 `DESIGN.md`와 옷본 컴포넌트를 먼저 쓰고, 값을 직접 적지 않게 하는 짧은 규칙이다.
+- `@otbon/react` 빌드 결과 맨 위에 `'use client'`를 붙인다. Next.js App Router의 서버 컴포넌트에서 그대로 불러 쓸 수 있다.
+
 ## 결과
 
 - 고객 프로젝트에서 `npx otbon init` 한 번으로 웹·RN·Flutter 토큰과 DESIGN.md가 생긴다.

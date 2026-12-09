@@ -36,3 +36,10 @@ android/
 
 # 토큰 미리보기 등 생성물
 packages/*/dist/
+
+# 시작 템플릿에서 만들어지는 파일 (고객 프로젝트에서는 저장소에 넣는다)
+starters/*/otbon/
+starters/*/DESIGN.md
+starters/next/.next/
+starters/next/next-env.d.ts
+.expo/

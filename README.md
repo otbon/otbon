@@ -29,10 +29,30 @@ open packages/tokens/dist/preview/index.html   # 토큰 미리보기
 | `pnpm --filter @otbon/screens build` | 화면 시안 만들기, 모바일·데스크톱 (`apps/screens/dist/index.html`) |
 | `pnpm --filter @otbon/docs dev` | Storybook(웹 컴포넌트, 테마·다크 전환, 상태 점검표) |
 | `pnpm --filter @otbon/native-preview start` | React Native 미리보기 앱(Expo, 기기·시뮬레이터에서 QR로 열기) |
+| `pnpm --filter otbon-starter-vite-react dev` | 시작 템플릿 실행 (`otbon-starter-next`, `otbon-starter-expo`도 같다) |
 | `pnpm tokens:generate` | 색 단계(OKLCH)와 브랜드 토큰을 다시 만든다 (`scripts/`) |
 | `pnpm build` | 모든 패키지 빌드 (Turborepo) |
 | `pnpm test` | 모든 검사 |
 | `pnpm changeset` | 패키지 변경 기록 남기기 (배포 전) |
+
+## 다른 프로젝트에서 쓰기
+
+새 프로젝트는 시작 템플릿으로 만든다.
+
+```bash
+npm create otbon-app          # 템플릿(React + Vite, Next.js, Expo)과 브랜드 값을 묻는다
+```
+
+이미 있는 프로젝트에는 옷본을 붙인다.
+
+```bash
+npm i @otbon/react            # 앱이면 @otbon/react-native
+npm i -D @otbon/cli
+npx otbon init                # otbon.config.json, otbon/(토큰), DESIGN.md 를 만든다
+```
+
+컴포넌트는 색·크기를 직접 갖지 않고 토큰 이름(`--ob-color-bg-accent` 등)만 읽는다. 그래서 프로젝트마다 `otbon/`의 토큰만 바꿔 끼우면 같은 컴포넌트가 그 브랜드 모양이 된다.
+브랜드를 바꿀 때는 `otbon.config.json`을 고치고 `npm run otbon:build`. 자세한 내용은 [@otbon/cli](packages/theme-cli/README.md)와 [ADR-0012](docs/adr/0012-client-project-setup.md).
 
 ## 구조
 
@@ -46,6 +66,7 @@ otbon/
 ├── packages/
 │   ├── tokens/             @otbon/tokens        Style Dictionary 빌드 → CSS 변수, SCSS, TS, Dart
 │   ├── theme-cli/          @otbon/cli           브랜드 입력 → 테마 생성, 대비 검사, 고객 프로젝트 init
+│   ├── create-otbon-app/   create-otbon-app     시작 템플릿으로 새 프로젝트 만들기
 │   ├── react/              @otbon/react         웹 컴포넌트 (CSS Modules + CSS 변수)
 │   ├── react-native/       @otbon/react-native  RN 컴포넌트 (Expo 호환)
 │   ├── icons/              @otbon/icons         SVG → React, RN, Flutter
@@ -55,7 +76,7 @@ otbon/
 │   ├── docs/               문서 사이트 + Storybook
 │   ├── native/             RN 미리보기 앱 (Expo)
 │   └── screens/            토큰으로 그린 화면 시안
-├── starters/               next, vite-react, expo, flutter 시작 템플릿
+├── starters/               vite-react, next, expo 시작 템플릿 (flutter는 Phase 7)
 ├── scripts/                토큰 생성 스크립트 (packages/theme-cli 의 생성기를 호출)
 └── docs/
     ├── adr/                결정 기록
@@ -73,7 +94,7 @@ otbon/
 | 3 | 컴포넌트 스펙과 화면 시안 | 진행 중 (스펙 26개 초안, 화면 시안 모바일 3개·데스크톱 3개 `apps/screens`). Figma 라이브러리는 v1.0으로 미룸 |
 | 4 | 웹 컴포넌트 | 완료 (`@otbon/react` 27개, 스펙 26개 전부: 행동 4개, 입력 7개, 표시 6개, 피드백 4개, 겹침 3개, 탐색 3개. 컴포넌트마다 레퍼런스 실측 후 값 확정. Storybook `apps/docs`) |
 | 5 | React Native 컴포넌트 | 완료 (ADR-0011: Expo SDK 58·RN 0.88, StyleSheet + 토큰. `@otbon/react-native` 26개, 미리보기 앱 `apps/native`, iOS 기기 확인. Android 확인은 Phase 9) |
-| 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 진행 중 (DESIGN.md 생성: `@otbon/tokens/design.md`. 고객 프로젝트 `otbon init`·`otbon build`, ADR-0012) |
+| 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 진행 중 (DESIGN.md 생성: `@otbon/tokens/design.md`. 고객 프로젝트 `otbon init`·`otbon build`, ADR-0012. 시작 템플릿 vite-react·next·expo와 `npm create otbon-app`. 남은 것: 문서 사이트) |
 | 7 | Flutter | 예정 |
 | 8 | 2차 컴포넌트, 패턴, 화면 템플릿 | 예정 |
 | 9 | 검증과 v1.0 | 예정 |

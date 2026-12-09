@@ -16,7 +16,8 @@
     ".": "./src/brand.mjs",
     "./palette": "./src/palette.mjs",
     "./check": "./src/check.mjs",
-    "./preview": "./src/preview.mjs"
+    "./preview": "./src/preview.mjs",
+    "./package.json": "./package.json"
   },
   "files": [
     "bin",

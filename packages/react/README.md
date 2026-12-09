@@ -12,6 +12,7 @@ import { Button } from '@otbon/react';
 <Button onPress={save}>저장</Button>
 ```
 
+- 빌드 결과 맨 위에 `'use client'`가 있어 Next.js App Router의 서버 컴포넌트에서도 그대로 불러 쓴다.
 - 라이트·다크는 `data-mode="dark"`를 감싼 요소(보통 `<html>`)에 둔다.
 - 아이콘은 요소로 넘긴다(`iconStart={<Plus />}`). 크기와 색은 컴포넌트가 정한다. Phosphor 아이콘은 크기 기본값이 `1em`이라 그대로 맞는다.
 - 클래스 이름은 `ob-컴포넌트-부분`(예: `ob-Button-root`)으로 고정이다. 상태는 React Aria의 data 속성(`data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, `data-pending`, `data-selected`)과 `data-variant`, `data-size`로 나온다.

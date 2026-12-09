@@ -1,0 +1,43 @@
+/* 페이지 바탕. 색·간격은 토큰(--ob-*)만 쓴다. 라이트·다크는 기기 설정을 따르고, <html data-mode="dark"> 로 고정할 수 있다. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: var(--ob-color-bg-surface);
+  color: var(--ob-color-fg-default);
+  font-family: var(--ob-font-family-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.shell {
+  max-width: var(--ob-layout-container-narrow);
+  margin: 0 auto;
+}
+
+.page {
+  padding: 0 var(--ob-layout-margin-mobile) var(--ob-space-3xl);
+}
+
+.add {
+  display: flex;
+  gap: var(--ob-space-sm);
+  align-items: flex-end;
+  padding: var(--ob-space-lg) 0;
+}
+
+.add > :first-child {
+  flex: 1;
+}
+
+/* 목록 줄은 자체 좌우 여백이 있어 화면 끝까지 붙인다 */
+.bleed {
+  margin-inline: calc(-1 * var(--ob-layout-margin-mobile));
+}
