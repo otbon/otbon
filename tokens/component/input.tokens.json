@@ -108,6 +108,21 @@
       "padding-y": {
         "$value": "{space.md}"
       }
+    },
+    "search": {
+      "$description": "검색창: 테두리 없는 면 모양(docs/research/component-metrics.md 7)",
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.subtle}"
+      },
+      "bg-focus": {
+        "$type": "color",
+        "$value": "{color.bg.surface}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control-lg}"
+      }
     }
   }
 }

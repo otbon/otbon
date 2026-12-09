@@ -41,6 +41,7 @@ body { min-height: 100vh; background: var(--ob-color-bg-subtle); }
 .login-title { margin: 0 0 var(--ob-space-sm); font-size: var(--ob-type-title-lg-font-size); line-height: var(--ob-type-title-lg-line-height); font-weight: var(--ob-type-title-lg-font-weight); letter-spacing: var(--ob-type-title-lg-letter-spacing); }
 .login-footer { display: grid; gap: var(--ob-space-lg); }
 .login-links { display: flex; justify-content: center; gap: var(--ob-space-xl); }
+.list-search { padding: 0 var(--ob-space-lg) var(--ob-space-md); }
 .list-filters { padding: 0 var(--ob-space-lg) var(--ob-space-md); }
 .list-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ob-space-xl) var(--ob-space-md); padding: 0 var(--ob-space-lg) var(--ob-space-xl); }
 .list-skeleton { display: grid; gap: var(--ob-space-xs); }

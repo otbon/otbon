@@ -55,6 +55,8 @@ add('input.default.placeholder', 'input.default.bg', TEXT);
 add('input.default.border', 'input.default.bg', UI);
 add('input.default.border-focus', 'input.default.bg', UI);
 add('input.description.fg', 'color.bg.surface', TEXT);
+add('input.default.placeholder', 'input.search.bg', TEXT);
+add('input.default.fg', 'input.search.bg', TEXT);
 add('selection.color.border', 'selection.color.bg', UI);
 add('selection.color.mark', 'selection.color.bg-checked', UI);
 add('selection.color.bg-checked', 'color.bg.surface', UI);

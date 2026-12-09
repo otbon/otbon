@@ -33,7 +33,7 @@ Card는 **틀**만 정한다. 안쪽 내용은 다른 컴포넌트와 글자 토
 
 ## 크기
 
-안쪽 여백 `card.padding`(16px), 내용 간격 `card.gap`(12px), 모서리 `card.radius`(테마의 모양: 4·12·20). 너비는 부모(그리드)가 정한다. 미디어는 `padding` 바깥으로 꽉 차게(full-bleed).
+안쪽 여백 `card.padding`(16px), 내용 간격 `card.gap`(12px), 모서리 `card.radius`(테마의 모양: 4·16·24). 너비는 부모(그리드)가 정한다. 미디어는 `padding` 바깥으로 꽉 차게(full-bleed).
 
 ## 상태와 동작
 

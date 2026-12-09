@@ -312,7 +312,7 @@
     },
     "card": {
       "$type": "dimension",
-      "$value": "{radius.20}"
+      "$value": "{radius.24}"
     },
     "sheet": {
       "$type": "dimension",

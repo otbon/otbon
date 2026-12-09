@@ -134,6 +134,8 @@
 }
 .ob-input:hover { border-color: var(--ob-input-default-border-hover); }
 .ob-input:focus-within { border-color: var(--ob-input-default-border-focus); outline: var(--ob-border-width-1) solid var(--ob-input-default-border-focus); }
+.ob-input[data-variant="search"] { height: var(--ob-input-size-md-height); border-color: transparent; border-radius: var(--ob-input-search-radius); background: var(--ob-input-search-bg); }
+.ob-input[data-variant="search"]:focus-within { background: var(--ob-input-search-bg-focus); }
 .ob-input[data-invalid] { border-color: var(--ob-input-default-border-error); }
 .ob-input[data-invalid]:focus-within { outline-color: var(--ob-input-default-border-error); }
 .ob-input input {

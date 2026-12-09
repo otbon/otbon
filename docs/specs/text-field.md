@@ -25,7 +25,12 @@
 
 ## 변형
 
-하나. 테두리가 있는 입력창만 쓴다(밑줄만 있는 입력창, 배경만 있는 입력창은 쓰지 않는다). 모양을 하나로 두어야 어느 화면에서든 입력창을 알아본다.
+| variant | 모양 | 쓰는 곳 |
+| --- | --- | --- |
+| `outline` (기본) | 테두리 | 폼(로그인, 주소, 결제) |
+| `search` | 테두리 없이 연한 면(`input.search.bg`), 앞에 돋보기 아이콘, 지우기 버튼 | 검색창. 국내 서비스 대부분이 검색창을 면으로 그린다(docs/research/component-metrics.md 7) |
+
+밑줄만 있는 입력창은 쓰지 않는다. 폼 안에서는 모양을 `outline` 하나로 두어야 어느 화면에서든 입력창을 알아본다. `search`는 포커스되면 바탕이 `input.search.bg-focus`로 바뀌고 테두리가 생긴다.
 
 ## 크기
 
@@ -87,6 +92,7 @@
 | `errorMessage` | string | | 있으면 invalid | 모두 |
 | `isInvalid`, `isRequired`, `isDisabled`, `isReadOnly` | boolean | `false` | | 모두 |
 | `isClearable` | boolean | `false` | 지우기 버튼 | 모두 |
+| `variant` | `'outline' \| 'search'` | `'outline'` | | 모두 |
 | `type` | `'text' \| 'email' \| 'password' \| 'tel' \| 'number' \| 'url' \| 'search'` | `'text'` | | 모두 |
 | `size` | `'md' \| 'lg'` | `'md'` | | 모두 |
 | `iconStart`, `iconEnd` | 아이콘·글자 | | | 모두 |

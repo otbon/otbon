@@ -23,9 +23,13 @@
 2. **굵기**: 제목(`title-*`, `display-*`)은 700. 버튼은 600 그대로(ADR-0008).
 3. **자간**: 18px 이상 제목만 좁힌다(18px −0.2px, 20px −0.3px, 24px −0.5px, 32px −0.8px, 40px −1px). 본문은 0. 넓히는 값은 두지 않는다.
 4. **글자 단계**: 원시 크기에 13·15·22를 더한다. 의미 스타일 `body-xs`(13px, 메타 정보)와 `label-lg`(16px, 입력 라벨·큰 버튼)를 더한다.
-5. **모서리는 높이에 비례**: 테마 모양마다 `radius.control-lg`(48px 이상 컨트롤)와 `radius.thumbnail`(이미지)을 더한다. rounded 기준 control 8, control-lg 12, thumbnail 8, card 12, sheet 20.
+5. **모서리는 높이에 비례**: 테마 모양마다 `radius.control-lg`(48px 이상 컨트롤)와 `radius.thumbnail`(이미지)을 더한다. rounded 기준 control 8, control-lg 12, thumbnail 8, card 16(2차 실측 뒤 12에서 바꿈), sheet 20.
 6. **테두리보다 면**: Card 기본 변형을 `plain`(상자 없이 이미지만 둥글게)으로, Tag(필터)를 연한 회색 면으로 바꾼다. 테두리 상자는 `outline` 변형으로 남긴다.
 7. **컴포넌트 값**: 버튼 글자 sm 13 / md 14 / lg·xl 16, 입력 라벨 16, 도움말·목록 설명 13, Dialog·BottomSheet 제목 20 bold, Toast 모서리 control-lg, Tabs 선택 700.
+
+## 변경 기록
+
+- 2026-12-09 2차 실측(서비스 27곳, docs/research/component-metrics.md 7): 1차 결정이 대부분 맞았다. 두 가지를 더했다. rounded 테마의 `radius.card`를 12에서 16으로(면으로 된 덩어리 모서리 중앙값 16), 검색창은 테두리 없는 면 모양(TextField `variant="search"`). 커머스 피드는 줄 높이 1.2~1.3으로 더 촘촘하다. 밀도 compact에서 줄 높이를 좁히는 것은 남은 일로 둔다.
 
 ## 검토한 대안
 

@@ -7,8 +7,8 @@ import { mapAccent } from './accent.mjs';
 export const SHAPES = {
   // control: 높이 40 이하 컨트롤, control-lg: 48 이상 컨트롤, thumbnail: 이미지 (docs/research/component-metrics.md)
   sharp: { control: '{radius.2}', 'control-lg': '{radius.4}', thumbnail: '{radius.2}', card: '{radius.4}', sheet: '{radius.8}' },
-  rounded: { control: '{radius.8}', 'control-lg': '{radius.12}', thumbnail: '{radius.8}', card: '{radius.12}', sheet: '{radius.20}' },
-  pill: { control: '{radius.full}', 'control-lg': '{radius.full}', thumbnail: '{radius.12}', card: '{radius.20}', sheet: '{radius.24}' },
+  rounded: { control: '{radius.8}', 'control-lg': '{radius.12}', thumbnail: '{radius.8}', card: '{radius.16}', sheet: '{radius.20}' },
+  pill: { control: '{radius.full}', 'control-lg': '{radius.full}', thumbnail: '{radius.12}', card: '{radius.24}', sheet: '{radius.24}' },
 };
 export const DENSITIES = {
   compact: { sm: 28, md: 36, lg: 44, xl: 52 },
