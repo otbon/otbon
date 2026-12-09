@@ -1,4 +1,5 @@
 module.exports = {
   preset: '@react-native/jest-preset',
-  transformIgnorePatterns: ['node_modules/(?!(\\.pnpm|@react-native|react-native|@otbon|react-native-svg)/)'],
+  setupFiles: ['./test/jest.setup.js'],
+  transformIgnorePatterns: ['node_modules/(?!(\\.pnpm|@react-native|react-native|@otbon|react-native-svg|react-native-safe-area-context)/)'],
 };

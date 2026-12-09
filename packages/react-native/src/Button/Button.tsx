@@ -1,7 +1,9 @@
 import { useMemo, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Spinner } from '../Spinner/Spinner';
 import { useOtbon, type OtbonTokens } from '../theme';
+import { withIcon } from '../utils/icon';
+import { Press } from '../utils/Press';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'neutral';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -22,7 +24,7 @@ export interface ButtonProps {
   style?: StyleProp<ViewStyle>;
 }
 
-function colors(t: OtbonTokens, variant: ButtonVariant) {
+export function buttonColors(t: OtbonTokens, variant: ButtonVariant) {
   const b = t.button;
   switch (variant) {
     case 'primary':
@@ -44,7 +46,7 @@ function colors(t: OtbonTokens, variant: ButtonVariant) {
 export function Button({ children, variant = 'primary', size = 'md', iconStart, iconEnd, isDisabled, isPending, isFullWidth, onPress, accessibilityLabel, style }: ButtonProps) {
   const { t, text } = useOtbon();
   const s = t.button.size[size];
-  const c = colors(t, variant);
+  const c = buttonColors(t, variant);
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -68,36 +70,39 @@ export function Button({ children, variant = 'primary', size = 'md', iconStart, 
         labelDisabled: { color: t.button.disabled.fg },
         layer: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
         hidden: { opacity: 0 },
+        // 버튼은 바깥 2px 링(웹과 같음). 링은 테두리 바깥이라 overflow와 관계없다
+        focus: { outlineWidth: t.focusRing.width, outlineOffset: t.focusRing.offset, outlineColor: t.color.border.focus, outlineStyle: 'solid' },
         center: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center' },
       }),
     [t, s, c, variant, isFullWidth, text],
   );
   const inactive = isDisabled || isPending;
   return (
-    <Pressable
+    <Press
       role="button"
       aria-label={accessibilityLabel}
       aria-disabled={isDisabled || undefined}
       aria-busy={isPending || undefined}
       disabled={inactive}
       onPress={onPress}
-      style={({ pressed }) => [
+      style={({ pressed, hovered, focusVisible }) => [
         styles.root,
         isDisabled && styles.disabled,
-        pressed && c.pressed ? { backgroundColor: c.pressed } : null,
+        !isDisabled && c.pressed && pressed ? { backgroundColor: c.pressed } : !isDisabled && c.pressed && hovered ? { backgroundColor: t.button.primary.bgHover } : null,
+        focusVisible && styles.focus,
         style,
       ]}
     >
-      {({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => (
+      {({ pressed, hovered }) => (
         <>
           {/* 상태 층: primary는 브랜드 단계 색, 나머지는 반투명 층(웹과 같은 규칙) */}
           {!isDisabled && !c.pressed && (pressed || hovered) && <View pointerEvents="none" style={[styles.layer, { backgroundColor: pressed ? t.color.state.pressed : t.color.state.hover }]} />}
           <View style={[{ flexDirection: 'row', alignItems: 'center', gap: s.gap }, isPending && styles.hidden]}>
-            {iconStart}
+            {withIcon(iconStart, s.icon, isDisabled ? t.button.disabled.fg : c.fg)}
             <Text style={[styles.label, isDisabled && styles.labelDisabled]} numberOfLines={1}>
               {children}
             </Text>
-            {iconEnd}
+            {withIcon(iconEnd, s.icon, isDisabled ? t.button.disabled.fg : c.fg)}
           </View>
           {isPending && (
             <View style={styles.center} pointerEvents="none">
@@ -106,6 +111,6 @@ export function Button({ children, variant = 'primary', size = 'md', iconStart, 
           )}
         </>
       )}
-    </Pressable>
+    </Press>
   );
 }

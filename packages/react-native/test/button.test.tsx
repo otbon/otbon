@@ -8,7 +8,7 @@ describe('Button', () => {
     const onPress = jest.fn();
     await wrap(<Button onPress={onPress}>저장</Button>);
     const b = screen.getByRole('button', { name: '저장' });
-    fireEvent.press(b);
+    await fireEvent.press(b);
     expect(onPress).toHaveBeenCalled();
   });
 
@@ -17,7 +17,7 @@ describe('Button', () => {
     await wrap(<Button onPress={onPress} isDisabled>저장</Button>);
     const b = screen.getByRole('button', { name: '저장' });
     expect(b).toBeDisabled();
-    fireEvent.press(b);
+    await fireEvent.press(b);
     expect(onPress).not.toHaveBeenCalled();
   });
 
@@ -26,7 +26,7 @@ describe('Button', () => {
     await wrap(<Button onPress={onPress} isPending>결제하기</Button>);
     const b = screen.getByRole('button', { name: '결제하기' });
     expect(b).toBeBusy();
-    fireEvent.press(b);
+    await fireEvent.press(b);
     expect(onPress).not.toHaveBeenCalled();
   });
 
