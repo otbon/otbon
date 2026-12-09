@@ -3,8 +3,8 @@
     "$description": "docs/specs/bottom-sheet.md",
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.24}",
-      "$description": "위 두 모서리. Seed 24, Montage 32(component-metrics 14절)"
+      "$value": "{radius.sheet-bottom}",
+      "$description": "위 두 모서리. 테마 모양을 따른다: rounded 28, pill 32, sharp 8. 토스 28, 원티드(Montage) 32, Seed 24, 오늘의집 16(component-metrics 16절)"
     },
     "padding-x": {
       "$type": "dimension",

@@ -186,6 +186,18 @@
     },
     "$type": "dimension",
     "$description": "모서리 원시 단계.",
+    "28": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "32": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
     "full": {
       "$value": {
         "value": 9999,

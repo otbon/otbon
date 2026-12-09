@@ -317,6 +317,10 @@
     "sheet": {
       "$type": "dimension",
       "$value": "{radius.20}"
+    },
+    "sheet-bottom": {
+      "$type": "dimension",
+      "$value": "{radius.28}"
     }
   },
   "size": {
