@@ -87,7 +87,7 @@ export function Dialog({
           <div className={styles.footer}>
             {variant !== 'alert' && (
               /* 위험한 창은 처음 포커스가 취소에 간다 */
-              <Button variant="secondary" size="lg" onPress={cancel} isDisabled={isPending} autoFocus={variant === 'danger'}>
+              <Button variant="neutral" size="lg" onPress={cancel} isDisabled={isPending} autoFocus={variant === 'danger'}>
                 {cancelLabel}
               </Button>
             )}

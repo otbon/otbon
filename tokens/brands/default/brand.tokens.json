@@ -4,7 +4,7 @@
       "config": {
         "name": "default",
         "brandColor": "#3088ff",
-        "grayTemperature": "neutral",
+        "grayTemperature": "cool",
         "font": [],
         "shape": "rounded",
         "density": "default",
@@ -149,123 +149,123 @@
           "components": [
             0.9647,
             0.9686,
-            0.9686
+            0.9725
           ],
-          "hex": "#f6f7f7"
+          "hex": "#f6f7f8"
         }
       },
       "100": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9255,
+            0.9216,
             0.9294,
-            0.9294
+            0.9373
           ],
-          "hex": "#eceded"
+          "hex": "#ebedef"
         }
       },
       "200": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.8549,
+            0.8471,
             0.8588,
-            0.8627
+            0.8706
           ],
-          "hex": "#dadbdc"
+          "hex": "#d8dbde"
         }
       },
       "300": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.7569,
-            0.7608,
-            0.7686
+            0.749,
+            0.7647,
+            0.7843
           ],
-          "hex": "#c1c2c4"
+          "hex": "#bfc3c8"
         }
       },
       "400": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.6431,
-            0.651,
-            0.6627
+            0.6314,
+            0.6549,
+            0.6824
           ],
-          "hex": "#a4a6a9"
+          "hex": "#a1a7ae"
         }
       },
       "500": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.5373,
+            0.5216,
             0.5451,
-            0.5569
+            0.5765
           ],
-          "hex": "#898b8e"
+          "hex": "#858b93"
         }
       },
       "600": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.4196,
-            0.4275,
-            0.4392
+            0.4078,
+            0.4314,
+            0.4588
           ],
-          "hex": "#6b6d70"
+          "hex": "#686e75"
         }
       },
       "700": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.3373,
-            0.3451,
-            0.3569
+            0.3255,
+            0.349,
+            0.3725
           ],
-          "hex": "#56585b"
+          "hex": "#53595f"
         }
       },
       "800": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.2667,
+            0.2549,
             0.2706,
-            0.2784
+            0.2941
           ],
-          "hex": "#444547"
+          "hex": "#41454b"
         }
       },
       "900": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1882,
+            0.1843,
             0.1961,
-            0.2
+            0.2118
           ],
-          "hex": "#303233"
+          "hex": "#2f3236"
         }
       },
       "950": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1176,
+            0.1137,
             0.1216,
-            0.1255
+            0.1333
           ],
-          "hex": "#1e1f20"
+          "hex": "#1d1f22"
         }
       },
       "$type": "color",
-      "$description": "회색 (neutral)"
+      "$description": "회색 (cool)"
     }
   },
   "font": {
@@ -300,11 +300,15 @@
   "radius": {
     "control": {
       "$type": "dimension",
-      "$value": "{radius.8}"
+      "$value": "{radius.10}"
     },
     "control-lg": {
       "$type": "dimension",
-      "$value": "{radius.12}"
+      "$value": "{radius.14}"
+    },
+    "control-xl": {
+      "$type": "dimension",
+      "$value": "{radius.16}"
     },
     "thumbnail": {
       "$type": "dimension",
@@ -316,7 +320,7 @@
     },
     "sheet": {
       "$type": "dimension",
-      "$value": "{radius.20}"
+      "$value": "{radius.24}"
     },
     "sheet-bottom": {
       "$type": "dimension",

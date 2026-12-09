@@ -306,6 +306,10 @@
       "$type": "dimension",
       "$value": "{radius.4}"
     },
+    "control-xl": {
+      "$type": "dimension",
+      "$value": "{radius.4}"
+    },
     "thumbnail": {
       "$type": "dimension",
       "$value": "{radius.2}"

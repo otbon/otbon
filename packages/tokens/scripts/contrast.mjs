@@ -49,9 +49,9 @@ for (const k of FEEDBACK) {
 }
 add('button.primary.fg', 'button.primary.bg', ON_BRAND);
 add('button.primary.fg', 'button.primary.bg-pressed', ON_BRAND);
-for (const v of ['secondary', 'outline', 'danger']) add(`button.${v}.fg`, `button.${v}.bg`, TEXT);
+for (const v of ['secondary', 'outline', 'danger', 'neutral']) add(`button.${v}.fg`, `button.${v}.bg`, TEXT);
 // 상태 층: hover는 그 상태로 읽을 수 있어 검사하고, 누르는 순간(pressed)은 잠깐이라 검사하지 않는다
-for (const v of ['secondary', 'outline', 'danger']) add(`button.${v}.fg`, 'color.state.hover', TEXT, `button.${v}.bg`);
+for (const v of ['secondary', 'outline', 'danger', 'neutral']) add(`button.${v}.fg`, 'color.state.hover', TEXT, `button.${v}.bg`);
 add('input.default.fg', 'input.default.bg', TEXT);
 add('input.default.placeholder', 'input.default.bg', TEXT);
 // 입력창 테두리는 레퍼런스처럼 연하게 둔다. 라벨이 입력창을 알려 주므로 3:1을 요구하지 않는다(component-metrics 10절).

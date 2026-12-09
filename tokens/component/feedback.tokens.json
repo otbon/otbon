@@ -3,7 +3,8 @@
     "$description": "docs/specs/toast.md",
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.control-lg}"
+      "$value": "{radius.full}",
+      "$description": "알약 모양(토스 r100)"
     },
     "padding-x": {
       "$type": "dimension",
@@ -31,7 +32,8 @@
     },
     "type": {
       "$type": "typography",
-      "$value": "{type.body-sm}"
+      "$value": "{type.label-lg}",
+      "$description": "15 medium. 토스·원티드 15 굵게"
     },
     "elevation": {
       "$type": "shadow",

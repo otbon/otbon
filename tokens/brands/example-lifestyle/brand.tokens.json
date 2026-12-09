@@ -300,11 +300,15 @@
   "radius": {
     "control": {
       "$type": "dimension",
-      "$value": "{radius.8}"
+      "$value": "{radius.10}"
     },
     "control-lg": {
       "$type": "dimension",
-      "$value": "{radius.12}"
+      "$value": "{radius.14}"
+    },
+    "control-xl": {
+      "$type": "dimension",
+      "$value": "{radius.16}"
     },
     "thumbnail": {
       "$type": "dimension",
@@ -316,7 +320,7 @@
     },
     "sheet": {
       "$type": "dimension",
-      "$value": "{radius.20}"
+      "$value": "{radius.24}"
     },
     "sheet-bottom": {
       "$type": "dimension",

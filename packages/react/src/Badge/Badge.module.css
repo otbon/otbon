@@ -12,7 +12,7 @@
   font-size: var(--ob-badge-type-font-size);
   line-height: 1;
   letter-spacing: var(--ob-badge-type-letter-spacing);
-  font-weight: var(--ob-badge-type-font-weight);
+  font-weight: var(--ob-badge-font-weight);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }

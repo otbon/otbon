@@ -230,6 +230,16 @@
       },
       "$description": "길게 읽는 본문(글 상세, 약관)"
     },
+    "label-2xl": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font-size.17}",
+        "fontWeight": "{font-weight.medium}",
+        "lineHeight": "{line-height.snug}",
+        "letterSpacing": "{letter-spacing.tight-xs}"
+      },
+      "$description": "큰 버튼 글자. 토스 Button L·XL 17"
+    },
     "label-xl": {
       "$value": {
         "fontFamily": "{font.family.sans}",

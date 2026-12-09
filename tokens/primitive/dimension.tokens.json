@@ -30,6 +30,12 @@
         "unit": "px"
       }
     },
+    "10": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
     "12": {
       "$value": {
         "value": 12,
@@ -160,9 +166,21 @@
         "unit": "px"
       }
     },
+    "10": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
     "12": {
       "$value": {
         "value": 12,
+        "unit": "px"
+      }
+    },
+    "14": {
+      "$value": {
+        "value": 14,
         "unit": "px"
       }
     },

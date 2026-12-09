@@ -306,6 +306,10 @@
       "$type": "dimension",
       "$value": "{radius.full}"
     },
+    "control-xl": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
     "thumbnail": {
       "$type": "dimension",
       "$value": "{radius.12}"
@@ -316,7 +320,7 @@
     },
     "sheet": {
       "$type": "dimension",
-      "$value": "{radius.24}"
+      "$value": "{radius.28}"
     },
     "sheet-bottom": {
       "$type": "dimension",

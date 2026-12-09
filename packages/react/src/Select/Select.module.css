@@ -63,7 +63,7 @@
   box-sizing: border-box;
   min-width: max(var(--trigger-width), var(--ob-menu-min-width));
   max-height: var(--ob-menu-max-height);
-  padding: var(--ob-menu-padding);
+  padding: var(--ob-menu-padding-y) 0;
   overflow-y: auto;
   border: var(--ob-border-width-1) solid var(--ob-menu-color-border);
   border-radius: var(--ob-menu-radius);
@@ -81,9 +81,7 @@
   align-items: center;
   gap: var(--ob-menu-item-gap);
   min-height: var(--ob-menu-item-height);
-  padding: 0 calc(var(--ob-menu-item-padding-x) - var(--ob-menu-padding));
-  /* 겹친 모서리: 안쪽 면 = 바깥 모서리 - 여백 */
-  border-radius: var(--ob-menu-item-radius);
+  padding: 0 var(--ob-menu-item-padding-x);
   color: var(--ob-menu-color-item-fg);
   font-size: var(--ob-menu-item-type-font-size);
   line-height: var(--ob-menu-item-type-line-height);
@@ -98,9 +96,9 @@
 .itemLabel { flex: 1; min-width: 0; }
 .check { display: inline-flex; flex: none; font-size: var(--ob-menu-icon); color: var(--ob-menu-color-item-check); }
 .check > svg { width: 1em; height: 1em; }
-.section:not(:first-child) { margin-top: var(--ob-menu-padding); padding-top: var(--ob-menu-padding); border-top: var(--ob-border-width-1) solid var(--ob-color-border-subtle); }
+.section:not(:first-child) { margin-top: var(--ob-menu-padding-y); padding-top: var(--ob-menu-padding-y); border-top: var(--ob-border-width-1) solid var(--ob-color-border-subtle); }
 .sectionTitle {
-  padding: var(--ob-space-xs) calc(var(--ob-menu-item-padding-x) - var(--ob-menu-padding));
+  padding: var(--ob-space-xs) var(--ob-menu-item-padding-x);
   font-size: var(--ob-menu-section-type-font-size);
   line-height: var(--ob-menu-section-type-line-height);
   font-weight: var(--ob-menu-section-type-font-weight);

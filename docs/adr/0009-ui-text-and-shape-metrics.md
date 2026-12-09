@@ -35,6 +35,8 @@
 
 - 2026-12-09 레퍼런스를 국내 서비스로 한정하고, 선호 서비스(토스·원티드·뱅크샐러드·오늘의집)를 우선해 다시 봤다(component-metrics 16절). 테마 모양에 `radius.sheet-bottom`(화면 아래 시트의 위 모서리)을 더했다: sharp 8, rounded 28, pill 32. 토스 28·원티드 32·오늘의집 16의 가운데 값. Dialog의 `radius.sheet`(20)는 그대로다. 탐색 묶음 실측(15절)으로 Tabs는 선택 굵기를 바꾸지 않고 모든 탭을 굵게 둔다(7번의 'Tabs 선택 700'을 대신한다).
 
+- 2026-12-09 토스 쪽으로 다시 맞춤(component-metrics 17절): rounded 테마 모서리 control 8→10, control-lg 12→14, 새 control-xl 16, sheet 20→24(pill 24→28). 버튼 글자 md 15·lg 16·xl 17(새 `label-2xl`), 회색 면 Button `neutral`. 기본 테마 회색은 cool. Toast 알약 모양, Badge 완전히 둥글게·굵게, ListItem 제목 16·설명 14, 입력 라벨 14·도움말 13, Menu 항목 끝까지, BottomSheet는 띄운 모양.
+
 ## 검토한 대안
 
 - **숫자를 그대로 두고 화면 CSS만 손보기**: 앱(RN·Flutter)과 다른 화면에서 같은 어색함이 반복된다. 원인이 토큰 기본값에 있다.

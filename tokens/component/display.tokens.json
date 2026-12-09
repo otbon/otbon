@@ -12,11 +12,17 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.4}"
+      "$value": "{radius.full}",
+      "$description": "완전히 둥글게(토스)"
     },
     "type": {
       "$type": "typography",
       "$value": "{type.label-sm}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.bold}",
+      "$description": "라벨도 굵게(토스 700)"
     },
     "dot": {
       "$type": "dimension",
@@ -201,11 +207,11 @@
     },
     "title-type": {
       "$type": "typography",
-      "$value": "{type.body-md}"
+      "$value": "{type.body-lg}"
     },
     "description-type": {
       "$type": "typography",
-      "$value": "{type.body-xs}"
+      "$value": "{type.body-sm}"
     },
     "color": {
       "$type": "color",

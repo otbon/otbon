@@ -4,7 +4,7 @@
   min-width: var(--ob-menu-min-width);
   max-width: var(--ob-menu-max-width);
   max-height: var(--ob-menu-max-height);
-  padding: var(--ob-menu-padding);
+  padding: var(--ob-menu-padding-y) 0;
   overflow-y: auto;
   border: var(--ob-border-width-1) solid var(--ob-menu-color-border);
   border-radius: var(--ob-menu-radius);
@@ -21,8 +21,7 @@
   gap: var(--ob-menu-item-gap);
   box-sizing: border-box;
   min-height: var(--ob-menu-item-height);
-  padding: var(--ob-space-xs) calc(var(--ob-menu-item-padding-x) - var(--ob-menu-padding));
-  border-radius: var(--ob-menu-item-radius);
+  padding: var(--ob-space-xs) var(--ob-menu-item-padding-x);
   color: var(--ob-menu-color-item-fg);
   font-size: var(--ob-menu-item-type-font-size);
   line-height: var(--ob-menu-item-type-line-height);
@@ -31,7 +30,7 @@
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-/* 방향키로 옮겨 다니는 목록이라 포커스도 링 대신 면으로 */
+/* 면은 메뉴 좌우 끝까지 닿는다(토스·Seed). 방향키로 옮겨 다니는 목록이라 포커스도 링 대신 면으로 */
 .item[data-focused] { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); }
 .item[data-pressed] { background-image: linear-gradient(var(--ob-color-state-pressed) 0 0); }
 .item[data-danger] { color: var(--ob-menu-color-item-fg-danger); }
@@ -42,9 +41,9 @@
 .item[data-selection-mode] .check { width: 1em; }
 .label { flex: 1; min-width: 0; }
 .end { flex: none; color: var(--ob-color-fg-tertiary); font-size: var(--ob-menu-section-type-font-size); }
-.section:not(:first-child) { margin-top: var(--ob-menu-padding); padding-top: var(--ob-menu-padding); border-top: var(--ob-border-width-1) solid var(--ob-color-border-subtle); }
+.section:not(:first-child) { margin-top: var(--ob-menu-padding-y); padding-top: var(--ob-menu-padding-y); border-top: var(--ob-border-width-1) solid var(--ob-color-border-subtle); }
 .sectionTitle {
-  padding: var(--ob-space-xs) calc(var(--ob-menu-item-padding-x) - var(--ob-menu-padding));
+  padding: var(--ob-space-xs) var(--ob-menu-item-padding-x);
   font-size: var(--ob-menu-section-type-font-size);
   line-height: var(--ob-menu-section-type-line-height);
   font-weight: var(--ob-menu-section-type-font-weight);
@@ -53,7 +52,7 @@
 
 /* 좁은 화면: BottomSheet 안. 항목 면이 시트 가장자리까지 닿고 글자는 시트 여백에 맞춘다 */
 .sheetMenu { margin: 0 calc(var(--ob-bottom-sheet-padding-x) * -1); }
-.sheetMenu .item { padding-left: var(--ob-bottom-sheet-padding-x); padding-right: var(--ob-bottom-sheet-padding-x); border-radius: 0; }
+.sheetMenu .item { padding-left: var(--ob-bottom-sheet-padding-x); padding-right: var(--ob-bottom-sheet-padding-x); }
 .sheetMenu .sectionTitle { padding-left: var(--ob-bottom-sheet-padding-x); padding-right: var(--ob-bottom-sheet-padding-x); }
 .sheetMenu .section:not(:first-child) { margin-left: var(--ob-bottom-sheet-padding-x); margin-right: var(--ob-bottom-sheet-padding-x); }
 .sheetMenu .section:not(:first-child) > * { margin-left: calc(var(--ob-bottom-sheet-padding-x) * -1); margin-right: calc(var(--ob-bottom-sheet-padding-x) * -1); }

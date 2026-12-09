@@ -48,6 +48,17 @@
         "$value": "{color.fg.default}"
       }
     },
+    "neutral": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.subtle}",
+        "$description": "회색 면 버튼(확인 창의 '취소' 등). 토스 Dialog 취소 버튼처럼 브랜드 색이 없는 보조 행동"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.fg.default}"
+      }
+    },
     "danger": {
       "$type": "color",
       "bg": {
@@ -104,7 +115,7 @@
         },
         "type": {
           "$type": "typography",
-          "$value": "{type.label-md}"
+          "$value": "{type.label-lg}"
         },
         "gap": {
           "$type": "dimension",
@@ -130,7 +141,7 @@
         },
         "type": {
           "$type": "typography",
-          "$value": "{type.label-lg}"
+          "$value": "{type.label-xl}"
         },
         "gap": {
           "$type": "dimension",
@@ -156,7 +167,7 @@
         },
         "type": {
           "$type": "typography",
-          "$value": "{type.label-xl}"
+          "$value": "{type.label-2xl}"
         },
         "gap": {
           "$type": "dimension",
@@ -168,7 +179,7 @@
         },
         "radius": {
           "$type": "dimension",
-          "$value": "{radius.control-lg}"
+          "$value": "{radius.control-xl}"
         }
       }
     },

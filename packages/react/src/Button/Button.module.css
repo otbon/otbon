@@ -72,6 +72,7 @@
 .root[data-variant="outline"] { background-color: var(--ob-button-outline-bg); color: var(--ob-button-outline-fg); border-color: var(--ob-button-outline-border); }
 .root[data-variant="ghost"] { background-color: transparent; color: var(--ob-button-ghost-fg); }
 .root[data-variant="danger"] { background-color: var(--ob-button-danger-bg); color: var(--ob-button-danger-fg); }
+.root[data-variant="neutral"] { background-color: var(--ob-button-neutral-bg); color: var(--ob-button-neutral-fg); }
 
 /* hover·pressed: primary는 브랜드 단계 색, 나머지는 상태 층. React Aria는 마우스 기기에서만 data-hovered를 붙인다 */
 .root[data-variant="primary"][data-hovered] { background-color: var(--ob-button-primary-bg-hover); }

@@ -29,6 +29,7 @@
 | `secondary` | primary 옆의 보조 행동, 또는 primary가 너무 강한 곳 | 연한 브랜드 색 배경 |
 | `outline` | 중립적인 행동(취소, 필터) | 바탕색 + 회색 테두리 |
 | `ghost` | 목록·툴바처럼 버튼이 많이 모이는 곳 | 배경 없음, hover·pressed에만 배경 |
+| `neutral` | 브랜드 색이 없는 보조 행동(확인 창의 '취소' 등, 토스 방식) | 회색 면(`bg.subtle`) + 기본 글자 |
 | `danger` | 되돌릴 수 없는 행동(삭제, 탈퇴). 확인 다이얼로그 안에서 주로 | 빨간 배경 |
 
 - 한 영역에 `primary`는 하나만.
@@ -40,13 +41,13 @@
 
 | size | 높이 | 좌우 여백 | 글자 | 모서리(rounded) | 아이콘 | 아이콘-글자 간격 | 쓰는 곳 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `sm` | 28 / **32** / 36 | 12 | `body-xs` 13px | 8 | 16 | 4 | 표·카드 안의 작은 행동 |
-| `md` | 36 / **40** / 44 | 16 | `label-md` 14px | 8 | 20 | 4 | 기본 |
-| `lg` | 44 / **48** / 52 | 20 | `label-lg` 15px | 12 | 20 | 8 | 폼 제출, 모바일 주요 행동 |
-| `xl` | 52 / **56** / 60 | 24 | `label-xl` 16px | 12 | 24 | 8 | 모바일 하단 고정 버튼 |
+| `sm` | 28 / **32** / 36 | 12 | `body-xs` 13px | 10 | 16 | 4 | 표·카드 안의 작은 행동 |
+| `md` | 36 / **40** / 44 | 16 | `label-lg` 15px | 10 | 20 | 4 | 기본 |
+| `lg` | 44 / **48** / 52 | 20 | `label-xl` 16px | 14 | 20 | 8 | 폼 제출, 모바일 주요 행동 |
+| `xl` | 52 / **56** / 60 | 24 | `label-2xl` 17px | 16 | 24 | 8 | 모바일 하단 고정 버튼 |
 
 - 글자 굵기는 크기와 관계없이 `button.font-weight`(semibold 600).
-- 모서리는 높이에 따라 커진다: sm·md는 `radius.control`, lg·xl은 `radius.control-lg`(ADR-0009). 숫자는 테마의 모양(sharp·rounded·pill)에 따라 바뀐다.
+- 모서리는 높이에 따라 커진다: sm·md는 `radius.control`, lg는 `radius.control-lg`, xl은 `radius.control-xl`(ADR-0009). 글자·모서리는 토스 TDS 크기 체계에 맞췄다(component-metrics 17절). 숫자는 테마의 모양(sharp·rounded·pill)에 따라 바뀐다.
 - 너비: 기본은 내용에 맞춤. `isFullWidth`면 부모 너비를 채운다.
 - 32px 이하 버튼도 터치 영역은 44×44로 넓힌다(README '크기와 터치').
 
@@ -87,7 +88,7 @@
 | 비활성 | `button.disabled.bg`, `button.disabled.fg` |
 | 높이·여백·글자 | `button.size.{size}.height`, `.padding-x`, `.type`, `.gap`, `.icon` |
 | 글자 굵기 | `button.font-weight` |
-| 모서리 | `button.size.{size}.radius` (sm·md `radius.control`, lg·xl `radius.control-lg`) |
+| 모서리 | `button.size.{size}.radius` (sm·md `radius.control`, lg `radius.control-lg`, xl `radius.control-xl`) |
 | 포커스 링 | `focus-ring.width`, `focus-ring.offset`, `color.border.focus` |
 | 움직임 | 색 바뀜 `motion.duration.fast` + `motion.easing.standard` |
 
@@ -95,7 +96,7 @@
 
 | 이름 | 타입 | 기본값 | 설명 | 플랫폼 |
 | --- | --- | --- | --- | --- |
-| `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger'` | `'primary'` | | 모두 |
+| `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger' \| 'neutral'` | `'primary'` | | 모두 |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | | 모두 |
 | `children` / `label` | 글자 | | React는 `children`, Flutter는 `label: String` | 모두 |
 | `iconStart`, `iconEnd` | 아이콘 | | Phosphor 아이콘 컴포넌트 | 모두 |
@@ -121,4 +122,3 @@
 - 하지 말 것: 링크(이동)를 Button으로 만들기, 라벨에 "~하기" 붙이기, 뜻을 보태지 않는 아이콘 넣기.
 
 ## 남은 질문
-

@@ -75,7 +75,8 @@
     "label": {
       "type": {
         "$type": "typography",
-        "$value": "{type.label-xl}"
+        "$value": "{type.label-md}",
+        "$description": "14 medium. 토스 13, 원티드(Montage) 14, Seed 16"
       },
       "fg": {
         "$type": "color",
@@ -83,13 +84,14 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{space.sm}"
+        "$value": "{dimension.6}"
       }
     },
     "description": {
       "type": {
         "$type": "typography",
-        "$value": "{type.body-sm}"
+        "$value": "{type.body-xs}",
+        "$description": "13. 토스 13"
       },
       "fg": {
         "$type": "color",
@@ -101,7 +103,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{space.sm}",
+        "$value": "{space.xs}",
         "$description": "입력창-도움말 간격"
       }
     },

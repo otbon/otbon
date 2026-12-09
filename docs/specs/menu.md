@@ -24,14 +24,14 @@
 
 ## 크기
 
-너비 200~320(`min-width`·`max-width`), 최대 높이 400(넘으면 스크롤), 모서리 `menu.radius`(16), 안쪽 여백 `menu.padding`(사방 8), 그림자 `elevation.2`, 테두리 `menu.color.border`(`border.subtle`, 다크 모드 구분용).
-항목 높이 `menu.item-height`(= `size.control.lg`, 48), 메뉴 가장자리에서 글자까지 `item-padding-x`(16), hover 면 모서리 `item-radius`(8), 아이콘-글자 간격 `item-gap`, 글자 `body-md`. 실측 component-metrics 14절(Montage 48·16·400, Seed 위아래 8·좌우 16).
+너비 200~320(`min-width`·`max-width`), 최대 높이 400(넘으면 스크롤), 모서리 `menu.radius`(20), 위아래 여백 `menu.padding-y`(8, 좌우는 0), 그림자 `elevation.2`, 테두리 `menu.color.border`(`border.subtle`, 다크 모드 구분용).
+항목 높이 `menu.item-height`(= `size.control.lg`, 48), 메뉴 가장자리에서 글자까지 `item-padding-x`(20), 아이콘-글자 간격 `item-gap`, 글자 `body-lg`(16). 실측 component-metrics 14절(Montage 48·16·400, Seed 위아래 8·좌우 16).
 
 ## 상태
 
 | 상태 | 모양 |
 | --- | --- |
-| hover·키보드 포커스 | `color.state.hover` 층 (포커스 링 대신 면. 방향키로 옮겨 다니는 목록이기 때문). 면은 메뉴 가장자리에서 `menu.padding`만큼 떨어지고, 모서리는 메뉴 모서리 − `menu.padding`(바깥 모서리 규칙) |
+| hover·키보드 포커스 | `color.state.hover` 층 (포커스 링 대신 면. 방향키로 옮겨 다니는 목록이기 때문). 면은 메뉴 좌우 끝까지 닿는다(토스·Seed, component-metrics 16·17절) |
 | pressed | `color.state.pressed` 층 |
 | danger | 글자·아이콘 `item-fg-danger` |
 | disabled | `item-fg-disabled` |

@@ -28,6 +28,7 @@
   color: var(--ob-toast-color-fg);
   font-size: var(--ob-toast-type-font-size);
   line-height: var(--ob-toast-type-line-height);
+  font-weight: var(--ob-toast-type-font-weight);
   letter-spacing: var(--ob-toast-type-letter-spacing);
   pointer-events: auto;
   outline: none;

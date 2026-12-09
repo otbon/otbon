@@ -8,7 +8,8 @@
     },
     "padding-x": {
       "$type": "dimension",
-      "$value": "{space.lg}"
+      "$value": "{dimension.20}",
+      "$description": "내용 좌우(토스 24, 원티드 20, Seed 16)"
     },
     "padding-bottom": {
       "$type": "dimension",
@@ -46,6 +47,11 @@
     "title-type": {
       "$type": "typography",
       "$value": "{type.title-md}"
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": "{dimension.10}",
+      "$description": "화면 양옆·아래에서 띄우는 거리(토스 10). 0이면 아래에 붙는 시트"
     },
     "max-height": {
       "$type": "number",
@@ -137,13 +143,13 @@
     "$description": "Menu와 Select 목록 공통. docs/specs/menu.md",
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.16}",
-      "$description": "Montage 16, Seed 20"
+      "$value": "{radius.20}",
+      "$description": "토스·Seed 20"
     },
-    "padding": {
+    "padding-y": {
       "$type": "dimension",
       "$value": "{space.sm}",
-      "$description": "사방. 항목 면이 가장자리에서 떨어진다(Seed·Montage 위아래 8)"
+      "$description": "위아래 여백(토스 10, Seed 8). 항목 면은 좌우 끝까지 닿는다"
     },
     "min-width": {
       "$type": "dimension",
@@ -176,13 +182,8 @@
     },
     "item-padding-x": {
       "$type": "dimension",
-      "$value": "{space.lg}",
-      "$description": "메뉴 가장자리에서 글자까지(Seed 16)"
-    },
-    "item-radius": {
-      "$type": "dimension",
-      "$value": "{radius.8}",
-      "$description": "hover 면 모서리 = menu.radius − menu.padding"
+      "$value": "{dimension.20}",
+      "$description": "토스·원티드 20"
     },
     "item-gap": {
       "$type": "dimension",
@@ -190,7 +191,7 @@
     },
     "item-type": {
       "$type": "typography",
-      "$value": "{type.body-md}"
+      "$value": "{type.body-lg}"
     },
     "icon": {
       "$type": "dimension",

@@ -574,7 +574,7 @@
   right: 0;
   z-index: var(--ob-z-dropdown);
   min-width: var(--ob-menu-min-width);
-  padding: var(--ob-menu-padding);
+  padding: var(--ob-menu-padding-y) 0;
   border: var(--ob-border-width-1) solid var(--ob-menu-color-border);
   border-radius: var(--ob-menu-radius);
   background: var(--ob-menu-color-bg);
@@ -587,9 +587,8 @@
   gap: var(--ob-menu-item-gap);
   width: 100%;
   height: var(--ob-menu-item-height);
-  padding: 0 calc(var(--ob-menu-item-padding-x) - var(--ob-menu-padding));
+  padding: 0 var(--ob-menu-item-padding-x);
   border: 0;
-  border-radius: calc(var(--ob-menu-radius) - var(--ob-menu-padding));
   background: none;
   color: var(--ob-menu-color-item-fg);
   font-family: inherit;
@@ -601,7 +600,7 @@
 .ob-menu-item .ob-icon { font-size: var(--ob-menu-icon); color: var(--ob-color-fg-secondary); }
 .ob-menu-item[data-tone="danger"], .ob-menu-item[data-tone="danger"] .ob-icon { color: var(--ob-menu-color-item-fg-danger); }
 .ob-menu-item[aria-checked="true"]::after { content: ""; margin-left: auto; width: var(--ob-space-sm); height: var(--ob-space-sm); border-radius: var(--ob-radius-full); background: var(--ob-menu-color-item-check); }
-.ob-menu-separator { height: var(--ob-divider-width); margin: var(--ob-menu-padding) calc(var(--ob-menu-padding) * -1); border: 0; background: var(--ob-divider-color-default); }
+.ob-menu-separator { height: var(--ob-divider-width); margin: var(--ob-menu-padding-y) 0; border: 0; background: var(--ob-divider-color-default); }
 
 
 /* ── 세로 내비게이션(설정 사이드바) ── */
