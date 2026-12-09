@@ -14,12 +14,13 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/contrast.mjs && tsc -p tsconfig.json"
+    "test": "node scripts/contrast.mjs && node scripts/check-design-md.mjs && tsc -p tsconfig.json"
   },
   "devDependencies": {
     "culori": "^4.0.2",
     "style-dictionary": "^5.8.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "yaml": "^2.8.1"
   },
   "exports": {
     ".": {
@@ -33,6 +34,7 @@
     "./css": "./dist/css/tokens.css",
     "./scss": "./dist/scss/_tokens.scss",
     "./json/*": "./dist/json/*.json",
-    "./dart": "./dist/dart/otbon_tokens.dart"
+    "./dart": "./dist/dart/otbon_tokens.dart",
+    "./design.md": "./dist/design/DESIGN.md"
   }
 }

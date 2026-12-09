@@ -56,3 +56,11 @@ OTBON_BRAND=default pnpm --filter @otbon/tokens build   # 브랜드 지정 (기�
 - 브랜드: `pnpm otbon theme create`로 만들거나 `tokens/brands/<이름>/config.json`을 고치고 `pnpm tokens:generate`. `*.tokens.json`은 직접 고치지 않는다.
 - 브랜드 색과 관련된 의미 토큰(`color.bg.accent*`, `color.fg.accent*`, `color.fg.on-accent`, `color.border.focus`, `color.border.accent`)은 `tokens/semantic`이 아니라 테마 폴더의 `light/dark.tokens.json`에 있다. 대비를 맞춰 자동으로 정해지기 때문이다.
 - 고친 뒤 `pnpm test`로 대비 검사를 통과하는지 확인한다.
+
+## DESIGN.md
+
+빌드하면 `dist/design/DESIGN.md`가 함께 생긴다(`@otbon/tokens/design.md`). 코딩 에이전트(Claude Code, Cursor, Stitch 등)가 옷본 테마로 화면을 만들 때 읽는 한 장짜리 설명서로, [DESIGN.md 명세](https://github.com/google-labs-code/design.md)(YAML 토큰 + 정해진 절)를 따른다.
+
+- 앞부분(YAML): 색·글자·모서리·간격·움직임·컴포넌트 값. 브랜드 테마로 빌드하면 그 브랜드 값이 들어간다(`pnpm otbon build --brand <이름>`).
+- 본문: 색 역할(라이트·다크), 글자 단계, 배치, 그림자, 모서리, 움직임, 말투, 컴포넌트 규칙, 하지 말 것.
+- 프로젝트 루트에 복사해 두면 에이전트가 읽는다. `pnpm test`가 YAML·참조·절 순서를 검사한다.

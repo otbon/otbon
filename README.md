@@ -53,7 +53,8 @@ otbon/
 ├── flutter/otbon_flutter/  Flutter 패키지 (ThemeExtension)
 ├── apps/
 │   ├── docs/               문서 사이트 + Storybook
-│   └── playground-expo/    RN 확인용 앱
+│   ├── native/             RN 미리보기 앱 (Expo)
+│   └── screens/            토큰으로 그린 화면 시안
 ├── starters/               next, vite-react, expo, flutter 시작 템플릿
 ├── scripts/                토큰 생성 스크립트 (packages/theme-cli 의 생성기를 호출)
 └── docs/
@@ -71,8 +72,8 @@ otbon/
 | 2 | 테마 엔진과 CLI | 완료 (ADR-0008) |
 | 3 | 컴포넌트 스펙과 화면 시안 | 진행 중 (스펙 26개 초안, 화면 시안 모바일 3개·데스크톱 3개 `apps/screens`). Figma 라이브러리는 v1.0으로 미룸 |
 | 4 | 웹 컴포넌트 | 완료 (`@otbon/react` 27개, 스펙 26개 전부: 행동 4개, 입력 7개, 표시 6개, 피드백 4개, 겹침 3개, 탐색 3개. 컴포넌트마다 레퍼런스 실측 후 값 확정. Storybook `apps/docs`) |
-| 5 | React Native 컴포넌트 | 진행 중 (ADR-0011: Expo SDK 58·RN 0.88, StyleSheet + 토큰. `@otbon/react-native` 26개 1차 구현, 미리보기 앱 `apps/native`. 기기 확인 남음) |
-| 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 예정 |
+| 5 | React Native 컴포넌트 | 완료 (ADR-0011: Expo SDK 58·RN 0.88, StyleSheet + 토큰. `@otbon/react-native` 26개, 미리보기 앱 `apps/native`, iOS 기기 확인. Android 확인은 Phase 9) |
+| 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 진행 중 (DESIGN.md 생성: `@otbon/tokens/design.md`) |
 | 7 | Flutter | 예정 |
 | 8 | 2차 컴포넌트, 패턴, 화면 템플릿 | 예정 |
 | 9 | 검증과 v1.0 | 예정 |

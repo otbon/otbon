@@ -1,7 +1,7 @@
 // 옷본 토큰 빌드: tokens/(DTCG) → dist/{css,scss,js,json,dart}
 // 브랜드는 OTBON_BRAND 환경 변수로 고른다(기본 default).
 import StyleDictionary from 'style-dictionary';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { formatJs, formatDts, formatNative, formatNativeDts } from './format-js.mjs';
 import { formatDart } from './format-dart.mjs';
@@ -134,6 +134,13 @@ writeFileSync(`${DIST}native/index.js`, formatNative(resolved));
 writeFileSync(`${DIST}native/index.d.ts`, formatNativeDts(resolved));
 mkdirSync(`${DIST}dart`, { recursive: true });
 writeFileSync(`${DIST}dart/otbon_tokens.dart`, formatDart(resolved));
+
+// DESIGN.md: 코딩 에이전트가 읽는 한 장짜리 설명서(google-labs-code/design.md 형식)
+const { formatDesignMd } = await import('./format-design-md.mjs');
+const brandConfigPath = `${BRAND_DIR}/config.json`;
+const brandConfig = existsSync(brandConfigPath) ? JSON.parse(readFileSync(brandConfigPath, 'utf8')) : undefined;
+mkdirSync(`${DIST}design`, { recursive: true });
+writeFileSync(`${DIST}design/DESIGN.md`, formatDesignMd(resolved, { brand: BRAND, config: brandConfig }));
 
 if (!DIST_OVERRIDE) await import('./preview.mjs');
 console.log(`\n옷본 토큰 빌드 완료 (브랜드: ${BRAND}) → packages/tokens/dist`);
