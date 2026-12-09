@@ -58,6 +58,48 @@
     "padding-x": {
       "$type": "dimension",
       "$value": "{space.md}"
+    },
+    "label": {
+      "type": {
+        "$type": "typography",
+        "$value": "{type.label-md}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.fg.default}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.xs}",
+        "$description": "라벨-입력창, 입력창-도움말 간격"
+      }
+    },
+    "description": {
+      "type": {
+        "$type": "typography",
+        "$value": "{type.caption}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.fg.tertiary}"
+      },
+      "fg-error": {
+        "$type": "color",
+        "$value": "{color.fg.danger}"
+      }
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}"
+    },
+    "textarea": {
+      "$type": "dimension",
+      "min-height": {
+        "$value": "{dimension.96}"
+      },
+      "padding-y": {
+        "$value": "{space.md}"
+      }
     }
   }
 }

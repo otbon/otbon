@@ -57,6 +57,10 @@
       },
       "info-subtle": {
         "$value": "{color.blue.950}"
+      },
+      "accent-strong": {
+        "$value": "{color.fg.accent}",
+        "$description": "작은 컨트롤(체크박스·스위치·탭 표시줄)의 브랜드 색. 바탕 대비 3:1 이상이 보장되는 단계"
       }
     },
     "fg": {
@@ -99,6 +103,10 @@
       },
       "on-info": {
         "$value": "{color.white}"
+      },
+      "on-accent-strong": {
+        "$value": "{color.gray.950}",
+        "$description": "bg.accent-strong 위의 표시(체크 표시, 스위치 손잡이)"
       }
     },
     "border": {

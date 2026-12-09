@@ -1,0 +1,35 @@
+{
+  "selection": {
+    "$description": "Checkbox·Radio 공통. docs/specs/checkbox.md, radio.md",
+    "box": { "$type": "dimension", "$value": "{size.icon.md}" },
+    "border-width": { "$type": "dimension", "$value": "{border-width.2}" },
+    "checkbox-radius": { "$type": "dimension", "$value": "{radius.4}" },
+    "gap": { "$type": "dimension", "$value": "{space.sm}", "$description": "상자와 라벨 사이" },
+    "label-type": { "$type": "typography", "$value": "{type.body-md}" },
+    "color": {
+      "$type": "color",
+      "border": { "$value": "{color.border.strong}" },
+      "bg": { "$value": "{color.bg.surface}" },
+      "bg-checked": { "$value": "{color.bg.accent-strong}" },
+      "mark": { "$value": "{color.fg.on-accent-strong}" },
+      "border-error": { "$value": "{color.border.danger}" },
+      "disabled": { "$value": "{color.fg.disabled}" },
+      "bg-disabled": { "$value": "{color.bg.subtle}" }
+    }
+  },
+  "switch": {
+    "$description": "docs/specs/switch.md",
+    "track-width": { "$type": "dimension", "$value": "{dimension.40}" },
+    "track-height": { "$type": "dimension", "$value": "{dimension.24}" },
+    "thumb": { "$type": "dimension", "$value": "{dimension.20}" },
+    "color": {
+      "$type": "color",
+      "track-off": { "$value": "{color.border.strong}" },
+      "track-on": { "$value": "{color.bg.accent-strong}" },
+      "thumb-off": { "$value": "{color.bg.surface}" },
+      "thumb-on": { "$value": "{color.fg.on-accent-strong}" },
+      "track-disabled": { "$value": "{color.bg.subtle}" },
+      "thumb-disabled": { "$value": "{color.fg.disabled}" }
+    }
+  }
+}

@@ -37,6 +37,7 @@ for (const s of SURFACES) {
   add('color.border.focus', s, UI);
 }
 for (const b of ['accent', 'accent-hover', 'accent-pressed']) add('color.fg.on-accent', `color.bg.${b}`, ON_BRAND);
+add('color.fg.on-accent-strong', 'color.bg.accent-strong', UI);
 add('color.fg.accent-subtle', 'color.bg.accent-subtle', TEXT);
 add('color.fg.accent-subtle', 'color.bg.accent-subtle-pressed', TEXT);
 add('color.fg.inverse', 'color.bg.inverse', TEXT);
@@ -53,6 +54,21 @@ add('input.default.fg', 'input.default.bg', TEXT);
 add('input.default.placeholder', 'input.default.bg', TEXT);
 add('input.default.border', 'input.default.bg', UI);
 add('input.default.border-focus', 'input.default.bg', UI);
+add('input.description.fg', 'color.bg.surface', TEXT);
+add('selection.color.border', 'selection.color.bg', UI);
+add('selection.color.mark', 'selection.color.bg-checked', UI);
+add('selection.color.bg-checked', 'color.bg.surface', UI);
+add('switch.color.track-off', 'color.bg.surface', UI);
+add('switch.color.thumb-off', 'switch.color.track-off', UI);
+add('switch.color.thumb-on', 'switch.color.track-on', UI);
+add('switch.color.track-on', 'color.bg.surface', UI);
+for (const v of ['count', 'neutral', 'accent']) add(`badge.${v}.fg`, `badge.${v}.bg`, TEXT);
+add('tag.color.fg', 'tag.color.bg', TEXT);
+add('tag.color.fg', 'tag.color.bg-hover', TEXT);
+add('tag.color.fg-selected', 'tag.color.bg-selected', TEXT);
+add('avatar.color.fg', 'avatar.color.bg', TEXT);
+add('list-item.color.title', 'list-item.color.bg-selected', TEXT);
+add('list-item.color.description', 'list-item.color.bg-pressed', TEXT);
 
 const hex = (t) => t.value.hex ?? t.value;
 let failed = 0;
