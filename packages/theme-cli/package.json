@@ -1,26 +1,33 @@
 {
   "name": "@otbon/cli",
   "version": "0.0.0",
-  "description": "옷본 테마 도구: 브랜드 값 다섯 개로 테마를 만들고 WCAG AA 대비를 검사한다",
+  "description": "옷본 명령 도구: 고객 프로젝트에 브랜드 토큰과 DESIGN.md를 만들고(otbon init·build), 브랜드 값 다섯 개로 테마를 만들어 WCAG AA 대비를 검사한다",
   "license": "MIT",
   "type": "module",
-  "repository": { "type": "git", "url": "https://github.com/otbon/otbon.git", "directory": "packages/theme-cli" },
-  "bin": { "otbon": "./bin/otbon.mjs" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/otbon/otbon.git",
+    "directory": "packages/theme-cli"
+  },
+  "bin": {
+    "otbon": "./bin/otbon.mjs"
+  },
   "exports": {
     ".": "./src/brand.mjs",
     "./palette": "./src/palette.mjs",
     "./check": "./src/check.mjs",
     "./preview": "./src/preview.mjs"
   },
-  "files": ["bin", "src"],
+  "files": [
+    "bin",
+    "src"
+  ],
   "scripts": {
-    "test": "node test/brands.test.mjs && node test/cli.test.mjs"
+    "test": "node test/brands.test.mjs && node test/cli.test.mjs && node test/init.test.mjs"
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
-    "culori": "^4.0.2"
-  },
-  "devDependencies": {
+    "culori": "^4.0.2",
     "@otbon/tokens": "workspace:*"
   }
 }

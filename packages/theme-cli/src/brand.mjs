@@ -1,6 +1,7 @@
 // 브랜드 값 다섯 개 → tokens/brands/<이름>/{brand,light,dark}.tokens.json
 // 다섯 값: 브랜드 색, 회색 온도, 글꼴, 모서리 모양, 밀도 (계획서 '테마 교체 구조')
 import { readFileSync } from 'node:fs';
+import { sourceUrl } from './workspace.mjs';
 import { brandRamp, ramp, rampTokens, GRAY_TEMPERATURE, STEPS } from './palette.mjs';
 import { mapAccent } from './accent.mjs';
 
@@ -39,10 +40,10 @@ export function validateConfig(config) {
 }
 
 /** 의미 토큰 파일의 바탕색 참조('{color.gray.50}')를 실제 hex로 */
-function surfaceColors(rootDir, rampsByName) {
+function surfaceColors(rampsByName) {
   const out = {};
   for (const mode of ['light', 'dark']) {
-    const sem = JSON.parse(readFileSync(new URL(`tokens/semantic/${mode}.tokens.json`, rootDir)));
+    const sem = JSON.parse(readFileSync(new URL(`semantic/${mode}.tokens.json`, sourceUrl())));
     out[mode] = {};
     for (const role of ['canvas', 'surface', 'surface-raised', 'subtle']) {
       const ref = sem.color.bg[role].$value.slice(1, -1).split('.'); // color.gray.50
@@ -54,20 +55,19 @@ function surfaceColors(rootDir, rampsByName) {
 
 /**
  * @param {object} config 브랜드 설정 (tokens/brands/<이름>/config.json)
- * @param {URL} rootDir 저장소 루트 (tokens/ 가 있는 곳)
  */
-export function buildBrand(config, rootDir) {
+export function buildBrand(config) {
   const errors = validateConfig(config);
   if (errors.length) throw new Error(`브랜드 설정 오류 (${config.name}):\n  ` + errors.join('\n  '));
   const brandColor = config.brandColor.startsWith('#') ? config.brandColor : `#${config.brandColor}`;
   const { ramp: brand, anchorIndex, anchorStep, achromatic } = brandRamp(brandColor);
   const gray = ramp(GRAY_TEMPERATURE[config.grayTemperature]);
-  const surfaces = surfaceColors(rootDir, { gray, white: '#ffffff', black: '#000000' });
+  const surfaces = surfaceColors({ gray, white: '#ffffff', black: '#000000' });
   const accent = mapAccent({ brand, anchorIndex, surfaces, onColors: { white: '#ffffff', dark: gray[950] }, onAccent: config.onAccent ?? 'auto', contrast: config.contrast ?? 'perceptual' });
 
   const family = [...(config.font ?? []), ...DEFAULT_FONT.filter((f) => !(config.font ?? []).includes(f))];
   const sizes = DENSITIES[config.density];
-  const meta = { config, anchorStep, achromatic, generatedBy: `tokens/brands/${config.name}/config.json 에서 만든 파일. 직접 고치지 않는다.` };
+  const meta = { config, anchorStep, achromatic, generatedBy: `${config.name} 테마의 config.json 에서 만든 파일. 직접 고치지 않는다.` };
 
   const base = {
     $extensions: { 'com.otbon.brand': meta },

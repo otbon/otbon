@@ -2,7 +2,39 @@
 
 브랜드 값 다섯 개(브랜드 색, 회색 온도, 글꼴, 모서리 모양, 밀도)로 테마를 만들고 대비를 검사한다. 입력한 브랜드 색은 바꾸지 않는다.
 
-## 명령
+## 고객 프로젝트에서 ([ADR-0012](../../docs/adr/0012-client-project-setup.md))
+
+```bash
+npm i -D @otbon/cli
+npx otbon init            # 질문에 답하면 끝. 한 줄로: npx otbon init --color "#00b386" --gray neutral --shape rounded --density default
+```
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `otbon init [이름]` | `otbon.config.json`을 만들고 토큰과 DESIGN.md를 빌드한다. 이름을 빼면 `package.json`의 이름 |
+| `otbon build` | `otbon.config.json`대로 다시 빌드한다 (하위 폴더에서도 된다). `package.json`의 `otbon:build` 스크립트와 같다 |
+
+만들어지는 것
+
+```
+otbon.config.json      브랜드 값 (사람이 고치는 곳)
+DESIGN.md              이 브랜드의 디자인 설명서 (코딩 에이전트가 읽는다)
+otbon/brand/           DTCG 브랜드 토큰
+otbon/dist/            css · scss · js · json · native · dart · design
+```
+
+`otbon/`과 DESIGN.md는 프로젝트 저장소에 넣는다. CLI 없이도 앱이 빌드된다.
+
+| 플랫폼 | 불러오는 법 |
+| --- | --- |
+| 웹 | `@otbon/tokens/css` 대신 `import './otbon/dist/css/tokens.css'` |
+| React Native | `import themes from './otbon/dist/native'` → `<OtbonProvider themes={themes}>` |
+| Flutter | `otbon/dist/dart/otbon_tokens.dart` |
+
+`init` 전용 옵션: `--out <폴더>`(기본 `otbon`), `--design-md <경로>`(기본 `DESIGN.md`, `none`이면 복사 안 함). 브랜드 옵션은 아래 `theme create`와 같다.
+대비 기준에 못 미치는 조합이 있으면 파일은 만들고 종료 코드 1로 알린다.
+
+## 옷본 저장소에서
 
 저장소 루트에서 `pnpm otbon <명령>`으로 실행한다 (배포 후에는 `npx otbon`).
 
@@ -25,7 +57,7 @@ pnpm otbon theme create client-b --color "#2457c5" --gray cool --shape sharp --d
 | --- | --- |
 | `--color` | 6자리 hex |
 | `--gray` | `cool` 푸른 회색 · `neutral` 중립 · `warm` 따뜻한 회색 |
-| `--shape` | `sharp` 버튼 2px · `rounded` 8px · `pill` 완전히 둥글게 |
+| `--shape` | `sharp` 버튼 2px · `rounded` 10px · `pill` 완전히 둥글게 |
 | `--density` | `compact` 버튼 36px · `default` 40px · `comfortable` 44px |
 | `--font` | 글꼴 이름, 쉼표로 구분 |
 | `--on-accent` | `auto`(기본) · `white` · `dark`: 브랜드 색 위 글자 색 ([ADR-0008](../../docs/adr/0008-brand-color-contrast.md)) |
@@ -51,8 +83,8 @@ pnpm otbon theme create client-b --color "#2457c5" --gray cool --shape sharp --d
 
 - 저장소의 모든 테마와 `test/fixtures.json`의 시험용 브랜드 13개를 빌드해 확인한다: 버튼 배경이 언제나 입력 색인지, 글자 색이 사람 눈에 맞는 쪽인지, 검사 결과가 기대대로인지(엄격 모드에서 흰 글자를 강제한 주황, 노랑에 흰 글자 강제는 실패해야 한다).
 - `otbon` 명령을 옵션으로 실행해 생성·목록·검사·입력 오류 처리를 확인한다.
+- 임시 폴더를 고객 프로젝트로 삼아 `init`·`build`를 돌린다: 설정 파일, 웹·RN·Dart 토큰, DESIGN.md, 프레임워크별 안내, 덮어쓰기 방지, 잘못된 설정.
 
 ## 지금의 한계
 
-- 테마는 옷본 저장소 안에서만 만들 수 있다. 고객 프로젝트 안에서 만드는 `otbon init`은 Phase 6에서 추가한다.
 - 브랜드 색을 하나만 받는다. 보조 브랜드 색이 필요한 고객사는 컴포넌트 토큰에서 직접 지정한다.

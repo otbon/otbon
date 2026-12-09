@@ -1,7 +1,7 @@
 {
   "name": "@otbon/tokens",
   "version": "0.0.0",
-  "description": "옷본 디자인 토큰: CSS 변수, SCSS, TypeScript, Dart",
+  "description": "옷본 디자인 토큰: CSS 변수, SCSS, TypeScript, React Native, Dart, DESIGN.md. 원본 토큰과 빌드 스크립트를 함께 담아 고객 프로젝트에서 브랜드 테마를 빌드할 수 있다",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -10,15 +10,17 @@
     "directory": "packages/tokens"
   },
   "files": [
-    "dist"
+    "dist",
+    "scripts",
+    "tokens"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/contrast.mjs && node scripts/check-design-md.mjs && tsc -p tsconfig.json"
+    "test": "node scripts/contrast.mjs && node scripts/check-design-md.mjs && tsc -p tsconfig.json",
+    "prepack": "node -e \"const fs=require('fs');fs.rmSync('tokens',{recursive:true,force:true});fs.cpSync('../../tokens','tokens',{recursive:true,filter:(s)=>!/brands[\\\\/](?!default)/.test(s)})\"",
+    "postpack": "node -e \"require('fs').rmSync('tokens',{recursive:true,force:true})\""
   },
   "devDependencies": {
-    "culori": "^4.0.2",
-    "style-dictionary": "^5.8.0",
     "typescript": "^7.0.2",
     "yaml": "^2.8.1"
   },
@@ -35,6 +37,11 @@
     "./scss": "./dist/scss/_tokens.scss",
     "./json/*": "./dist/json/*.json",
     "./dart": "./dist/dart/otbon_tokens.dart",
-    "./design.md": "./dist/design/DESIGN.md"
+    "./design.md": "./dist/design/DESIGN.md",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "culori": "^4.0.2",
+    "style-dictionary": "^5.8.0"
   }
 }

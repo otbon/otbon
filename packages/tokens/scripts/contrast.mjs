@@ -7,8 +7,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { converter, wcagContrast } from 'culori';
 
-const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-const BRAND_DIR = process.env.OTBON_BRAND_DIR ?? `${ROOT}tokens/brands/${process.env.OTBON_BRAND ?? 'default'}`;
+import { SOURCE } from './paths.mjs';
+const BRAND_DIR = process.env.OTBON_BRAND_DIR ?? `${SOURCE}brands/${process.env.OTBON_BRAND ?? 'default'}`;
 const brandFile = `${BRAND_DIR}/brand.tokens.json`;
 const STANDARD = (existsSync(brandFile) && JSON.parse(readFileSync(brandFile))?.$extensions?.['com.otbon.brand']?.config?.contrast) || 'perceptual';
 

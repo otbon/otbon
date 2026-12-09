@@ -33,3 +33,5 @@
 | [0008](0008-brand-color-contrast.md) | 브랜드 색 위 글자와 대비 검사 기준 | 확정 |
 | [0009](0009-ui-text-and-shape-metrics.md) | 화면 글자와 모양의 기본값을 국내 서비스 실측에 맞춘다 | 확정 |
 | [0010](0010-layout-and-responsive.md) | 화면 배치와 반응형 기준 | 확정 |
+| [0011](0011-react-native-stack.md) | React Native: Expo SDK 58, StyleSheet + 토큰 | 확정 |
+| [0012](0012-client-project-setup.md) | 고객 프로젝트: `otbon init`으로 브랜드 토큰과 DESIGN.md 만들기 | 확정 |

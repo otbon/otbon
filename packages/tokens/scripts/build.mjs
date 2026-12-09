@@ -6,21 +6,21 @@ import { fileURLToPath } from 'node:url';
 import { formatJs, formatDts, formatNative, formatNativeDts } from './format-js.mjs';
 import { formatDart } from './format-dart.mjs';
 
-const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+import { SOURCE } from './paths.mjs';
 const DIST = process.env.OTBON_DIST ?? fileURLToPath(new URL('../dist/', import.meta.url));
 const BRAND = process.env.OTBON_BRAND ?? 'default';
 const MODES = ['light', 'dark'];
 
-const BRAND_DIR = process.env.OTBON_BRAND_DIR ?? `${ROOT}tokens/brands/${BRAND}`;
+const BRAND_DIR = process.env.OTBON_BRAND_DIR ?? `${SOURCE}brands/${BRAND}`;
 const DIST_OVERRIDE = process.env.OTBON_DIST;
 
 const sources = (mode) => [
-  `${ROOT}tokens/primitive/*.tokens.json`,
+  `${SOURCE}primitive/*.tokens.json`,
   `${BRAND_DIR}/brand.tokens.json`,
-  `${ROOT}tokens/semantic/base.tokens.json`,
-  `${ROOT}tokens/semantic/${mode}.tokens.json`,
+  `${SOURCE}semantic/base.tokens.json`,
+  `${SOURCE}semantic/${mode}.tokens.json`,
   `${BRAND_DIR}/${mode}.tokens.json`,
-  `${ROOT}tokens/component/*.tokens.json`,
+  `${SOURCE}component/*.tokens.json`,
 ];
 // 다크 CSS에는 모드마다 달라지는 토큰(의미 토큰 + 브랜드 accent)만 넣는다
 const isModeToken = (mode) => (token) =>

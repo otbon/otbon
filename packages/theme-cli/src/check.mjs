@@ -5,10 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildBrand } from './brand.mjs';
+import { tokensPackageDir } from './workspace.mjs';
 
 /** @returns {{ ok: boolean, failures: string[], report: object }} */
 export function checkBrand(config, rootUrl) {
-  const tokensPkg = fileURLToPath(new URL('packages/tokens/', rootUrl));
+  const tokensPkg = tokensPackageDir();
   const tmp = mkdtempSync(join(tmpdir(), 'otbon-check-'));
   try {
     const brandDir = join(tmp, 'brand');

@@ -134,7 +134,7 @@ export function formatDesignMd(resolved, { brand, config }) {
 
   const front = {
     version: 'alpha',
-    name: brand === 'default' ? '옷본(Otbon) 기본 테마' : `옷본(Otbon) — ${brand}`,
+    name: brand === 'default' ? '옷본(Otbon) 기본 테마' : `${brand} 디자인 시스템 (옷본 기반)`,
     description: '국내 서비스 실측을 근거로 만든 웹·앱 공용 디자인 시스템. 중립 베이스에 브랜드 색 하나를 얹는다.',
     colors,
     typography,

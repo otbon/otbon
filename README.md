@@ -45,7 +45,7 @@ otbon/
 │   └── brands/             default, example-* (테마마다 폴더 하나, config.json만 사람이 고침)
 ├── packages/
 │   ├── tokens/             @otbon/tokens        Style Dictionary 빌드 → CSS 변수, SCSS, TS, Dart
-│   ├── theme-cli/          @otbon/cli           브랜드 입력 → 테마 생성, 대비 검사
+│   ├── theme-cli/          @otbon/cli           브랜드 입력 → 테마 생성, 대비 검사, 고객 프로젝트 init
 │   ├── react/              @otbon/react         웹 컴포넌트 (CSS Modules + CSS 변수)
 │   ├── react-native/       @otbon/react-native  RN 컴포넌트 (Expo 호환)
 │   ├── icons/              @otbon/icons         SVG → React, RN, Flutter
@@ -73,7 +73,7 @@ otbon/
 | 3 | 컴포넌트 스펙과 화면 시안 | 진행 중 (스펙 26개 초안, 화면 시안 모바일 3개·데스크톱 3개 `apps/screens`). Figma 라이브러리는 v1.0으로 미룸 |
 | 4 | 웹 컴포넌트 | 완료 (`@otbon/react` 27개, 스펙 26개 전부: 행동 4개, 입력 7개, 표시 6개, 피드백 4개, 겹침 3개, 탐색 3개. 컴포넌트마다 레퍼런스 실측 후 값 확정. Storybook `apps/docs`) |
 | 5 | React Native 컴포넌트 | 완료 (ADR-0011: Expo SDK 58·RN 0.88, StyleSheet + 토큰. `@otbon/react-native` 26개, 미리보기 앱 `apps/native`, iOS 기기 확인. Android 확인은 Phase 9) |
-| 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 진행 중 (DESIGN.md 생성: `@otbon/tokens/design.md`) |
+| 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 진행 중 (DESIGN.md 생성: `@otbon/tokens/design.md`. 고객 프로젝트 `otbon init`·`otbon build`, ADR-0012) |
 | 7 | Flutter | 예정 |
 | 8 | 2차 컴포넌트, 패턴, 화면 템플릿 | 예정 |
 | 9 | 검증과 v1.0 | 예정 |

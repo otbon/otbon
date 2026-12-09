@@ -5,6 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tokensPackageDir } from './workspace.mjs';
 import { buildBrand } from './brand.mjs';
 
 /** 빌드된 tokens.css → 특정 테마 이름으로 범위를 좁힌 CSS */
@@ -18,7 +19,7 @@ export function scopeCss(css, name) {
 
 /** 테마마다 토큰을 빌드해 [data-theme] 범위 CSS를 만든다. 화면 미리보기(apps/screens)도 쓴다. */
 export function buildScopedThemes(configs, rootUrl) {
-  const tokensPkg = fileURLToPath(new URL('packages/tokens/', rootUrl));
+  const tokensPkg = tokensPackageDir();
   const tmp = mkdtempSync(join(tmpdir(), 'otbon-themes-'));
   const blocks = [];
   try {

@@ -16,7 +16,7 @@ Phase 5에서 `@otbon/react-native`을 만든다. 웹(`@otbon/react`, ADR-0003)�
 
 1. **대상**: Expo SDK 58 / React Native 0.88 / React 19.3. Expo 없는 React Native 앱에서도 쓸 수 있게 Expo 전용 API는 쓰지 않는다(글꼴만 앱이 `expo-font`로 넣는다, ADR-0005).
 2. **스타일**: `StyleSheet` + `@otbon/tokens/native`의 값. NativeWind·styled-components 같은 스타일 라이브러리는 쓰지 않는다.
-   - `OtbonProvider`가 밝기(light·dark, 기본은 기기 설정)와 토큰 묶음을 내려준다. 브랜드 테마는 테마 CLI가 만든 native 토큰을 `tokens` prop으로 넘긴다.
+   - `OtbonProvider`가 밝기(light·dark, 기본은 기기 설정)와 토큰 묶음을 내려준다. 브랜드 테마는 테마 CLI가 만든 native 토큰을 `themes` prop으로 넘긴다.
    - 컴포넌트는 `useOtbon()`으로 토큰을 받아 `StyleSheet`을 만든다(밝기·토큰이 바뀔 때만 다시 만든다).
 3. **상태와 접근성**: `Pressable`의 `pressed`로 상태 층(`color.state.*`)을 겹친다. 웹 스펙의 상태 규칙(README '상태를 그리는 법')을 그대로 따른다. hover·키보드 포커스는 React Native Web과 하드웨어 키보드에서만 생긴다.
    - 접근성은 React Native의 `role`·`aria-*` props를 쓴다(`accessibilityRole` 같은 옛 이름 대신). props 이름은 웹과 같다(`onPress`, `isDisabled`, `isPending`, `accessibilityLabel`).
