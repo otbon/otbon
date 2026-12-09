@@ -18,13 +18,13 @@
 corepack enable          # package.json 의 pnpm 버전을 자동으로 사용
 pnpm install
 pnpm build               # 토큰 빌드 (packages/tokens/dist)
-pnpm test                # WCAG AA 대비 검사, 타입 검사, 린트 규칙 검사
+pnpm test                # 대비 검사, 타입 검사, 린트 규칙 검사
 open packages/tokens/dist/preview/index.html   # 토큰 미리보기
 ```
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `pnpm otbon theme create` | 새 브랜드 테마 만들기 (질문으로 입력, 대비 자동 조정·검사) |
+| `pnpm otbon theme create` | 새 브랜드 테마 만들기 (질문으로 입력, 대비 검사) |
 | `pnpm otbon theme preview` | 테마 비교 페이지 만들기 |
 | `pnpm tokens:generate` | 색 단계(OKLCH)와 브랜드 토큰을 다시 만든다 (`scripts/`) |
 | `pnpm build` | 모든 패키지 빌드 (Turborepo) |

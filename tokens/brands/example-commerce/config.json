@@ -5,5 +5,6 @@
   "font": [],
   "shape": "pill",
   "density": "compact",
-  "onAccent": "auto"
+  "onAccent": "auto",
+  "contrast": "perceptual"
 }

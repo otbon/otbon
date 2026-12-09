@@ -1,4 +1,4 @@
-// 브랜드 하나를 임시 폴더에 빌드하고 WCAG AA 대비 검사를 돌린다.
+// 브랜드 하나를 임시 폴더에 빌드하고 대비 검사를 돌린다(ADR-0008).
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -32,13 +32,15 @@ export function checkBrand(config, rootUrl) {
 /** 사람이 읽을 요약 */
 export function describe(config, report) {
   const L = report.light.summary;
-  const button = L.accent === report.anchorStep ? `입력 색 그대로(${L.accent})` : `${L.accent}단계 (입력 색은 ${report.anchorStep}단계)`;
   const lines = [
     `브랜드 색 ${config.brandColor} → 색 단계 ${report.anchorStep}에 고정${report.achromatic ? ' (무채색)' : ''}`,
-    `버튼 배경: ${button}, 버튼 글자: ${L.onAccent === 'white' ? '흰색' : '어두운색'}`,
+    `버튼 배경: 입력 색 그대로, 버튼 글자: ${L.onAccent === 'white' ? '흰색' : '어두운색'} (WCAG 2 대비 ${L.wcag}, 검사 기준 ${L.contrast === 'wcag2' ? 'WCAG 2' : '지각'})`,
     `바탕 위 브랜드 글자: 라이트 ${L.fgAccent}, 다크 ${report.dark.summary.fgAccent}`,
   ];
-  const notes = [...report.light.notes.map((n) => `라이트 ${n}`), ...report.dark.notes.map((n) => `다크 ${n}`)];
-  if (notes.length) lines.push('자동 조정:', ...notes.map((n) => `  · ${n}`));
+  // 모드 공통 메모는 한 번만
+  const shared = report.light.notes.filter((n) => report.dark.notes.includes(n));
+  const only = (mode, label) => report[mode].notes.filter((n) => !shared.includes(n)).map((n) => `${label} ${n}`);
+  const notes = [...shared, ...only('light', '라이트'), ...only('dark', '다크')];
+  if (notes.length) lines.push('메모:', ...notes.map((n) => `  · ${n}`));
   return lines.join('\n');
 }

@@ -25,6 +25,7 @@ theme create 옵션
   --shape <값>         모서리 모양: ${OPTIONS.shape.join(' | ')}
   --density <값>       밀도: ${OPTIONS.density.join(' | ')}
   --on-accent <값>     브랜드 색 위 글자: ${OPTIONS.onAccent.join(' | ')} (기본 auto)
+  --contrast <값>      버튼 글자 검사 기준: ${OPTIONS.contrast.join(' | ')} (기본 perceptual, 공공·인증 프로젝트는 wcag2)
   --force              같은 이름의 테마가 있으면 덮어쓰기
 `;
 
@@ -70,6 +71,7 @@ async function themeCreate(root, positionals, flags) {
     shape: await ask(flags.shape, select('모서리 모양', 'shape', { sharp: 'sharp: 각진 (버튼 2px)', rounded: 'rounded: 둥근 (버튼 8px)', pill: 'pill: 알약형 (버튼 완전히 둥글게)' })),
     density: await ask(flags.density, select('밀도', 'density', { compact: 'compact: 촘촘 (버튼 36px)', default: 'default: 기본 (버튼 40px)', comfortable: 'comfortable: 넉넉 (버튼 44px)' })),
     onAccent: flags['on-accent'] ?? 'auto',
+    contrast: flags.contrast ?? 'perceptual',
   };
   if (config.brandColor && !config.brandColor.startsWith('#')) config.brandColor = `#${config.brandColor}`;
 
@@ -85,7 +87,7 @@ async function themeCreate(root, positionals, flags) {
   const s = interactive ? p.spinner() : null;
   s?.start('색 단계를 만들고 대비를 검사하는 중');
   const result = checkBrand(config, root);
-  s?.stop(result.ok ? 'WCAG AA 대비 검사 통과' : '대비 검사 실패');
+  s?.stop(result.ok ? '대비 검사 통과' : '대비 검사 실패');
 
   mkdirSync(dir, { recursive: true });
   writeFileSync(new URL('config.json', dir), JSON.stringify(config, null, 2) + '\n');
@@ -107,7 +109,7 @@ async function themeCreate(root, positionals, flags) {
 
 function themeList(root) {
   for (const c of listBrands(root)) {
-    console.log(`${c.name.padEnd(20)} ${c.brandColor}  회색 ${c.grayTemperature}, 모양 ${c.shape}, 밀도 ${c.density}, 글자 ${c.onAccent ?? 'auto'}${c.font?.length ? ', 글꼴 ' + c.font.join('/') : ''}`);
+    console.log(`${c.name.padEnd(20)} ${c.brandColor}  회색 ${c.grayTemperature}, 모양 ${c.shape}, 밀도 ${c.density}, 글자 ${c.onAccent ?? 'auto'}, 대비 ${c.contrast ?? 'perceptual'}${c.font?.length ? ', 글꼴 ' + c.font.join('/') : ''}`);
   }
 }
 
@@ -144,7 +146,7 @@ export async function main(argv = process.argv.slice(2)) {
     allowPositionals: true,
     options: {
       color: { type: 'string' }, gray: { type: 'string' }, font: { type: 'string' },
-      shape: { type: 'string' }, density: { type: 'string' }, 'on-accent': { type: 'string' },
+      shape: { type: 'string' }, density: { type: 'string' }, 'on-accent': { type: 'string' }, contrast: { type: 'string' },
       brand: { type: 'string' }, force: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
     },
   });

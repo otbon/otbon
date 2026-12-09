@@ -23,6 +23,7 @@ export const OPTIONS = {
   shape: Object.keys(SHAPES),
   density: Object.keys(DENSITIES),
   onAccent: ['auto', 'white', 'dark'],
+  contrast: ['perceptual', 'wcag2'],
 };
 
 export function validateConfig(config) {
@@ -31,6 +32,7 @@ export function validateConfig(config) {
   if (!/^#?[0-9a-fA-F]{6}$/.test(config.brandColor ?? '')) errors.push('brandColor: 6자리 hex (예: #3088ff)');
   for (const k of ['grayTemperature', 'shape', 'density']) if (!OPTIONS[k].includes(config[k])) errors.push(`${k}: ${OPTIONS[k].join(' | ')} 중 하나`);
   if (config.onAccent && !OPTIONS.onAccent.includes(config.onAccent)) errors.push(`onAccent: ${OPTIONS.onAccent.join(' | ')} 중 하나`);
+  if (config.contrast && !OPTIONS.contrast.includes(config.contrast)) errors.push(`contrast: ${OPTIONS.contrast.join(' | ')} 중 하나`);
   if (config.font && !Array.isArray(config.font)) errors.push('font: 글꼴 이름 배열');
   return errors;
 }
@@ -60,7 +62,7 @@ export function buildBrand(config, rootDir) {
   const { ramp: brand, anchorIndex, anchorStep, achromatic } = brandRamp(brandColor);
   const gray = ramp(GRAY_TEMPERATURE[config.grayTemperature]);
   const surfaces = surfaceColors(rootDir, { gray, white: '#ffffff', black: '#000000' });
-  const accent = mapAccent({ brand, anchorIndex, surfaces, onColors: { white: '#ffffff', dark: gray[950] }, onAccent: config.onAccent ?? 'auto' });
+  const accent = mapAccent({ brand, anchorIndex, surfaces, onColors: { white: '#ffffff', dark: gray[950] }, onAccent: config.onAccent ?? 'auto', contrast: config.contrast ?? 'perceptual' });
 
   const family = [...(config.font ?? []), ...DEFAULT_FONT.filter((f) => !(config.font ?? []).includes(f))];
   const sizes = DENSITIES[config.density];

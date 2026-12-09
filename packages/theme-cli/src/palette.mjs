@@ -15,6 +15,19 @@ const hexOf = (l, c, h) => formatHex(clamp({ mode: 'oklch', l, c, h }));
 
 export const contrast = (a, b) => wcagContrast(a, b);
 
+/** OKLCH 밝기(0~1) */
+export const lightness = (hex) => toOklch(parse(hex)).l;
+
+/**
+ * 브랜드 색 위 글자 색을 고르는 기준 밝기(OKLCH L).
+ * 이보다 어두운 배경에는 흰 글자, 같거나 밝은 배경에는 어두운 글자.
+ * 색 34개를 지각 대비(APCA Lc)로 비교해 정했다: docs/research/on-accent-flip.md
+ * packages/tokens/scripts/contrast.mjs 에 같은 값이 있다.
+ */
+export const FLIP_L = 0.71;
+/** 지각 기준에서 글자와 배경의 최소 밝기 차(OKLCH L) */
+export const MIN_DELTA_L = 0.25;
+
 /** 고정 색상·회색용 단계: { 50: '#..', ..., 950: '#..' } */
 export function ramp({ hue, chroma }) {
   return Object.fromEntries(STEPS.map((s, i) => [s, hexOf(LIGHTNESS[i], chroma * CHROMA_SCALE[i], hue)]));

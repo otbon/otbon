@@ -40,7 +40,7 @@ export function buildThemesPreview(configs, rootUrl, outFile) {
         <span class="name">${config.name}</span>
         <span class="mode">${mode === 'light' ? '라이트' : '다크'}</span>
       </div>
-      <p class="desc">${config.brandColor} · ${config.grayTemperature} · ${config.shape} · ${config.density}${report.light.summary.accent !== report.anchorStep ? ` · 버튼 ${report.light.summary.accent}단계로 조정` : ''}</p>
+      <p class="desc">${config.brandColor} · ${config.grayTemperature} · ${config.shape} · ${config.density}${` · 버튼 글자 ${report.light.summary.onAccent === 'white' ? '흰색' : '어두운색'} (WCAG 2 ${report.light.summary.wcag})`}${(config.contrast ?? 'perceptual') === 'wcag2' ? ' · 엄격(wcag2)' : ''}</p>
       <h3 class="title">주문을 확인해 주세요</h3>
       <p class="body">배송지와 결제 수단을 확인하면 바로 주문이 접수돼요. <a href="#">자세히 보기</a></p>
       <input class="input" placeholder="받는 분 연락처">

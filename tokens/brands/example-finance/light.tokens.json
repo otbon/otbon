@@ -4,6 +4,9 @@
       "summary": {
         "accent": 700,
         "onAccent": "white",
+        "contrast": "perceptual",
+        "readable": true,
+        "wcag": 6.47,
         "hover": 800,
         "pressed": 900,
         "fgAccent": 700,
@@ -18,7 +21,7 @@
       "$type": "color",
       "accent": {
         "$value": "{color.brand.700}",
-        "$description": "브랜드 색 배경 (주요 버튼 등)"
+        "$description": "브랜드 색 배경 (주요 버튼 등). 입력한 브랜드 색 그대로"
       },
       "accent-hover": {
         "$value": "{color.brand.800}"

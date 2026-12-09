@@ -2,17 +2,20 @@
   "$extensions": {
     "com.otbon.accent": {
       "summary": {
-        "accent": 600,
+        "accent": 500,
         "onAccent": "white",
-        "hover": 700,
-        "pressed": 800,
+        "contrast": "perceptual",
+        "readable": true,
+        "wcag": 3.95,
+        "hover": 600,
+        "pressed": 700,
         "fgAccent": 300,
         "fgAccentSubtle": 400,
         "focus": 400
       },
       "notes": [
-        "bg.accent: 입력 색(500) 위 흰 글자 대비 3.95 → 600단계 사용",
-        "fg.accent: 브랜드 색(600)은 바탕 대비 1.68 → 300단계 사용"
+        "참고: 버튼 글자 WCAG 2 대비 3.95 (4.5 미만). 공공·인증 프로젝트는 --contrast wcag2 로 검사한다",
+        "fg.accent: 브랜드 색(500)은 바탕 대비 2.44 → 글자는 300단계 사용"
       ]
     }
   },
@@ -20,14 +23,14 @@
     "bg": {
       "$type": "color",
       "accent": {
-        "$value": "{color.brand.600}",
-        "$description": "브랜드 색 배경 (주요 버튼 등)"
+        "$value": "{color.brand.500}",
+        "$description": "브랜드 색 배경 (주요 버튼 등). 입력한 브랜드 색 그대로"
       },
       "accent-hover": {
-        "$value": "{color.brand.700}"
+        "$value": "{color.brand.600}"
       },
       "accent-pressed": {
-        "$value": "{color.brand.800}"
+        "$value": "{color.brand.700}"
       },
       "accent-subtle": {
         "$value": "{color.brand.950}"

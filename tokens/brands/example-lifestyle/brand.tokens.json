@@ -8,7 +8,8 @@
         "font": [],
         "shape": "rounded",
         "density": "comfortable",
-        "onAccent": "auto"
+        "onAccent": "auto",
+        "contrast": "perceptual"
       },
       "anchorStep": 500,
       "achromatic": false,

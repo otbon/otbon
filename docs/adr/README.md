@@ -30,4 +30,4 @@
 | [0005](0005-default-font.md) | 기본 글꼴: Pretendard | 확정 |
 | [0006](0006-packages-and-visibility.md) | 패키지 이름과 공개 범위 | 확정 |
 | [0007](0007-license.md) | 라이선스: MIT | 확정 |
-| [0008](0008-brand-color-contrast.md) | 브랜드 색 위 글자와 브랜드 색 조정 규칙 | 제안 |
+| [0008](0008-brand-color-contrast.md) | 브랜드 색 위 글자와 대비 검사 기준 | 확정 |
