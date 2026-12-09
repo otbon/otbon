@@ -34,21 +34,6 @@
         },
         "$description": "모달 뒤 딤"
       },
-      "accent": {
-        "$value": "{color.brand.600}"
-      },
-      "accent-hover": {
-        "$value": "{color.brand.700}"
-      },
-      "accent-pressed": {
-        "$value": "{color.brand.800}"
-      },
-      "accent-subtle": {
-        "$value": "{color.brand.50}"
-      },
-      "accent-subtle-pressed": {
-        "$value": "{color.brand.100}"
-      },
       "success": {
         "$value": "{color.green.600}"
       },
@@ -91,15 +76,6 @@
       "inverse": {
         "$value": "{color.white}"
       },
-      "accent": {
-        "$value": "{color.brand.600}"
-      },
-      "accent-subtle": {
-        "$value": "{color.brand.700}"
-      },
-      "on-accent": {
-        "$value": "{color.white}"
-      },
       "success": {
         "$value": "{color.green.700}"
       },
@@ -136,12 +112,6 @@
       "strong": {
         "$value": "{color.gray.500}",
         "$description": "입력창 테두리 등 눈에 띄어야 하는 경계"
-      },
-      "focus": {
-        "$value": "{color.brand.500}"
-      },
-      "accent": {
-        "$value": "{color.brand.600}"
       },
       "success": {
         "$value": "{color.green.600}"

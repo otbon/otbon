@@ -4,5 +4,6 @@
   "grayTemperature": "neutral",
   "font": [],
   "shape": "rounded",
-  "density": "default"
+  "density": "default",
+  "onAccent": "auto"
 }

@@ -36,7 +36,8 @@ add('input.default.border-focus', 'input.default.bg', UI);
 const hex = (t) => t.value.hex ?? t.value;
 let failed = 0;
 for (const mode of ['light', 'dark']) {
-  const tokens = JSON.parse(readFileSync(new URL(`../dist/json/${mode}.json`, import.meta.url)));
+  const dist = process.env.OTBON_DIST ? new URL(`file://${process.env.OTBON_DIST.replace(/\/?$/, '/')}`) : new URL('../dist/', import.meta.url);
+  const tokens = JSON.parse(readFileSync(new URL(`json/${mode}.json`, dist)));
   const rows = [];
   for (const { fg, bg, min } of pairs) {
     if (!tokens[fg] || !tokens[bg]) throw new Error(`토큰 없음: ${tokens[fg] ? bg : fg}`);

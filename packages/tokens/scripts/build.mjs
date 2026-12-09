@@ -7,18 +7,24 @@ import { formatJs, formatDts, formatNative, formatNativeDts } from './format-js.
 import { formatDart } from './format-dart.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+const DIST = process.env.OTBON_DIST ?? fileURLToPath(new URL('../dist/', import.meta.url));
 const BRAND = process.env.OTBON_BRAND ?? 'default';
 const MODES = ['light', 'dark'];
 
+const BRAND_DIR = process.env.OTBON_BRAND_DIR ?? `${ROOT}tokens/brands/${BRAND}`;
+const DIST_OVERRIDE = process.env.OTBON_DIST;
+
 const sources = (mode) => [
   `${ROOT}tokens/primitive/*.tokens.json`,
-  `${ROOT}tokens/brands/${BRAND}.tokens.json`,
+  `${BRAND_DIR}/brand.tokens.json`,
   `${ROOT}tokens/semantic/base.tokens.json`,
   `${ROOT}tokens/semantic/${mode}.tokens.json`,
+  `${BRAND_DIR}/${mode}.tokens.json`,
   `${ROOT}tokens/component/*.tokens.json`,
 ];
-const isModeToken = (mode) => (token) => token.filePath.endsWith(`semantic/${mode}.tokens.json`);
+// 다크 CSS에는 모드마다 달라지는 토큰(의미 토큰 + 브랜드 accent)만 넣는다
+const isModeToken = (mode) => (token) =>
+  token.filePath.endsWith(`semantic/${mode}.tokens.json`) || token.filePath.endsWith(`${BRAND_DIR.replace(/\/$/, '')}/${mode}.tokens.json`);
 
 // 해석된 원래 값(DTCG 객체 그대로)을 경로별로 모은다. JS·Dart·대비 검사·미리보기가 이 JSON을 쓴다.
 StyleDictionary.registerFormat({
@@ -70,7 +76,8 @@ for (const mode of MODES) {
   const light = mode === 'light';
   const sd = new StyleDictionary({
     source: sources(mode),
-    log: { warnings: 'warn', verbosity: process.env.SD_VERBOSE ? 'verbose' : 'default' },
+    // 다크 CSS는 일부러 :root 의 토큰을 참조하므로 '걸러진 토큰 참조' 경고가 난다. 다크 빌드에서만 경고를 끈다.
+    log: { warnings: light ? 'warn' : 'disabled', verbosity: process.env.SD_VERBOSE ? 'verbose' : 'silent' },
     platforms: {
       css: {
         transformGroup: 'css',
@@ -128,5 +135,5 @@ writeFileSync(`${DIST}native/index.d.ts`, formatNativeDts(resolved));
 mkdirSync(`${DIST}dart`, { recursive: true });
 writeFileSync(`${DIST}dart/otbon_tokens.dart`, formatDart(resolved));
 
-await import('./preview.mjs');
+if (!DIST_OVERRIDE) await import('./preview.mjs');
 console.log(`\n옷본 토큰 빌드 완료 (브랜드: ${BRAND}) → packages/tokens/dist`);

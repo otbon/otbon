@@ -1,13 +1,18 @@
 {
   "$extensions": {
     "com.otbon.brand": {
-      "name": "default",
-      "brandColor": "#3088ff",
-      "grayTemperature": "neutral",
-      "font": [],
-      "shape": "rounded",
-      "density": "default",
-      "note": "tokens/brands/default.config.json에서 만든 파일. 직접 고치지 않는다."
+      "config": {
+        "name": "default",
+        "brandColor": "#3088ff",
+        "grayTemperature": "neutral",
+        "font": [],
+        "shape": "rounded",
+        "density": "default",
+        "onAccent": "auto"
+      },
+      "anchorStep": 500,
+      "achromatic": false,
+      "generatedBy": "tokens/brands/default/config.json 에서 만든 파일. 직접 고치지 않는다."
     }
   },
   "color": {
@@ -49,33 +54,33 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.5765,
+            0.5804,
             0.7725,
             1
           ],
-          "hex": "#93c5ff"
+          "hex": "#94c5ff"
         }
       },
       "400": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.3686,
-            0.651,
+            0.3765,
+            0.6549,
             1
           ],
-          "hex": "#5ea6ff"
+          "hex": "#60a7ff"
         }
       },
       "500": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1843,
-            0.5294,
-            0.9961
+            0.1882,
+            0.5333,
+            1
           ],
-          "hex": "#2f87fe"
+          "hex": "#3088ff"
         }
       },
       "600": {
@@ -83,10 +88,10 @@
           "colorSpace": "srgb",
           "components": [
             0,
-            0.4039,
-            0.8588
+            0.4078,
+            0.8627
           ],
-          "hex": "#0067db"
+          "hex": "#0068dc"
         }
       },
       "700": {
@@ -94,10 +99,10 @@
           "colorSpace": "srgb",
           "components": [
             0,
-            0.3176,
-            0.7255
+            0.3216,
+            0.7294
           ],
-          "hex": "#0051b9"
+          "hex": "#0052ba"
         }
       },
       "800": {
@@ -105,10 +110,10 @@
           "colorSpace": "srgb",
           "components": [
             0,
-            0.2471,
+            0.251,
             0.5804
           ],
-          "hex": "#003f94"
+          "hex": "#004094"
         }
       },
       "900": {
@@ -134,7 +139,7 @@
         }
       },
       "$type": "color",
-      "$description": "브랜드 색 #3088ff에서 만든 단계"
+      "$description": "브랜드 색 #3088ff (500단계에 고정)"
     },
     "gray": {
       "50": {

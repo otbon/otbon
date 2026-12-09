@@ -1,7 +1,7 @@
 // tokens/primitive/color.tokens.json(고정 색상)을 만든다.
 // 브랜드 색·회색은 테마마다 다르므로 tokens/brands/<이름>.tokens.json에 들어간다.
 import { writeFileSync } from 'node:fs';
-import { ramp, rampTokens, dtcgColor } from './palette.mjs';
+import { ramp, rampTokens, dtcgColor } from '../packages/theme-cli/src/palette.mjs';
 
 const HUES = {
   red: { hue: 25, chroma: 0.2 },
