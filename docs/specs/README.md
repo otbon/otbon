@@ -1,7 +1,77 @@
 # 컴포넌트 스펙
 
-웹·React Native·Flutter가 함께 따르는 컴포넌트 스펙. 컴포넌트당 파일 하나.
+웹(@otbon/react)·React Native(@otbon/react-native)·Flutter(otbon)가 함께 따르는 컴포넌트 스펙. 컴포넌트당 파일 하나.
+스펙이 원본이다. 구현이 스펙과 다르면 구현을 고치고, 스펙을 바꿔야 하면 스펙을 먼저 고친다.
 
-각 스펙에 들어갈 것: 구조(anatomy), 변형, 크기, 상태, 동작 규칙, 접근성(역할·라벨·키보드), 쓰는 토큰, 플랫폼 차이, props 이름, 해야 할 것과 하지 말 것.
+새 스펙은 [_template.md](_template.md)를 복사해 쓴다.
 
-- 시작 시점: Phase 3
+## 1차 컴포넌트 (MVP 26개)
+
+| 묶음 | 컴포넌트 |
+| --- | --- |
+| 행동 | [Button](button.md), [IconButton](icon-button.md), [TextButton](text-button.md) |
+| 입력 | TextField, TextArea, Select, Checkbox, Radio, Switch |
+| 표시 | Badge, Tag, Avatar, Card, ListItem, Divider |
+| 피드백 | Toast, Dialog, Skeleton, Spinner, EmptyState |
+| 겹침 | BottomSheet, Tooltip, Menu |
+| 탐색 | TopBar, TabBar, Tabs |
+
+## 공통 규칙
+
+모든 스펙이 따르는 규칙. 스펙에는 여기서 달라지는 점만 쓴다.
+
+### props 이름
+
+세 플랫폼이 **같은 이름**을 쓴다. 웹 이름은 React Aria(ADR-0003)를 따르고, React Native·Flutter도 그 이름을 쓴다.
+
+| 종류 | 규칙 | 예 |
+| --- | --- | --- |
+| 참·거짓 상태 | `is` + 형용사 | `isDisabled`, `isPending`, `isSelected`, `isInvalid`, `isRequired`, `isReadOnly`, `isFullWidth` |
+| 눌렀을 때 | `onPress` | Flutter도 `onPressed`가 아니라 `onPress` |
+| 값 | `value` / `defaultValue` / `onChange` | 제어·비제어 둘 다. Flutter는 `value` + `onChange`만 |
+| 글자 | `label`, `description`, `errorMessage`, `placeholder` | |
+| 모양 | `variant`, `size` | 값은 소문자 문자열. Flutter는 enum(`OtbonButtonVariant.primary`) |
+| 아이콘 | `iconStart`, `iconEnd` | 왼쪽·오른쪽이 아니라 시작·끝(오른쪽에서 왼쪽으로 쓰는 언어 대비) |
+| 접근성 이름 | `accessibilityLabel` | 웹은 `aria-label`도 받는다 |
+
+- 플랫폼에만 있는 props는 스펙의 'props' 표에 플랫폼을 적는다(예: 웹의 `type="submit"`).
+- Flutter는 `onPress`가 `null`이어도 비활성이 되지 않는다. 비활성은 언제나 `isDisabled`로만 정한다. 세 플랫폼의 동작을 같게 하기 위해서다.
+
+### 상태와 토큰
+
+| 상태 | 언제 | 토큰 이름 끝 | 웹(React Aria) |
+| --- | --- | --- | --- |
+| 기본 | | (없음) | |
+| hover | 마우스를 올렸을 때. 터치 기기에서는 없음 | `-hover` | `[data-hovered]` |
+| pressed | 누르는 동안 | `-pressed` | `[data-pressed]` |
+| focus | 키보드로 포커스했을 때만 링을 보인다 | `focus` | `[data-focus-visible]` |
+| disabled | 쓸 수 없음 | `-disabled` 또는 `*.disabled.*` | `[data-disabled]` |
+| pending | 처리 중. 포커스는 유지하고 누름은 막는다 | | `[data-pending]` |
+| invalid | 입력 오류 | `-error`, `danger` | `[data-invalid]` |
+| selected | 선택됨 | `-selected` | `[data-selected]` |
+
+- **비활성은 투명도가 아니라 전용 색으로** 그린다(`fg.disabled`, `bg.subtle`). 투명도로 그리면 바탕색에 따라 대비가 달라진다.
+- **포커스 링**: `focus-ring.width`(2px) 굵기, `color.border.focus` 색, 요소 바깥 `focus-ring.offset`(2px). 모양은 요소의 모서리를 따른다. 키보드 포커스에만 보인다.
+- **누름 효과는 색 변화 하나**로 통일한다. Android 물결(ripple)·iOS 투명도 변화·Flutter InkWell 물결을 쓰지 않는다.
+
+### 크기와 터치
+
+- 컨트롤 높이는 `size.control.{sm|md|lg|xl}`. 밀도(compact·default·comfortable)에 따라 테마가 바꾼다.
+- **터치 영역은 최소 44×44**(`size.touch-min`). 눈에 보이는 크기가 작으면(sm 32px 등) 누르는 영역만 넓힌다: 웹 `::before` 가상 요소, RN `hitSlop`, Flutter `MaterialTapTargetSize.padded`에 해당하는 여백.
+- 글자 크기를 시스템 설정으로 키워도(최대 200%) 잘리지 않는다. 높이는 최소값이고 글자에 맞춰 늘어난다.
+
+### 움직임
+
+- 시간은 `motion.duration.*`, 곡선은 `motion.easing.*`만 쓴다.
+- 사용자가 '동작 줄이기'를 켜면 이동·확대 움직임은 없애고 투명도 변화만 남긴다.
+
+### 글(말투)
+
+- 해요체. 버튼은 "저장", "삭제", "다음"처럼 짧게 쓴다. "저장하기", "삭제하기"처럼 쓰지 않는다.
+- 오류 문구는 "무슨 일인지 + 어떻게 하면 되는지".
+
+### 아이콘
+
+- Phosphor(ADR-0004), 굵기 Regular. 크기는 `size.icon.*`.
+- 장식용 아이콘은 스크린리더에서 숨긴다. 아이콘만 있는 컨트롤은 `accessibilityLabel`이 필수다.
+- 아이콘을 남발하지 않는다. 글자만으로 뜻이 통하면 아이콘을 넣지 않는다(Phase 0 조사: 당근·여기어때).

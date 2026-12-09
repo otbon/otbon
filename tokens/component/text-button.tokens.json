@@ -1,0 +1,28 @@
+{
+  "text-button": {
+    "$description": "글자만 있는 버튼·링크. docs/specs/text-button.md",
+    "accent": {
+      "$type": "color",
+      "fg": { "$value": "{color.fg.accent}" }
+    },
+    "neutral": {
+      "$type": "color",
+      "fg": { "$value": "{color.fg.secondary}" },
+      "fg-hover": { "$value": "{color.fg.default}" }
+    },
+    "disabled": {
+      "$type": "color",
+      "fg": { "$value": "{color.fg.disabled}" }
+    },
+    "underline": {
+      "$type": "dimension",
+      "thickness": { "$value": "{border-width.1}" },
+      "offset": { "$value": "{dimension.2}" }
+    },
+    "size": {
+      "$type": "typography",
+      "sm": { "type": { "$value": "{type.label-sm}" } },
+      "md": { "type": { "$value": "{type.label-md}" } }
+    }
+  }
+}

@@ -55,6 +55,16 @@
       "$value": "{border-width.2}"
     }
   },
+  "focus-ring": {
+    "$type": "dimension",
+    "$description": "키보드 포커스 링. 색은 color.border.focus",
+    "width": {
+      "$value": "{border-width.2}"
+    },
+    "offset": {
+      "$value": "{dimension.2}"
+    }
+  },
   "opacity": {
     "$type": "number",
     "disabled": {

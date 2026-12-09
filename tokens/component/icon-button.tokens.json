@@ -1,0 +1,13 @@
+{
+  "icon-button": {
+    "$description": "아이콘만 있는 버튼. 색은 button.{variant} 토큰을 그대로 쓴다. docs/specs/icon-button.md",
+    "radius": { "$type": "dimension", "$value": "{radius.control}" },
+    "size": {
+      "$type": "dimension",
+      "sm": { "box": { "$value": "{size.control.sm}" }, "icon": { "$value": "{size.icon.sm}" } },
+      "md": { "box": { "$value": "{size.control.md}" }, "icon": { "$value": "{size.icon.md}" } },
+      "lg": { "box": { "$value": "{size.control.lg}" }, "icon": { "$value": "{size.icon.lg}" } },
+      "xl": { "box": { "$value": "{size.control.xl}" }, "icon": { "$value": "{size.icon.lg}" } }
+    }
+  }
+}

@@ -96,6 +96,14 @@
         "type": {
           "$type": "typography",
           "$value": "{type.label-sm}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{space.xs}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}"
         }
       },
       "md": {
@@ -110,6 +118,14 @@
         "type": {
           "$type": "typography",
           "$value": "{type.label-md}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{space.xs}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
         }
       },
       "lg": {
@@ -124,6 +140,14 @@
         "type": {
           "$type": "typography",
           "$value": "{type.label-md}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{space.sm}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
         }
       },
       "xl": {
@@ -138,8 +162,21 @@
         "type": {
           "$type": "typography",
           "$value": "{type.title-sm}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{space.sm}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.lg}"
         }
       }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.semibold}",
+      "$description": "버튼 글자는 크기와 관계없이 굵게(ADR-0008: 브랜드 색 위 글자 가독성)"
     }
   }
 }
