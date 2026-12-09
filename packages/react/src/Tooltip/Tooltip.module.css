@@ -1,0 +1,19 @@
+/* docs/specs/tooltip.md · 실측 component-metrics 14절(Montage small: 모서리 6·여백 5/8·최대 280) */
+.root {
+  box-sizing: border-box;
+  max-width: var(--ob-tooltip-max-width);
+  padding: var(--ob-tooltip-padding-y) var(--ob-tooltip-padding-x);
+  border-radius: var(--ob-tooltip-radius);
+  background: var(--ob-tooltip-color-bg);
+  color: var(--ob-tooltip-color-fg);
+  font-size: var(--ob-tooltip-type-font-size);
+  line-height: var(--ob-tooltip-type-line-height);
+  letter-spacing: var(--ob-tooltip-type-letter-spacing);
+  font-weight: var(--ob-tooltip-type-font-weight);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+.root[data-entering] { animation: fade var(--ob-motion-duration-fast) var(--ob-motion-easing-enter); }
+.root[data-exiting] { animation: fade var(--ob-motion-duration-fast) var(--ob-motion-easing-exit) reverse; }
+@keyframes fade { from { opacity: 0; } }

@@ -83,7 +83,7 @@
   min-height: var(--ob-menu-item-height);
   padding: 0 calc(var(--ob-menu-item-padding-x) - var(--ob-menu-padding));
   /* 겹친 모서리: 안쪽 면 = 바깥 모서리 - 여백 */
-  border-radius: calc(var(--ob-menu-radius) - var(--ob-menu-padding));
+  border-radius: var(--ob-menu-item-radius);
   color: var(--ob-menu-color-item-fg);
   font-size: var(--ob-menu-item-type-font-size);
   line-height: var(--ob-menu-item-type-line-height);

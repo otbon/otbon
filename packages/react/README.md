@@ -39,6 +39,9 @@ import { Button } from '@otbon/react';
 | Dialog | [dialog.md](../../docs/specs/dialog.md) |
 | Skeleton | [skeleton.md](../../docs/specs/skeleton.md) |
 | EmptyState | [empty-state.md](../../docs/specs/empty-state.md) |
+| Tooltip | [tooltip.md](../../docs/specs/tooltip.md) |
+| BottomSheet | [bottom-sheet.md](../../docs/specs/bottom-sheet.md) |
+| Menu | [menu.md](../../docs/specs/menu.md) |
 | Divider | [divider.md](../../docs/specs/divider.md) |
 
 ## 개발

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Button, Text, UNSTABLE_Toast as AriaToast, UNSTABLE_ToastContent as ToastContent, UNSTABLE_ToastQueue as ToastQueue, UNSTABLE_ToastRegion as ToastRegion } from 'react-aria-components/Toast';
 import { WarningIcon } from '../icons/internal';
+import { readMs } from '../utils/tokens';
 import styles from './Toast.module.css';
 
 // React Aria의 Toast는 아직 불안정(UNSTABLE) API다. 여기서 한 겹 감싸 바뀌어도 옷본 API는 그대로 둔다.
@@ -20,13 +21,6 @@ interface ToastContentValue extends ToastOptions {
 }
 
 const queue = new ToastQueue<ToastContentValue>({ maxVisibleToasts: 1 });
-
-function readMs(name: string, fallback: number) {
-  if (typeof document === 'undefined') return fallback;
-  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const n = parseFloat(v);
-  return Number.isFinite(n) ? (v.endsWith('ms') ? n : n * 1000) : fallback;
-}
 
 /** Toast 띄우기. 앱 최상단에 ToastProvider가 있어야 한다 */
 export const toast = {

@@ -5,7 +5,7 @@
 - 토큰: `tokens/component/overlay.tokens.json` (`bottom-sheet.*`)
 
 화면 아래에서 올라오는 면. 앱에서 **선택지 목록**(정렬, 공유, Select 목록), **짧은 작업**(필터, 옵션 고르기)에 쓴다. 엄지가 닿기 쉬워 모바일에서 Dialog·Menu보다 먼저 쓴다.
-넓은 웹(600px 이상)에서는 같은 내용을 Dialog나 Popover로 보여 준다.
+넓은 화면에서도 아래에 붙은 채 가운데 최대 480으로 보인다(Seed·Montage와 같음). Menu처럼 넓은 화면에 따로 모양이 있는 컴포넌트는 600px 미만에서만 시트를 쓴다.
 
 ## 구조
 
@@ -13,7 +13,7 @@
  뒤: bg.overlay
 ┌──────────────────────────┐
 │          ───            │  ← 손잡이(handle), 끌어서 닫기 표시
-│ 제목                  [✕] │  ← 머리(선택), 높이 56
+│ 제목                  [✕] │  ← 머리(선택), 위 24 · 아래 16
 │ 내용 (스크롤)              │
 │ [하단 고정 버튼, 선택]       │  ← 필터 '적용' 등. 기기 안전 영역 위
 └──────────────────────────┘
@@ -29,7 +29,7 @@
 
 ## 크기
 
-위 두 모서리 `radius.sheet`, 좌우 여백 `padding-x`, 아래 여백 `padding-bottom` + 기기 안전 영역. 손잡이 36×4(`handle-*`), 손잡이 영역 높이 24. 넓은 화면에서는 가운데 최대 `bottom-sheet.max-width`(640).
+위 두 모서리 `bottom-sheet.radius`(24), 좌우 여백 `padding-x`(16), 아래 여백 `padding-bottom`(16) + 기기 안전 영역. 손잡이 36×4(`handle-*`)는 위에서 `handle-top`(6). 머리는 위 `header-padding-top`(24)·아래 `header-padding-bottom`(16), 손잡이는 머리 위 여백 안에 떠 있다. 하단 고정 버튼 위 `footer-padding-top`(12). 넓은 화면에서는 가운데 최대 `bottom-sheet.max-width`(480). 실측 component-metrics 14절.
 
 ## 동작
 
@@ -61,7 +61,7 @@
 
 ## 플랫폼별 구현
 
-- **웹**: React Aria `Modal`에 시트 모양 + 끌기(pointer 이벤트). 600px 이상에서는 `Dialog` 모양.
+- **웹**: React Aria `ModalOverlay` + `Modal` + `Dialog`에 시트 모양 + 끌기(pointer 이벤트). 손잡이는 "닫기" 버튼(✕가 있으면 탭 순서에서 뺀다).
 - **RN**: `@gorhom/bottom-sheet`(Reanimated·Gesture Handler 기반) 위에 모양만 입힌다.
 - **Flutter**: `showModalBottomSheet`의 동작을 쓰고 모양은 직접(`backgroundColor` 투명 + 직접 그린 면).
 

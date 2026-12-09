@@ -24,8 +24,8 @@
 
 ## 크기
 
-최소 너비 160, 최대 높이 320(넘으면 스크롤), 모서리 `radius.card`, 안쪽 여백 `menu.padding`(사방 4), 그림자 `elevation.2`, 테두리 `menu.color.border`(다크 모드 구분용).
-항목 높이 `menu.item-height`(= `size.control.md`, 40), 좌우 여백 `item-padding-x`, 아이콘-글자 간격 `item-gap`, 글자 `body-md`. 앱에서는 항목 높이를 44 이상으로.
+너비 200~320(`min-width`·`max-width`), 최대 높이 400(넘으면 스크롤), 모서리 `menu.radius`(16), 안쪽 여백 `menu.padding`(사방 8), 그림자 `elevation.2`, 테두리 `menu.color.border`(`border.subtle`, 다크 모드 구분용).
+항목 높이 `menu.item-height`(= `size.control.lg`, 48), 메뉴 가장자리에서 글자까지 `item-padding-x`(16), hover 면 모서리 `item-radius`(8), 아이콘-글자 간격 `item-gap`, 글자 `body-md`. 실측 component-metrics 14절(Montage 48·16·400, Seed 위아래 8·좌우 16).
 
 ## 상태
 
@@ -58,7 +58,11 @@ MenuTrigger 안에 여는 버튼과 Menu를 둔다.
 
 | 이름 | 타입 | 기본값 | 설명 | 플랫폼 |
 | --- | --- | --- | --- | --- |
-| `items` | `{ id, label, icon?, isDanger?, isDisabled? }[]` | | 묶음은 `{ section, items }` | 모두 |
+| `trigger` | 요소 | | 여는 버튼 | 모두 |
+| `label` | string | | 메뉴 이름(스크린리더). 좁은 화면 시트 제목이 없을 때도 쓴다 | 모두 |
+| `title` | string | | 좁은 화면 시트의 머리 제목 | 웹 |
+| `sheetBelow` | number | 600 | 이보다 좁으면 BottomSheet | 웹 |
+| `items` | `{ id, label, icon?, end?, isDanger?, isDisabled? }[]` | | 묶음은 `{ id, title?, items }` | 모두 |
 | `onAction` | `(id) => void` | | | 모두 |
 | `selectionMode` | `'none' \| 'single' \| 'multiple'` | `'none'` | 체크 항목 | 모두 |
 | `selectedKeys`, `onSelectionChange` | | | | 모두 |

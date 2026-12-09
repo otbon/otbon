@@ -488,9 +488,9 @@
   box-shadow: var(--ob-bottom-sheet-elevation);
   animation: ob-rise var(--ob-motion-duration-slow) var(--ob-motion-easing-enter);
 }
-.ob-sheet-handle { display: flex; justify-content: center; align-items: center; height: var(--ob-bottom-sheet-handle-area); }
+.ob-sheet-handle { display: flex; justify-content: center; padding-top: var(--ob-bottom-sheet-handle-top); height: calc(var(--ob-bottom-sheet-header-padding-top) - var(--ob-bottom-sheet-handle-top)); box-sizing: border-box; }
 .ob-sheet-handle::before { content: ""; width: var(--ob-bottom-sheet-handle-width); height: var(--ob-bottom-sheet-handle-height); border-radius: var(--ob-radius-full); background: var(--ob-bottom-sheet-color-handle); }
-.ob-sheet-title { margin: 0; display: flex; align-items: center; height: var(--ob-bottom-sheet-header-height); font-size: var(--ob-bottom-sheet-title-type-font-size); font-weight: var(--ob-bottom-sheet-title-type-font-weight); letter-spacing: var(--ob-bottom-sheet-title-type-letter-spacing); }
+.ob-sheet-title { margin: 0; padding-bottom: var(--ob-bottom-sheet-header-padding-bottom); line-height: var(--ob-bottom-sheet-title-type-line-height); font-size: var(--ob-bottom-sheet-title-type-font-size); font-weight: var(--ob-bottom-sheet-title-type-font-weight); letter-spacing: var(--ob-bottom-sheet-title-type-letter-spacing); }
 .ob-sheet .ob-list-item {
   /* 누름 면이 시트 가장자리까지 닿게 한다(글자 위치는 그대로) */
   width: calc(100% + var(--ob-bottom-sheet-padding-x) * 2);

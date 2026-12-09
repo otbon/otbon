@@ -1,0 +1,109 @@
+/* docs/specs/bottom-sheet.md · 실측 component-metrics 14절(Seed: 모서리 24·최대 480·손잡이 위 6·머리 24/16) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ob-z-modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--ob-bottom-sheet-color-overlay);
+}
+.overlay[data-entering] { animation: fade var(--ob-motion-duration-slow) var(--ob-motion-easing-enter); }
+.overlay[data-exiting] { animation: fade var(--ob-motion-duration-normal) var(--ob-motion-easing-exit) reverse; }
+.sheet {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ob-bottom-sheet-max-width);
+  max-height: calc(var(--ob-bottom-sheet-max-height) * 100dvh);
+  border-radius: var(--ob-bottom-sheet-radius) var(--ob-bottom-sheet-radius) 0 0;
+  background: var(--ob-bottom-sheet-color-bg);
+  box-shadow: var(--ob-bottom-sheet-elevation);
+  transform: translateY(var(--_drag, 0));
+  touch-action: pan-y;
+}
+.sheet[data-height="full"] { height: calc(var(--ob-bottom-sheet-max-height) * 100dvh); }
+.sheet[data-dragging] { transition: none; }
+.sheet:not([data-dragging]) { transition: transform var(--ob-motion-duration-normal) var(--ob-motion-easing-standard); }
+.sheet[data-entering] { animation: rise var(--ob-motion-duration-slow) var(--ob-motion-easing-enter); }
+.sheet[data-exiting] { animation: rise var(--ob-motion-duration-normal) var(--ob-motion-easing-exit) reverse; }
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  outline: none;
+}
+
+/* 손잡이: 머리 여백 안에 떠 있다. 누르면 닫힌다(끌기만으로 닫게 두지 않는다) */
+.grab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  height: var(--ob-bottom-sheet-header-padding-top);
+  margin: 0;
+  padding: var(--ob-bottom-sheet-handle-top) 0 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+.grab::before {
+  content: "";
+  width: var(--ob-bottom-sheet-handle-width);
+  height: var(--ob-bottom-sheet-handle-height);
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-bottom-sheet-color-handle);
+}
+.grab[data-focus-visible]::before { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+
+.header {
+  position: relative;
+  flex: none;
+  padding: var(--ob-bottom-sheet-header-padding-top) var(--ob-bottom-sheet-padding-x) var(--ob-bottom-sheet-header-padding-bottom);
+  touch-action: none;
+}
+.title {
+  margin: 0;
+  font-size: var(--ob-bottom-sheet-title-type-font-size);
+  line-height: var(--ob-bottom-sheet-title-type-line-height);
+  letter-spacing: var(--ob-bottom-sheet-title-type-letter-spacing);
+  font-weight: var(--ob-bottom-sheet-title-type-font-weight);
+  color: var(--ob-color-fg-default);
+}
+.header[data-close] .title { padding-right: var(--ob-size-control-sm); }
+/* ✕는 제목 줄 가운데에 맞춘다 */
+.close {
+  position: absolute;
+  top: calc(var(--ob-bottom-sheet-header-padding-top) + var(--ob-bottom-sheet-title-type-line-height) * var(--ob-bottom-sheet-title-type-font-size) / 2 - var(--ob-size-control-sm) / 2);
+  right: var(--ob-space-sm);
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--ob-bottom-sheet-padding-x) var(--ob-bottom-sheet-padding-bottom);
+}
+/* 머리가 없으면 손잡이 영역만큼 띄운다 */
+.dialog:not(:has(.header)) .body { padding-top: var(--ob-bottom-sheet-header-padding-top); }
+.dialog:not(:has(.footer)) .body { padding-bottom: calc(var(--ob-bottom-sheet-padding-bottom) + env(safe-area-inset-bottom, 0%)); }
+.footer {
+  flex: none;
+  display: flex;
+  gap: var(--ob-space-sm);
+  padding: var(--ob-bottom-sheet-footer-padding-top) var(--ob-bottom-sheet-padding-x) calc(var(--ob-bottom-sheet-padding-bottom) + env(safe-area-inset-bottom, 0%));
+}
+.footer > * { flex: 1; }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .sheet[data-entering], .sheet[data-exiting] { animation-name: fade; }
+}

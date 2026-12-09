@@ -18,11 +18,11 @@
 
 ## 크기
 
-글자 `label-sm`, 여백 `padding-x`·`padding-y`, 모서리 `radius.4`, 최대 너비 240. 요소와 간격 `tooltip.offset`.
+글자 `label-sm`(12), 여백 `padding-x`·`padding-y`(8·4), 모서리 `tooltip.radius`(8), 최대 너비 280. 요소와 간격 `tooltip.offset`(4). 실측 component-metrics 14절(Montage small).
 
 ## 동작
 
-- 나타나기: 마우스 올린 뒤 `tooltip.delay`(0.5초), 키보드 포커스는 바로. 한 Tooltip이 떠 있을 때 옆 요소로 옮기면 지연 없이 바로 바뀐다.
+- 나타나기: 마우스 올린 뒤 `tooltip.delay`(0.2초), 키보드 포커스는 바로. 사라지기 전 `tooltip.close-delay`(0.25초). 한 Tooltip이 떠 있을 때 옆 요소로 옮기면 지연 없이 바로 바뀐다.
 - 사라지기: 벗어나거나 `Esc`. Tooltip 위로 마우스를 옮겨도 유지된다(글을 고를 수 있게).
 - 위치: 기본 위. 자리가 없으면 아래·좌우로 뒤집는다.
 - **앱(RN·Flutter)**: 길게 누르면 보이고 손을 떼면 1.5초 뒤 사라진다. IconButton에만 자동으로 붙인다.
