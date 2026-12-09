@@ -36,8 +36,8 @@
 
 | size | 높이 (compact / **default** / comfortable) | 글자 | 쓰는 곳 |
 | --- | --- | --- | --- |
-| `md` | 36 / **40** / 44 | `body-md` 16px | 기본, 웹 |
-| `lg` | 44 / **48** / 52 | `body-md` 16px | 모바일 폼 |
+| `md` | 36 / **40** / 44 | `input.value-type` 16px | 기본, 웹 |
+| `lg` | 44 / **48** / 52 | `input.value-type` 16px | 모바일 폼 |
 
 - 모서리: `md`는 `input.size.md.radius`(= `radius.control`), `lg`는 `input.size.lg.radius`(= `radius.control-lg`).
 - 입력 글자는 언제나 16px 이상이다. iOS Safari는 16px보다 작은 입력창에 포커스하면 화면을 확대한다.
@@ -78,6 +78,7 @@
 | --- | --- |
 | 입력창 | `input.default.*`, `input.disabled.*`, `input.radius`, `input.padding-x`, `input.size.{size}.height` |
 | 라벨 | `input.label.type`, `.fg`, `.gap` |
+| 입력 글자 | `input.value-type` |
 | 도움말·오류 | `input.description.type`, `.fg`, `.fg-error` |
 | 아이콘 | `input.icon` |
 
@@ -114,4 +115,4 @@
 
 ## 남은 질문
 
-- (정함) 라벨은 `label-lg` 16px medium으로 입력 글자와 같은 크기다(Seed와 같음, docs/research/component-metrics.md 4).
+- (정함) 라벨은 `label-md` 14px medium, 입력 글자는 `input.value-type` 16px(ADR-0009 변경 기록).

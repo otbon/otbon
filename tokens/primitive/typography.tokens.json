@@ -114,10 +114,16 @@
   },
   "letter-spacing": {
     "$type": "dimension",
-    "$description": "자간. 큰 글자일수록 좁힌다. 넓히는 값은 두지 않는다.",
+    "$description": "자간. 본문(13~15px)도 조금 좁히고, 큰 글자일수록 더 좁힌다. 넓히는 값은 두지 않는다.",
     "0": {
       "$value": {
         "value": 0,
+        "unit": "px"
+      }
+    },
+    "tight-2xs": {
+      "$value": {
+        "value": -0.1,
         "unit": "px"
       }
     },

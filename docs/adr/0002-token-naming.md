@@ -99,7 +99,6 @@
 - 크기를 배수로 부르기(`space.1` = 4px): 플랫폼마다 곱셈을 해야 하고, 2px 같은 반 단계를 끼우기 어렵다. 원시는 값 그대로, 의미는 티셔츠 사이즈로 나눴다.
 - 역할을 앞에 두기(`color.accent.bg`, `color.feedback.danger.bg`): 처음 초안의 방식. 회색 계열(`color.bg.surface`)과 순서가 섞여 일관성이 없었다. 당근 SEED가 쓰는 그룹 우선 방식(`$color.bg.brand-solid`)으로 통일했다.
 - Material 방식(`primary`, `on-primary`, `primary-container`): 널리 쓰이지만 `container`·`on-` 조합이 직관적이지 않다. `bg`/`fg` 짝으로 바꿨다.
-  Duckeep의 기존 DESIGN.md가 Material 방식이므로 옮길 때 이름 대응표가 필요하다.
 - 의미 토큰에 `text`와 `icon`을 따로 두기: 대부분 같은 색이라 `fg` 하나로 합쳤다. 필요해지면 `fg-icon`을 추가한다.
 
 ## 결과

@@ -70,7 +70,7 @@
     "label": {
       "type": {
         "$type": "typography",
-        "$value": "{type.label-lg}"
+        "$value": "{type.label-md}"
       },
       "fg": {
         "$type": "color",
@@ -123,6 +123,11 @@
         "$type": "dimension",
         "$value": "{radius.control-lg}"
       }
+    },
+    "value-type": {
+      "$type": "typography",
+      "$value": "{type.body-lg}",
+      "$description": "입력 글자 16px. 웹 iOS Safari는 16px 미만 입력창에 포커스하면 화면을 확대한다"
     }
   }
 }
