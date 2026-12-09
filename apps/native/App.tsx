@@ -3,7 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { OtbonProvider, useOtbon, type OtbonMode } from '@otbon/react-native';
+import { OtbonProvider, ToastProvider, useOtbon, type OtbonMode } from '@otbon/react-native';
 import { sections } from './src/sections';
 
 // 옷본 React Native 컴포넌트 미리보기. 웹 Storybook의 '모음'과 같은 내용을 기기에서 본다.
@@ -19,7 +19,9 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <OtbonProvider mode={mode}>
-        <Screen mode={mode} onToggle={() => setMode(mode === 'light' ? 'dark' : 'light')} />
+        <ToastProvider>
+          <Screen mode={mode} onToggle={() => setMode(mode === 'light' ? 'dark' : 'light')} />
+        </ToastProvider>
       </OtbonProvider>
     </SafeAreaProvider>
   );

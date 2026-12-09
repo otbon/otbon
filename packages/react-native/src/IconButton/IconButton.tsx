@@ -21,10 +21,13 @@ export interface IconButtonProps {
   isDisabled?: boolean;
   isPending?: boolean;
   onPress?: () => void;
+  /** Tooltip이 넣는다 */
+  onLongPress?: () => void;
+  delayLongPress?: number;
 }
 
 /** 아이콘만 있는 버튼. 보이는 상자가 작아도 누르는 영역은 44 이상. docs/specs/icon-button.md */
-export function IconButton({ icon, selectedIcon, accessibilityLabel, variant = 'ghost', size = 'md', isSelected, defaultSelected, onChange, isDisabled, isPending, onPress }: IconButtonProps) {
+export function IconButton({ icon, selectedIcon, accessibilityLabel, variant = 'ghost', size = 'md', isSelected, defaultSelected, onChange, isDisabled, isPending, onPress, onLongPress, delayLongPress }: IconButtonProps) {
   const { t } = useOtbon();
   const isToggle = isSelected !== undefined || defaultSelected !== undefined || onChange !== undefined;
   const [inner, setInner] = useState(!!defaultSelected);
@@ -43,6 +46,8 @@ export function IconButton({ icon, selectedIcon, accessibilityLabel, variant = '
       aria-busy={isPending || undefined}
       disabled={isDisabled || isPending}
       hitSlop={slop}
+      onLongPress={onLongPress}
+      delayLongPress={delayLongPress}
       onPress={() => {
         if (isToggle) {
           setInner(!on);

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { BottomSheet, Button, Checkbox, CheckboxGroup, IconButton, Radio, RadioGroup, Select, Spinner, Switch, TextArea, TextButton, TextField } from '@otbon/react-native';
+import { Avatar, AvatarGroup, Badge, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
 
 // 미리보기용 아이콘(Phosphor Heart). size·color를 받는 아이콘 요소 예시
 const Heart = ({ size = 20, color = '#000', fill = false }: { size?: number; color?: string; fill?: boolean }) => (
@@ -26,6 +26,23 @@ function SheetDemo() {
 }
 
 const Row = ({ children }: { children: ReactNode }) => <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>{children}</View>;
+
+function DialogDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" onPress={() => setOpen(true)}>확인 창</Button>
+      <Dialog isOpen={open} onOpenChange={setOpen} variant="danger" title="글을 삭제할까요?" description="삭제한 글은 되돌릴 수 없어요." confirmLabel="삭제" />
+    </>
+  );
+}
+
+function TabBarDemo() {
+  const [id, setId] = useState('home');
+  return <TabBar selectedId={id} onChange={setId} items={[{ id: 'home', label: '홈', icon: <Heart /> }, { id: 'map', label: '지도', icon: <Heart /> }, { id: 'like', label: '찜', icon: <Heart />, iconSelected: <Heart fill />, badge: 3 }, { id: 'my', label: '마이', icon: <Heart /> }]} />;
+}
+
+const img = 'https://picsum.photos/seed/otbon/400/400';
 
 export const sections: Array<{ title: string; render: () => ReactNode }> = [
   {
@@ -114,6 +131,102 @@ export const sections: Array<{ title: string; render: () => ReactNode }> = [
   {
     title: 'BottomSheet',
     render: () => <SheetDemo />,
+  },
+  {
+    title: '표시',
+    render: () => (
+      <View style={{ gap: 16 }}>
+        <Row>
+          <Badge>품절</Badge>
+          <Badge tone="accent">할인</Badge>
+          <Badge tone="success">배송 중</Badge>
+          <Badge tone="danger">취소</Badge>
+          <Badge variant="count" count={3} />
+          <Badge variant="count" count={128} />
+          <Badge variant="dot" />
+        </Row>
+        <Row>
+          <Avatar name="김옷본" size="lg" />
+          <Avatar size="md" />
+          <AvatarGroup accessibilityLabel="참여자 6명" max={3}>{['가', '나', '다', '라', '마', '바'].map((n) => <Avatar key={n} name={n} />)}</AvatarGroup>
+        </Row>
+        <TagGroup label="카테고리" selectionMode="single" defaultSelectedKeys={['all']}>
+          {['전체', '포토카드', '앨범', '응원봉', '키링', '인형'].map((l, i) => <Tag key={l} id={i === 0 ? 'all' : l}>{l}</Tag>)}
+        </TagGroup>
+        <View style={{ flexDirection: 'row', gap: 12 }}>
+          <View style={{ flex: 1 }}>
+            <Card onPress={() => {}} accessibilityLabel="응원봉 키링">
+              <CardMedia src={img} />
+              <CardBody>
+                <CardTitle>응원봉 키링 한정판</CardTitle>
+                <CardMeta>12,000원</CardMeta>
+              </CardBody>
+            </Card>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Card variant="elevated">
+              <CardMedia src={img} aspectRatio="4 / 3" />
+              <CardBody>
+                <CardTitle>떠 있는 카드</CardTitle>
+                <CardMeta>elevated</CardMeta>
+              </CardBody>
+            </Card>
+          </View>
+        </View>
+        <View style={{ marginHorizontal: -16 }}>
+          <List>
+            <ListItem title="알림" description="새 댓글과 좋아요" start={<Heart />} onPress={() => {}} hasChevron />
+            <ListItem title="주문 내역" start={<Heart />} end={<Badge variant="count" count={2} />} onPress={() => {}} />
+            <Divider inset="list-icon" />
+            <ListItem title="버전" end="1.2.0" />
+          </List>
+          <Divider variant="thick" />
+        </View>
+      </View>
+    ),
+  },
+  {
+    title: '피드백',
+    render: () => (
+      <View style={{ gap: 12 }}>
+        <Row>
+          <Button variant="secondary" onPress={() => toast.show({ message: '찜 목록에 담았어요', icon: 'success' })}>Toast</Button>
+          <Button variant="secondary" onPress={() => toast.show({ message: '글을 삭제했어요', action: { label: '실행 취소', onPress: () => {} } })}>행동 Toast</Button>
+          <DialogDemo />
+        </Row>
+        <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+          <Skeleton variant="circle" width={40} />
+          <View style={{ flex: 1 }}><Skeleton lines={2} /></View>
+        </View>
+        <EmptyState icon={<Heart />} title="아직 찜한 굿즈가 없어요" description="마음에 드는 굿즈에 ♡를 눌러 보세요" action={<Button variant="secondary" size="sm">둘러보기</Button>} />
+      </View>
+    ),
+  },
+  {
+    title: '겹침',
+    render: () => (
+      <Row>
+        <Tooltip content="찜하기">
+          <IconButton icon={<Heart />} accessibilityLabel="찜하기" variant="outline" />
+        </Tooltip>
+        <Menu trigger={<Button variant="secondary">메뉴</Button>} label="글 메뉴" items={[{ id: 'edit', label: '수정' }, { id: 'share', label: '공유' }, { id: 'd', items: [{ id: 'del', label: '삭제', isDanger: true }] }]} />
+      </Row>
+    ),
+  },
+  {
+    title: '탐색',
+    render: () => (
+      <View style={{ marginHorizontal: -16, gap: 16 }}>
+        <TopBar title="주문 내역" start="back" withSafeArea={false} end={<IconButton icon={<Heart />} accessibilityLabel="찜하기" size="lg" />} isScrolled />
+        <Tabs items={[{ id: 'a', label: '정보' }, { id: 'b', label: '리뷰', count: 128 }, { id: 'c', label: '문의' }]}>
+          <TabPanel id="a"><View style={{ padding: 16 }}><TextButton>정보 탭 내용</TextButton></View></TabPanel>
+          <TabPanel id="b"><View style={{ padding: 16 }}><TextButton>리뷰 탭 내용</TextButton></View></TabPanel>
+          <TabPanel id="c"><View style={{ padding: 16 }}><TextButton>문의 탭 내용</TextButton></View></TabPanel>
+        </Tabs>
+        <Tabs variant="scrollable" size="sm" items={['전체', '포토카드', '앨범', '응원봉', '키링', '인형', '포스터'].map((l) => ({ id: l, label: l }))} />
+        <TabBarDemo />
+      </View>
+    ),
   },
   {
     title: 'Spinner',
