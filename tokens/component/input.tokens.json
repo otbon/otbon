@@ -17,10 +17,11 @@
         "$value": "{color.fg.tertiary}"
       },
       "border": {
-        "$value": "{color.border.strong}"
+        "$value": "{color.border.default}",
+        "$description": "Seed·Montage·인프런처럼 연한 테두리. 라벨이 입력창을 알려 주므로 테두리 대비 3:1은 요구하지 않는다(component-metrics 10절)"
       },
       "border-hover": {
-        "$value": "{color.fg.secondary}"
+        "$value": "{color.border.strong}"
       },
       "border-focus": {
         "$value": "{color.border.focus}"
@@ -60,6 +61,10 @@
         "radius": {
           "$type": "dimension",
           "$value": "{radius.control-lg}"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "{space.lg}"
         }
       }
     },
@@ -70,7 +75,7 @@
     "label": {
       "type": {
         "$type": "typography",
-        "$value": "{type.label-md}"
+        "$value": "{type.label-xl}"
       },
       "fg": {
         "$type": "color",
@@ -78,14 +83,13 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{space.xs}",
-        "$description": "라벨-입력창, 입력창-도움말 간격"
+        "$value": "{space.sm}"
       }
     },
     "description": {
       "type": {
         "$type": "typography",
-        "$value": "{type.body-xs}"
+        "$value": "{type.body-sm}"
       },
       "fg": {
         "$type": "color",
@@ -94,6 +98,11 @@
       "fg-error": {
         "$type": "color",
         "$value": "{color.fg.danger}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.sm}",
+        "$description": "입력창-도움말 간격"
       }
     },
     "icon": {

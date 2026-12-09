@@ -1,0 +1,105 @@
+/* docs/specs/text-field.md · 실측 docs/research/component-metrics.md 10절 */
+.box {
+  --_height: var(--ob-input-size-md-height);
+  --_radius: var(--ob-input-size-md-radius);
+  --_padding: var(--ob-input-padding-x);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ob-space-sm);
+  box-sizing: border-box;
+  height: var(--_height);
+  padding: 0 var(--_padding);
+  border: var(--ob-border-width-1) solid var(--ob-input-default-border);
+  border-radius: var(--_radius);
+  background: var(--ob-input-default-bg);
+  color: var(--ob-input-default-fg);
+  cursor: text;
+  transition-property: border-color, background-color;
+  transition-duration: var(--ob-motion-duration-fast);
+  transition-timing-function: var(--ob-motion-easing-standard);
+}
+.box[data-size="lg"] {
+  --_height: var(--ob-input-size-lg-height);
+  --_radius: var(--ob-input-size-lg-radius);
+  --_padding: var(--ob-input-size-lg-padding-x);
+}
+.box[data-variant="search"] {
+  --_radius: var(--ob-input-search-radius);
+  border-color: transparent;
+  background: var(--ob-input-search-bg);
+}
+
+.input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  /* iOS Safari가 16px보다 작은 입력창을 확대하지 않게 16px */
+  font-size: var(--ob-input-value-type-font-size);
+  line-height: var(--ob-input-value-type-line-height);
+  letter-spacing: var(--ob-input-value-type-letter-spacing);
+}
+.input::placeholder { color: var(--ob-input-default-placeholder); opacity: 1; }
+.input::-webkit-search-cancel-button { display: none; }
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  font-size: var(--ob-input-icon);
+  color: var(--ob-color-fg-tertiary);
+}
+.icon > svg { width: 1em; height: 1em; }
+.end { display: inline-flex; flex: none; align-items: center; color: var(--ob-color-fg-tertiary); font-size: var(--ob-input-value-type-font-size); }
+
+/* 지우기 버튼: 값이 있고 포커스가 있을 때만 */
+.clear {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--ob-size-icon-lg);
+  height: var(--ob-size-icon-lg);
+  margin-right: calc(var(--ob-space-2xs) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ob-radius-full);
+  background: transparent;
+  color: var(--ob-color-fg-tertiary);
+  font-size: var(--ob-size-icon-sm);
+  cursor: pointer;
+}
+.box[data-focus-within][data-has-value] .clear,
+.reveal { display: inline-flex; }
+.clear[data-hovered] { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); }
+.clear[data-pressed] { background-image: linear-gradient(var(--ob-color-state-pressed) 0 0); }
+
+/* hover: 포인터 기기만(React Aria), 포커스 중에는 바뀌지 않는다 */
+.box[data-hovered]:not([data-focus-within], [data-invalid], [data-disabled], [data-variant="search"]) { border-color: var(--ob-input-default-border-hover); }
+.box[data-variant="search"][data-hovered]:not([data-focus-within], [data-disabled]) { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); }
+
+/* 포커스: 링 대신 테두리가 안쪽으로 2px. 마우스로 눌러도 보인다 */
+.box[data-focus-within] {
+  border-color: var(--ob-input-default-border-focus);
+  outline: var(--ob-border-width-1) solid var(--ob-input-default-border-focus);
+  outline-offset: calc(var(--ob-border-width-1) * -2);
+}
+.box[data-variant="search"][data-focus-within] { background: var(--ob-input-search-bg-focus); }
+
+/* 오류 */
+.box[data-invalid] { border-color: var(--ob-input-default-border-error); }
+.box[data-invalid][data-focus-within] { outline-color: var(--ob-input-default-border-error); }
+
+/* 비활성·읽기 전용 */
+.box[data-disabled] { border-color: var(--ob-input-disabled-border); background: var(--ob-input-disabled-bg); color: var(--ob-input-disabled-fg); cursor: not-allowed; }
+.box[data-disabled] .input { cursor: not-allowed; }
+.box[data-disabled] .input::placeholder { color: var(--ob-input-disabled-fg); }
+.box[data-readonly] { border-color: var(--ob-input-disabled-border); }

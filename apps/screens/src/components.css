@@ -180,8 +180,8 @@
 .ob-switch {
   position: relative;
   flex: none;
-  width: var(--ob-switch-track-width);
-  height: var(--ob-switch-track-height);
+  width: var(--ob-switch-size-md-track-width);
+  height: var(--ob-switch-size-md-track-height);
   padding: 0;
   border: 0;
   border-radius: var(--ob-radius-full);
@@ -192,16 +192,16 @@
 .ob-switch::after {
   content: "";
   position: absolute;
-  top: calc((var(--ob-switch-track-height) - var(--ob-switch-thumb)) / 2);
-  left: calc((var(--ob-switch-track-height) - var(--ob-switch-thumb)) / 2);
-  width: var(--ob-switch-thumb);
-  height: var(--ob-switch-thumb);
+  top: calc((var(--ob-switch-size-md-track-height) - var(--ob-switch-size-md-thumb)) / 2);
+  left: calc((var(--ob-switch-size-md-track-height) - var(--ob-switch-size-md-thumb)) / 2);
+  width: var(--ob-switch-size-md-thumb);
+  height: var(--ob-switch-size-md-thumb);
   border-radius: var(--ob-radius-full);
   background: var(--ob-switch-color-thumb-off);
   transition: transform var(--ob-motion-duration-normal) var(--ob-motion-easing-standard);
 }
 .ob-switch[aria-checked="true"] { background: var(--ob-switch-color-track-on); }
-.ob-switch[aria-checked="true"]::after { background: var(--ob-switch-color-thumb-on); transform: translateX(calc(var(--ob-switch-track-width) - var(--ob-switch-track-height))); }
+.ob-switch[aria-checked="true"]::after { background: var(--ob-switch-color-thumb-on); transform: translateX(calc(var(--ob-switch-size-md-track-width) - var(--ob-switch-size-md-track-height))); }
 
 /* ── Badge ────────────────────────────── */
 .ob-badge {

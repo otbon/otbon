@@ -18,7 +18,12 @@
 
 ## 크기
 
-하나. 트랙 `switch.track-width` × `track-height`(40×24), 손잡이 `switch.thumb`(20px), 완전히 둥글다.
+| size | 트랙 | 손잡이 | 쓰는 곳 |
+| --- | --- | --- | --- |
+| `md` | 40×24 | 20 | 기본, 웹·폼 |
+| `lg` | 52×32 | 26 | 모바일 설정 목록(iOS 51×31, Material 52×32와 비슷하게) |
+
+토큰 `switch.size.{size}.track-width`, `.track-height`, `.thumb`. 완전히 둥글다.
 누르는 영역은 최소 44×44, 라벨까지 포함.
 
 ## 상태
@@ -58,6 +63,7 @@
 | `description` | string | | | 모두 |
 | `isSelected`, `defaultSelected`, `onChange` | boolean | | | 모두 |
 | `isDisabled`, `isPending` | boolean | `false` | | 모두 |
+| `size` | `'md' \| 'lg'` | `'md'` | | 모두 |
 
 ## 플랫폼별 구현
 

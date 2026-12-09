@@ -1,0 +1,49 @@
+/* docs/specs/text-area.md · 입력창 모양은 TextField와 같다 */
+.box {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  border: var(--ob-border-width-1) solid var(--ob-input-default-border);
+  border-radius: var(--ob-input-size-md-radius);
+  background: var(--ob-input-default-bg);
+  color: var(--ob-input-default-fg);
+  transition-property: border-color, background-color;
+  transition-duration: var(--ob-motion-duration-fast);
+  transition-timing-function: var(--ob-motion-easing-standard);
+}
+.textarea {
+  --_rows: 8;
+  flex: 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--ob-input-textarea-min-height);
+  max-height: calc(var(--_rows) * var(--ob-input-value-type-line-height) * var(--ob-input-value-type-font-size) + var(--ob-input-textarea-padding-y) * 2);
+  margin: 0;
+  padding: var(--ob-input-textarea-padding-y) var(--ob-input-padding-x);
+  border: 0;
+  border-radius: inherit;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--ob-input-value-type-font-size);
+  line-height: var(--ob-input-value-type-line-height);
+  letter-spacing: var(--ob-input-value-type-letter-spacing);
+  resize: none;
+  overflow-y: auto;
+  /* 글이 길어지면 높이가 늘어난다(지원 브라우저). 나머지는 스크립트가 맞춘다 */
+  field-sizing: content;
+}
+.textarea::placeholder { color: var(--ob-input-default-placeholder); opacity: 1; }
+
+.box[data-hovered]:not([data-focus-within], [data-invalid], [data-disabled]) { border-color: var(--ob-input-default-border-hover); }
+.box[data-focus-within] {
+  border-color: var(--ob-input-default-border-focus);
+  outline: var(--ob-border-width-1) solid var(--ob-input-default-border-focus);
+  outline-offset: calc(var(--ob-border-width-1) * -2);
+}
+.box[data-invalid] { border-color: var(--ob-input-default-border-error); }
+.box[data-invalid][data-focus-within] { outline-color: var(--ob-input-default-border-error); }
+.box[data-disabled] { border-color: var(--ob-input-disabled-border); background: var(--ob-input-disabled-bg); color: var(--ob-input-disabled-fg); }
+.box[data-disabled] .textarea { cursor: not-allowed; }
+.box[data-readonly] { border-color: var(--ob-input-disabled-border); }

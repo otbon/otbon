@@ -1,0 +1,75 @@
+/* docs/specs/switch.md · 실측 component-metrics 10절 */
+.field { display: flex; flex-direction: column; min-width: 0; }
+.button {
+  --_w: var(--ob-switch-size-md-track-width);
+  --_h: var(--ob-switch-size-md-track-height);
+  --_thumb: var(--ob-switch-size-md-thumb);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ob-space-md);
+  min-height: var(--ob-size-touch-min);
+  font-size: var(--ob-selection-label-type-font-size);
+  line-height: var(--ob-selection-label-type-line-height);
+  letter-spacing: var(--ob-selection-label-type-letter-spacing);
+  color: var(--ob-color-fg-default);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.button[data-size="lg"] {
+  --_w: var(--ob-switch-size-lg-track-width);
+  --_h: var(--ob-switch-size-lg-track-height);
+  --_thumb: var(--ob-switch-size-lg-thumb);
+}
+.track {
+  position: relative;
+  flex: none;
+  width: var(--_w);
+  height: var(--_h);
+  border-radius: var(--ob-radius-full);
+  background-color: var(--ob-switch-color-track-off);
+  transition-property: background-color, background-image;
+  transition-duration: var(--ob-motion-duration-normal);
+  transition-timing-function: var(--ob-motion-easing-standard);
+}
+.thumb {
+  position: absolute;
+  top: calc((var(--_h) - var(--_thumb)) / 2);
+  left: calc((var(--_h) - var(--_thumb)) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-switch-color-thumb-off);
+  box-shadow: var(--ob-elevation-1);
+  color: var(--ob-switch-color-track-on);
+  transition: transform var(--ob-motion-duration-normal) var(--ob-motion-easing-standard);
+}
+.button[data-selected] .track { background-color: var(--ob-switch-color-track-on); }
+.button[data-selected] .thumb { background: var(--ob-switch-color-thumb-on); transform: translateX(calc(var(--_w) - var(--_h))); }
+
+.button[data-hovered]:not([data-disabled]) .track { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); }
+.button[data-pressed]:not([data-disabled]) .track { background-image: linear-gradient(var(--ob-color-state-pressed) 0 0); }
+.button[data-focus-visible] .track { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+
+.button[data-disabled] { color: var(--ob-color-fg-disabled); cursor: not-allowed; }
+.button[data-disabled] .track { background-color: var(--ob-switch-color-track-disabled); }
+.button[data-disabled] .thumb { background: var(--ob-switch-color-thumb-disabled); box-shadow: none; }
+.button[data-pending] { cursor: progress; }
+
+.spinner { width: 70%; height: 70%; }
+
+.description {
+  margin-top: calc(var(--ob-space-xs) * -1);
+  font-size: var(--ob-input-description-type-font-size);
+  line-height: var(--ob-input-description-type-line-height);
+  letter-spacing: var(--ob-input-description-type-letter-spacing);
+  color: var(--ob-input-description-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb, .track { transition-duration: 0s; }
+}

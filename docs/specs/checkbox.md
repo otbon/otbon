@@ -19,7 +19,7 @@
 
 ## 크기
 
-하나. 상자 `selection.box`(20px), 테두리 `selection.border-width`(2px), 모서리 `selection.checkbox-radius`(4px, 테마의 모양과 관계없이 고정). 라벨과 간격 `selection.gap`. 라벨 글자 `selection.label-type`(`body-md`).
+하나. 상자 `selection.box`(20px), 테두리 `selection.border-width`(1px, 색 `border.strong` 3:1), 모서리 `selection.checkbox-radius`(4px, 테마의 모양과 관계없이 고정). 라벨과 간격 `selection.gap`. 라벨 글자 `selection.label-type`(`body-md`).
 누르는 영역은 상자+라벨 전체이고, 높이는 최소 44px.
 
 ## 상태

@@ -1,0 +1,86 @@
+/* Checkbox·Radio 공통. docs/specs/checkbox.md, radio.md · 실측 component-metrics 10절 */
+.field { display: flex; flex-direction: column; min-width: 0; }
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ob-selection-gap);
+  /* 누르는 영역은 최소 44px 높이 */
+  min-height: var(--ob-size-touch-min);
+  box-sizing: border-box;
+  padding: calc((var(--ob-size-touch-min) - var(--ob-selection-label-type-font-size) * var(--ob-selection-label-type-line-height)) / 2) 0;
+  font-size: var(--ob-selection-label-type-font-size);
+  line-height: var(--ob-selection-label-type-line-height);
+  letter-spacing: var(--ob-selection-label-type-letter-spacing);
+  font-weight: var(--ob-selection-label-type-font-weight);
+  color: var(--ob-color-fg-default);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--ob-selection-box);
+  height: var(--ob-selection-box);
+  /* 라벨 첫 줄 가운데에 맞춘다 */
+  margin-top: calc((var(--ob-selection-label-type-font-size) * var(--ob-selection-label-type-line-height) - var(--ob-selection-box)) / 2);
+  border: var(--ob-selection-border-width) solid var(--ob-selection-color-border);
+  border-radius: var(--ob-selection-checkbox-radius);
+  background-color: var(--ob-selection-color-bg);
+  color: var(--ob-selection-color-mark);
+  font-size: calc(var(--ob-selection-box) * 0.7);
+  transition-property: background-color, background-image, border-color;
+  transition-duration: var(--ob-motion-duration-fast);
+  transition-timing-function: var(--ob-motion-easing-standard);
+}
+.box[data-shape="radio"] { border-radius: var(--ob-radius-full); }
+.mark { display: inline-flex; }
+.mark > svg { width: 1em; height: 1em; }
+.dot {
+  width: calc(var(--ob-selection-box) * 0.4);
+  height: calc(var(--ob-selection-box) * 0.4);
+  border-radius: var(--ob-radius-full);
+  background: currentColor;
+}
+
+/* 켜짐·일부 선택 */
+.button:is([data-selected], [data-indeterminate]) .box {
+  border-color: var(--ob-selection-color-bg-checked);
+  background-color: var(--ob-selection-color-bg-checked);
+}
+
+/* hover(마우스 기기만): 꺼짐이면 테두리가 진해진다. pressed: 상자 위 상태 층 */
+.button[data-hovered]:not([data-selected], [data-indeterminate], [data-disabled]) .box { border-color: var(--ob-color-fg-default); }
+.button[data-pressed]:not([data-disabled]) .box { background-image: linear-gradient(var(--ob-color-state-pressed) 0 0); }
+
+/* 포커스: 숨긴 input 대신 보이는 상자에 */
+.button[data-focus-visible] .box { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+
+/* 오류 */
+.button[data-invalid]:not([data-selected], [data-indeterminate]) .box { border-color: var(--ob-selection-color-border-error); }
+
+/* 비활성 */
+.button[data-disabled] { color: var(--ob-color-fg-disabled); cursor: not-allowed; }
+.button[data-disabled] .box { border-color: var(--ob-color-border-default); background-color: var(--ob-selection-color-bg-disabled); }
+.button[data-disabled]:is([data-selected], [data-indeterminate]) .box { border-color: var(--ob-selection-color-disabled); background-color: var(--ob-selection-color-disabled); color: var(--ob-selection-color-bg); }
+
+/* 라벨 아래 설명: 상자 너비만큼 들여 쓴다 */
+.description {
+  margin: calc(var(--ob-space-2xs) * -1) 0 0 calc(var(--ob-selection-box) + var(--ob-selection-gap));
+  font-size: var(--ob-input-description-type-font-size);
+  line-height: var(--ob-input-description-type-line-height);
+  letter-spacing: var(--ob-input-description-type-letter-spacing);
+  color: var(--ob-input-description-fg);
+}
+.error { margin-left: calc(var(--ob-selection-box) + var(--ob-selection-gap)); }
+
+/* 묶음 */
+.group { display: flex; flex-direction: column; min-width: 0; }
+.items { display: flex; flex-direction: column; }
+.items[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; column-gap: var(--ob-space-lg); }

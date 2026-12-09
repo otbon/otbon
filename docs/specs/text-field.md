@@ -41,7 +41,8 @@
 
 - 모서리: `md`는 `input.size.md.radius`(= `radius.control`), `lg`는 `input.size.lg.radius`(= `radius.control-lg`).
 - 입력 글자는 언제나 16px 이상이다. iOS Safari는 16px보다 작은 입력창에 포커스하면 화면을 확대한다.
-- 좌우 여백 `input.padding-x`, 라벨·도움말 간격 `input.label.gap`.
+- 좌우 여백 `input.padding-x`(md 12), `input.size.lg.padding-x`(lg 16). 라벨-입력창 간격 `input.label.gap`(8), 입력창-도움말 간격 `input.description.gap`(8).
+- 테두리는 연한 `border.default`다. 라벨이 입력창을 알려 주므로 테두리 대비 3:1은 요구하지 않는다. 마우스를 올리면 `border.strong`(3:1)으로 진해진다(실측: `docs/research/component-metrics.md` 10절).
 
 ## 상태
 
@@ -116,4 +117,4 @@
 
 ## 남은 질문
 
-- (정함) 라벨은 `label-md` 14px medium, 입력 글자는 `input.value-type` 16px(ADR-0009 변경 기록).
+- (정함) 라벨은 `label-xl` 16px medium, 도움말은 `body-sm` 14px, 입력 글자는 `input.value-type` 16px(실측 10절, ADR-0009 변경 기록).

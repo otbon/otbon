@@ -43,6 +43,7 @@
 
 - 화면 시안이 덜 딱딱해졌다(카드 칸막이 제거, 글자 덩어리감, 큰 버튼·입력 모서리).
 - 2026-12-09 버튼 xl 글자 15→16(`type.label-xl`): 실측 하단 큰 버튼은 높이 44~56(중앙값 51)에 글자 15~16이다. 가장 높은 56에는 범위의 큰 쪽이 맞는다. sm 32/13, md 40/14, lg 48/15는 Seed·Montage와 같은 조합이라 그대로 둔다.
+- 2026-12-09 입력 묶음 실측(component-metrics 10절): 입력 라벨 14→16(`label-xl`, Seed·인프런 16/500), 도움말 13→14(`body-sm`), 라벨·도움말 간격 4→8, 입력창 테두리를 연하게(`border.default`), 체크박스 테두리 2→1px, 스위치에 lg 52×32 추가.
 - 토큰 이름이 늘었다: `type.body-xs`, `type.label-lg`, `type.label-xl`, `type.body-reading`, `radius.control-lg`, `radius.thumbnail`, `letter-spacing.tight-*`.
 - 대비 검사는 그대로 통과한다(색은 바꾸지 않았다).
 - 다시 볼 조건: 앱(Expo·Flutter)에 올려 봤을 때 같은 값이 어색하면, 플랫폼별 보정(예: iOS 글자 렌더링 차이)을 따로 둔다.

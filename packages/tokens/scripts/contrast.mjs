@@ -54,7 +54,9 @@ for (const v of ['secondary', 'outline', 'danger']) add(`button.${v}.fg`, `butto
 for (const v of ['secondary', 'outline', 'danger']) add(`button.${v}.fg`, 'color.state.hover', TEXT, `button.${v}.bg`);
 add('input.default.fg', 'input.default.bg', TEXT);
 add('input.default.placeholder', 'input.default.bg', TEXT);
-add('input.default.border', 'input.default.bg', UI);
+// 입력창 테두리는 레퍼런스처럼 연하게 둔다. 라벨이 입력창을 알려 주므로 3:1을 요구하지 않는다(component-metrics 10절).
+// hover 테두리는 3:1을 지킨다.
+add('input.default.border-hover', 'input.default.bg', UI);
 add('input.default.border-focus', 'input.default.bg', UI);
 add('input.description.fg', 'color.bg.surface', TEXT);
 add('input.default.placeholder', 'input.search.bg', TEXT);
