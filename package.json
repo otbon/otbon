@@ -15,7 +15,10 @@
     "version-packages": "changeset version",
     "release": "turbo run build && changeset publish",
     "tokens:generate": "node scripts/generate-palette.mjs && node scripts/generate-brands.mjs",
-    "otbon": "node packages/theme-cli/bin/otbon.mjs"
+    "otbon": "node packages/theme-cli/bin/otbon.mjs",
+    "starter:vite": "turbo run build --filter=otbon-starter-vite-react^... && pnpm --filter otbon-starter-vite-react dev",
+    "starter:next": "turbo run build --filter=otbon-starter-next^... && pnpm --filter otbon-starter-next dev",
+    "starter:expo": "turbo run build --filter=otbon-starter-expo^... && pnpm --filter otbon-starter-expo start"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",

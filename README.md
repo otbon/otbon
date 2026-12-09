@@ -29,7 +29,7 @@ open packages/tokens/dist/preview/index.html   # 토큰 미리보기
 | `pnpm --filter @otbon/screens build` | 화면 시안 만들기, 모바일·데스크톱 (`apps/screens/dist/index.html`) |
 | `pnpm --filter @otbon/docs dev` | Storybook(웹 컴포넌트, 테마·다크 전환, 상태 점검표) |
 | `pnpm --filter @otbon/native-preview start` | React Native 미리보기 앱(Expo, 기기·시뮬레이터에서 QR로 열기) |
-| `pnpm --filter otbon-starter-vite-react dev` | 시작 템플릿 실행 (`otbon-starter-next`, `otbon-starter-expo`도 같다) |
+| `pnpm starter:vite` | 시작 템플릿 실행. 옷본 패키지를 먼저 빌드한다 (`starter:next`, `starter:expo`도 같다) |
 | `pnpm tokens:generate` | 색 단계(OKLCH)와 브랜드 토큰을 다시 만든다 (`scripts/`) |
 | `pnpm build` | 모든 패키지 빌드 (Turborepo) |
 | `pnpm test` | 모든 검사 |

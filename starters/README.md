@@ -5,9 +5,11 @@
 
 | 템플릿 | 쓰는 곳 | 컴포넌트 | 실행 |
 | --- | --- | --- | --- |
-| `vite-react` | 웹 앱(SPA) | `@otbon/react` | `pnpm --filter otbon-starter-vite-react dev` |
-| `next` | 웹 사이트, 서버 렌더링 (App Router) | `@otbon/react` | `pnpm --filter otbon-starter-next dev` |
-| `expo` | iOS·Android 앱 | `@otbon/react-native` | `pnpm --filter otbon-starter-expo start` |
+| `vite-react` | 웹 앱(SPA) | `@otbon/react` | `pnpm starter:vite` |
+| `next` | 웹 사이트, 서버 렌더링 (App Router) | `@otbon/react` | `pnpm starter:next` |
+| `expo` | iOS·Android 앱 | `@otbon/react-native` | `pnpm starter:expo` |
+
+저장소 안의 템플릿은 `@otbon/react`의 빌드 결과(`dist`)를 읽는다. 위 명령은 옷본 패키지를 먼저 빌드하고 템플릿을 띄운다(빌드가 오래되면 새 컴포넌트를 못 찾는다).
 
 공통 구조
 
