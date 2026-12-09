@@ -115,9 +115,10 @@
       "$type": "dimension",
       "$value": "{radius.card}"
     },
-    "padding-y": {
+    "padding": {
       "$type": "dimension",
-      "$value": "{space.xs}"
+      "$value": "{space.xs}",
+      "$description": "목록 안쪽 여백(사방). 항목 hover 면이 메뉴 가장자리에 닿지 않게 한다"
     },
     "min-width": {
       "$type": "dimension",

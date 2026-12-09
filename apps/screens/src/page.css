@@ -84,6 +84,9 @@ body { min-height: 100vh; background: var(--ob-color-bg-subtle); }
 .d-settings { display: grid; grid-template-columns: 220px minmax(0, var(--ob-layout-container-narrow)); gap: var(--ob-space-3xl); }
 .d-settings-body .d-title { margin-bottom: var(--ob-space-lg); }
 .d-panel { overflow: visible; border: var(--ob-border-width-1) solid var(--ob-color-border-subtle); border-radius: var(--ob-radius-card); }
-.d-panel .ob-list-item { border-radius: var(--ob-radius-card); }
+.d-panel .ob-list-item { border-radius: 0; }
+.d-panel li:first-child > .ob-list-item { border-radius: var(--ob-radius-card) var(--ob-radius-card) 0 0; }
+.d-panel li:last-child > .ob-list-item { border-radius: 0 0 var(--ob-radius-card) var(--ob-radius-card); }
+.d-danger .ob-list-item { border-radius: var(--ob-radius-card); }
 .d-panel li + li { border-top: var(--ob-border-width-1) solid var(--ob-color-border-subtle); }
 .browser .ob-header { position: relative; }

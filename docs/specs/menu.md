@@ -24,14 +24,14 @@
 
 ## 크기
 
-최소 너비 160, 최대 높이 320(넘으면 스크롤), 모서리 `radius.card`, 위아래 여백 `padding-y`, 그림자 `elevation.2`, 테두리 `menu.color.border`(다크 모드 구분용).
+최소 너비 160, 최대 높이 320(넘으면 스크롤), 모서리 `radius.card`, 안쪽 여백 `menu.padding`(사방 4), 그림자 `elevation.2`, 테두리 `menu.color.border`(다크 모드 구분용).
 항목 높이 `menu.item-height`(= `size.control.md`, 40), 좌우 여백 `item-padding-x`, 아이콘-글자 간격 `item-gap`, 글자 `body-md`. 앱에서는 항목 높이를 44 이상으로.
 
 ## 상태
 
 | 상태 | 모양 |
 | --- | --- |
-| hover·키보드 포커스 | 배경 `item-bg-hover` (포커스 링 대신 배경. 목록 안 이동이기 때문) |
+| hover·키보드 포커스 | 배경 `item-bg-hover` (포커스 링 대신 배경. 목록 안 이동이기 때문). 면은 메뉴 가장자리에서 `menu.padding`만큼 떨어지고, 모서리는 메뉴 모서리 − `menu.padding`(바깥 모서리 규칙) |
 | pressed | hover와 같음 |
 | danger | 글자·아이콘 `item-fg-danger` |
 | disabled | `item-fg-disabled` |
