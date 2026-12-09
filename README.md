@@ -70,7 +70,7 @@ otbon/
 | 2 | 테마 엔진과 CLI | 완료 (ADR-0008) |
 | 3 | 컴포넌트 스펙과 화면 시안 | 진행 중 (스펙 26개 초안, 화면 시안 모바일 3개·데스크톱 3개 `apps/screens`). Figma 라이브러리는 v1.0으로 미룸 |
 | 4 | 웹 컴포넌트 | 완료 (`@otbon/react` 27개, 스펙 26개 전부: 행동 4개, 입력 7개, 표시 6개, 피드백 4개, 겹침 3개, 탐색 3개. 컴포넌트마다 레퍼런스 실측 후 값 확정. Storybook `apps/docs`) |
-| 5 | React Native 컴포넌트 | 예정 |
+| 5 | React Native 컴포넌트 | 진행 중 (ADR-0011: Expo SDK 58·RN 0.88, StyleSheet + 토큰. `@otbon/react-native` Button·Spinner) |
 | 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 예정 |
 | 7 | Flutter | 예정 |
 | 8 | 2차 컴포넌트, 패턴, 화면 템플릿 | 예정 |
