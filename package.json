@@ -14,7 +14,8 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "turbo run build && changeset publish",
-    "tokens:generate": "node scripts/generate-palette.mjs && node scripts/generate-brands.mjs"
+    "tokens:generate": "node scripts/generate-palette.mjs && node scripts/generate-brands.mjs",
+    "otbon": "node packages/theme-cli/bin/otbon.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",

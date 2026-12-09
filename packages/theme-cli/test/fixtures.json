@@ -1,0 +1,12 @@
+[
+  { "name": "fixture-orange", "brandColor": "#ff6b35", "grayTemperature": "warm", "shape": "pill", "density": "compact" },
+  { "name": "fixture-green", "brandColor": "#03c75a", "grayTemperature": "cool", "shape": "sharp", "density": "default" },
+  { "name": "fixture-yellow", "brandColor": "#ffd400", "grayTemperature": "neutral", "shape": "rounded", "density": "comfortable" },
+  { "name": "fixture-purple", "brandColor": "#7c3aed", "grayTemperature": "neutral", "shape": "rounded", "density": "default" },
+  { "name": "fixture-mono", "brandColor": "#111111", "grayTemperature": "neutral", "shape": "sharp", "density": "default" },
+  { "name": "fixture-lavender", "brandColor": "#8b7fd6", "grayTemperature": "warm", "shape": "rounded", "density": "default" },
+  { "name": "fixture-mint", "brandColor": "#2dd4bf", "grayTemperature": "cool", "shape": "pill", "density": "default" },
+  { "name": "fixture-pink", "brandColor": "#ff4d8d", "grayTemperature": "warm", "shape": "rounded", "density": "default" },
+  { "name": "fixture-navy", "brandColor": "#1e3a5f", "grayTemperature": "cool", "shape": "sharp", "density": "compact" },
+  { "name": "fixture-white-text", "brandColor": "#ff6b35", "grayTemperature": "neutral", "shape": "rounded", "density": "default", "onAccent": "white" }
+]

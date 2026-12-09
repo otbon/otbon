@@ -1,0 +1,25 @@
+{
+  "name": "@otbon/cli",
+  "version": "0.0.0",
+  "description": "옷본 테마 도구: 브랜드 값 다섯 개로 테마를 만들고 WCAG AA 대비를 검사한다",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "https://github.com/otbon/otbon.git", "directory": "packages/theme-cli" },
+  "bin": { "otbon": "./bin/otbon.mjs" },
+  "exports": {
+    ".": "./src/brand.mjs",
+    "./palette": "./src/palette.mjs",
+    "./check": "./src/check.mjs"
+  },
+  "files": ["bin", "src"],
+  "scripts": {
+    "test": "node test/brands.test.mjs && node test/cli.test.mjs"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "culori": "^4.0.2"
+  },
+  "devDependencies": {
+    "@otbon/tokens": "workspace:*"
+  }
+}
