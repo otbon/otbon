@@ -64,6 +64,7 @@ props 이름은 웹·RN과 같다(`onPress`, `onChange`, `isDisabled`, `value`).
 | `OtbonPressable` | hover·pressed·키보드 포커스 상태, Enter·Space 누르기 |
 | `OtbonFocusRing` | 키보드 포커스 표시 |
 | `OtbonPathIcon`, `OtbonIcons` | 컴포넌트 안 아이콘(Phosphor 경로) |
+| `OtbonPhosphor` | Phosphor 아이콘 전체(일반·채움 1,512개씩). `OtbonPathIcon(OtbonPhosphor.heart)` |
 | `OtbonTouchTarget` | 보이는 크기는 두고 누르는 영역만 44로 넓히기 |
 
 ## 개발

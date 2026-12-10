@@ -106,6 +106,8 @@
 | `onPress` | `() => void` | | | 모두 |
 | `accessibilityLabel` | string | 라벨 | 라벨만으로 뜻이 부족할 때 | 모두 |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | | 웹 |
+| `href` | string | | 주면 버튼 모양의 링크(`<a>`). 화면을 옮기는 행동이면 버튼 대신 이걸 쓴다. 링크에는 `isDisabled`·`isPending`을 두지 않는다 | 웹 |
+| `isExternal` | boolean | `false` | `href`와 함께. 새 창으로 열고 "(새 창에서 열림)"을 스크린리더에만 읽힌다 | 웹 |
 
 ## 플랫폼별 구현
 

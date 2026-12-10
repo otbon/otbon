@@ -27,6 +27,7 @@
   letter-spacing: var(--_tracking);
   font-weight: var(--ob-button-font-weight);
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
@@ -112,3 +113,13 @@
 /* 누르는 동안 살짝 작아진다(motion.pressed-scale). 비활성은 그대로, 동작 줄이기면 끈다 */
 .root[data-pressed]:not([data-disabled]) { transform: scale(var(--ob-motion-pressed-scale)); }
 @media (prefers-reduced-motion: reduce) { .root[data-pressed] { transform: none; } }
+
+/* 눈에는 안 보이고 스크린리더만 읽는 글자 */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

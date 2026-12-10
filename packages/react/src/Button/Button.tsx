@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import { Button as AriaButton } from 'react-aria-components/Button';
+import { Link } from 'react-aria-components/Link';
 import { Spinner } from '../Spinner/Spinner';
 import { cx } from '../utils/cx';
 import styles from './Button.module.css';
@@ -19,6 +20,10 @@ export interface ButtonProps {
   /** 처리 중: 다시 누를 수 없고, 스피너가 늦게 나타난다 */
   isPending?: boolean;
   onPress?: () => void;
+  /** 주면 버튼 모양의 링크(<a>)가 된다. 화면을 옮기는 행동이면 이걸 쓴다 */
+  href?: string;
+  /** href와 함께: 새 창으로 열고, 스크린리더에 그 사실을 알린다 */
+  isExternal?: boolean;
   /** 라벨만으로 뜻이 부족할 때 스크린리더가 읽을 이름 */
   accessibilityLabel?: string;
   type?: 'button' | 'submit' | 'reset';
@@ -27,7 +32,7 @@ export interface ButtonProps {
   /** 처음 열린 창에서 포커스를 받을 버튼 */
   autoFocus?: boolean;
   className?: string;
-  ref?: Ref<HTMLButtonElement>;
+  ref?: Ref<HTMLButtonElement | HTMLAnchorElement>;
 }
 
 /** 글자가 있는 버튼. docs/specs/button.md */
@@ -41,6 +46,8 @@ export function Button({
   isDisabled,
   isPending,
   onPress,
+  href,
+  isExternal = false,
   accessibilityLabel,
   type = 'button',
   form,
@@ -48,24 +55,49 @@ export function Button({
   className,
   ref,
 }: ButtonProps) {
+  const common = {
+    'aria-label': accessibilityLabel,
+    className: cx(styles.root, className),
+    'data-variant': variant,
+    'data-size': size,
+    'data-full-width': isFullWidth || undefined,
+  };
+  const inner = (
+    <>
+      {iconStart && <span className={styles.icon} aria-hidden="true">{iconStart}</span>}
+      <span className={styles.label}>{children}</span>
+      {iconEnd && <span className={styles.icon} aria-hidden="true">{iconEnd}</span>}
+    </>
+  );
+  if (href !== undefined) {
+    // 링크는 비활성·처리 중을 두지 않는다(TextButton과 같다)
+    return (
+      <Link
+        {...common}
+        ref={ref as Ref<HTMLAnchorElement>}
+        href={href}
+        onPress={onPress}
+        autoFocus={autoFocus}
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener noreferrer' : undefined}
+      >
+        {inner}
+        {isExternal && <span className={styles.hidden}>(새 창에서 열림)</span>}
+      </Link>
+    );
+  }
   return (
     <AriaButton
-      ref={ref}
+      {...common}
+      ref={ref as Ref<HTMLButtonElement>}
       type={type}
       form={form}
       autoFocus={autoFocus}
       isDisabled={isDisabled}
       isPending={isPending}
       onPress={onPress}
-      aria-label={accessibilityLabel}
-      className={cx(styles.root, className)}
-      data-variant={variant}
-      data-size={size}
-      data-full-width={isFullWidth || undefined}
     >
-      {iconStart && <span className={styles.icon} aria-hidden="true">{iconStart}</span>}
-      <span className={styles.label}>{children}</span>
-      {iconEnd && <span className={styles.icon} aria-hidden="true">{iconEnd}</span>}
+      {inner}
       {isPending && <Spinner color="current" accessibilityLabel="처리 중" className={styles.spinner} />}
     </AriaButton>
   );

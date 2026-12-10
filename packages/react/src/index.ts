@@ -92,3 +92,6 @@ export { DatePicker } from './DatePicker/DatePicker';
 export type { DatePickerProps } from './DatePicker/DatePicker';
 export { FileUpload, formatBytes } from './FileUpload/FileUpload';
 export type { FileUploadProps, FileUploadItem } from './FileUpload/FileUpload';
+
+/** Next.js 같은 라우터와 연결한다. 링크(href)를 누르면 페이지를 다시 불러오지 않고 라우터로 옮긴다. 시작하기 문서 'Next.js와 연결' */
+export { RouterProvider } from 'react-aria-components';

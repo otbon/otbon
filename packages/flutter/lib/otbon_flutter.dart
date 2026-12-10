@@ -2,6 +2,7 @@
 library;
 
 export 'src/foundation/icons.dart' show OtbonIcons, OtbonPathIcon;
+export 'src/foundation/phosphor.g.dart' show OtbonPhosphor;
 export 'src/foundation/pressable.dart';
 export 'src/theme.dart';
 export 'src/tokens/default_theme.g.dart' show otbonDefaultThemes;

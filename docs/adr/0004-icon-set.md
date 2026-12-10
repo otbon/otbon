@@ -43,3 +43,12 @@
 - Phosphor의 React Native 패키지는 커뮤니티 제작이지만, 옷본은 SVG 원본에서 직접 변환하므로 영향이 없다.
 - 감수할 것: 개수가 Tabler보다 적어 특수한 업종(의료·물류 등)에서는 보조 원본을 자주 쓰게 될 수 있다.
 - 다시 볼 조건: 보조 원본(Tabler)에서 가져온 아이콘이 전체의 10%를 넘을 때.
+
+## 덧붙임 (2026-12-11): 배포 방식
+
+별도 패키지 @otbon/icons는 만들지 않았다. 실제 프로젝트에 옷본을 적용해 보니 아이콘을 받을 길이 없어 직접 그리게 되는 문제가 나와서, 플랫폼별로 이렇게 정했다.
+
+- **웹**: Phosphor 공식 `@phosphor-icons/react`를 그대로 쓴다. 원본(`@phosphor-icons/core`)과 같은 경로이고 관리가 이어진다.
+- **React Native**: `phosphor-react-native`(커뮤니티, 주간 내려받기 3만 이상)를 쓴다. 공식 패키지가 없다.
+- **Flutter**: `phosphor_flutter`는 2년째 새 버전이 없고 772개만 담으며, 최신 Flutter에서 깨져 포크가 나와 있다. 그래서 `@phosphor-icons/core`에서 일반·채움 경로 전체(1,512개 × 2)를 `otbon_flutter`의 `OtbonPhosphor`로 만들어 넣는다(`packages/flutter/tool/gen_phosphor.mjs`). 쓰지 않은 아이콘은 앱 빌드에서 빠진다.
+- 굵기는 Regular·Fill 두 가지만 기본으로 둔다는 결정은 그대로다.

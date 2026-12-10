@@ -16,6 +16,7 @@
   border: var(--ob-border-width-1) solid transparent;
   border-radius: var(--ob-icon-button-radius);
   font-size: var(--_icon);
+  text-decoration: none;
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;

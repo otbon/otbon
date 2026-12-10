@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode, type Ref } from 'react';
 import { Button as AriaButton } from 'react-aria-components/Button';
+import { Link } from 'react-aria-components/Link';
 import { ToggleButton } from 'react-aria-components/ToggleButton';
 import { Spinner } from '../Spinner/Spinner';
 import type { ButtonSize, ButtonVariant } from '../Button/Button';
@@ -22,9 +23,13 @@ export interface IconButtonProps {
   isDisabled?: boolean;
   isPending?: boolean;
   onPress?: () => void;
+  /** 주면 아이콘 링크(<a>)가 된다(머리글의 검색·찜 같은 화면 이동). 토글과 함께 쓰지 않는다 */
+  href?: string;
+  /** href와 함께: 새 창으로 열고, 읽는 이름에 그 사실을 더한다 */
+  isExternal?: boolean;
   type?: 'button' | 'submit' | 'reset';
   className?: string;
-  ref?: Ref<HTMLButtonElement>;
+  ref?: Ref<HTMLButtonElement | HTMLAnchorElement>;
 }
 
 /** 아이콘만 있는 버튼. docs/specs/icon-button.md */
@@ -40,6 +45,8 @@ export function IconButton({
   isDisabled,
   isPending,
   onPress,
+  href,
+  isExternal = false,
   type = 'button',
   className,
   ref,
@@ -50,15 +57,33 @@ export function IconButton({
     }
   }, [accessibilityLabel]);
 
+  const look = {
+    className: cx(styles.root, className),
+    'data-variant': variant,
+    'data-size': size,
+  } as const;
+  if (href !== undefined) {
+    return (
+      <Link
+        {...look}
+        ref={ref as Ref<HTMLAnchorElement>}
+        href={href}
+        onPress={onPress}
+        aria-label={isExternal ? `${accessibilityLabel} (새 창에서 열림)` : accessibilityLabel}
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener noreferrer' : undefined}
+      >
+        <span className={styles.icon} aria-hidden="true">{icon}</span>
+      </Link>
+    );
+  }
   const common = {
-    ref,
+    ...look,
+    ref: ref as Ref<HTMLButtonElement>,
     type,
     isDisabled,
     onPress,
     'aria-label': accessibilityLabel,
-    className: cx(styles.root, className),
-    'data-variant': variant,
-    'data-size': size,
   } as const;
 
   const isToggle = isSelected !== undefined || defaultSelected !== undefined || onChange !== undefined;

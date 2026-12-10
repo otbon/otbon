@@ -80,6 +80,47 @@ import { Button } from '@otbon/react';
 - 라이트·다크는 기기 설정을 따라요. 한쪽으로 고정하려면 `<html data-mode="dark">`처럼 적어요.
 - 컴포넌트는 모두 클라이언트 컴포넌트(`'use client'`)라서, Next.js 서버 컴포넌트에서도 그대로 불러 쓸 수 있어요.
 
+### Next.js와 연결
+
+`href`가 있는 컴포넌트(Button·IconButton·TextButton·Card·ListItem·Breadcrumb·SideNav)는 그냥 두면 브라우저가 페이지를 통째로 다시 불러와요. 앱 맨 바깥을 `RouterProvider`로 한 번 감싸면 Next 라우터로 옮겨서, 화면 상태가 유지되고 더 빨라요.
+
+```tsx
+// app/providers.tsx
+'use client';
+import { RouterProvider } from '@otbon/react';
+import { useRouter } from 'next/navigation';
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  return <RouterProvider navigate={(href) => router.push(href)}>{children}</RouterProvider>;
+}
+```
+
+```tsx
+// app/layout.tsx
+import { Providers } from './providers';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ko">
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}
+```
+
+- `RouterProvider`는 꼭 `@otbon/react`에서 불러와요. `react-aria-components`를 따로 설치해서 불러오면 버전이 달라 연결되지 않을 수 있어요.
+- `next.config`에 `basePath`를 쓰면 `useHref={(href) => basePath + href}`도 함께 넘겨요.
+- 바깥 사이트 링크는 `isExternal`을 주면 새 창으로 열리고, 라우터를 거치지 않아요. 클릭을 세려면 `onPress`를 함께 줘요.
+
+```tsx
+<Card href={product.url} isExternal onPress={() => track('product_click', product.id)}>…</Card>
+<IconButton href="/wishlist" icon={<Heart />} accessibilityLabel="찜 목록" />
+<Button href="/signup" size="lg">가입하기</Button>
+```
+
 ### React Native
 
 ```tsx
@@ -111,6 +152,23 @@ OtbonButton(label: '저장', onPress: save);
 
 - 위젯 이름은 `Otbon` + 컴포넌트 이름이에요(`OtbonButton`, `OtbonTextField`). props 이름은 웹·React Native와 같아요.
 - Material·Cupertino 위젯을 감싸지 않아서 `MaterialApp`·`CupertinoApp`·`WidgetsApp` 어디에나 넣을 수 있어요.
+
+## 아이콘
+
+옷본 아이콘은 [Phosphor Icons](https://phosphoricons.com)예요(MIT). 컴포넌트 안 아이콘도 모두 Phosphor라서, 앱에서도 같은 세트를 쓰면 선 굵기가 맞아요.
+
+- **굵기**: 평소에는 Regular, 선택된 상태(탭바의 지금 탭, 찜한 하트)는 Fill을 써요.
+- **크기**: 컴포넌트에 넘기면 컴포넌트가 정해요. 따로 둘 때는 16·20·24(`size.icon.sm·md·lg`) 중에서 골라요.
+- **색**: 글자색을 따라가요(`currentColor`). 따로 색을 주지 않아요.
+
+| 플랫폼 | 설치 | 쓰기 |
+|---|---|---|
+| 웹 | `npm i @phosphor-icons/react` (공식) | `import { Heart } from '@phosphor-icons/react'` → `<IconButton icon={<Heart />} …/>`, 선택은 `<Heart weight="fill" />` |
+| React Native | `npx expo install phosphor-react-native react-native-svg` | `import { HeartIcon } from 'phosphor-react-native'` → `<IconButton icon={<HeartIcon />} …/>` |
+| Flutter | 따로 설치 없음(`otbon_flutter`에 들어 있어요) | `OtbonPathIcon(OtbonPhosphor.heart)`, 선택은 `OtbonPhosphor.heartFill` |
+
+- 이름은 Phosphor 사이트의 이름 그대로예요. Flutter는 camelCase(`magnifying-glass` → `magnifyingGlass`)이고, Dart 예약어와 겹치는 몇 개는 끝에 `Icon`을 붙여요(`functionIcon`, `exportIcon`).
+- 브랜드 로고(카카오, 네이버, Apple, Google)는 아이콘 세트에서 쓰지 않고 각 회사의 공식 리소스를 써요.
 
 ## 브랜드 바꾸기
 

@@ -57,6 +57,7 @@ Card는 **틀**만 정한다. 안쪽 내용은 다른 컴포넌트와 글자 토
 | `variant` | `'plain' \| 'outline' \| 'elevated' \| 'filled'` | `'plain'` | | 모두 |
 | `onPress` | `() => void` | | 있으면 버튼 카드 | 모두 |
 | `href` | string | | 있으면 링크 카드 | 모두 |
+| `isExternal` | boolean | `false` | `href`와 함께. 바깥 사이트를 새 창으로 열고 스크린리더에 알린다. `onPress`를 같이 주면 열면서 함께 불려 클릭을 셀 수 있다 | 웹 |
 | `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | `none`은 미디어만 있는 카드 | 모두 |
 | `children` | | | | 모두 |
 | `Card.Media` | `src`, `aspectRatio`, `alt` | | 하위 요소 | 모두 |

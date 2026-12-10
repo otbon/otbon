@@ -75,6 +75,8 @@ Button과 같다. 추가로 켜고 끄는 아이콘(좋아요, 북마크)은 **�
 | `variant` | Button과 같음 | `'ghost'` | | 모두 |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | | 모두 |
 | `isSelected` | boolean | | 주면 토글 버튼이 된다 | 모두 |
+| `href` | string | | 주면 아이콘 링크(`<a>`). 머리글의 검색·지도·찜처럼 화면을 옮기는 아이콘. 토글과 함께 쓰지 않는다 | 웹 |
+| `isExternal` | boolean | `false` | `href`와 함께. 새 창으로 열고 읽는 이름 끝에 "(새 창에서 열림)"을 더한다 | 웹 |
 | `onChange` | `(isSelected: boolean) => void` | | 토글 버튼일 때 | 모두 |
 | `isDisabled`, `isPending`, `onPress` | | | Button과 같음 | 모두 |
 
