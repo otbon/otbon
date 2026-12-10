@@ -14,7 +14,9 @@ class OtbonIconButton extends StatelessWidget {
     super.key,
     required this.icon,
     required this.semanticLabel,
-    this.onPressed,
+    this.onPress,
+    this.onChange,
+    this.isDisabled = false,
     this.onLongPress,
     this.selectedIcon,
     this.isSelected,
@@ -33,8 +35,11 @@ class OtbonIconButton extends StatelessWidget {
   /// 행동 이름(필수). "닫기", "찜하기"
   final String semanticLabel;
 
-  /// null이면 비활성. 토글이면 여기서 상태를 뒤집는다
-  final VoidCallback? onPressed;
+  final VoidCallback? onPress;
+
+  /// 토글 버튼일 때 바뀐 상태(누르면 !isSelected)
+  final ValueChanged<bool>? onChange;
+  final bool isDisabled;
 
   /// Tooltip이 넣는다
   final VoidCallback? onLongPress;
@@ -57,7 +62,7 @@ class OtbonIconButton extends StatelessWidget {
       OtbonButtonSize.xl => t.iconButton.size.xl,
     };
     final c = OtbonButtonColors.of(t, variant);
-    final disabled = onPressed == null;
+    final disabled = isDisabled;
     final fg = disabled ? t.button.disabled.fg : c.fg;
     final on = isSelected ?? false;
 
@@ -74,7 +79,12 @@ class OtbonIconButton extends StatelessWidget {
           excludeChildSemantics: true,
           focusNode: focusNode,
           autofocus: autofocus,
-          onPressed: disabled || isPending ? null : onPressed,
+          onPress: disabled || isPending
+              ? null
+              : () {
+                  onPress?.call();
+                  if (isSelected != null) onChange?.call(!isSelected!);
+                },
           onLongPress: onLongPress,
           builder: (context, state) => OtbonFocusRing(
             visible: state.focusVisible,

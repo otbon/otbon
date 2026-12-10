@@ -8,13 +8,13 @@ enum OtbonSwitchSize { md, lg }
 
 /// 바로 반영되는 켜고 끄기. 줄은 ListItem과 같은 크기이고 스위치는 [라벨/설명] 묶음 가운데에 선다. docs/specs/switch.md
 ///
-/// [onChanged]가 null이면 비활성.
 class OtbonSwitch extends StatelessWidget {
   const OtbonSwitch({
     super.key,
     required this.label,
     required this.isSelected,
-    this.onChanged,
+    this.onChange,
+    this.isDisabled = false,
     this.description,
     this.isPending = false,
     this.size = OtbonSwitchSize.lg,
@@ -23,7 +23,8 @@ class OtbonSwitch extends StatelessWidget {
 
   final String label;
   final bool isSelected;
-  final ValueChanged<bool>? onChanged;
+  final ValueChanged<bool>? onChange;
+  final bool isDisabled;
   final String? description;
 
   /// 서버에 반영 중: 바꿀 수 없고 손잡이에 스피너
@@ -38,7 +39,7 @@ class OtbonSwitch extends StatelessWidget {
     final t = OtbonTheme.of(context);
     final sz = size == OtbonSwitchSize.lg ? t.toggle.size.lg : t.toggle.size.md;
     final c = t.toggle.color;
-    final disabled = onChanged == null;
+    final disabled = isDisabled;
     final on = isSelected;
     final pad = (sz.trackHeight - sz.thumb) / 2;
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -51,7 +52,7 @@ class OtbonSwitch extends StatelessWidget {
       child: OtbonPressable(
         excludeChildSemantics: true,
         focusNode: focusNode,
-        onPressed: disabled || isPending ? null : () => onChanged!(!on),
+        onPress: disabled || isPending ? null : () => onChange?.call(!on),
         builder: (context, state) => ConstrainedBox(
           constraints: BoxConstraints(minHeight: t.listItem.minHeight),
           child: Padding(

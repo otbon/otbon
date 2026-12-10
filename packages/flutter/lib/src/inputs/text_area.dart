@@ -13,8 +13,9 @@ class OtbonTextArea extends StatefulWidget {
     required this.label,
     this.isLabelHidden = false,
     this.controller,
-    this.initialValue,
-    this.onChanged,
+    this.value,
+    this.defaultValue,
+    this.onChange,
     this.placeholder,
     this.description,
     this.errorMessage,
@@ -32,8 +33,11 @@ class OtbonTextArea extends StatefulWidget {
   final String label;
   final bool isLabelHidden;
   final TextEditingController? controller;
-  final String? initialValue;
-  final ValueChanged<String>? onChanged;
+
+  /// 제어 값(onChange로 받은 값을 다시 넘긴다). 없으면 defaultValue나 controller를 쓴다
+  final String? value;
+  final String? defaultValue;
+  final ValueChanged<String>? onChange;
   final String? placeholder;
   final String? description;
   final String? errorMessage;
@@ -59,7 +63,9 @@ class _OtbonTextAreaState extends State<OtbonTextArea> with OtbonOwnedTextState<
   @override
   FocusNode? get externalFocusNode => widget.focusNode;
   @override
-  String? get initialValue => widget.initialValue;
+  String? get defaultValue => widget.defaultValue;
+  @override
+  String? get value => widget.value;
 
   @override
   void didUpdateWidget(OtbonTextArea old) {
@@ -118,7 +124,7 @@ class _OtbonTextAreaState extends State<OtbonTextArea> with OtbonOwnedTextState<
             textCapitalization: TextCapitalization.sentences,
             minLines: minLines,
             maxLines: widget.maxRows,
-            onChanged: widget.onChanged,
+            onChange: widget.onChange,
           ),
         ),
         OtbonFieldFooter(

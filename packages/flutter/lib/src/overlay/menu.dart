@@ -62,14 +62,14 @@ Future<void> showOtbonMenu({
   );
 }
 
-/// 여는 버튼과 메뉴를 묶은 위젯. [builder]가 받은 `open`을 버튼의 onPressed에 넣는다.
+/// 여는 버튼과 메뉴를 묶은 위젯. [builder]가 받은 `open`을 버튼의 onPress에 넣는다.
 ///
 /// ```dart
 /// OtbonMenu(
 ///   label: '더보기',
 ///   items: const [OtbonMenuItem(id: 'edit', label: '수정'), OtbonMenuItem(id: 'delete', label: '삭제', isDanger: true)],
 ///   onAction: handle,
-///   builder: (context, open) => OtbonIconButton(icon: ..., semanticLabel: '더보기', onPressed: open),
+///   builder: (context, open) => OtbonIconButton(icon: ..., semanticLabel: '더보기', onPress: open),
 /// )
 /// ```
 class OtbonMenu extends StatelessWidget {
@@ -169,7 +169,7 @@ class _MenuListState extends State<_MenuList> {
         label: it.end == null ? it.label : '${it.label}, ${it.end}',
         child: OtbonPressable(
           excludeChildSemantics: true,
-          onPressed: it.isDisabled ? null : () => _press(it),
+          onPress: it.isDisabled ? null : () => _press(it),
           builder: (context, state) => Container(
             constraints: BoxConstraints(minHeight: m.itemHeight),
             padding: EdgeInsets.symmetric(horizontal: px),

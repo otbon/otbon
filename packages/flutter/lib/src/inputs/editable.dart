@@ -27,8 +27,8 @@ class OtbonEditable extends StatefulWidget {
     this.minLines,
     this.maxLines = 1,
     this.autofillHints,
-    this.onChanged,
-    this.onSubmitted,
+    this.onChange,
+    this.onSubmit,
   });
 
   final TextEditingController controller;
@@ -50,8 +50,8 @@ class OtbonEditable extends StatefulWidget {
   final int? minLines;
   final int? maxLines;
   final Iterable<String>? autofillHints;
-  final ValueChanged<String>? onChanged;
-  final ValueChanged<String>? onSubmitted;
+  final ValueChanged<String>? onChange;
+  final ValueChanged<String>? onSubmit;
 
   @override
   State<OtbonEditable> createState() => _OtbonEditableState();
@@ -134,8 +134,8 @@ class _OtbonEditableState extends State<OtbonEditable> implements TextSelectionG
       autofillHints: widget.autofillHints,
       keyboardAppearance: OtbonTheme.brightnessOf(context),
       scrollPadding: EdgeInsets.all(t.space.lg),
-      onChanged: widget.onChanged,
-      onSubmitted: widget.onSubmitted,
+      onChanged: widget.onChange,
+      onSubmitted: widget.onSubmit,
     );
     final placeholder = widget.placeholder;
     return Semantics(

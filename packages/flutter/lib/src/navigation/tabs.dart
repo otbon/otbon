@@ -35,7 +35,7 @@ class OtbonTabs extends StatefulWidget {
     super.key,
     required this.items,
     required this.selectedId,
-    this.onChanged,
+    this.onChange,
     this.variant = OtbonTabsVariant.fixed,
     this.size = OtbonTabsSize.md,
     this.semanticLabel,
@@ -43,7 +43,7 @@ class OtbonTabs extends StatefulWidget {
 
   final List<OtbonTabsItem> items;
   final String selectedId;
-  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onChange;
   final OtbonTabsVariant variant;
   final OtbonTabsSize size;
   final String? semanticLabel;
@@ -127,7 +127,7 @@ class _OtbonTabsState extends State<OtbonTabs> {
         child: OtbonPressable(
           key: _keyOf(it.id),
           excludeChildSemantics: true,
-          onPressed: it.isDisabled ? null : () => widget.onChanged?.call(it.id),
+          onPress: it.isDisabled ? null : () => widget.onChange?.call(it.id),
           builder: (context, state) => Container(
             constraints: BoxConstraints(minHeight: sm ? tb.heightSm : tb.height),
             padding: EdgeInsets.symmetric(horizontal: tb.paddingX),

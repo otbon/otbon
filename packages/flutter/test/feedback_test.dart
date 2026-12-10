@@ -8,7 +8,7 @@ import 'helpers.dart';
 
 /// 버튼을 눌러 창을 여는 화면
 Widget opener(void Function(BuildContext context) open) => Builder(
-  builder: (context) => OtbonButton(label: '열기', onPressed: () => open(context)),
+  builder: (context) => OtbonButton(label: '열기', onPress: () => open(context)),
 );
 
 void main() {
@@ -133,7 +133,7 @@ void main() {
         OtbonEmptyState(
           title: '찜한 상품이 없어요',
           description: '마음에 드는 상품을 찜해 보세요',
-          action: OtbonButton(label: '둘러보기', onPressed: () {}),
+          action: OtbonButton(label: '둘러보기', onPress: () {}),
         ),
       ),
     );

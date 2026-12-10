@@ -7,9 +7,9 @@ import 'package:otbon_flutter/otbon_flutter.dart';
 import 'helpers.dart';
 
 void main() {
-  testWidgets('Button: 크기·색은 토큰대로, 누르면 onPressed', (tester) async {
+  testWidgets('Button: 크기·색은 토큰대로, 누르면 onPress', (tester) async {
     var n = 0;
-    await tester.pumpWidget(wrap(OtbonButton(label: '저장', onPressed: () => n++)));
+    await tester.pumpWidget(wrap(OtbonButton(label: '저장', onPress: () => n++)));
     final t = otbonDefaultThemes.light;
     expect(tester.getSize(find.byType(AnimatedContainer)).height, t.button.size.md.height);
     final box = tester.widget<AnimatedContainer>(find.byType(AnimatedContainer)).decoration! as BoxDecoration;
@@ -30,15 +30,17 @@ void main() {
     );
   });
 
-  testWidgets('Button: onPressed 없으면 비활성, 처리 중이면 누를 수 없고 스피너', (tester) async {
+  testWidgets('Button: isDisabled면 비활성(onPress만 비워서는 아님), 처리 중이면 누를 수 없고 스피너', (tester) async {
     await tester.pumpWidget(wrap(const OtbonButton(label: '저장')));
+    expect((tester.widget<AnimatedContainer>(find.byType(AnimatedContainer)).decoration! as BoxDecoration).color, otbonDefaultThemes.light.button.primary.bg);
+    await tester.pumpWidget(wrap(const OtbonButton(label: '저장', isDisabled: true)));
     final t = otbonDefaultThemes.light;
     final box = tester.widget<AnimatedContainer>(find.byType(AnimatedContainer)).decoration! as BoxDecoration;
     expect(box.color, t.button.disabled.bg);
     expect(semanticsOf(tester, find.byType(OtbonButton)).flagsCollection.isEnabled, Tristate.isFalse);
 
     var n = 0;
-    await tester.pumpWidget(wrap(OtbonButton(label: '결제', isPending: true, onPressed: () => n++)));
+    await tester.pumpWidget(wrap(OtbonButton(label: '결제', isPending: true, onPress: () => n++)));
     expect(find.byType(OtbonSpinner), findsOneWidget);
     await tester.tap(find.byType(OtbonButton));
     expect(n, 0);
@@ -46,7 +48,7 @@ void main() {
 
   testWidgets('작은 버튼도 누르는 영역은 44×44', (tester) async {
     var n = 0;
-    await tester.pumpWidget(wrap(OtbonButton(label: '확인', size: OtbonButtonSize.sm, onPressed: () => n++)));
+    await tester.pumpWidget(wrap(OtbonButton(label: '확인', size: OtbonButtonSize.sm, onPress: () => n++)));
     final rect = tester.getRect(find.byType(AnimatedContainer));
     expect(rect.height, 32);
     await tester.tapAt(Offset(rect.center.dx, rect.top - 5)); // 보이는 상자 바로 위
@@ -63,7 +65,7 @@ void main() {
             selectedIcon: const OtbonPathIcon(OtbonIcons.check),
             semanticLabel: '찜하기',
             isSelected: on,
-            onPressed: () => set(() => on = !on),
+            onPress: () => set(() => on = !on),
           ),
         ),
       ),
@@ -77,7 +79,7 @@ void main() {
   });
 
   testWidgets('TextButton: 링크 역할, 바깥 링크는 "새 창"', (tester) async {
-    await tester.pumpWidget(wrap(OtbonTextButton(label: '이용약관', isLink: true, isExternal: true, onPressed: () {})));
+    await tester.pumpWidget(wrap(OtbonTextButton(label: '이용약관', isLink: true, isExternal: true, onPress: () {})));
     final s = semanticsOf(tester, find.byType(OtbonTextButton));
     expect(s.label, '이용약관, 새 창');
     expect(s.flagsCollection.isLink, isTrue);

@@ -27,8 +27,9 @@ class OtbonTextField extends StatefulWidget {
     required this.label,
     this.isLabelHidden = false,
     this.controller,
-    this.initialValue,
-    this.onChanged,
+    this.value,
+    this.defaultValue,
+    this.onChange,
     this.placeholder,
     this.description,
     this.errorMessage,
@@ -46,16 +47,19 @@ class OtbonTextField extends StatefulWidget {
     this.autofillHints,
     this.autofocus = false,
     this.focusNode,
-    this.onSubmitted,
+    this.onSubmit,
   });
 
   final String label;
   final bool isLabelHidden;
   final TextEditingController? controller;
 
-  /// controller 없이 쓸 때 처음 값
-  final String? initialValue;
-  final ValueChanged<String>? onChanged;
+  /// 제어 값(onChange로 받은 값을 다시 넘긴다). 없으면 defaultValue나 controller를 쓴다
+  final String? value;
+
+  /// 비제어일 때 처음 값
+  final String? defaultValue;
+  final ValueChanged<String>? onChange;
   final String? placeholder;
   final String? description;
 
@@ -79,7 +83,7 @@ class OtbonTextField extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final bool autofocus;
   final FocusNode? focusNode;
-  final ValueChanged<String>? onSubmitted;
+  final ValueChanged<String>? onSubmit;
 
   @override
   State<OtbonTextField> createState() => _OtbonTextFieldState();
@@ -93,7 +97,9 @@ class _OtbonTextFieldState extends State<OtbonTextField> with OtbonOwnedTextStat
   @override
   FocusNode? get externalFocusNode => widget.focusNode;
   @override
-  String? get initialValue => widget.initialValue;
+  String? get defaultValue => widget.defaultValue;
+  @override
+  String? get value => widget.value;
 
   @override
   void didUpdateWidget(OtbonTextField old) {
@@ -106,7 +112,7 @@ class _OtbonTextFieldState extends State<OtbonTextField> with OtbonOwnedTextStat
       text: v,
       selection: TextSelection.collapsed(offset: v.length),
     );
-    widget.onChanged?.call(v);
+    widget.onChange?.call(v);
   }
 
   @override
@@ -142,7 +148,7 @@ class _OtbonTextFieldState extends State<OtbonTextField> with OtbonOwnedTextStat
       child: OtbonTouchTarget(
         minSize: Size.square(t.size.touchMin),
         child: OtbonPressable(
-          onPressed: onTap,
+          onPress: onTap,
           builder: (context, state) => OtbonPathIcon(path, size: size, color: iconColor),
         ),
       ),
@@ -190,8 +196,8 @@ class _OtbonTextFieldState extends State<OtbonTextField> with OtbonOwnedTextStat
                     : TextCapitalization.none,
                 autocorrect: type == OtbonTextFieldType.text || type == OtbonTextFieldType.search,
                 autofillHints: widget.autofillHints,
-                onChanged: widget.onChanged,
-                onSubmitted: widget.onSubmitted,
+                onChange: widget.onChange,
+                onSubmit: widget.onSubmit,
               ),
             ),
             if (widget.isClearable && value.isNotEmpty && !disabled && !widget.isReadOnly)

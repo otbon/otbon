@@ -106,7 +106,7 @@ void main() {
   testWidgets('ListItem: 누를 수 있는 줄, 꺾쇠는 링크', (tester) async {
     var n = 0;
     await tester.pumpWidget(
-      wrap(OtbonListItem(title: '알림 설정', description: '푸시·이메일', endText: '켜짐', hasChevron: true, onPressed: () => n++)),
+      wrap(OtbonListItem(title: '알림 설정', description: '푸시·이메일', endText: '켜짐', hasChevron: true, onPress: () => n++)),
     );
     expect(tester.getSize(find.byType(OtbonListItem)).height, greaterThanOrEqualTo(t.listItem.minHeight));
     await tester.tap(find.text('알림 설정'));
@@ -114,7 +114,7 @@ void main() {
     expect(semanticsOf(tester, find.byType(OtbonListItem)).flagsCollection.isLink, isTrue);
   });
 
-  testWidgets('Card: 누르면 onPressed, 이름이 있으면 그 이름만', (tester) async {
+  testWidgets('Card: 누르면 onPress, 이름이 있으면 그 이름만', (tester) async {
     var n = 0;
     await tester.pumpWidget(
       wrap(
@@ -123,7 +123,7 @@ void main() {
           child: OtbonCard(
             variant: OtbonCardVariant.outline,
             semanticLabel: '린넨 셔츠, 39,000원',
-            onPressed: () => n++,
+            onPress: () => n++,
             children: const [
               OtbonCardBody(children: [OtbonCardTitle('린넨 셔츠'), OtbonCardMeta('39,000원')]),
             ],

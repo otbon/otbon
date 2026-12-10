@@ -198,7 +198,7 @@ class _ToastViewState extends State<_ToastView> with SingleTickerProviderStateMi
                           child: OtbonTouchTarget(
                             minSize: Size.square(t.size.touchMin),
                             child: OtbonPressable(
-                              onPressed: () {
+                              onPress: () {
                                 d.onAction?.call();
                                 _leave();
                               },

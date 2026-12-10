@@ -58,7 +58,7 @@ Text('안녕하세요', style: t.type.bodyLg.copyWith(color: t.color.fg.base));
 | 겹침 | `showOtbonBottomSheet`, `OtbonTooltip`, `OtbonMenu`·`showOtbonMenu` |
 | 탐색 | `OtbonTopBar`, `OtbonTabBar`, `OtbonTabs`·`OtbonTabPanel` |
 
-Flutter 관례를 따른 차이: 누르는 것의 비활성은 `onPressed`(`onChanged`)를 `null`로 둔다. 창·시트·메뉴는 함수(`show…`)로 연다. Toast는 앱 최상단에 `OtbonToastHost`를 한 번 둔다. 모든 위젯을 [미리보기 앱](https://github.com/otbon/otbon/tree/main/apps/flutter_preview)에서 볼 수 있다.
+props 이름은 웹·RN과 같다(`onPress`, `onChange`, `isDisabled`, `value`). 비활성은 `isDisabled`로만 정하고, `onPress`를 비워도 비활성이 되지 않는다(스펙 공통 규칙). Flutter 쪽 차이: 창·시트·메뉴는 함수(`show…`)로 연다. Toast는 앱 최상단에 `OtbonToastHost`를 한 번 둔다. 모든 위젯을 [미리보기 앱](https://github.com/otbon/otbon/tree/main/apps/flutter_preview)에서 볼 수 있다.
 
 ## 기반
 

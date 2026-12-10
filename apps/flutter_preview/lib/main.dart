@@ -93,7 +93,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
                 actions: [
                   OtbonTextButton(
                     label: widget.mode == OtbonThemeMode.dark ? '라이트로' : '다크로',
-                    onPressed: () => widget.onMode(widget.mode == OtbonThemeMode.dark ? OtbonThemeMode.light : OtbonThemeMode.dark),
+                    onPress: () => widget.onMode(widget.mode == OtbonThemeMode.dark ? OtbonThemeMode.light : OtbonThemeMode.dark),
                   ),
                 ],
               ),
@@ -102,7 +102,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
                 size: OtbonTabsSize.sm,
                 semanticLabel: '테마',
                 selectedId: widget.theme,
-                onChanged: widget.onTheme,
+                onChange: widget.onTheme,
                 items: [for (final e in themeNames.entries) OtbonTabsItem(id: e.key, label: e.value)],
               ),
               Expanded(

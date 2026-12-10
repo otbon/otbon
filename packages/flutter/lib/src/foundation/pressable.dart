@@ -32,7 +32,7 @@ class OtbonPressable extends StatefulWidget {
   const OtbonPressable({
     super.key,
     required this.builder,
-    this.onPressed,
+    this.onPress,
     this.onLongPress,
     this.focusNode,
     this.autofocus = false,
@@ -42,7 +42,7 @@ class OtbonPressable extends StatefulWidget {
   });
 
   final Widget Function(BuildContext context, OtbonPressState state) builder;
-  final VoidCallback? onPressed;
+  final VoidCallback? onPress;
   final VoidCallback? onLongPress;
   final FocusNode? focusNode;
   final bool autofocus;
@@ -61,7 +61,7 @@ class _OtbonPressableState extends State<OtbonPressable> {
   bool _pressed = false;
   bool _focusVisible = false;
 
-  bool get _enabled => widget.onPressed != null || widget.onLongPress != null;
+  bool get _enabled => widget.onPress != null || widget.onLongPress != null;
 
   void _set({bool? hovered, bool? pressed, bool? focusVisible}) {
     if (!mounted) return;
@@ -98,7 +98,7 @@ class _OtbonPressableState extends State<OtbonPressable> {
       actions: {
         ActivateIntent: CallbackAction<ActivateIntent>(
           onInvoke: (_) {
-            widget.onPressed?.call();
+            widget.onPress?.call();
             return null;
           },
         ),
@@ -108,7 +108,7 @@ class _OtbonPressableState extends State<OtbonPressable> {
         onTapDown: enabled ? (_) => _set(pressed: true) : null,
         onTapUp: enabled ? (_) => _set(pressed: false) : null,
         onTapCancel: enabled ? () => _set(pressed: false) : null,
-        onTap: widget.onPressed,
+        onTap: widget.onPress,
         onLongPress: widget.onLongPress,
         child: ExcludeSemantics(
           excluding: widget.excludeChildSemantics,

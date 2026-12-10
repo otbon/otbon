@@ -30,14 +30,14 @@ class OtbonSelectSection<T> extends OtbonSelectItem<T> {
 
 /// 정해진 값 중 하나를 고르기. 앱에서는 BottomSheet 목록으로 연다. docs/specs/select.md
 ///
-/// [onChanged]가 null이면 비활성.
 class OtbonSelect<T> extends StatefulWidget {
   const OtbonSelect({
     super.key,
     required this.label,
     required this.options,
     required this.value,
-    this.onChanged,
+    this.onChange,
+    this.isDisabled = false,
     this.isLabelHidden = false,
     this.placeholder = '선택',
     this.description,
@@ -52,7 +52,8 @@ class OtbonSelect<T> extends StatefulWidget {
   final String label;
   final List<OtbonSelectItem<T>> options;
   final T? value;
-  final ValueChanged<T?>? onChanged;
+  final ValueChanged<T?>? onChange;
+  final bool isDisabled;
   final bool isLabelHidden;
   final String placeholder;
   final String? description;
@@ -89,7 +90,7 @@ class _OtbonSelectState<T> extends State<OtbonSelect<T>> {
     );
     if (!mounted) return;
     setState(() => _open = false);
-    if (picked != null) widget.onChanged?.call(picked.value);
+    if (picked != null) widget.onChange?.call(picked.value);
   }
 
   @override
@@ -98,7 +99,7 @@ class _OtbonSelectState<T> extends State<OtbonSelect<T>> {
     final i = t.input;
     final current = _all.where((o) => o.value == widget.value).firstOrNull;
     final invalid = widget.isInvalid || (widget.errorMessage?.isNotEmpty ?? false);
-    final disabled = widget.onChanged == null;
+    final disabled = widget.isDisabled;
     final lg = widget.size == OtbonInputSize.lg;
     final borderW = _open || invalid ? 2.0 : 1.0;
     final padX = lg ? i.size.lg.paddingX : i.paddingX;
@@ -118,7 +119,7 @@ class _OtbonSelectState<T> extends State<OtbonSelect<T>> {
           child: OtbonPressable(
             excludeChildSemantics: true,
             focusNode: widget.focusNode,
-            onPressed: disabled ? null : _openSheet,
+            onPress: disabled ? null : _openSheet,
             builder: (context, state) => OtbonFocusRing(
               visible: state.focusVisible,
               radius: lg ? i.size.lg.radius : i.size.md.radius,
@@ -192,7 +193,7 @@ class _SelectList<T> extends StatelessWidget {
       label: label,
       child: OtbonPressable(
         excludeChildSemantics: true,
-        onPressed: disabled ? null : () => Navigator.of(context).pop(_Picked<T>(v)),
+        onPress: disabled ? null : () => Navigator.of(context).pop(_Picked<T>(v)),
         builder: (context, state) => Container(
           constraints: BoxConstraints(minHeight: m.itemHeight),
           padding: EdgeInsets.symmetric(horizontal: t.bottomSheet.paddingX),

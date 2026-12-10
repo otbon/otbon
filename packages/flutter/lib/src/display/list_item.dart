@@ -16,7 +16,7 @@ class OtbonListItem extends StatelessWidget {
     this.start,
     this.end,
     this.endText,
-    this.onPressed,
+    this.onPress,
     this.hasChevron = false,
     this.isSelected = false,
     this.isDisabled = false,
@@ -36,7 +36,7 @@ class OtbonListItem extends StatelessWidget {
   final String? endText;
 
   /// 있으면 누를 수 있는 줄
-  final VoidCallback? onPressed;
+  final VoidCallback? onPress;
 
   /// 다른 화면으로 이동하면 오른쪽 꺾쇠
   final bool hasChevron;
@@ -94,14 +94,14 @@ class OtbonListItem extends StatelessWidget {
         ],
       ),
     );
-    if (onPressed == null) return Semantics(container: true, selected: isSelected ? true : null, child: row(null));
+    if (onPress == null) return Semantics(container: true, selected: isSelected ? true : null, child: row(null));
     return Semantics(
       container: true,
       button: !hasChevron,
       link: hasChevron,
       selected: isSelected ? true : null,
       enabled: !isDisabled,
-      child: OtbonPressable(onPressed: isDisabled ? null : onPressed, builder: (context, state) => row(state)),
+      child: OtbonPressable(onPress: isDisabled ? null : onPress, builder: (context, state) => row(state)),
     );
   }
 }

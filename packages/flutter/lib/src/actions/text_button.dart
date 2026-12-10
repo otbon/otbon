@@ -13,12 +13,13 @@ const _arrowUpRight = 'M200 64v104a8 8 0 0 1-16 0V83.31L69.66 197.66a8 8 0 0 1-1
 
 /// 글자만 있는 버튼·링크. hover·키보드 포커스에 밑줄, 누르면 글자가 옅어진다. docs/specs/text-button.md
 ///
-/// 주소 열기는 앱이 [onPressed]에서 한다(url_launcher 등). [isLink]는 스크린리더에 링크라고 알린다.
+/// 주소 열기는 앱이 [onPress]에서 한다(url_launcher 등). [isLink]는 스크린리더에 링크라고 알린다.
 class OtbonTextButton extends StatelessWidget {
   const OtbonTextButton({
     super.key,
     required this.label,
-    this.onPressed,
+    this.onPress,
+    this.isDisabled = false,
     this.variant = OtbonTextButtonVariant.accent,
     this.size = OtbonTextButtonSize.md,
     this.isLink = false,
@@ -30,8 +31,10 @@ class OtbonTextButton extends StatelessWidget {
 
   final String label;
 
-  /// null이면 비활성(링크는 비활성으로 두지 않는다)
-  final VoidCallback? onPressed;
+  final VoidCallback? onPress;
+
+  /// 비활성(링크는 비활성으로 두지 않는다)
+  final bool isDisabled;
   final OtbonTextButtonVariant variant;
   final OtbonTextButtonSize size;
   final bool isLink;
@@ -47,7 +50,7 @@ class OtbonTextButton extends StatelessWidget {
     final t = OtbonTheme.of(context);
     final tb = t.textButton;
     final type = size == OtbonTextButtonSize.sm ? tb.size.sm.type : tb.size.md.type;
-    final disabled = onPressed == null;
+    final disabled = isDisabled;
     final iconSize = type.fontSize! + 2;
     final lineHeight = type.fontSize! * (type.height ?? 1);
 
@@ -63,7 +66,7 @@ class OtbonTextButton extends StatelessWidget {
         child: OtbonPressable(
           excludeChildSemantics: true,
           focusNode: focusNode,
-          onPressed: onPressed,
+          onPress: disabled ? null : (onPress ?? () {}),
           builder: (context, state) {
             final color = disabled
                 ? tb.disabled.fg

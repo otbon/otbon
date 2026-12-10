@@ -24,13 +24,13 @@ class _CardScope extends InheritedWidget {
 
 /// 상품·글 한 덩어리. docs/specs/card.md
 ///
-/// [onPressed]가 있으면 카드 전체가 버튼이고, 누르면 옅어진다.
+/// [onPress]가 있으면 카드 전체가 버튼이고, 누르면 옅어진다.
 class OtbonCard extends StatelessWidget {
   const OtbonCard({
     super.key,
     required this.children,
     this.variant = OtbonCardVariant.plain,
-    this.onPressed,
+    this.onPress,
     this.semanticLabel,
     this.padding,
   });
@@ -38,7 +38,7 @@ class OtbonCard extends StatelessWidget {
   /// [OtbonCardMedia], [OtbonCardBody] 등
   final List<Widget> children;
   final OtbonCardVariant variant;
-  final VoidCallback? onPressed;
+  final VoidCallback? onPress;
 
   /// 카드 전체를 누를 때 읽을 이름. 없으면 안의 글자를 이어 읽는다
   final String? semanticLabel;
@@ -84,7 +84,7 @@ class OtbonCard extends StatelessWidget {
       ),
     );
     Widget scoped(Widget w) => _CardScope(padX: padX, child: w);
-    if (onPressed == null) return scoped(box(1));
+    if (onPress == null) return scoped(box(1));
     return scoped(
       Semantics(
         container: true,
@@ -92,7 +92,7 @@ class OtbonCard extends StatelessWidget {
         label: semanticLabel,
         child: OtbonPressable(
           excludeChildSemantics: semanticLabel != null,
-          onPressed: onPressed,
+          onPress: onPress,
           builder: (context, state) =>
               OtbonFocusRing(visible: state.focusVisible, radius: radius, child: box(state.pressed ? t.opacity.v64 : 1)),
         ),

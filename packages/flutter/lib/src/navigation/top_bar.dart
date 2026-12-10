@@ -68,13 +68,13 @@ class OtbonTopBar extends StatelessWidget implements PreferredSizeWidget {
         icon: const OtbonPathIcon(OtbonIcons.caretLeft),
         semanticLabel: backLabel,
         size: OtbonButtonSize.lg,
-        onPressed: back,
+        onPress: back,
       ),
       OtbonTopBarStart.close => OtbonIconButton(
         icon: const OtbonPathIcon(OtbonIcons.x),
         semanticLabel: '닫기',
         size: OtbonButtonSize.lg,
-        onPressed: back,
+        onPress: back,
       ),
       OtbonTopBarStart.none => leading,
     };

@@ -114,7 +114,7 @@ class OtbonTagGroup extends StatelessWidget {
 
 /// [OtbonTagGroup] 안의 칩 하나
 class OtbonTag extends StatelessWidget {
-  const OtbonTag({super.key, required this.id, required this.label, this.icon, this.isDisabled = false, this.onPressed});
+  const OtbonTag({super.key, required this.id, required this.label, this.icon, this.isDisabled = false, this.onPress});
 
   final Object id;
   final String label;
@@ -122,7 +122,7 @@ class OtbonTag extends StatelessWidget {
   final bool isDisabled;
 
   /// 고르지 않는 묶음에서 누르면(해시태그 → 목록)
-  final VoidCallback? onPressed;
+  final VoidCallback? onPress;
 
   @override
   Widget build(BuildContext context) {
@@ -133,13 +133,13 @@ class OtbonTag extends StatelessWidget {
     final selectable = g!.mode != OtbonTagSelectionMode.none;
     final on = g.selected.contains(id);
     final fg = isDisabled ? tg.color.fgDisabled : (on ? tg.color.fgSelected : tg.color.fg);
-    final enabled = !isDisabled && (selectable || onPressed != null);
+    final enabled = !isDisabled && (selectable || onPress != null);
     final remove = g.onRemove;
     return OtbonTouchTarget(
       minSize: Size(0, t.size.touchMin),
       child: Semantics(
         container: true,
-        button: !selectable && onPressed != null,
+        button: !selectable && onPress != null,
         checked: selectable && g.mode == OtbonTagSelectionMode.multiple ? on : null,
         selected: selectable && g.mode == OtbonTagSelectionMode.single ? on : null,
         inMutuallyExclusiveGroup: g.mode == OtbonTagSelectionMode.single ? true : null,
@@ -147,7 +147,7 @@ class OtbonTag extends StatelessWidget {
         label: label,
         // ✕ 버튼은 따로 읽혀야 하므로 글자·아이콘만 숨긴다
         child: OtbonPressable(
-          onPressed: enabled ? () => selectable ? g.toggle(id) : onPressed!() : null,
+          onPress: enabled ? () => selectable ? g.toggle(id) : onPress!() : null,
           builder: (context, state) => OtbonFocusRing(
             visible: state.focusVisible,
             radius: tg.radius,
@@ -177,7 +177,7 @@ class OtbonTag extends StatelessWidget {
                           minSize: Size.square(t.size.touchMin),
                           child: OtbonPressable(
                             excludeChildSemantics: true,
-                            onPressed: isDisabled ? null : () => remove(id),
+                            onPress: isDisabled ? null : () => remove(id),
                             builder: (context, _) => Padding(
                               padding: const EdgeInsets.all(2),
                               child: OtbonPathIcon(OtbonIcons.x, size: tg.icon, color: fg),

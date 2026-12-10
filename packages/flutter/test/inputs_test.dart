@@ -16,7 +16,7 @@ void main() {
   testWidgets('TextField: 입력·지우기·필수 표시·오류', (tester) async {
     final values = <String>[];
     await tester.pumpWidget(
-      wrap(OtbonTextField(label: '이메일', isRequired: true, isClearable: true, placeholder: '이름@회사.com', onChanged: values.add)),
+      wrap(OtbonTextField(label: '이메일', isRequired: true, isClearable: true, placeholder: '이름@회사.com', onChange: values.add)),
     );
     expect(find.text('이메일 *', findRichText: true), findsOneWidget);
     expect(find.text('이름@회사.com'), findsOneWidget);
@@ -47,7 +47,7 @@ void main() {
   });
 
   testWidgets('TextField: 글자를 길게 누르면 선택과 복사 메뉴', (tester) async {
-    await tester.pumpWidget(wrap(const OtbonTextField(label: '메모', initialValue: '옷본 디자인 시스템')));
+    await tester.pumpWidget(wrap(const OtbonTextField(label: '메모', defaultValue: '옷본 디자인 시스템')));
     final box = tester.getRect(find.byType(EditableText));
     await tester.longPressAt(Offset(box.left + 12, box.center.dy));
     await tester.pumpAndSettle();
@@ -57,7 +57,7 @@ void main() {
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   testWidgets('TextArea: 글자 수를 넘으면 오류 색', (tester) async {
-    await tester.pumpWidget(wrap(const OtbonTextArea(label: '소개', maxLength: 5, initialValue: '여섯 글자요')));
+    await tester.pumpWidget(wrap(const OtbonTextArea(label: '소개', maxLength: 5, defaultValue: '여섯 글자요')));
     expect(find.text('6/5'), findsOneWidget);
     expect(boxOf(tester, find.byType(OtbonTextArea)).border!.top.color, t.input.base.borderError);
     expect(tester.getSize(find.byType(AnimatedContainer)).height, greaterThanOrEqualTo(t.input.textarea.minHeight));
@@ -68,7 +68,7 @@ void main() {
     await tester.pumpWidget(
       wrap(
         StatefulBuilder(
-          builder: (context, set) => OtbonCheckbox(label: '약관 동의', isSelected: on, onChanged: (v) => set(() => on = v)),
+          builder: (context, set) => OtbonCheckbox(label: '약관 동의', isSelected: on, onChange: (v) => set(() => on = v)),
         ),
       ),
     );
@@ -87,7 +87,7 @@ void main() {
           builder: (context, set) => OtbonCheckboxGroup<String>(
             label: '관심사',
             value: picked,
-            onChanged: (v) => set(() => picked = v),
+            onChange: (v) => set(() => picked = v),
             children: const [
               OtbonCheckbox(label: '가', value: 'a'),
               OtbonCheckbox(label: '나', value: 'b'),
@@ -105,7 +105,7 @@ void main() {
   });
 
   testWidgets('Checkbox: 일부 선택은 mixed', (tester) async {
-    await tester.pumpWidget(wrap(OtbonCheckbox(label: '전체', isIndeterminate: true, onChanged: (_) {})));
+    await tester.pumpWidget(wrap(OtbonCheckbox(label: '전체', isIndeterminate: true, onChange: (_) {})));
     expect(semanticsOf(tester, find.byType(OtbonCheckbox)).flagsCollection.isChecked, CheckedState.mixed);
   });
 
@@ -117,7 +117,7 @@ void main() {
           builder: (context, set) => OtbonRadioGroup<String>(
             label: '배송',
             value: v,
-            onChanged: (x) => set(() => v = x),
+            onChange: (x) => set(() => v = x),
             children: const [
               OtbonRadio(value: 'fast', label: '빠른 배송'),
               OtbonRadio(value: 'normal', label: '일반 배송'),
@@ -139,7 +139,7 @@ void main() {
     await tester.pumpWidget(
       wrap(
         StatefulBuilder(
-          builder: (context, set) => OtbonSwitch(label: '알림', isSelected: on, onChanged: (v) => set(() => on = v)),
+          builder: (context, set) => OtbonSwitch(label: '알림', isSelected: on, onChange: (v) => set(() => on = v)),
         ),
       ),
     );
@@ -149,7 +149,7 @@ void main() {
     expect(semanticsOf(tester, find.byType(OtbonSwitch)).flagsCollection.isToggled, Tristate.isTrue);
 
     var n = 0;
-    await tester.pumpWidget(wrap(OtbonSwitch(label: '알림', isSelected: true, isPending: true, onChanged: (_) => n++)));
+    await tester.pumpWidget(wrap(OtbonSwitch(label: '알림', isSelected: true, isPending: true, onChange: (_) => n++)));
     await tester.tap(find.text('알림'));
     await tester.pump();
     expect(n, 0);
@@ -171,7 +171,7 @@ void main() {
       wrap(
         StatefulBuilder(
           builder: (context, set) =>
-              OtbonSelect<String>(label: '지역', options: options, value: v, allowEmpty: true, onChanged: (x) => set(() => v = x)),
+              OtbonSelect<String>(label: '지역', options: options, value: v, allowEmpty: true, onChange: (x) => set(() => v = x)),
         ),
       ),
     );

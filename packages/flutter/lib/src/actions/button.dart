@@ -57,12 +57,12 @@ OtbonButtonSizeValueTokens _size(OtbonTokens t, OtbonButtonSize size) => switch 
 
 /// 행동을 실행하는 버튼. docs/specs/button.md
 ///
-/// 웹·RN의 `isDisabled`는 Flutter 관례대로 [onPressed]를 null로 두는 것이다.
 class OtbonButton extends StatelessWidget {
   const OtbonButton({
     super.key,
     required this.label,
-    this.onPressed,
+    this.onPress,
+    this.isDisabled = false,
     this.variant = OtbonButtonVariant.primary,
     this.size = OtbonButtonSize.md,
     this.iconStart,
@@ -76,8 +76,10 @@ class OtbonButton extends StatelessWidget {
 
   final String label;
 
-  /// null이면 비활성
-  final VoidCallback? onPressed;
+  final VoidCallback? onPress;
+
+  /// 비활성. onPress를 비워도 비활성이 되지 않는다(세 플랫폼 공통 규칙)
+  final bool isDisabled;
   final OtbonButtonVariant variant;
   final OtbonButtonSize size;
   final Widget? iconStart;
@@ -97,7 +99,7 @@ class OtbonButton extends StatelessWidget {
     final t = OtbonTheme.of(context);
     final s = _size(t, size);
     final c = OtbonButtonColors.of(t, variant);
-    final disabled = onPressed == null;
+    final disabled = isDisabled;
     final fg = disabled ? t.button.disabled.fg : c.fg;
 
     Widget content(OtbonPressState state) {
@@ -170,7 +172,7 @@ class OtbonButton extends StatelessWidget {
           excludeChildSemantics: semanticLabel != null,
           focusNode: focusNode,
           autofocus: autofocus,
-          onPressed: disabled || isPending ? null : onPressed,
+          onPress: disabled || isPending ? null : (onPress ?? () {}),
           builder: (context, state) => content(state),
         ),
       ),

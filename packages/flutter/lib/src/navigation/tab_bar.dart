@@ -23,11 +23,11 @@ class OtbonTabBarItem {
 
 /// 앱 맨 아래 주 메뉴. 기기 아래쪽 안전 영역(홈 표시줄)을 포함한다. docs/specs/tab-bar.md
 class OtbonTabBar extends StatelessWidget {
-  const OtbonTabBar({super.key, required this.items, required this.selectedId, this.onChanged, this.onReselect});
+  const OtbonTabBar({super.key, required this.items, required this.selectedId, this.onChange, this.onReselect});
 
   final List<OtbonTabBarItem> items;
   final String selectedId;
-  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onChange;
 
   /// 고른 탭을 다시 누르면(맨 위로 스크롤 등)
   final ValueChanged<String>? onReselect;
@@ -66,7 +66,7 @@ class OtbonTabBar extends StatelessWidget {
                       hint: '${items.length}개 중 ${i + 1}번째',
                       child: OtbonPressable(
                         excludeChildSemantics: true,
-                        onPressed: () => on ? onReselect?.call(it.id) : onChanged?.call(it.id),
+                        onPress: () => on ? onReselect?.call(it.id) : onChange?.call(it.id),
                         builder: (context, state) => DecoratedBox(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(t.radius.control),

@@ -81,11 +81,11 @@ class _HomeState extends State<Home> {
                           isLabelHidden: true,
                           placeholder: '할 일을 입력하세요',
                           controller: _draft,
-                          onChanged: (_) => setState(() {}),
-                          onSubmitted: (_) => _add(),
+                          onChange: (_) => setState(() {}),
+                          onSubmit: (_) => _add(),
                         ),
                       ),
-                      OtbonButton(label: '추가', size: OtbonButtonSize.lg, onPressed: _draft.text.trim().isEmpty ? null : _add),
+                      OtbonButton(label: '추가', size: OtbonButtonSize.lg, isDisabled: _draft.text.trim().isEmpty, onPress: _add),
                     ],
                   ),
                 ),
@@ -95,7 +95,7 @@ class _HomeState extends State<Home> {
                   for (final item in _todos)
                     OtbonListItem(
                       title: item.title,
-                      onPressed: () => setState(() => item.done = !item.done),
+                      onPress: () => setState(() => item.done = !item.done),
                       end: item.done ? const OtbonBadge('완료', tone: OtbonBadgeTone.success) : const OtbonBadge('진행 중'),
                     ),
               ],

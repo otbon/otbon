@@ -4,13 +4,16 @@ import 'package:flutter/widgets.dart';
 mixin OtbonOwnedTextState<W extends StatefulWidget> on State<W> {
   TextEditingController? get externalController;
   FocusNode? get externalFocusNode;
-  String? get initialValue;
+  String? get defaultValue;
+
+  /// 제어 값. 있으면 바뀔 때마다 입력칸 글자를 맞춘다
+  String? get value;
 
   TextEditingController? _ownController;
   FocusNode? _ownFocus;
   bool focused = false;
 
-  TextEditingController get controller => externalController ?? (_ownController ??= TextEditingController(text: initialValue));
+  TextEditingController get controller => externalController ?? (_ownController ??= TextEditingController(text: value ?? defaultValue));
   FocusNode get focusNode => externalFocusNode ?? (_ownFocus ??= FocusNode());
 
   void _focusChanged() {
@@ -28,6 +31,13 @@ mixin OtbonOwnedTextState<W extends StatefulWidget> on State<W> {
 
   /// didUpdateWidget에서 부른다
   void swapOwned(TextEditingController? oldController, FocusNode? oldFocus) {
+    final v = value;
+    if (v != null && v != controller.text) {
+      controller.value = TextEditingValue(
+        text: v,
+        selection: TextSelection.collapsed(offset: v.length),
+      );
+    }
     final prevC = oldController ?? _ownController;
     final prevF = oldFocus ?? _ownFocus;
     if (prevC != controller) {

@@ -166,7 +166,7 @@ class _DialogBodyState extends State<_DialogBody> {
                                   variant: OtbonButtonVariant.neutral,
                                   size: OtbonButtonSize.lg,
                                   isFullWidth: true,
-                                  onPressed: _pending ? null : () => Navigator.of(context).pop(false),
+                                  onPress: _pending ? null : () => Navigator.of(context).pop(false),
                                 ),
                               ),
                             Expanded(
@@ -179,7 +179,7 @@ class _DialogBodyState extends State<_DialogBody> {
                                 isFullWidth: true,
                                 isPending: _pending,
                                 autofocus: widget.variant != OtbonDialogVariant.danger,
-                                onPressed: _confirm,
+                                onPress: _confirm,
                               ),
                             ),
                           ],

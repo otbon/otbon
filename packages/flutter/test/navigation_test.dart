@@ -27,14 +27,14 @@ void main() {
     expect(tester.getTopLeft(find.text('홈')).dy - tester.getTopLeft(find.byType(OtbonTopBar)).dy, greaterThanOrEqualTo(t.topBar.height));
   });
 
-  testWidgets('TabBar: 다른 탭은 onChanged, 같은 탭은 onReselect, 새 소식 수를 읽는다', (tester) async {
+  testWidgets('TabBar: 다른 탭은 onChange, 같은 탭은 onReselect, 새 소식 수를 읽는다', (tester) async {
     final changed = <String>[];
     final reselected = <String>[];
     await tester.pumpWidget(
       wrap(
         OtbonTabBar(
           selectedId: 'home',
-          onChanged: changed.add,
+          onChange: changed.add,
           onReselect: reselected.add,
           items: const [
             OtbonTabBarItem(id: 'home', label: '홈', icon: OtbonPathIcon(OtbonIcons.check)),
@@ -64,7 +64,7 @@ void main() {
               children: [
                 OtbonTabs(
                   selectedId: sel,
-                  onChanged: (v) => set(() => sel = v),
+                  onChange: (v) => set(() => sel = v),
                   items: const [
                     OtbonTabsItem(id: 'a', label: '상품'),
                     OtbonTabsItem(id: 'b', label: '리뷰', count: 1234),

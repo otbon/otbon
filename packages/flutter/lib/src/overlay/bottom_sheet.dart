@@ -182,7 +182,7 @@ class _SheetBodyState extends State<_SheetBody> {
                       icon: const OtbonPathIcon(OtbonIcons.x),
                       semanticLabel: '닫기',
                       size: OtbonButtonSize.sm,
-                      onPressed: () => Navigator.of(context).pop(),
+                      onPress: () => Navigator.of(context).pop(),
                     ),
                 ],
               ),

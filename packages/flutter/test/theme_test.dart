@@ -60,7 +60,7 @@ void main() {
         builder: (context, _) => OtbonTheme(
           child: OtbonPressable(
             focusNode: focus,
-            onPressed: () => pressed++,
+            onPress: () => pressed++,
             builder: (context, s) {
               state = s;
               return const SizedBox(key: Key('target'), width: 40, height: 40);

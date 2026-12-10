@@ -11,7 +11,7 @@ void main() {
       wrap(
         OtbonTooltip(
           message: '찜하기',
-          child: OtbonIconButton(icon: const OtbonPathIcon(OtbonIcons.check), semanticLabel: '찜하기', onPressed: () => taps++),
+          child: OtbonIconButton(icon: const OtbonPathIcon(OtbonIcons.check), semanticLabel: '찜하기', onPress: () => taps++),
         ),
       ),
     );
@@ -45,7 +45,7 @@ void main() {
             ),
           ],
           onAction: actions.add,
-          builder: (context, open) => OtbonButton(label: '메뉴', onPressed: open),
+          builder: (context, open) => OtbonButton(label: '메뉴', onPress: open),
         ),
       ),
     );
@@ -78,7 +78,7 @@ void main() {
               OtbonMenuItem(id: 'a', label: '사진'),
               OtbonMenuItem(id: 'b', label: '글'),
             ],
-            builder: (context, open) => OtbonButton(label: '열기', onPressed: open),
+            builder: (context, open) => OtbonButton(label: '열기', onPress: open),
           ),
         ),
       ),

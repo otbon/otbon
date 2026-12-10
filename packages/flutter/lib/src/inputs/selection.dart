@@ -11,7 +11,7 @@ class _SelectionRow extends StatelessWidget {
     required this.label,
     required this.description,
     required this.disabled,
-    required this.onPressed,
+    required this.onPress,
     required this.control,
     required this.focusNode,
   });
@@ -19,7 +19,7 @@ class _SelectionRow extends StatelessWidget {
   final String label;
   final String? description;
   final bool disabled;
-  final VoidCallback? onPressed;
+  final VoidCallback? onPress;
   final Widget Function(OtbonPressState state) control;
   final FocusNode? focusNode;
 
@@ -31,7 +31,7 @@ class _SelectionRow extends StatelessWidget {
     return OtbonPressable(
       excludeChildSemantics: true,
       focusNode: focusNode,
-      onPressed: disabled ? null : onPressed,
+      onPress: disabled ? null : onPress,
       builder: (context, state) => ConstrainedBox(
         constraints: BoxConstraints(minHeight: t.size.touchMin),
         child: Padding(
@@ -125,14 +125,15 @@ class _CheckboxGroupScope extends InheritedWidget {
 
 /// 켜고 끄는 상자 + 라벨. docs/specs/checkbox.md
 ///
-/// [onChanged]가 null이면 비활성. [OtbonCheckboxGroup] 안에서는 [value]로 묶음 값을 쓴다.
+/// [OtbonCheckboxGroup] 안에서는 [value]로 묶음 값을 쓴다.
 class OtbonCheckbox extends StatelessWidget {
   const OtbonCheckbox({
     super.key,
     required this.label,
     this.description,
     this.isSelected = false,
-    this.onChanged,
+    this.onChange,
+    this.isDisabled = false,
     this.isIndeterminate = false,
     this.isInvalid = false,
     this.value,
@@ -142,7 +143,8 @@ class OtbonCheckbox extends StatelessWidget {
   final String label;
   final String? description;
   final bool isSelected;
-  final ValueChanged<bool>? onChanged;
+  final ValueChanged<bool>? onChange;
+  final bool isDisabled;
 
   /// 일부만 고름(전체 선택 상자)
   final bool isIndeterminate;
@@ -159,7 +161,7 @@ class OtbonCheckbox extends StatelessWidget {
     final group = context.dependOnInheritedWidgetOfExactType<_CheckboxGroupScope>();
     final inGroup = group != null && value != null;
     final checked = inGroup ? group.values.contains(value) : isSelected;
-    final disabled = inGroup ? (group.disabled || group.toggle == null) : onChanged == null;
+    final disabled = isDisabled || (group?.disabled ?? false);
     final invalid = isInvalid || (group?.invalid ?? false);
     final filled = checked || isIndeterminate;
     final markColor = disabled ? s.color.disabled : s.color.mark;
@@ -174,7 +176,7 @@ class OtbonCheckbox extends StatelessWidget {
         description: description,
         disabled: disabled,
         focusNode: focusNode,
-        onPressed: () => inGroup ? group.toggle!(value) : onChanged!(!isSelected),
+        onPress: () => inGroup ? group.toggle?.call(value) : onChange?.call(!isSelected),
         control: (state) => _Box(
           radius: s.checkboxRadius,
           filled: filled,
@@ -199,7 +201,7 @@ class OtbonCheckboxGroup<T> extends StatelessWidget {
     required this.label,
     required this.value,
     required this.children,
-    this.onChanged,
+    this.onChange,
     this.description,
     this.errorMessage,
     this.isInvalid = false,
@@ -211,8 +213,7 @@ class OtbonCheckboxGroup<T> extends StatelessWidget {
   final String label;
   final List<T> value;
 
-  /// null이면 묶음 전체 비활성
-  final ValueChanged<List<T>>? onChanged;
+  final ValueChanged<List<T>>? onChange;
   final List<Widget> children;
   final String? description;
   final String? errorMessage;
@@ -235,7 +236,7 @@ class OtbonCheckboxGroup<T> extends StatelessWidget {
         values: value,
         disabled: isDisabled,
         invalid: invalid,
-        toggle: onChanged == null ? null : (v) => onChanged!(value.contains(v) ? value.where((x) => x != v).toList() : [...value, v as T]),
+        toggle: onChange == null ? null : (v) => onChange!(value.contains(v) ? value.where((x) => x != v).toList() : [...value, v as T]),
         child: list,
       ),
       children: children,
@@ -306,7 +307,7 @@ class OtbonRadioGroup<T> extends StatelessWidget {
     required this.label,
     required this.value,
     required this.children,
-    this.onChanged,
+    this.onChange,
     this.description,
     this.errorMessage,
     this.isInvalid = false,
@@ -320,8 +321,7 @@ class OtbonRadioGroup<T> extends StatelessWidget {
   /// 고른 값. 아직 안 골랐으면 null
   final T? value;
 
-  /// null이면 묶음 전체 비활성
-  final ValueChanged<T>? onChanged;
+  final ValueChanged<T>? onChange;
   final List<Widget> children;
   final String? description;
   final String? errorMessage;
@@ -344,7 +344,7 @@ class OtbonRadioGroup<T> extends StatelessWidget {
         value: value,
         disabled: isDisabled,
         invalid: invalid,
-        select: onChanged == null ? null : (v) => onChanged!(v as T),
+        select: onChange == null ? null : (v) => onChange!(v as T),
         child: list,
       ),
       children: children,
@@ -369,7 +369,7 @@ class OtbonRadio<T> extends StatelessWidget {
     final t = OtbonTheme.of(context);
     final s = t.selection;
     final checked = g!.value == value;
-    final disabled = isDisabled || g.disabled || g.select == null;
+    final disabled = isDisabled || g.disabled;
     return Semantics(
       container: true,
       checked: checked,
@@ -381,7 +381,7 @@ class OtbonRadio<T> extends StatelessWidget {
         description: description,
         disabled: disabled,
         focusNode: focusNode,
-        onPressed: checked ? () {} : () => g.select!(value),
+        onPress: checked ? () {} : () => g.select?.call(value),
         control: (state) => _Box(
           radius: s.box / 2,
           filled: checked,
