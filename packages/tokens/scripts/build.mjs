@@ -4,7 +4,7 @@ import StyleDictionary from 'style-dictionary';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { formatJs, formatDts, formatNative, formatNativeDts } from './format-js.mjs';
-import { formatDart } from './format-dart.mjs';
+import { formatDartTheme, formatDartTypes } from './format-dart.mjs';
 
 import { SOURCE } from './paths.mjs';
 const DIST = process.env.OTBON_DIST ?? fileURLToPath(new URL('../dist/', import.meta.url));
@@ -133,7 +133,8 @@ mkdirSync(`${DIST}native`, { recursive: true });
 writeFileSync(`${DIST}native/index.js`, formatNative(resolved));
 writeFileSync(`${DIST}native/index.d.ts`, formatNativeDts(resolved));
 mkdirSync(`${DIST}dart`, { recursive: true });
-writeFileSync(`${DIST}dart/otbon_tokens.dart`, formatDart(resolved));
+writeFileSync(`${DIST}dart/otbon_tokens.g.dart`, formatDartTypes(resolved.light));
+writeFileSync(`${DIST}dart/otbon_theme.dart`, formatDartTheme(resolved, { brand: BRAND }));
 
 // DESIGN.md: 코딩 에이전트가 읽는 한 장짜리 설명서(google-labs-code/design.md 형식)
 const { formatDesignMd } = await import('./format-design-md.mjs');

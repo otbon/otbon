@@ -1,0 +1,13 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - node_modules/**
+    - lib/src/tokens/*.g.dart
+    - build/**
+
+linter:
+  rules:
+    - prefer_const_constructors
+    - prefer_final_locals
+    - require_trailing_commas

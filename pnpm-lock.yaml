@@ -185,6 +185,12 @@ importers:
         specifier: workspace:*
         version: link:../theme-cli
 
+  packages/flutter:
+    devDependencies:
+      '@otbon/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+
   packages/lint-config:
     devDependencies:
       stylelint:

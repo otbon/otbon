@@ -76,6 +76,7 @@ otbon/
 │   ├── theme-cli/          @otbon/cli           브랜드 입력 → 테마 생성, 대비 검사, 고객 프로젝트 init
 │   ├── create-otbon-app/   create-otbon-app     시작 템플릿으로 새 프로젝트 만들기
 │   ├── react/              @otbon/react         웹 컴포넌트 (CSS Modules + CSS 변수)
+│   ├── flutter/            otbon_flutter        Flutter 컴포넌트(Dart 패키지, git 의존성)
 │   ├── react-native/       @otbon/react-native  RN 컴포넌트 (Expo 호환)
 │   ├── icons/              @otbon/icons         SVG → React, RN, Flutter
 │   └── lint-config/        @otbon/lint-config   값 직접 입력 금지 규칙
@@ -104,7 +105,7 @@ otbon/
 | 4 | 웹 컴포넌트 | 완료 (`@otbon/react` 27개, 스펙 26개 전부: 행동 4개, 입력 7개, 표시 6개, 피드백 4개, 겹침 3개, 탐색 3개. 컴포넌트마다 레퍼런스 실측 후 값 확정. Storybook `apps/docs`) |
 | 5 | React Native 컴포넌트 | 완료 (ADR-0011: Expo SDK 58·RN 0.88, StyleSheet + 토큰. `@otbon/react-native` 26개, 미리보기 앱 `apps/native`, iOS 기기 확인. Android 확인은 Phase 9) |
 | 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 완료 (DESIGN.md 생성: `@otbon/tokens/design.md`. 고객 프로젝트 `otbon init`·`otbon build`, ADR-0012. 시작 템플릿 vite-react·next·expo와 `npm create otbon-app`. 문서 사이트 `apps/site`, ADR-0013. 배포는 npm 첫 배포와 함께) |
-| 7 | Flutter | 예정 |
+| 7 | Flutter | 진행 중 (ADR-0014. `packages/flutter`: 테마·토큰·상태 처리 기반) |
 | 8 | 2차 컴포넌트, 패턴, 화면 템플릿 | 예정 |
 | 9 | 검증과 v1.0 | 예정 |
 

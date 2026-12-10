@@ -209,7 +209,13 @@ function buildProject(dir, settings, { quiet = false } = {}) {
     mkdirSync(dirname(designMd), { recursive: true });
     copyFileSync(join(distDir, 'design/DESIGN.md'), designMd);
   }
-  return { config, out, distDir, designMd, contrast };
+  // Flutter: Dart는 lib/ 밖 파일을 가져올 수 없어 테마 파일을 lib/ 아래로 복사한다(ADR-0014)
+  const dartTheme = settings.dartTheme ? join(dir, settings.dartTheme) : null;
+  if (dartTheme) {
+    mkdirSync(dirname(dartTheme), { recursive: true });
+    copyFileSync(join(distDir, 'dart/otbon_theme.dart'), dartTheme);
+  }
+  return { config, out, distDir, designMd, dartTheme, contrast };
 }
 
 function usage(dir, platforms, result) {
@@ -225,7 +231,14 @@ function usage(dir, platforms, result) {
     `  import themes from './${dist}native';`,
     '  <OtbonProvider themes={themes}>…</OtbonProvider>',
   );
-  if (platforms.includes('flutter')) lines.push('Flutter: ' + `${dist}dart/otbon_tokens.dart 를 lib/ 아래로 가져간다`);
+  if (platforms.includes('flutter')) {
+    const file = result.dartTheme ? rel(result.dartTheme) : `${dist}dart/otbon_theme.dart`;
+    lines.push(
+      `Flutter: pubspec.yaml 에 otbon_flutter 를 넣고, ${file} 의 otbonThemes 를 OtbonTheme 에 넘긴다`,
+      `  import '${file.replace(/^lib\//, '')}';`,
+      '  WidgetsApp(builder: (context, child) => OtbonTheme(themes: otbonThemes, child: child!), …)',
+    );
+  }
   if (result.designMd) lines.push(`코딩 에이전트용 설명서: ${rel(result.designMd)}`);
   lines.push(`브랜드를 바꾸면 ${CONFIG_FILE}을 고치고 otbon build`);
   return lines.join('\n');
@@ -241,11 +254,14 @@ async function init(positionals, flags) {
     if (!overwrite) throw new Error(`${CONFIG_FILE}이 이미 있다. 브랜드를 바꾸려면 파일을 고치고 otbon build, 새로 만들려면 --force`);
   }
   const pkg = readJson(join(dir, 'package.json'));
-  const config = await askConfig(positionals, flags, { interactive, defaultName: slug(pkg?.name) ?? slug(dir.split(/[\\/]/).pop()) });
+  const pubspecName = existsSync(join(dir, 'pubspec.yaml')) ? /^name:\s*(\S+)/m.exec(readFileSync(join(dir, 'pubspec.yaml'), 'utf8'))?.[1] : undefined;
+  const config = await askConfig(positionals, flags, { interactive, defaultName: slug(pkg?.name) ?? slug(pubspecName) ?? slug(dir.split(/[\\/]/).pop()) });
   const settings = {
     ...config,
     out: flags.out ?? 'otbon',
     designMd: flags['design-md'] === 'none' ? false : (flags['design-md'] ?? 'DESIGN.md'),
+    // Flutter 프로젝트면 Dart 테마를 lib/ 아래에 둔다
+    ...(pubspecName ? { dartTheme: 'lib/otbon_theme.dart' } : {}),
   };
   writeFileSync(file, JSON.stringify(settings, null, 2) + '\n');
 

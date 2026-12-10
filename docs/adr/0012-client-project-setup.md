@@ -32,7 +32,7 @@
 4. **불러오는 법**:
    - 웹: 앱 진입점에서 `@otbon/tokens/css` 대신 `./otbon/dist/css/tokens.css`를 불러온다. `@otbon/react` 컴포넌트는 CSS 변수만 읽으므로 그대로 쓴다.
    - React Native: `./otbon/dist/native`를 `OtbonProvider`의 `themes`에 넘긴다.
-   - Flutter: `otbon/dist/dart/otbon_tokens.dart`를 쓴다(Phase 7에서 패키지와 연결).
+   - Flutter: `init`이 `lib/otbon_theme.dart`를 만들고, `OtbonTheme(themes: otbonThemes)`에 넘긴다(ADR-0014).
 5. **DESIGN.md**: 이 브랜드 값으로 만든 DESIGN.md를 프로젝트 루트에 복사한다.
    - 코딩 에이전트가 프로젝트를 열면 바로 읽는 자리이기 때문이다.
    - 제목은 `<이름> 디자인 시스템 (옷본 기반)`이다.

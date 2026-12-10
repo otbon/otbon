@@ -19,7 +19,7 @@ try {
   const out = run(project, 'init', ...brandArgs);
   const settings = JSON.parse(readFileSync(join(project, 'otbon.config.json'), 'utf8'));
   assert(settings.name === 'shop-app' && settings.brandColor === '#00b386' && settings.out === 'otbon', 'init: 이름은 package.json 에서, 설정 파일 생성');
-  assert(['css/tokens.css', 'native/index.js', 'native/index.d.ts', 'dart/otbon_tokens.dart', 'design/DESIGN.md'].every((f) => existsSync(join(project, 'otbon/dist', f))), 'init: 웹·RN·Dart 토큰과 DESIGN.md 빌드');
+  assert(['css/tokens.css', 'native/index.js', 'native/index.d.ts', 'dart/otbon_theme.dart', 'design/DESIGN.md'].every((f) => existsSync(join(project, 'otbon/dist', f))), 'init: 웹·RN·Dart 토큰과 DESIGN.md 빌드');
   assert(readFileSync(join(project, 'otbon/dist/css/tokens.css'), 'utf8').includes('#00b386'), 'init: 브랜드 색이 CSS에 들어감');
   const md = readFileSync(join(project, 'DESIGN.md'), 'utf8');
   assert(md.includes('shop-app 디자인 시스템') && md.includes('#00b386'), 'init: 프로젝트 루트에 이 브랜드의 DESIGN.md');
@@ -38,6 +38,15 @@ try {
   settings.shape = 'oval';
   writeFileSync(join(project, 'otbon.config.json'), JSON.stringify(settings));
   assert(fails(project, 'build')?.includes('shape'), 'build: 잘못된 설정은 오류');
+
+  const flutter = mkdtempSync(join(tmpdir(), 'otbon-init-'));
+  writeFileSync(join(flutter, 'pubspec.yaml'), 'name: shop_app\ndependencies:\n  flutter:\n    sdk: flutter\n');
+  const fOut = run(flutter, 'init', ...brandArgs);
+  const fSettings = JSON.parse(readFileSync(join(flutter, 'otbon.config.json'), 'utf8'));
+  const dartTheme = readFileSync(join(flutter, 'lib/otbon_theme.dart'), 'utf8');
+  assert(fSettings.name === 'shop-app' && fSettings.dartTheme === 'lib/otbon_theme.dart', 'init: Flutter 프로젝트는 pubspec 이름, Dart 테마를 lib/ 아래에');
+  assert(dartTheme.includes("import 'package:otbon_flutter/otbon_flutter.dart';") && dartTheme.includes('0xFF00B386') && fOut.includes("import 'otbon_theme.dart';"), 'init: Flutter 테마 파일과 사용법');
+  rmSync(flutter, { recursive: true, force: true });
 
   const web = mkdtempSync(join(tmpdir(), 'otbon-init-'));
   writeFileSync(join(web, 'package.json'), JSON.stringify({ name: 'landing', dependencies: { next: '16.0.0' } }));

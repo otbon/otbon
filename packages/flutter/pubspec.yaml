@@ -1,0 +1,33 @@
+name: otbon_flutter
+description: 옷본(Otbon) 디자인 시스템의 Flutter 컴포넌트. 웹·React Native와 같은 스펙을 따르고, 브랜드 테마를 바꿔 끼운다.
+version: 0.1.0
+homepage: https://github.com/otbon/otbon/tree/main/packages/flutter
+repository: https://github.com/otbon/otbon
+issue_tracker: https://github.com/otbon/otbon/issues
+topics: [design-system, theme, ui, widgets]
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  fonts:
+    - family: Pretendard
+      fonts:
+        - asset: fonts/Pretendard-Regular.otf
+          weight: 400
+        - asset: fonts/Pretendard-Medium.otf
+          weight: 500
+        - asset: fonts/Pretendard-SemiBold.otf
+          weight: 600
+        - asset: fonts/Pretendard-Bold.otf
+          weight: 700

@@ -29,7 +29,7 @@ otbon/dist/            css · scss · js · json · native · dart · design
 | --- | --- |
 | 웹 | `@otbon/tokens/css` 대신 `import './otbon/dist/css/tokens.css'` |
 | React Native | `import themes from './otbon/dist/native'` → `<OtbonProvider themes={themes}>` |
-| Flutter | `otbon/dist/dart/otbon_tokens.dart` |
+| Flutter | `lib/otbon_theme.dart`(Flutter 프로젝트면 `init`이 lib/ 아래에 둔다)의 `otbonThemes` → `OtbonTheme(themes: otbonThemes)` |
 
 `init` 전용 옵션: `--out <폴더>`(기본 `otbon`), `--design-md <경로>`(기본 `DESIGN.md`, `none`이면 복사 안 함). 브랜드 옵션은 아래 `theme create`와 같다.
 대비 기준에 못 미치는 조합이 있으면 파일은 만들고 종료 코드 1로 알린다.

@@ -50,7 +50,7 @@
     "./css": "./dist/css/tokens.css",
     "./scss": "./dist/scss/_tokens.scss",
     "./json/*": "./dist/json/*.json",
-    "./dart": "./dist/dart/otbon_tokens.dart",
+    "./dart": "./dist/dart/otbon_theme.dart",
     "./design.md": "./dist/design/DESIGN.md",
     "./package.json": "./package.json",
     "./user-text": {

@@ -12,7 +12,7 @@
 | `@otbon/tokens/scss` | SCSS | `$ob-*` 변수 (CSS 변수를 가리켜 모드 전환이 그대로 동작) |
 | `@otbon/tokens` | CSS-in-JS (styled-components 등) | `vars.color.bg.surface` → `'var(--ob-color-bg-surface)'` |
 | `@otbon/tokens/native` | React Native | `light`, `dark` 두 벌의 실제 값. 크기는 숫자, 줄 높이는 px, 그림자는 `boxShadow` 문자열 |
-| `@otbon/tokens/dart` | Flutter | `OtbonColors.light/dark`, `OtbonSpace`, `OtbonType` 등 상수 |
+| `dist/dart/otbon_theme.dart` | Flutter | `otbonThemes`(라이트·다크 `OtbonTokens`). 클래스는 `otbon_flutter` 패키지에 있다(ADR-0014) |
 | `@otbon/tokens/json/light`, `/dark` | 도구 | 해석된 값 전체 (대비 검사·미리보기가 사용) |
 
 ## 사용 예
