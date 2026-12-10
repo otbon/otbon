@@ -1,0 +1,5 @@
+package dev.otbon.otbon_flutter_preview
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()
