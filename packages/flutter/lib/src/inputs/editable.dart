@@ -27,6 +27,8 @@ class OtbonEditable extends StatefulWidget {
     this.minLines,
     this.maxLines = 1,
     this.autofillHints,
+    this.inputFormatters,
+    this.isCursorHidden = false,
     this.onChange,
     this.onSubmit,
   });
@@ -50,6 +52,10 @@ class OtbonEditable extends StatefulWidget {
   final int? minLines;
   final int? maxLines;
   final Iterable<String>? autofillHints;
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// 커서·선택 영역을 그리지 않는다(OtpField처럼 글자를 따로 그릴 때)
+  final bool isCursorHidden;
   final ValueChanged<String>? onChange;
   final ValueChanged<String>? onSubmit;
 
@@ -107,9 +113,9 @@ class _OtbonEditableState extends State<OtbonEditable> implements TextSelectionG
       focusNode: widget.focusNode,
       style: widget.style,
       strutStyle: StrutStyle.fromTextStyle(widget.style, forceStrutHeight: true),
-      cursorColor: accent,
+      cursorColor: widget.isCursorHidden ? const Color(0x00000000) : accent,
       backgroundCursorColor: t.color.fg.disabled,
-      selectionColor: accent.withValues(alpha: 0.24),
+      selectionColor: widget.isCursorHidden ? const Color(0x00000000) : accent.withValues(alpha: 0.24),
       cursorWidth: 2,
       cursorRadius: const Radius.circular(1),
       cursorOpacityAnimates: ios,
@@ -132,6 +138,7 @@ class _OtbonEditableState extends State<OtbonEditable> implements TextSelectionG
       minLines: widget.minLines,
       maxLines: widget.maxLines,
       autofillHints: widget.autofillHints,
+      inputFormatters: widget.inputFormatters,
       keyboardAppearance: OtbonTheme.brightnessOf(context),
       scrollPadding: EdgeInsets.all(t.space.lg),
       onChanged: widget.onChange,

@@ -245,5 +245,59 @@
         "$value": "{color.bg.subtle}"
       }
     }
+  },
+  "rating": {
+    "$description": "docs/specs/rating.md",
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "icon": {
+          "$value": "{dimension.16}"
+        },
+        "gap": {
+          "$value": "{dimension.0}"
+        }
+      },
+      "md": {
+        "icon": {
+          "$value": "{dimension.24}"
+        },
+        "gap": {
+          "$value": "{dimension.4}"
+        }
+      },
+      "lg": {
+        "icon": {
+          "$value": "{dimension.32}"
+        },
+        "gap": {
+          "$value": "{dimension.6}"
+        }
+      }
+    },
+    "value-type": {
+      "$type": "typography",
+      "$value": "{type.label-md}"
+    },
+    "count-type": {
+      "$type": "typography",
+      "$value": "{type.body-sm}"
+    },
+    "color": {
+      "$type": "color",
+      "fill": {
+        "$value": "{color.yellow.400}",
+        "$description": "별 노랑. 토스 yellow400(#FFD158)보다 진한 옷본 yellow.400"
+      },
+      "empty": {
+        "$value": "{color.border.default}"
+      },
+      "value": {
+        "$value": "{color.fg.default}"
+      },
+      "count": {
+        "$value": "{color.fg.tertiary}"
+      }
+    }
   }
 }

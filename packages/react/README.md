@@ -51,6 +51,10 @@ import { Button } from '@otbon/react';
 | SegmentedControl | [segmented-control.md](https://github.com/otbon/otbon/blob/main/docs/specs/segmented-control.md) |
 | Banner | [banner.md](https://github.com/otbon/otbon/blob/main/docs/specs/banner.md) |
 | ProgressBar | [progress-bar.md](https://github.com/otbon/otbon/blob/main/docs/specs/progress-bar.md) |
+| Slider | [slider.md](https://github.com/otbon/otbon/blob/main/docs/specs/slider.md) |
+| OtpField | [otp-field.md](https://github.com/otbon/otbon/blob/main/docs/specs/otp-field.md) |
+| Stepper | [stepper.md](https://github.com/otbon/otbon/blob/main/docs/specs/stepper.md) |
+| Rating | [rating.md](https://github.com/otbon/otbon/blob/main/docs/specs/rating.md) |
 
 ## 개발
 

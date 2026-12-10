@@ -182,5 +182,50 @@
       "$value": "{input.value-type}",
       "$description": "토스 16"
     }
+  },
+  "otp": {
+    "$description": "docs/specs/otp-field.md",
+    "cell-width": {
+      "$type": "dimension",
+      "$value": "{dimension.48}"
+    },
+    "cell-height": {
+      "$type": "dimension",
+      "$value": "{dimension.56}",
+      "$description": "Seed large 52보다 조금 크게: 숫자 한 자를 크게 보인다"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control-lg}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "value-type": {
+      "$type": "typography",
+      "$value": "{type.title-lg}"
+    },
+    "color": {
+      "$type": "color",
+      "bg": {
+        "$value": "{input.default.bg}"
+      },
+      "fg": {
+        "$value": "{input.default.fg}"
+      },
+      "border": {
+        "$value": "{input.default.border}"
+      },
+      "border-focus": {
+        "$value": "{input.default.border-focus}"
+      },
+      "border-error": {
+        "$value": "{input.default.border-error}"
+      },
+      "caret": {
+        "$value": "{color.border.focus}"
+      }
+    }
   }
 }

@@ -1,0 +1,55 @@
+/* docs/specs/otp-field.md · 실측 component-metrics 21절 */
+.cells {
+  position: relative;
+  display: flex;
+  gap: var(--ob-otp-gap);
+  width: fit-content;
+}
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ob-otp-cell-width);
+  height: var(--ob-otp-cell-height);
+  border: var(--ob-border-width-1) solid var(--ob-otp-color-border);
+  border-radius: var(--ob-otp-radius);
+  background: var(--ob-otp-color-bg);
+  color: var(--ob-otp-color-fg);
+  font-size: var(--ob-otp-value-type-font-size);
+  line-height: var(--ob-otp-value-type-line-height);
+  letter-spacing: var(--ob-otp-value-type-letter-spacing);
+  font-weight: var(--ob-otp-value-type-font-weight);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--ob-motion-duration-fast) var(--ob-motion-easing-standard);
+}
+/* border-box라 테두리가 2px이 되어도 칸 크기는 그대로다 */
+.cell[data-active] { border-width: var(--ob-border-width-2); border-color: var(--ob-otp-color-border-focus); }
+.cells[data-invalid] .cell { border-width: var(--ob-border-width-2); border-color: var(--ob-otp-color-border-error); }
+.cells[data-disabled] .cell { background: var(--ob-input-disabled-bg); color: var(--ob-input-disabled-fg); border-color: var(--ob-input-disabled-border); }
+.caret {
+  width: 2px;
+  height: 1em;
+  background: var(--ob-otp-color-caret);
+  animation: ob-otp-blink 1s steps(1) infinite;
+}
+@keyframes ob-otp-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+/* 진짜 입력칸은 칸 전체를 덮고 보이지 않는다(누르면 이 칸에 포커스) */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: var(--ob-font-size-16); /* iOS 확대 방지 */
+  letter-spacing: 0;
+  outline: none;
+  opacity: 0;
+  cursor: text;
+}
+.input::selection { background: transparent; }

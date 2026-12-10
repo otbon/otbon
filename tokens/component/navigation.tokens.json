@@ -124,5 +124,74 @@
         "$value": "{color.border.subtle}"
       }
     }
+  },
+  "stepper": {
+    "$description": "docs/specs/stepper.md",
+    "indicator": {
+      "$type": "dimension",
+      "$value": "{dimension.24}",
+      "$description": "원티드 20, 토스 아이콘형 22"
+    },
+    "indicator-type": {
+      "$type": "typography",
+      "$value": "{type.label-sm}"
+    },
+    "check": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}"
+    },
+    "connector": {
+      "$type": "dimension",
+      "$value": "{dimension.2}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "표시와 글자 사이"
+    },
+    "label-type": {
+      "$type": "typography",
+      "$value": "{type.body-xs}",
+      "$description": "가로. 토스 13/600"
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.label-lg}",
+      "$description": "세로 단계 제목"
+    },
+    "description-type": {
+      "$type": "typography",
+      "$value": "{type.body-sm}"
+    },
+    "color": {
+      "$type": "color",
+      "indicator": {
+        "$value": "{color.bg.subtle}"
+      },
+      "indicator-fg": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "indicator-active": {
+        "$value": "{color.bg.accent-strong}"
+      },
+      "indicator-active-fg": {
+        "$value": "{color.fg.on-accent-strong}"
+      },
+      "connector": {
+        "$value": "{color.border.default}"
+      },
+      "connector-done": {
+        "$value": "{color.bg.accent-strong}"
+      },
+      "label": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "label-active": {
+        "$value": "{color.fg.default}"
+      },
+      "description": {
+        "$value": "{color.fg.secondary}"
+      }
+    }
   }
 }

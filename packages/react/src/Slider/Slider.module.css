@@ -1,0 +1,73 @@
+/* docs/specs/slider.md · 실측 component-metrics 21절 */
+.root {
+  --_thumb: var(--ob-slider-thumb);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ob-space-sm);
+  color: var(--ob-slider-color-label);
+  font-size: var(--ob-slider-label-type-font-size);
+  line-height: var(--ob-slider-label-type-line-height);
+  letter-spacing: var(--ob-slider-label-type-letter-spacing);
+  font-weight: var(--ob-slider-label-type-font-weight);
+}
+.value { font-variant-numeric: tabular-nums; color: var(--ob-color-fg-default); }
+/* 손잡이가 양 끝에서 넘치지 않게 막대를 손잡이 반지름만큼 안쪽에 둔다 */
+.track {
+  position: relative;
+  height: var(--ob-slider-height);
+  margin: 0 calc(var(--_thumb) / 2);
+  touch-action: none;
+}
+.rail,
+.fill {
+  position: absolute;
+  top: 50%;
+  height: var(--ob-slider-track-height);
+  transform: translateY(-50%);
+  border-radius: var(--ob-radius-full);
+}
+.rail {
+  left: calc(var(--_thumb) / -2);
+  right: calc(var(--_thumb) / -2);
+  background: var(--ob-slider-color-track);
+}
+.fill { background: var(--ob-slider-color-fill); }
+/* 한 값일 때는 막대 시작(손잡이 반지름만큼 바깥)부터 채운다 */
+.fill[data-single] { left: calc(var(--_thumb) / -2); }
+.root[data-disabled] .fill { background: var(--ob-slider-color-fill-disabled); }
+.thumb {
+  top: 50%;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  box-sizing: border-box;
+  border: 1px solid var(--ob-slider-color-thumb-border);
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-slider-color-thumb);
+  box-shadow: var(--ob-slider-thumb-elevation);
+  cursor: grab;
+  transition: scale var(--ob-motion-duration-fast) var(--ob-motion-easing-standard);
+}
+.thumb[data-dragging] { cursor: grabbing; scale: 1.1; }
+.thumb[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+.root[data-disabled] .thumb { box-shadow: none; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .thumb { transition: none; } }
+
+.marks {
+  position: relative;
+  height: var(--ob-slider-mark-type-line-height);
+  margin: 0 calc(var(--_thumb) / 2);
+  color: var(--ob-slider-color-mark);
+  font-size: var(--ob-slider-mark-type-font-size);
+  line-height: var(--ob-slider-mark-type-line-height);
+  letter-spacing: var(--ob-slider-mark-type-letter-spacing);
+  font-weight: var(--ob-slider-mark-type-font-weight);
+}
+.mark { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.mark[data-edge="start"] { transform: translateX(calc(var(--_thumb) / -2)); }
+.mark[data-edge="end"] { transform: translateX(calc(-100% + var(--_thumb) / 2)); }
+.root[data-disabled] .marks { color: var(--ob-color-fg-disabled); }

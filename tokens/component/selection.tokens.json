@@ -177,5 +177,61 @@
       "$value": "{elevation.1}",
       "$description": "토스 0 1 2 9%, 원티드 xsmall"
     }
+  },
+  "slider": {
+    "$description": "docs/specs/slider.md",
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.touch-min}",
+      "$description": "누르는 영역. 토스 40, Seed 26"
+    },
+    "track-height": {
+      "$type": "dimension",
+      "$value": "{dimension.4}",
+      "$description": "Seed·원티드 4, 토스 5"
+    },
+    "thumb": {
+      "$type": "dimension",
+      "$value": "{dimension.24}",
+      "$description": "토스 24, Seed·원티드 20"
+    },
+    "thumb-elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.2}"
+    },
+    "mark-type": {
+      "$type": "typography",
+      "$value": "{type.body-xs}",
+      "$description": "눈금 글자. 토스 13/500, Seed 13"
+    },
+    "label-type": {
+      "$type": "typography",
+      "$value": "{type.label-md}"
+    },
+    "color": {
+      "$type": "color",
+      "track": {
+        "$value": "{color.border.default}"
+      },
+      "fill": {
+        "$value": "{color.bg.accent-strong}"
+      },
+      "thumb": {
+        "$value": "{color.bg.thumb}",
+        "$description": "흰 손잡이 + 그림자(토스). 다크는 바탕보다 밝은 회색"
+      },
+      "thumb-border": {
+        "$value": "{color.border.default}"
+      },
+      "fill-disabled": {
+        "$value": "{color.fg.disabled}"
+      },
+      "mark": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "label": {
+        "$value": "{color.fg.secondary}"
+      }
+    }
   }
 }

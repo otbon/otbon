@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { Avatar, AvatarGroup, Badge, Banner, ProgressBar, SearchField, SegmentedControl, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
+import { Avatar, AvatarGroup, Badge, Banner, OtpField, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
 
 // 미리보기용 아이콘(Phosphor Heart). size·color를 받는 아이콘 요소 예시
 const Heart = ({ size = 20, color = '#000', fill = false }: { size?: number; color?: string; fill?: boolean }) => (
@@ -283,4 +283,46 @@ export const sections: Array<{ title: string; render: () => ReactNode }> = [
     ),
   },
   { title: 'ProgressBar', render: () => <ProgressDemo /> },
+  {
+    title: 'Slider',
+    render: () => (
+      <View style={{ gap: 16 }}>
+        <Slider label="음량" defaultValue={40} />
+        <Slider label="월 예산" minValue={100} maxValue={200} step={10} defaultValue={150} formatValue={(v) => `${v}만원`} marks={[{ value: 100, label: '100만원' }, { value: 150, label: '150만원' }, { value: 200, label: '200만원' }]} />
+        <Slider<[number, number]> label="가격" maxValue={50} defaultValue={[10, 30]} formatValue={(v) => `${v}만원`} />
+      </View>
+    ),
+  },
+  {
+    title: 'OtpField',
+    render: () => (
+      <View style={{ gap: 16 }}>
+        <OtpField label="인증번호" description="문자로 받은 6자리를 입력해 주세요" />
+        <OtpField label="인증번호" defaultValue="4829" errorMessage="번호가 맞지 않아요" />
+      </View>
+    ),
+  },
+  {
+    title: 'Stepper',
+    render: () => (
+      <View style={{ gap: 24 }}>
+        <Stepper steps={[{ label: '약관 동의' }, { label: '본인 인증' }, { label: '정보 입력' }, { label: '가입 완료' }]} currentIndex={1} />
+        <Stepper
+          orientation="vertical"
+          currentIndex={1}
+          steps={[{ label: '주문 접수', description: '12월 10일 오후 2:14' }, { label: '배송 준비', description: '판매자가 상품을 포장하고 있어요' }, { label: '배송 중' }, { label: '배송 완료' }]}
+        />
+      </View>
+    ),
+  },
+  {
+    title: 'Rating',
+    render: () => (
+      <View style={{ gap: 12 }}>
+        <Rating defaultValue={3} />
+        <Rating size="lg" defaultValue={4} />
+        <Rating isReadOnly value={4.5} isValueShown count={1280} />
+      </View>
+    ),
+  },
 ];

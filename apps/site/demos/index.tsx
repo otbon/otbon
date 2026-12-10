@@ -32,6 +32,10 @@ import SearchField from './search-field';
 import SegmentedControl from './segmented-control';
 import Banner from './banner';
 import ProgressBar from './progress-bar';
+import Slider from './slider';
+import OtpField from './otp-field';
+import Stepper from './stepper';
+import Rating from './rating';
 
 export const DEMOS: Record<string, ComponentType> = {
   'button': Button,
@@ -64,6 +68,10 @@ export const DEMOS: Record<string, ComponentType> = {
   'segmented-control': SegmentedControl,
   'banner': Banner,
   'progress-bar': ProgressBar,
+  'slider': Slider,
+  'otp-field': OtpField,
+  'stepper': Stepper,
+  'rating': Rating,
 };
 
 /** 서버 페이지에서 이름으로 미리보기를 그린다 */

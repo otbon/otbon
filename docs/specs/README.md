@@ -18,21 +18,23 @@
 
 모두 초안이다. Figma로 화면 3개(로그인, 목록, 설정)를 그려 본 뒤 확정한다.
 
-## 2차 컴포넌트 (Phase 8)
-
-| 묶음 | 컴포넌트 |
-| --- | --- |
-| 입력 | [SearchField](search-field.md), [SegmentedControl](segmented-control.md) |
-| 피드백 | [Banner](banner.md), [ProgressBar](progress-bar.md) |
-
-자주 쓰는 것부터 네댓 개씩, 세 플랫폼 함께 만든다. 다음 차례: Slider·OTP·Stepper·Rating → Accordion·Pagination·Breadcrumb·Popover → Carousel·Timeline·Drawer·FAB·SplitButton → Table·SideNav(웹)·DatePicker·FileUpload.
-
 ### 여러 스펙에 걸친 결정
 
 - **작은 컨트롤의 브랜드 색은 `bg.accent-strong`**: Checkbox·Radio·Switch·Tabs 표시줄처럼 작은 표시는 바탕과 3:1 이상이어야 알아볼 수 있다. 버튼 배경(`bg.accent`)은 브랜드 색 그대로지만, 작은 표시는 바탕 대비가 보장되는 단계를 쓴다(ADR-0008의 '바탕 위 브랜드 색').
 - **선택 상태는 브랜드 색이 아니라 진한 중립색**: Tag 필터, TabBar, Tabs 글자. 화면이 브랜드 색으로 덮이지 않게 하고, 밝은 브랜드 색에서도 잘 보이게 한다. 서비스가 원하면 컴포넌트 토큰을 덮어쓴다.
 - **앱과 좁은 웹(600px 미만)에서는 목록을 BottomSheet로**: Select, Menu.
 - **플랫폼 기본 컴포넌트(Material·Cupertino)를 감싸지 않고 직접 그린다**: 세 플랫폼의 모양을 같게 하고, 플랫폼 테마가 섞이지 않게 한다. 동작(제스처, 접근성)만 빌려 쓴다.
+
+## 2차 컴포넌트 (Phase 8)
+
+| 묶음 | 컴포넌트 |
+| --- | --- |
+| 입력 | [SearchField](search-field.md), [SegmentedControl](segmented-control.md), [Slider](slider.md), [OtpField](otp-field.md) |
+| 표시 | [Rating](rating.md) |
+| 피드백 | [Banner](banner.md), [ProgressBar](progress-bar.md) |
+| 탐색 | [Stepper](stepper.md) |
+
+자주 쓰는 것부터 네댓 개씩, 세 플랫폼 함께 만든다. 다음 차례: Accordion·Pagination·Breadcrumb·Popover → Carousel·Timeline·Drawer·FAB·SplitButton → Table·SideNav(웹)·DatePicker·FileUpload.
 
 ## 공통 규칙
 

@@ -1,0 +1,43 @@
+/* docs/specs/rating.md · 실측 component-metrics 21절 */
+.root {
+  --_icon: var(--ob-rating-size-md-icon);
+  --_gap: var(--ob-rating-size-md-gap);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ob-space-xs);
+  vertical-align: middle;
+}
+.root[data-size="sm"] { --_icon: var(--ob-rating-size-sm-icon); --_gap: var(--ob-rating-size-sm-gap); gap: var(--ob-space-2xs); }
+.root[data-size="lg"] { --_icon: var(--ob-rating-size-lg-icon); --_gap: var(--ob-rating-size-lg-gap); }
+.stars { display: inline-flex; gap: var(--_gap); }
+.star { position: relative; display: block; width: var(--_icon); height: var(--_icon); color: var(--ob-rating-color-empty); }
+.star svg { display: block; width: 100%; height: 100%; }
+.fill { position: absolute; inset: 0; overflow: hidden; color: var(--ob-rating-color-fill); }
+.fill svg { width: var(--_icon); }
+/* 고르는 별점: 누를 자리는 최소 44 높이 */
+.root[role="slider"] {
+  min-height: var(--ob-size-touch-min);
+  border-radius: var(--ob-radius-control);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.root[role="slider"]:focus-visible { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+.root[data-disabled] { cursor: default; }
+.root[data-disabled] .fill { color: var(--ob-color-fg-disabled); }
+.value {
+  color: var(--ob-rating-color-value);
+  font-size: var(--ob-rating-value-type-font-size);
+  line-height: var(--ob-rating-value-type-line-height);
+  letter-spacing: var(--ob-rating-value-type-letter-spacing);
+  font-weight: var(--ob-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.count {
+  color: var(--ob-rating-color-count);
+  font-size: var(--ob-rating-count-type-font-size);
+  line-height: var(--ob-rating-count-type-line-height);
+  letter-spacing: var(--ob-rating-count-type-letter-spacing);
+  font-weight: var(--ob-rating-count-type-font-weight);
+}

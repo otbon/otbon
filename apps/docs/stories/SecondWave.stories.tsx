@@ -1,6 +1,6 @@
 import { List, MapTrifold } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
-import { Banner, ProgressBar, SearchField, SegmentedControl, TextButton } from '@otbon/react';
+import { Banner, OtpField, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, TextButton } from '@otbon/react';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({ title: '2차/모음', parameters: { controls: { disable: true } } });
@@ -58,6 +58,66 @@ export const ProgressBarStory = meta.story({
       <ProgressBar label="목표 달성" value={40} size="lg" />
       <Uploading />
       <ProgressBar label="불러오는 중" />
+    </div>
+  ),
+});
+
+const won = (v: number) => `${v}만원`;
+
+export const SliderStory = meta.story({
+  name: 'Slider',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 375 }}>
+      <Slider label="음량" defaultValue={40} />
+      <Slider label="월 예산" minValue={100} maxValue={200} step={10} defaultValue={150} formatValue={won} marks={[{ value: 100, label: '100만원' }, { value: 150, label: '150만원' }, { value: 200, label: '200만원' }]} />
+      <Slider<[number, number]> label="가격" minValue={0} maxValue={50} defaultValue={[10, 30]} formatValue={won} />
+      <Slider label="비활성" defaultValue={60} isDisabled />
+    </div>
+  ),
+});
+
+export const OtpFieldStory = meta.story({
+  name: 'OtpField',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 375 }}>
+      <OtpField label="인증번호" description="문자로 받은 6자리를 입력해 주세요" autoFocus />
+      <OtpField label="인증번호" defaultValue="4829" errorMessage="번호가 맞지 않아요" />
+      <OtpField label="PIN" length={4} defaultValue="12" isDisabled />
+    </div>
+  ),
+});
+
+const steps = [{ label: '약관 동의' }, { label: '본인 인증' }, { label: '정보 입력' }, { label: '가입 완료' }];
+
+export const StepperStory = meta.story({
+  name: 'Stepper',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 375 }}>
+      <Stepper steps={steps} currentIndex={1} />
+      <Stepper steps={steps.slice(0, 3)} currentIndex={3} />
+      <Stepper
+        orientation="vertical"
+        currentIndex={1}
+        steps={[
+          { label: '주문 접수', description: '12월 10일 오후 2:14' },
+          { label: '배송 준비', description: '판매자가 상품을 포장하고 있어요' },
+          { label: '배송 중' },
+          { label: '배송 완료' },
+        ]}
+      />
+    </div>
+  ),
+});
+
+export const RatingStory = meta.story({
+  name: 'Rating',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 375 }}>
+      <Rating defaultValue={3} />
+      <Rating size="lg" defaultValue={4} />
+      <Rating isReadOnly value={4.5} isValueShown count={1280} />
+      <Rating isReadOnly size="md" value={3.5} isValueShown />
+      <Rating defaultValue={2} isDisabled />
     </div>
   ),
 });

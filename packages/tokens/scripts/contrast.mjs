@@ -101,6 +101,19 @@ for (const t of ['neutral', 'info', 'success', 'warning', 'danger']) {
 add('progress-bar.color.fill', 'progress-bar.color.track', UI);
 add('progress-bar.color.fill', 'color.bg.surface', UI);
 add('progress-bar.color.label', 'color.bg.surface', TEXT);
+add('slider.color.fill', 'color.bg.surface', UI);
+add('slider.color.fill', 'slider.color.track', UI);
+for (const f of ['mark', 'label']) add(`slider.color.${f}`, 'color.bg.surface', TEXT);
+add('otp.color.fg', 'otp.color.bg', TEXT);
+add('otp.color.border-focus', 'otp.color.bg', UI);
+add('otp.color.border-error', 'otp.color.bg', UI);
+add('stepper.color.indicator-fg', 'stepper.color.indicator', TEXT);
+add('stepper.color.indicator-active-fg', 'stepper.color.indicator-active', TEXT);
+add('stepper.color.indicator-active', 'color.bg.surface', UI);
+add('stepper.color.connector-done', 'color.bg.surface', UI);
+for (const f of ['label', 'label-active', 'description']) add(`stepper.color.${f}`, 'color.bg.surface', TEXT);
+// 별(rating.color.fill)은 검사하지 않는다: 옆의 숫자와 스크린리더 값이 뜻을 전한다(rating.md)
+for (const f of ['value', 'count']) add(`rating.color.${f}`, 'color.bg.surface', TEXT);
 
 const hex = (t) => t.value.hex ?? t.value;
 const rgb = converter('rgb');

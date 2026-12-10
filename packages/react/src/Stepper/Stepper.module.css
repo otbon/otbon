@@ -1,0 +1,82 @@
+/* docs/specs/stepper.md · 실측 component-metrics 21절 */
+.root {
+  --_ind: var(--ob-stepper-indicator);
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step { position: relative; display: flex; min-width: 0; }
+.marker { position: relative; display: flex; align-items: center; flex: none; }
+.indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_ind);
+  height: var(--_ind);
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-stepper-color-indicator);
+  color: var(--ob-stepper-color-indicator-fg);
+  font-size: var(--ob-stepper-indicator-type-font-size);
+  line-height: 1;
+  font-weight: var(--ob-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.indicator svg { width: var(--ob-stepper-check); height: var(--ob-stepper-check); }
+.step[data-state="done"] .indicator,
+.step[data-state="current"] .indicator {
+  background: var(--ob-stepper-color-indicator-active);
+  color: var(--ob-stepper-color-indicator-active-fg);
+}
+.connector { position: absolute; background: var(--ob-stepper-color-connector); }
+.connector[data-done] { background: var(--ob-stepper-color-connector-done); }
+.label {
+  color: var(--ob-stepper-color-label);
+  font-size: var(--ob-stepper-label-type-font-size);
+  line-height: var(--ob-stepper-label-type-line-height);
+  letter-spacing: var(--ob-stepper-label-type-letter-spacing);
+  font-weight: var(--ob-font-weight-medium);
+}
+.step[data-state="current"] .label { color: var(--ob-stepper-color-label-active); font-weight: var(--ob-font-weight-semibold); }
+.description {
+  color: var(--ob-stepper-color-description);
+  font-size: var(--ob-stepper-description-type-font-size);
+  line-height: var(--ob-stepper-description-type-line-height);
+  letter-spacing: var(--ob-stepper-description-type-letter-spacing);
+  font-weight: var(--ob-stepper-description-type-font-weight);
+}
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 가로: 칸을 똑같이 나누고, 표시 아래 가운데에 글자. 선은 다음 표시까지 */
+.root[data-orientation="horizontal"] .step { flex: 1 1 0; flex-direction: column; align-items: center; gap: var(--ob-stepper-gap); text-align: center; }
+.root[data-orientation="horizontal"] .connector {
+  top: 50%;
+  left: calc(50% + var(--_ind) / 2 + var(--ob-space-xs));
+  width: calc(100% - var(--_ind) - var(--ob-space-xs) * 2);
+  height: var(--ob-stepper-connector);
+  transform: translateY(-50%);
+}
+.root[data-orientation="horizontal"] .marker { width: 100%; justify-content: center; }
+.root[data-orientation="horizontal"] .connector { left: calc(50% + var(--_ind) / 2 + var(--ob-space-xs)); }
+.root[data-orientation="horizontal"] .label { padding: 0 var(--ob-space-2xs); word-break: keep-all; }
+
+/* 세로: 표시 왼쪽, 글자 오른쪽. 선은 표시 아래로 다음 단계까지 */
+.root[data-orientation="vertical"] { flex-direction: column; }
+.root[data-orientation="vertical"] .step { gap: var(--ob-space-md); padding-bottom: var(--ob-space-lg); }
+.root[data-orientation="vertical"] .step:last-child { padding-bottom: 0; }
+.root[data-orientation="vertical"] .marker { align-self: stretch; flex-direction: column; align-items: center; }
+.root[data-orientation="vertical"] .connector {
+  top: calc(var(--_ind) + var(--ob-space-xs));
+  bottom: calc(var(--ob-space-xs) - var(--ob-space-lg));
+  left: 50%;
+  width: var(--ob-stepper-connector);
+  transform: translateX(-50%);
+}
+.root[data-orientation="vertical"] .text { display: flex; flex-direction: column; gap: var(--ob-space-2xs); padding-top: calc((var(--_ind) - var(--ob-stepper-title-type-line-height) * var(--ob-stepper-title-type-font-size)) / 2); }
+.root[data-orientation="vertical"] .label {
+  font-size: var(--ob-stepper-title-type-font-size);
+  line-height: var(--ob-stepper-title-type-line-height);
+  letter-spacing: var(--ob-stepper-title-type-letter-spacing);
+  color: var(--ob-stepper-color-label-active);
+}
+.root[data-orientation="vertical"] .step[data-state="todo"] .label { color: var(--ob-stepper-color-label); }

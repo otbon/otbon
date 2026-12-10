@@ -33,6 +33,7 @@ class OtbonTokens {
     required this.card,
     required this.listItem,
     required this.divider,
+    required this.rating,
     required this.toast,
     required this.dialog,
     required this.skeleton,
@@ -43,15 +44,18 @@ class OtbonTokens {
     required this.iconButton,
     required this.input,
     required this.searchField,
+    required this.otp,
     required this.topBar,
     required this.tabBar,
     required this.tabs,
+    required this.stepper,
     required this.bottomSheet,
     required this.tooltip,
     required this.menu,
     required this.selection,
     required this.toggle,
     required this.segmentedControl,
+    required this.slider,
     required this.textButton,
   });
 
@@ -82,6 +86,7 @@ class OtbonTokens {
   final OtbonCardTokens card;
   final OtbonListItemTokens listItem;
   final OtbonDividerTokens divider;
+  final OtbonRatingTokens rating;
   final OtbonToastTokens toast;
   final OtbonDialogTokens dialog;
   final OtbonSkeletonTokens skeleton;
@@ -92,15 +97,18 @@ class OtbonTokens {
   final OtbonIconButtonTokens iconButton;
   final OtbonInputTokens input;
   final OtbonSearchFieldTokens searchField;
+  final OtbonOtpTokens otp;
   final OtbonTopBarTokens topBar;
   final OtbonTabBarTokens tabBar;
   final OtbonTabsTokens tabs;
+  final OtbonStepperTokens stepper;
   final OtbonBottomSheetTokens bottomSheet;
   final OtbonTooltipTokens tooltip;
   final OtbonMenuTokens menu;
   final OtbonSelectionTokens selection;
   final OtbonToggleTokens toggle;
   final OtbonSegmentedControlTokens segmentedControl;
+  final OtbonSliderTokens slider;
   final OtbonTextButtonTokens textButton;
 }
 
@@ -176,6 +184,55 @@ class OtbonTextButtonFgTokens {
   });
 
   final Color fg;
+}
+
+/// slider
+@immutable
+class OtbonSliderTokens {
+  const OtbonSliderTokens({
+    required this.height,
+    required this.trackHeight,
+    required this.thumb,
+    required this.thumbElevation,
+    required this.markType,
+    required this.labelType,
+    required this.color,
+  });
+
+  /// 누르는 영역. 토스 40, Seed 26
+  final double height;
+  /// Seed·원티드 4, 토스 5
+  final double trackHeight;
+  /// 토스 24, Seed·원티드 20
+  final double thumb;
+  final List<BoxShadow> thumbElevation;
+  /// 눈금 글자. 토스 13/500, Seed 13
+  final TextStyle markType;
+  final TextStyle labelType;
+  final OtbonSliderColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonSliderColorTokens {
+  const OtbonSliderColorTokens({
+    required this.track,
+    required this.fill,
+    required this.thumb,
+    required this.thumbBorder,
+    required this.fillDisabled,
+    required this.mark,
+    required this.label,
+  });
+
+  final Color track;
+  final Color fill;
+  /// 흰 손잡이 + 그림자(토스). 다크는 바탕보다 밝은 회색
+  final Color thumb;
+  final Color thumbBorder;
+  final Color fillDisabled;
+  final Color mark;
+  final Color label;
 }
 
 /// segmented-control
@@ -513,6 +570,62 @@ class OtbonBottomSheetColorTokens {
   final Color overlay;
 }
 
+/// stepper
+@immutable
+class OtbonStepperTokens {
+  const OtbonStepperTokens({
+    required this.indicator,
+    required this.indicatorType,
+    required this.check,
+    required this.connector,
+    required this.gap,
+    required this.labelType,
+    required this.titleType,
+    required this.descriptionType,
+    required this.color,
+  });
+
+  /// 원티드 20, 토스 아이콘형 22
+  final double indicator;
+  final TextStyle indicatorType;
+  final double check;
+  final double connector;
+  /// 표시와 글자 사이
+  final double gap;
+  /// 가로. 토스 13/600
+  final TextStyle labelType;
+  /// 세로 단계 제목
+  final TextStyle titleType;
+  final TextStyle descriptionType;
+  final OtbonStepperColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonStepperColorTokens {
+  const OtbonStepperColorTokens({
+    required this.indicator,
+    required this.indicatorFg,
+    required this.indicatorActive,
+    required this.indicatorActiveFg,
+    required this.connector,
+    required this.connectorDone,
+    required this.label,
+    required this.labelActive,
+    required this.description,
+  });
+
+  final Color indicator;
+  final Color indicatorFg;
+  final Color indicatorActive;
+  final Color indicatorActiveFg;
+  final Color connector;
+  final Color connectorDone;
+  final Color label;
+  final Color labelActive;
+  final Color description;
+}
+
 /// tabs
 @immutable
 class OtbonTabsTokens {
@@ -630,6 +743,47 @@ class OtbonTopBarColorTokens {
   final Color bg;
   final Color fg;
   final Color border;
+}
+
+/// otp
+@immutable
+class OtbonOtpTokens {
+  const OtbonOtpTokens({
+    required this.cellWidth,
+    required this.cellHeight,
+    required this.radius,
+    required this.gap,
+    required this.valueType,
+    required this.color,
+  });
+
+  final double cellWidth;
+  /// Seed large 52보다 조금 크게: 숫자 한 자를 크게 보인다
+  final double cellHeight;
+  final double radius;
+  final double gap;
+  final TextStyle valueType;
+  final OtbonOtpColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonOtpColorTokens {
+  const OtbonOtpColorTokens({
+    required this.bg,
+    required this.fg,
+    required this.border,
+    required this.borderFocus,
+    required this.borderError,
+    required this.caret,
+  });
+
+  final Color bg;
+  final Color fg;
+  final Color border;
+  final Color borderFocus;
+  final Color borderError;
+  final Color caret;
 }
 
 /// search-field
@@ -1176,6 +1330,65 @@ class OtbonToastColorTokens {
 
   final Color bg;
   final Color fg;
+}
+
+/// rating
+@immutable
+class OtbonRatingTokens {
+  const OtbonRatingTokens({
+    required this.size,
+    required this.valueType,
+    required this.countType,
+    required this.color,
+  });
+
+  final OtbonRatingSizeTokens size;
+  final TextStyle valueType;
+  final TextStyle countType;
+  final OtbonRatingColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonRatingColorTokens {
+  const OtbonRatingColorTokens({
+    required this.fill,
+    required this.empty,
+    required this.value,
+    required this.count,
+  });
+
+  /// 별 노랑. 토스 yellow400(#FFD158)보다 진한 옷본 yellow.400
+  final Color fill;
+  final Color empty;
+  final Color value;
+  final Color count;
+}
+
+/// size
+@immutable
+class OtbonRatingSizeTokens {
+  const OtbonRatingSizeTokens({
+    required this.sm,
+    required this.md,
+    required this.lg,
+  });
+
+  final OtbonRatingSizeValueTokens sm;
+  final OtbonRatingSizeValueTokens md;
+  final OtbonRatingSizeValueTokens lg;
+}
+
+/// sm
+@immutable
+class OtbonRatingSizeValueTokens {
+  const OtbonRatingSizeValueTokens({
+    required this.icon,
+    required this.gap,
+  });
+
+  final double icon;
+  final double gap;
 }
 
 /// divider
