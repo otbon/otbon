@@ -1,5 +1,5 @@
-// 사이트 메뉴. 시작하기 · 기초 · 컴포넌트 (ADR-0013)
-import { getSpecs, SPEC_GROUPS } from './content';
+// 사이트 메뉴. 시작하기 · 기초 · 컴포넌트 · 패턴 (ADR-0013)
+import { getPatterns, getSpecs, SPEC_GROUPS } from './content';
 
 export interface NavLink {
   href: string;
@@ -56,6 +56,12 @@ export function getNav(): NavSection[] {
         { links: [{ href: '/components/', label: '개요' }] },
         ...SPEC_GROUPS.map((g) => ({ title: g, links: specs.filter((s) => s.group === g).map((s) => ({ href: `/components/${s.slug}/`, label: s.name })) })),
       ],
+    },
+    {
+      key: 'patterns',
+      label: '패턴',
+      href: '/patterns/',
+      groups: [{ links: [{ href: '/patterns/', label: '개요' }] }, { links: getPatterns().map((p) => ({ href: `/patterns/${p.slug}/`, label: p.name })) }],
     },
   ];
 }

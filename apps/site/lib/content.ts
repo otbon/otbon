@@ -105,6 +105,42 @@ function withoutBasis(md: string) {
     .join('\n');
 }
 
+// ── 패턴 ───────────────────────────────────────────────────────
+export interface Pattern {
+  slug: string;
+  name: string;
+  /** README 표의 '이럴 때' */
+  when: string;
+  uses?: string;
+  intro: string;
+  body: string;
+  source: string;
+}
+
+/** docs/patterns/README.md 의 표 순서 */
+export function getPatterns(): Pattern[] {
+  const rows: { slug: string; when: string }[] = [];
+  for (const line of read('docs/patterns/README.md').split('\n')) {
+    const m = /^\| \[[^\]]+\]\(([\w-]+)\.md\) \| (.+) \|$/.exec(line);
+    if (m) rows.push({ slug: m[1], when: m[2].trim() });
+  }
+  return rows.map(({ slug, when }) => {
+    const source = `docs/patterns/${slug}.md`;
+    const { title, meta, intro, body } = split(read(source));
+    // 패턴은 쓰는 사람을 위해 쓴 글이라 근거를 걸러 내지 않는다
+    return { slug, name: title, when, uses: meta['쓰는 컴포넌트'], intro, body, source };
+  });
+}
+
+export const getPattern = (slug: string) => getPatterns().find((p) => p.slug === slug);
+
+/** 패턴 README의 표 아래(공통 원칙) */
+export function getPatternCommon() {
+  const md = read('docs/patterns/README.md');
+  const i = md.indexOf('## 공통 원칙');
+  return i < 0 ? '' : md.slice(i);
+}
+
 // ── 안내 글 ────────────────────────────────────────────────────
 export interface Page {
   slug: string;
@@ -131,6 +167,7 @@ export function rewriteHref(href: string, sourceFile: string): string {
   const suffix = hash ? `#${hash}` : '';
   let m: RegExpExecArray | null;
   if ((m = /^docs\/specs\/([\w-]+)\.md$/.exec(rel))) return m[1] === 'README' ? `/components/${suffix}` : `/components/${m[1]}/${suffix}`;
+  if ((m = /^docs\/patterns\/([\w-]+)\.md$/.exec(rel))) return m[1] === 'README' ? `/patterns/${suffix}` : `/patterns/${m[1]}/${suffix}`;
   if ((m = /^apps\/site\/content\/([\w-]+)\.md$/.exec(rel)) && contentSlugs().includes(m[1])) return `/${m[1]}/${suffix}`;
   const isDir = !/\.[a-z0-9]+$/i.test(rel);
   return `${GITHUB}/${isDir ? 'tree' : 'blob'}/main/${rel}${suffix}`;
