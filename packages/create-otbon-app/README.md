@@ -22,7 +22,7 @@ npm create otbon-app shop -- --template next --color "#00b386" --gray neutral --
 
 Flutter 템플릿은 2번에서 `lib/otbon_theme.dart`도 만들고, `flutter` 명령이 있으면 `flutter create --empty`로 iOS·Android 프로젝트를 붙인다. `otbon_flutter`는 pub.dev에서 이 패키지와 같은 번호(`^<버전>`)로 받는다.
 
-브랜드 옵션은 [`otbon init`](https://github.com/otbon/otbon/blob/main/packages/theme-cli/README.md)과 같다. 결정 배경은 [ADR-0012](https://github.com/otbon/otbon/blob/main/docs/adr/0012-client-project-setup.md).
+브랜드 옵션은 `otbon init`(@otbon/cli)과 같다.
 
 ## 검사
 

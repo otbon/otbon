@@ -1,6 +1,6 @@
 # otbon_flutter
 
-옷본(Otbon) 디자인 시스템의 Flutter 구현. 웹(`@otbon/react`)·React Native(`@otbon/react-native`)와 같은 스펙을 따르고, 브랜드 테마를 바꿔 끼운다. 결정 배경은 [ADR-0014](https://github.com/otbon/otbon/blob/main/docs/adr/0014-flutter-stack.md).
+옷본(Otbon) 디자인 시스템의 Flutter 구현. 웹(`@otbon/react`)·React Native(`@otbon/react-native`)와 같은 스펙을 따르고, 브랜드 테마를 바꿔 끼운다.
 
 ## 설치
 
@@ -54,7 +54,7 @@ Text('안녕하세요', style: t.type.bodyLg.copyWith(color: t.color.fg.base));
 | 겹침 | `showOtbonBottomSheet`, `OtbonTooltip`, `OtbonMenu`·`showOtbonMenu`, `OtbonPopover`·`showOtbonPopover`, `showOtbonDrawer` |
 | 탐색 | `OtbonTopBar`, `OtbonTabBar`, `OtbonTabs`·`OtbonTabPanel`, `OtbonStepper`, `OtbonPagination`, `OtbonBreadcrumb` |
 
-props 이름은 웹·RN과 같다(`onPress`, `onChange`, `isDisabled`, `value`). 비활성은 `isDisabled`로만 정하고, `onPress`를 비워도 비활성이 되지 않는다(스펙 공통 규칙). Flutter 쪽 차이: 창·시트·메뉴는 함수(`show…`)로 연다. Toast는 앱 최상단에 `OtbonToastHost`를 한 번 둔다. 범위 Slider는 `OtbonRangeSlider`(값은 `(double, double)`). 모든 위젯을 [미리보기 앱](https://github.com/otbon/otbon/tree/main/apps/flutter_preview)에서 볼 수 있다.
+props 이름은 웹·RN과 같다(`onPress`, `onChange`, `isDisabled`, `value`). 비활성은 `isDisabled`로만 정하고, `onPress`를 비워도 비활성이 되지 않는다(스펙 공통 규칙). Flutter 쪽 차이: 창·시트·메뉴는 함수(`show…`)로 연다. Toast는 앱 최상단에 `OtbonToastHost`를 한 번 둔다. 범위 Slider는 `OtbonRangeSlider`(값은 `(double, double)`). 
 
 ## 기반
 

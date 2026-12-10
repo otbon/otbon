@@ -19,55 +19,14 @@ import { Button } from '@otbon/react';
 
 ## 컴포넌트
 
-| 컴포넌트 | 스펙 |
-| --- | --- |
-| Button | [button.md](https://github.com/otbon/otbon/blob/main/docs/specs/button.md) |
-| IconButton | [icon-button.md](https://github.com/otbon/otbon/blob/main/docs/specs/icon-button.md) |
-| TextButton | [text-button.md](https://github.com/otbon/otbon/blob/main/docs/specs/text-button.md) |
-| Spinner | [spinner.md](https://github.com/otbon/otbon/blob/main/docs/specs/spinner.md) |
-| TextField | [text-field.md](https://github.com/otbon/otbon/blob/main/docs/specs/text-field.md) |
-| TextArea | [text-area.md](https://github.com/otbon/otbon/blob/main/docs/specs/text-area.md) |
-| Select | [select.md](https://github.com/otbon/otbon/blob/main/docs/specs/select.md) (좁은 화면의 BottomSheet 목록은 BottomSheet 구현 때) |
-| Checkbox, CheckboxGroup | [checkbox.md](https://github.com/otbon/otbon/blob/main/docs/specs/checkbox.md) |
-| RadioGroup, Radio | [radio.md](https://github.com/otbon/otbon/blob/main/docs/specs/radio.md) |
-| Switch | [switch.md](https://github.com/otbon/otbon/blob/main/docs/specs/switch.md) |
-| Badge | [badge.md](https://github.com/otbon/otbon/blob/main/docs/specs/badge.md) |
-| TagGroup, Tag | [tag.md](https://github.com/otbon/otbon/blob/main/docs/specs/tag.md) |
-| Avatar, AvatarGroup | [avatar.md](https://github.com/otbon/otbon/blob/main/docs/specs/avatar.md) |
-| Card, CardMedia, CardBody, CardTitle, CardMeta | [card.md](https://github.com/otbon/otbon/blob/main/docs/specs/card.md) |
-| List, ListItem | [list-item.md](https://github.com/otbon/otbon/blob/main/docs/specs/list-item.md) |
-| Toast(`ToastProvider`, `toast.show`) | [toast.md](https://github.com/otbon/otbon/blob/main/docs/specs/toast.md) |
-| Dialog | [dialog.md](https://github.com/otbon/otbon/blob/main/docs/specs/dialog.md) |
-| Skeleton | [skeleton.md](https://github.com/otbon/otbon/blob/main/docs/specs/skeleton.md) |
-| EmptyState | [empty-state.md](https://github.com/otbon/otbon/blob/main/docs/specs/empty-state.md) |
-| Tooltip | [tooltip.md](https://github.com/otbon/otbon/blob/main/docs/specs/tooltip.md) |
-| BottomSheet | [bottom-sheet.md](https://github.com/otbon/otbon/blob/main/docs/specs/bottom-sheet.md) |
-| Menu | [menu.md](https://github.com/otbon/otbon/blob/main/docs/specs/menu.md) |
-| TopBar | [top-bar.md](https://github.com/otbon/otbon/blob/main/docs/specs/top-bar.md) |
-| TabBar | [tab-bar.md](https://github.com/otbon/otbon/blob/main/docs/specs/tab-bar.md) |
-| Tabs, TabPanel | [tabs.md](https://github.com/otbon/otbon/blob/main/docs/specs/tabs.md) |
-| Divider | [divider.md](https://github.com/otbon/otbon/blob/main/docs/specs/divider.md) |
-| SearchField | [search-field.md](https://github.com/otbon/otbon/blob/main/docs/specs/search-field.md) |
-| SegmentedControl | [segmented-control.md](https://github.com/otbon/otbon/blob/main/docs/specs/segmented-control.md) |
-| Banner | [banner.md](https://github.com/otbon/otbon/blob/main/docs/specs/banner.md) |
-| ProgressBar | [progress-bar.md](https://github.com/otbon/otbon/blob/main/docs/specs/progress-bar.md) |
-| Slider | [slider.md](https://github.com/otbon/otbon/blob/main/docs/specs/slider.md) |
-| OtpField | [otp-field.md](https://github.com/otbon/otbon/blob/main/docs/specs/otp-field.md) |
-| Stepper | [stepper.md](https://github.com/otbon/otbon/blob/main/docs/specs/stepper.md) |
-| Rating | [rating.md](https://github.com/otbon/otbon/blob/main/docs/specs/rating.md) |
-| Accordion | [accordion.md](https://github.com/otbon/otbon/blob/main/docs/specs/accordion.md) |
-| Pagination | [pagination.md](https://github.com/otbon/otbon/blob/main/docs/specs/pagination.md) |
-| Breadcrumb | [breadcrumb.md](https://github.com/otbon/otbon/blob/main/docs/specs/breadcrumb.md) |
-| Popover | [popover.md](https://github.com/otbon/otbon/blob/main/docs/specs/popover.md) |
-| Carousel | [carousel.md](https://github.com/otbon/otbon/blob/main/docs/specs/carousel.md) |
-| Timeline | [timeline.md](https://github.com/otbon/otbon/blob/main/docs/specs/timeline.md) |
-| Drawer | [drawer.md](https://github.com/otbon/otbon/blob/main/docs/specs/drawer.md) |
-| Fab | [fab.md](https://github.com/otbon/otbon/blob/main/docs/specs/fab.md) |
-| SplitButton | [split-button.md](https://github.com/otbon/otbon/blob/main/docs/specs/split-button.md) |
-| Table | [table.md](https://github.com/otbon/otbon/blob/main/docs/specs/table.md) |
-| SideNav | [side-nav.md](https://github.com/otbon/otbon/blob/main/docs/specs/side-nav.md) |
-| DatePicker | [date-picker.md](https://github.com/otbon/otbon/blob/main/docs/specs/date-picker.md) |
-| FileUpload | [file-upload.md](https://github.com/otbon/otbon/blob/main/docs/specs/file-upload.md) |
+47종. 이름과 props는 웹·React Native·Flutter가 같다.
+
+- **행동**: Button, IconButton, TextButton, Fab, SplitButton
+- **입력**: TextField, TextArea, Select, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, SearchField, SegmentedControl, Slider, OtpField, DatePicker
+- **표시**: Badge, TagGroup, Tag, Avatar, AvatarGroup, Card, CardMedia, CardBody, CardTitle, CardMeta, List, ListItem, Divider, Rating, Accordion, Carousel, Timeline, Table, FileUpload
+- **피드백**: Spinner, Toast(`ToastProvider`, `toast.show`), Dialog, Skeleton, EmptyState, Banner, ProgressBar
+- **겹침**: Tooltip, BottomSheet, Menu, Popover, Drawer
+- **탐색**: TopBar, TabBar, Tabs, TabPanel, Stepper, Pagination, Breadcrumb, SideNav
 
 ## 개발
 
