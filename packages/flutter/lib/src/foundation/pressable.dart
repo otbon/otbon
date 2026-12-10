@@ -39,6 +39,7 @@ class OtbonPressable extends StatefulWidget {
     this.cursor,
     this.behavior = HitTestBehavior.opaque,
     this.excludeChildSemantics = false,
+    this.pressScale = false,
   });
 
   final Widget Function(BuildContext context, OtbonPressState state) builder;
@@ -51,6 +52,9 @@ class OtbonPressable extends StatefulWidget {
 
   /// 안쪽 글자·아이콘을 읽지 않는다. 부르는 쪽 [Semantics]의 label로 이름을 대신할 때. 누르기·포커스 동작은 남는다
   final bool excludeChildSemantics;
+
+  /// 누르는 동안 `motion.pressedScale`만큼 작아진다(버튼·칩). 동작 줄이기가 켜져 있으면 크기를 바꾸지 않는다
+  final bool pressScale;
 
   @override
   State<OtbonPressable> createState() => _OtbonPressableState();
@@ -79,6 +83,18 @@ class _OtbonPressableState extends State<OtbonPressable> {
       _pressed = false;
       _hovered = false;
     }
+  }
+
+  Widget _scaled(BuildContext context, Widget child) {
+    if (!widget.pressScale) return child;
+    final t = OtbonTheme.of(context);
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return AnimatedScale(
+      scale: _pressed && _enabled && !reduce ? t.motion.pressedScale : 1,
+      duration: t.motion.duration.fast,
+      curve: t.motion.easing.standard,
+      child: child,
+    );
   }
 
   @override
@@ -112,13 +128,16 @@ class _OtbonPressableState extends State<OtbonPressable> {
         onLongPress: widget.onLongPress,
         child: ExcludeSemantics(
           excluding: widget.excludeChildSemantics,
-          child: widget.builder(
+          child: _scaled(
             context,
-            OtbonPressState(
-              hovered: _hovered && enabled,
-              pressed: _pressed && enabled,
-              focusVisible: _focusVisible && enabled,
-              enabled: enabled,
+            widget.builder(
+              context,
+              OtbonPressState(
+                hovered: _hovered && enabled,
+                pressed: _pressed && enabled,
+                focusVisible: _focusVisible && enabled,
+                enabled: enabled,
+              ),
             ),
           ),
         ),

@@ -36,6 +36,7 @@ export function Fab({ icon, label, accessibilityLabel, onPress, variant = 'accen
         };
   const button = (
     <Press
+      pressScale={isDisabled ? undefined : t.motion.pressedScale}
       role="button"
       aria-label={label ? undefined : accessibilityLabel}
       aria-disabled={isDisabled || undefined}
@@ -54,7 +55,6 @@ export function Fab({ icon, label, accessibilityLabel, onPress, variant = 'accen
           backgroundColor: accent ? (pressed ? f.color.bgPressed : f.color.bg) : f.color.neutralBg,
           boxShadow: f.elevation,
           opacity: isDisabled ? t.opacity.disabled : 1,
-          transform: [{ scale: pressed && !isDisabled ? 0.96 : 1 }],
         },
         focusVisible ? { outlineWidth: t.focusRing.width, outlineOffset: t.focusRing.offset, outlineColor: t.color.border.focus, outlineStyle: 'solid' } : null,
       ]}

@@ -77,6 +77,7 @@ export function Tag({ id, children, icon, isDisabled, onPress }: TagProps) {
   const fg = isDisabled ? tg.color.fgDisabled : on ? tg.color.fgSelected : tg.color.fg;
   return (
     <Press
+      pressScale={isDisabled ? undefined : t.motion.pressedScale}
       role={selectable ? (g.mode === 'single' ? 'radio' : 'checkbox') : onPress ? 'button' : undefined}
       aria-checked={selectable ? on : undefined}
       aria-disabled={isDisabled || undefined}

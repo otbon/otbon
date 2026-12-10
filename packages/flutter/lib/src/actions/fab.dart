@@ -58,7 +58,7 @@ class OtbonFab extends StatelessWidget {
             visible: state.focusVisible,
             radius: f.size,
             child: AnimatedScale(
-              scale: state.pressed && !isDisabled ? 0.96 : 1,
+              scale: state.pressed && !isDisabled ? t.motion.pressedScale : 1,
               duration: reduce ? Duration.zero : t.motion.duration.fast,
               child: Opacity(
                 opacity: isDisabled ? t.opacity.disabled : 1,

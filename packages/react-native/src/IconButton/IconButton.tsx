@@ -39,6 +39,7 @@ export function IconButton({ icon, selectedIcon, accessibilityLabel, variant = '
   const slop = Math.max(0, (t.size.touchMin - box) / 2);
   return (
     <Press
+      pressScale={isDisabled || isPending ? undefined : t.motion.pressedScale}
       role="button"
       aria-label={accessibilityLabel}
       aria-pressed={isToggle ? on : undefined}

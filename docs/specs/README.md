@@ -90,7 +90,7 @@
 - 상태 층의 모양은 **그 요소의 모서리**를 그대로 따른다. 둥근 상자 안에 있으면 '겹친 모서리' 규칙을 따른다.
 - **pressed는 hover보다 진하다.** 둘이 같으면 마우스로 눌렀을 때 반응이 없어 보인다.
 - hover는 마우스가 있는 기기에서만 붙는다(`@media (hover: hover)`, React Aria `isHovered`). 터치 기기에서 눌린 색이 남지 않게 한다.
-- 누를 때 물결(ripple)·확대 같은 효과는 쓰지 않는다. 세 플랫폼이 같은 반응을 보인다.
+- **누르는 동안 살짝 작아진다**: Button, IconButton, Tag, FAB(와 이들로 만든 SplitButton)는 누르는 동안 `motion.pressed-scale`(0.97)로 줄어든다. 목록 줄·메뉴 항목·입력처럼 넓은 면은 색만 바뀐다. 사용자가 '동작 줄이기'를 켜면 크기는 그대로 둔다. 물결(ripple)·확대는 쓰지 않는다. 세 플랫폼이 같은 반응을 보인다. 근거: 토스 0.96, Seed 2px 줄임(40 버튼 0.95), 원티드는 줄이지 않음 → 토스보다 약하게(component-metrics 26).
 
 **2. 포커스: 키보드로 왔을 때만, 하나의 선**
 
@@ -156,7 +156,7 @@
 
 | 너비 | 이름 | 가장자리 여백 | 그리드 | 바뀌는 것 |
 | --- | --- | --- | --- | --- |
-| 600 미만 | 모바일 | `layout.margin.mobile` 16 | 4열 | 하단 TabBar, Select·Menu는 BottomSheet |
+| 600 미만 | 모바일 | `layout.margin.mobile` 20 | 4열 | 하단 TabBar, Select·Menu는 BottomSheet |
 | 600~1023 | 태블릿(`sm`·`md`) | `layout.margin.tablet` 24 | 8열 | Select·Menu는 팝오버 |
 | 1024 이상 | 데스크톱(`lg`) | `layout.margin.desktop` 32 | 12열 | 상단 머리글(Header 64)에 주 메뉴, TabBar 없음, hover 상태 |
 

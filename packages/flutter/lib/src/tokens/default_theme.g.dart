@@ -349,6 +349,7 @@ const otbonDefaultThemes = OtbonThemes(
         enter: Cubic(0.0, 0.0, 0.0, 1.0),
         exit: Cubic(0.3, 0.0, 1.0, 1.0),
       ),
+      pressedScale: 0.97,
     ),
     type: OtbonTypeTokens(
       displayLg: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 40.0, fontWeight: FontWeight.w700, height: 1.3, letterSpacing: -1.0, leadingDistribution: TextLeadingDistribution.even),
@@ -382,7 +383,7 @@ const otbonDefaultThemes = OtbonThemes(
         narrow: 640.0,
       ),
       margin: OtbonLayoutMarginTokens(
-        mobile: 16.0,
+        mobile: 20.0,
         tablet: 24.0,
         desktop: 32.0,
       ),
@@ -559,7 +560,7 @@ const otbonDefaultThemes = OtbonThemes(
     listItem: OtbonListItemTokens(
       minHeight: 56.0,
       minHeightCompact: 48.0,
-      paddingX: 16.0,
+      paddingX: 20.0,
       paddingY: 12.0,
       gap: 12.0,
       titleType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 16.0, fontWeight: FontWeight.w400, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
@@ -1582,6 +1583,7 @@ const otbonDefaultThemes = OtbonThemes(
         enter: Cubic(0.0, 0.0, 0.0, 1.0),
         exit: Cubic(0.3, 0.0, 1.0, 1.0),
       ),
+      pressedScale: 0.97,
     ),
     type: OtbonTypeTokens(
       displayLg: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 40.0, fontWeight: FontWeight.w700, height: 1.3, letterSpacing: -1.0, leadingDistribution: TextLeadingDistribution.even),
@@ -1615,7 +1617,7 @@ const otbonDefaultThemes = OtbonThemes(
         narrow: 640.0,
       ),
       margin: OtbonLayoutMarginTokens(
-        mobile: 16.0,
+        mobile: 20.0,
         tablet: 24.0,
         desktop: 32.0,
       ),
@@ -1792,7 +1794,7 @@ const otbonDefaultThemes = OtbonThemes(
     listItem: OtbonListItemTokens(
       minHeight: 56.0,
       minHeightCompact: 48.0,
-      paddingX: 16.0,
+      paddingX: 20.0,
       paddingY: 12.0,
       gap: 12.0,
       titleType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 16.0, fontWeight: FontWeight.w400, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),

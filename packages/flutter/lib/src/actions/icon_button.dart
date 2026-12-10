@@ -76,6 +76,7 @@ class OtbonIconButton extends StatelessWidget {
         toggled: isSelected,
         label: semanticLabel,
         child: OtbonPressable(
+          pressScale: true,
           excludeChildSemantics: true,
           focusNode: focusNode,
           autofocus: autofocus,

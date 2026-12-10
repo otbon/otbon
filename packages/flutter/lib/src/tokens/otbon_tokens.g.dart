@@ -2051,6 +2051,7 @@ class OtbonListItemTokens {
 
   final double minHeight;
   final double minHeightCompact;
+  /// 화면 가장자리 여백과 같게(Seed list-item = global-gutter)
   final double paddingX;
   final double paddingY;
   final double gap;
@@ -2508,6 +2509,7 @@ class OtbonLayoutMarginTokens {
     required this.desktop,
   });
 
+  /// 모바일 가장자리 여백. 토스·원티드 20, 뱅크샐러드 24, 오늘의집·Seed 16 (2026-12-10 실측)
   final double mobile;
   final double tablet;
   final double desktop;
@@ -2607,10 +2609,13 @@ class OtbonMotionTokens {
   const OtbonMotionTokens({
     required this.duration,
     required this.easing,
+    required this.pressedScale,
   });
 
   final OtbonMotionDurationTokens duration;
   final OtbonMotionEasingTokens easing;
+  /// 누르는 동안 버튼·칩이 작아지는 비율. 토스 0.96, Seed 2px 줄임(40px 버튼 0.95), 원티드는 줄이지 않음. 토스보다 한 단계 약하게
+  final double pressedScale;
 }
 
 /// easing

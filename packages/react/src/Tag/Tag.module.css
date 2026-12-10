@@ -29,7 +29,7 @@
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
-  transition-property: background-color, background-image, color;
+  transition-property: background-color, background-image, color, transform;
   transition-duration: var(--ob-motion-duration-fast);
   transition-timing-function: var(--ob-motion-easing-standard);
 }
@@ -70,3 +70,7 @@
 .remove[data-hovered] { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); }
 .remove[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); }
 .remove > svg { width: 1em; height: 1em; }
+
+/* 누르는 동안 살짝 작아진다(motion.pressed-scale). 비활성은 그대로, 동작 줄이기면 끈다 */
+.tag[data-pressed]:not([data-disabled]) { transform: scale(var(--ob-motion-pressed-scale)); }
+@media (prefers-reduced-motion: reduce) { .tag[data-pressed] { transform: none; } }

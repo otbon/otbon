@@ -21,7 +21,7 @@
 }
 .root[data-variant="neutral"] { background: var(--ob-fab-color-neutral-bg); color: var(--ob-fab-color-neutral-fg); }
 .root[data-hovered] { background-image: linear-gradient(var(--ob-color-state-hover), var(--ob-color-state-hover)); }
-.root[data-pressed] { transform: scale(0.96); background-image: linear-gradient(var(--ob-color-state-pressed), var(--ob-color-state-pressed)); }
+.root[data-pressed] { transform: scale(var(--ob-motion-pressed-scale)); background-image: linear-gradient(var(--ob-color-state-pressed), var(--ob-color-state-pressed)); }
 .root[data-variant="accent"][data-pressed] { background-color: var(--ob-fab-color-bg-pressed); background-image: none; }
 .root[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
 .root[data-disabled] { opacity: var(--ob-opacity-disabled); cursor: default; transform: none; }

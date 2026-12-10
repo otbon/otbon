@@ -173,6 +173,7 @@ class OtbonButton extends StatelessWidget {
         enabled: !disabled && !isPending,
         label: semanticLabel,
         child: OtbonPressable(
+          pressScale: true,
           excludeChildSemantics: semanticLabel != null,
           focusNode: focusNode,
           autofocus: autofocus,

@@ -11,7 +11,7 @@
 
 1. **너비 기준점**: `layout.breakpoint` sm 600, md 768, lg 1024, xl 1280. 600 미만은 모바일 배치, 1024 이상은 데스크톱 배치.
 2. **내용 최대 너비**: `layout.container.default` 1200, `wide` 1280, `narrow` 640(폼·글).
-3. **여백과 그리드**: 가장자리 여백 16 / 24 / 32, 칸 사이 16(모바일) / 24(데스크톱), 열 4 / 8 / 12.
+3. **여백과 그리드**: 가장자리 여백 20 / 24 / 32(모바일은 2026-12-10에 16에서 20으로 바꿈, 아래 '고친 것'), 칸 사이 16(모바일) / 24(데스크톱), 열 4 / 8 / 12.
 4. **글자와 컴포넌트 크기는 너비와 관계없이 하나**: 실측한 서비스 대부분이 데스크톱에서도 모바일과 같은 글자 단계를 쓴다. 데스크톱 페이지 제목만 `display-*`를 쓸 수 있다.
 5. **배치가 바뀌는 컴포넌트**: TopBar → Header(64, 1024 이상), TabBar → Header의 주 메뉴, Select·Menu 목록 → 600 이상에서 팝오버, hover 효과는 포인터 기기에서만.
 
@@ -25,3 +25,9 @@
 - 토큰 추가: `layout.breakpoint.*`, `layout.container.*`, `layout.margin.*`, `layout.gutter.*`, `layout.columns.*`, `top-bar.height-desktop`.
 - 앱(RN·Flutter)도 태블릿·폴더블에서 같은 기준점을 쓴다.
 - 화면 시안(`apps/screens`)에 데스크톱 화면 3개(목록, 로그인, 설정)를 더했다.
+
+## 고친 것 (2026-12-10)
+
+- 모바일 가장자리 여백을 16에서 20으로 바꿨다. 국내 다섯 곳을 375 너비에서 다시 쟀다: 토스 20, 원티드 20, 뱅크샐러드 24, 오늘의집 16, Seed(global-gutter) 16. 가운데값 20을 따른다(docs/research/component-metrics.md 26).
+- 목록 줄(ListItem) 좌우 여백은 가장자리 여백을 그대로 따른다(`list-item.padding-x` = `layout.margin.mobile`). Seed도 목록 줄 여백이 화면 여백과 같다.
+

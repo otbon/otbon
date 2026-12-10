@@ -79,6 +79,7 @@ export function Button({ children, variant = 'primary', size = 'md', iconStart, 
   const inactive = isDisabled || isPending;
   return (
     <Press
+      pressScale={inactive ? undefined : t.motion.pressedScale}
       role="button"
       aria-label={accessibilityLabel}
       aria-disabled={isDisabled || undefined}

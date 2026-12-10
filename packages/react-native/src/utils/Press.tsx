@@ -1,5 +1,6 @@
 import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { useReduceMotion } from './useReduceMotion';
 
 export interface PressState {
   pressed: boolean;
@@ -13,13 +14,16 @@ export interface PressProps extends Omit<PressableProps, 'children' | 'style'> {
   children?: ReactNode | ((state: PressState) => ReactNode);
   style?: StyleProp<ViewStyle> | ((state: PressState) => StyleProp<ViewStyle>);
   ref?: ComponentProps<typeof Pressable>['ref'];
+  /** 누르는 동안 이 비율로 작아진다(motion.pressed-scale). 동작 줄이기가 켜져 있으면 무시 */
+  pressScale?: number;
 }
 
 /**
  * Pressable에 hover·키보드 포커스 상태를 더한 것. 웹 React Aria의 data-hovered·data-focus-visible에 해당한다.
  * 상태 그리기 규칙은 docs/specs/README.md '상태를 그리는 법'.
  */
-export function Press({ children, style, onHoverIn, onHoverOut, onFocus, onBlur, onPressIn, onPressOut, ref, ...rest }: PressProps) {
+export function Press({ children, style, onHoverIn, onHoverOut, onFocus, onBlur, onPressIn, onPressOut, ref, pressScale, ...rest }: PressProps) {
+  const reduce = useReduceMotion(pressScale !== undefined);
   const [hovered, setHovered] = useState(false);
   const [focusVisible, setFocusVisible] = useState(false);
   const [pressed, setPressed] = useState(false);
@@ -54,7 +58,7 @@ export function Press({ children, style, onHoverIn, onHoverOut, onFocus, onBlur,
         setFocusVisible(false);
         onBlur?.(e);
       }}
-      style={typeof style === 'function' ? style(state) : style}
+      style={[typeof style === 'function' ? style(state) : style, pressScale !== undefined && pressed && !reduce ? { transform: [{ scale: pressScale }] } : null]}
     >
       {typeof children === 'function' ? children(state) : children}
     </Pressable>

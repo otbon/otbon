@@ -30,7 +30,7 @@
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
-  transition-property: background-color, background-image, border-color, color;
+  transition-property: background-color, background-image, border-color, color, transform;
   transition-duration: var(--ob-motion-duration-fast);
   transition-timing-function: var(--ob-motion-easing-standard);
 }
@@ -108,3 +108,7 @@
   width: var(--_icon);
   height: var(--_icon);
 }
+
+/* 누르는 동안 살짝 작아진다(motion.pressed-scale). 비활성은 그대로, 동작 줄이기면 끈다 */
+.root[data-pressed]:not([data-disabled]) { transform: scale(var(--ob-motion-pressed-scale)); }
+@media (prefers-reduced-motion: reduce) { .root[data-pressed] { transform: none; } }

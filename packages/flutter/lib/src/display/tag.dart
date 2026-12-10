@@ -147,6 +147,7 @@ class OtbonTag extends StatelessWidget {
         label: label,
         // ✕ 버튼은 따로 읽혀야 하므로 글자·아이콘만 숨긴다
         child: OtbonPressable(
+          pressScale: true,
           onPress: enabled ? () => selectable ? g.toggle(id) : onPress!() : null,
           builder: (context, state) => OtbonFocusRing(
             visible: state.focusVisible,
