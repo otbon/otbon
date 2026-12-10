@@ -1,5 +1,13 @@
 # @otbon/cli
 
+## 0.1.1
+
+### Patch Changes
+
+- `@otbon/react`·`@otbon/react-native`만 설치할 때 토큰 빌드 도구(Style Dictionary, culori)가 따라오지 않게 했다. 빌드 도구는 `@otbon/cli`와 함께 설치된다.
+- Updated dependencies
+  - @otbon/tokens@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes

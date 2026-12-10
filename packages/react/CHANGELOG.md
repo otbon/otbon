@@ -1,5 +1,12 @@
 # @otbon/react
 
+## 0.1.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @otbon/tokens@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes
