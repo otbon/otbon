@@ -731,6 +731,10 @@ final sections = <Demo>[
     ),
   ),
   Demo(
+    'TimePicker',
+    (context) => const OtbonTimePicker(label: '공개 시간', defaultValue: '15:30', minuteStep: 10, description: '10분 단위로 골라요'),
+  ),
+  Demo(
     'FileUpload',
     (context) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

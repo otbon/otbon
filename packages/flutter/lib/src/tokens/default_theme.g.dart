@@ -942,6 +942,19 @@ const otbonDefaultThemes = OtbonThemes(
         selectedFg: Color(0xFFFFFFFF),
       ),
     ),
+    timePicker: OtbonTimePickerTokens(
+      itemHeight: 44.0,
+      columnWidth: 64.0,
+      gap: 8.0,
+      itemRadius: 10.0,
+      itemType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 15.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+      color: OtbonTimePickerColorTokens(
+        item: Color(0xFF2F3236),
+        itemDisabled: Color(0xFFA1A7AE),
+        selectedBg: Color(0xFFEBEDEF),
+        selectedFg: Color(0xFF2F3236),
+      ),
+    ),
     topBar: OtbonTopBarTokens(
       height: 56.0,
       heightDesktop: 64.0,
@@ -2174,6 +2187,19 @@ const otbonDefaultThemes = OtbonThemes(
         today: Color(0xFF94C5FF),
         selectedBg: Color(0xFF94C5FF),
         selectedFg: Color(0xFF1D1F22),
+      ),
+    ),
+    timePicker: OtbonTimePickerTokens(
+      itemHeight: 44.0,
+      columnWidth: 64.0,
+      gap: 8.0,
+      itemRadius: 10.0,
+      itemType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 15.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+      color: OtbonTimePickerColorTokens(
+        item: Color(0xFFF6F7F8),
+        itemDisabled: Color(0xFF686E75),
+        selectedBg: Color(0xFF53595F),
+        selectedFg: Color(0xFFF6F7F8),
       ),
     ),
     topBar: OtbonTopBarTokens(

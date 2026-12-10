@@ -48,6 +48,7 @@ import SplitButton from './split-button';
 import Table from './table';
 import SideNav from './side-nav';
 import DatePicker from './date-picker';
+import TimePicker from './time-picker';
 import FileUpload from './file-upload';
 
 export const DEMOS: Record<string, ComponentType> = {
@@ -97,6 +98,7 @@ export const DEMOS: Record<string, ComponentType> = {
   'table': Table,
   'side-nav': SideNav,
   'date-picker': DatePicker,
+  'time-picker': TimePicker,
   'file-upload': FileUpload,
 };
 

@@ -20,10 +20,10 @@ import { Button } from '@otbon/react';
 
 ## 컴포넌트
 
-47종. 이름과 props는 웹·React Native·Flutter가 같다.
+48종. 이름과 props는 웹·React Native·Flutter가 같다.
 
 - **행동**: Button, IconButton, TextButton, Fab, SplitButton
-- **입력**: TextField, TextArea, Select, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, SearchField, SegmentedControl, Slider, OtpField, DatePicker
+- **입력**: TextField, TextArea, Select, Checkbox, CheckboxGroup, RadioGroup, Radio, Switch, SearchField, SegmentedControl, Slider, OtpField, DatePicker, TimePicker
 - **표시**: Badge, TagGroup, Tag, Avatar, AvatarGroup, Card, CardMedia, CardBody, CardTitle, CardMeta, List, ListItem, Divider, Rating, Accordion, Carousel, Timeline, Table, FileUpload
 - **피드백**: Spinner, Toast(`ToastProvider`, `toast.show`), Dialog, Skeleton, EmptyState, Banner, ProgressBar
 - **겹침**: Tooltip, BottomSheet, Menu, Popover, Drawer

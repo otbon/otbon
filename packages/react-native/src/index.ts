@@ -90,5 +90,8 @@ export { Table } from './Table/Table';
 export type { TableProps, TableColumn, TableSort } from './Table/Table';
 export { DatePicker, Calendar } from './DatePicker/DatePicker';
 export type { DatePickerProps } from './DatePicker/DatePicker';
+export { TimePicker, TimeColumns } from './TimePicker/TimePicker';
+export type { TimePickerProps } from './TimePicker/TimePicker';
+export { formatKoreanTime } from './TimePicker/time';
 export { FileUpload, formatBytes } from './FileUpload/FileUpload';
 export type { FileUploadProps, FileUploadItem } from './FileUpload/FileUpload';

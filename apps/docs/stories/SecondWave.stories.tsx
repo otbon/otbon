@@ -1,6 +1,6 @@
 import { ChartBar, Gear, House, List, MapTrifold, PencilSimple, Plus, Receipt } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
-import { Accordion, Banner, Breadcrumb, Button, Carousel, DatePicker, Drawer, Fab, FileUpload, SideNav, Table, OtpField, SplitButton, Timeline, Pagination, Popover, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, TextButton } from '@otbon/react';
+import { Accordion, Banner, Breadcrumb, Button, Carousel, DatePicker, Drawer, TimePicker, Fab, FileUpload, SideNav, Table, OtpField, SplitButton, Timeline, Pagination, Popover, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, TextButton } from '@otbon/react';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({ title: '2차/모음', parameters: { controls: { disable: true } } });
@@ -294,6 +294,16 @@ export const DatePickerStory = meta.story({
     <div className="sb-stack" style={{ maxWidth: 360, minHeight: 460 }}>
       <DatePicker label="방문 날짜" defaultValue="2026-12-10" description="평일만 고를 수 있어요" isDateUnavailable={(d) => [0, 6].includes(new Date(d).getDay())} />
       <DatePicker label="생일" />
+    </div>
+  ),
+});
+
+export const TimePickerStory = meta.story({
+  name: 'TimePicker',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 360, minHeight: 420 }}>
+      <TimePicker label="공개 시간" defaultValue="15:30" minuteStep={10} />
+      <TimePicker label="방문 시간" minValue="09:00" maxValue="18:00" minuteStep={30} />
     </div>
   ),
 });

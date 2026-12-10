@@ -293,5 +293,49 @@
         "$value": "{color.fg.on-accent-strong}"
       }
     }
+  },
+  "time-picker": {
+    "$description": "docs/specs/time-picker.md",
+    "item-height": {
+      "$type": "dimension",
+      "$value": "{size.touch-min}",
+      "$description": "Seed time-picker 44"
+    },
+    "column-width": {
+      "$type": "dimension",
+      "$value": "{dimension.64}",
+      "$description": "원티드 TimeView 열 60"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "원티드 좌우 8"
+    },
+    "item-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Seed r2 8, 원티드 8"
+    },
+    "item-type": {
+      "$type": "typography",
+      "$value": "{type.label-lg}",
+      "$description": "달력 날짜와 같다"
+    },
+    "color": {
+      "$type": "color",
+      "item": {
+        "$value": "{color.fg.default}"
+      },
+      "item-disabled": {
+        "$value": "{color.fg.disabled}"
+      },
+      "selected-bg": {
+        "$value": "{color.bg.selected}",
+        "$description": "Seed 선택 띠 bg.neutral-weak(옅은 회색)"
+      },
+      "selected-fg": {
+        "$value": "{color.fg.default}"
+      }
+    }
   }
 }

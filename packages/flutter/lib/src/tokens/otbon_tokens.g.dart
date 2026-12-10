@@ -53,6 +53,7 @@ class OtbonTokens {
     required this.searchField,
     required this.otp,
     required this.calendar,
+    required this.timePicker,
     required this.topBar,
     required this.tabBar,
     required this.tabs,
@@ -119,6 +120,7 @@ class OtbonTokens {
   final OtbonSearchFieldTokens searchField;
   final OtbonOtpTokens otp;
   final OtbonCalendarTokens calendar;
+  final OtbonTimePickerTokens timePicker;
   final OtbonTopBarTokens topBar;
   final OtbonTabBarTokens tabBar;
   final OtbonTabsTokens tabs;
@@ -1000,6 +1002,48 @@ class OtbonTopBarColorTokens {
   final Color bg;
   final Color fg;
   final Color border;
+}
+
+/// time-picker
+@immutable
+class OtbonTimePickerTokens {
+  const OtbonTimePickerTokens({
+    required this.itemHeight,
+    required this.columnWidth,
+    required this.gap,
+    required this.itemRadius,
+    required this.itemType,
+    required this.color,
+  });
+
+  /// Seed time-picker 44
+  final double itemHeight;
+  /// 원티드 TimeView 열 60
+  final double columnWidth;
+  /// 원티드 좌우 8
+  final double gap;
+  /// Seed r2 8, 원티드 8
+  final double itemRadius;
+  /// 달력 날짜와 같다
+  final TextStyle itemType;
+  final OtbonTimePickerColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonTimePickerColorTokens {
+  const OtbonTimePickerColorTokens({
+    required this.item,
+    required this.itemDisabled,
+    required this.selectedBg,
+    required this.selectedFg,
+  });
+
+  final Color item;
+  final Color itemDisabled;
+  /// Seed 선택 띠 bg.neutral-weak(옅은 회색)
+  final Color selectedBg;
+  final Color selectedFg;
 }
 
 /// calendar

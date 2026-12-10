@@ -16,7 +16,7 @@
 
 - **시작** (선택): 뒤로 가기(`CaretLeft`) 또는 닫기(`X`, 모달로 연 화면). 첫 화면(탭의 루트)은 비우거나 로고.
 - **제목** (선택): 한 줄, 넘치면 말줄임.
-- **끝** (선택): IconButton 최대 2개, 또는 TextButton 하나("완료", "저장").
+- **끝** (선택): IconButton 최대 2개, 또는 TextButton 하나("완료", "저장"). 세 번째 행동이 필요하면 두 번째 자리를 "더보기"(Menu)로 바꿔 그 안에 넣거나, 자주 쓰면 하단 TabBar로 옮긴다. 국내 서비스 다섯 곳 모두 1~2개였다(docs/research/component-metrics.md 27). 화면을 옮기는 아이콘은 `IconButton`의 `href`를 쓴다.
 
 ## 데스크톱: Header
 

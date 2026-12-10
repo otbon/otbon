@@ -1,6 +1,6 @@
 # 폼
 
-- 쓰는 컴포넌트: [TextField](../specs/text-field.md), [TextArea](../specs/text-area.md), [Select](../specs/select.md), [Checkbox](../specs/checkbox.md), [Radio](../specs/radio.md), [DatePicker](../specs/date-picker.md), [Button](../specs/button.md), [Toast](../specs/toast.md)
+- 쓰는 컴포넌트: [TextField](../specs/text-field.md), [TextArea](../specs/text-area.md), [Select](../specs/select.md), [Checkbox](../specs/checkbox.md), [Radio](../specs/radio.md), [DatePicker](../specs/date-picker.md), [TimePicker](../specs/time-picker.md), [Button](../specs/button.md), [Toast](../specs/toast.md)
 
 값을 받아 서버에 보내는 화면이에요(가입, 배송지, 문의, 프로필 고치기).
 

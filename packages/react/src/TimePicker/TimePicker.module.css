@@ -1,0 +1,36 @@
+/* docs/specs/time-picker.md · 실측 component-metrics 27절 */
+.columns {
+  display: flex;
+  gap: var(--ob-time-picker-gap);
+  padding: var(--ob-space-sm);
+}
+/* 다섯 줄이 보인다(Seed 220 = 44 × 5) */
+.column {
+  width: var(--ob-time-picker-column-width);
+  max-height: calc(var(--ob-time-picker-item-height) * 5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  outline: none;
+}
+.column::-webkit-scrollbar { display: none; }
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--ob-time-picker-item-height);
+  border-radius: var(--ob-time-picker-item-radius);
+  color: var(--ob-time-picker-color-item);
+  font-size: var(--ob-time-picker-item-type-font-size);
+  line-height: var(--ob-time-picker-item-type-line-height);
+  letter-spacing: var(--ob-time-picker-item-type-letter-spacing);
+  font-weight: var(--ob-time-picker-item-type-font-weight);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+}
+.item[data-hovered] { background: var(--ob-color-state-hover); }
+.item[data-pressed] { background: var(--ob-color-state-pressed); }
+.item[data-selected] { background: var(--ob-time-picker-color-selected-bg); color: var(--ob-time-picker-color-selected-fg); font-weight: var(--ob-font-weight-semibold); }
+.item[data-disabled] { color: var(--ob-time-picker-color-item-disabled); cursor: default; }
+.item[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: calc(var(--ob-focus-ring-width) * -1); }
