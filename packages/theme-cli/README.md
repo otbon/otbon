@@ -36,7 +36,7 @@ otbon/dist/            css · scss · js · json · native · dart · design
 
 ## 옷본 저장소에서
 
-저장소 루트에서 `pnpm otbon <명령>`으로 실행한다 (배포 후에는 `npx otbon`).
+저장소 루트에서 `pnpm otbon <명령>`으로 실행한다 (다른 프로젝트에서는 `npx @otbon/cli`, 설치한 뒤에는 `npx otbon`).
 
 | 명령 | 하는 일 |
 | --- | --- |

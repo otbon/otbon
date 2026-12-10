@@ -14,7 +14,7 @@ export default function App() {
 }
 ```
 
-- 브랜드 테마: `npx otbon init`이 만든 `./otbon/dist/native`를 `themes`로 넘긴다(`<OtbonProvider themes={themes}>`). 넘기지 않으면 기본 테마.
+- 브랜드 테마: `npx @otbon/cli init`이 만든 `./otbon/dist/native`를 `themes`로 넘긴다(`<OtbonProvider themes={themes}>`). 넘기지 않으면 기본 테마.
 - 글꼴: 앱에서 Pretendard 정적 글꼴 4개를 `Pretendard-Regular`·`-Medium`·`-SemiBold`·`-Bold` 이름으로 불러온다(ADR-0005). 다른 이름이면 `fonts`로 알려 준다.
 
 | 컴포넌트 | 스펙 |

@@ -5,7 +5,7 @@
 ## 쓰기
 
 ```tsx
-import '@otbon/tokens/css';        // 기본 테마. 내 브랜드는 npx otbon init 후 './otbon/dist/css/tokens.css'
+import '@otbon/tokens/css';        // 기본 테마. 내 브랜드는 npx @otbon/cli init 후 './otbon/dist/css/tokens.css'
 import '@otbon/react/styles.css';  // 컴포넌트 스타일
 import { Button } from '@otbon/react';
 

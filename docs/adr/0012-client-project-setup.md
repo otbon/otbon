@@ -58,6 +58,6 @@
 
 ## 결과
 
-- 고객 프로젝트에서 `npx otbon init` 한 번으로 웹·RN·Flutter 토큰과 DESIGN.md가 생긴다.
+- 고객 프로젝트에서 `npx @otbon/cli init` 한 번으로 웹·RN·Flutter 토큰과 DESIGN.md가 생긴다.
 - 옷본 토큰이 바뀌면(패키지 업데이트) `otbon build`로 다시 만든다. 브랜드 값은 그대로 남는다.
 - 다음 단계인 시작 템플릿(vite-react, next, expo)은 이 명령으로 브랜드를 넣는다.

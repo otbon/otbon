@@ -20,7 +20,6 @@
 | RN 컴포넌트 | `@otbon/react-native` | npm | 조직 otbon |
 | 아이콘 | `@otbon/icons` | npm | 조직 otbon |
 | 린트 규칙 | `@otbon/lint-config` | npm | 조직 otbon |
-| 짧은 실행 명령 | `otbon` (`npx otbon init`) | npm | 개인 계정 (scope 없는 패키지는 조직이 소유할 수 없음) |
 | 프로젝트 생성 | `create-otbon-app` | npm | 개인 계정 |
 | Flutter | `otbon_flutter` | 처음엔 git 의존성, 안정되면 pub.dev | 개인 계정 |
 
@@ -38,6 +37,12 @@
 - Changesets로 관리하고, `@otbon/*` 패키지는 **모두 같은 버전 번호**를 쓴다(fixed 모드). 웹·RN·토큰이 서로 맞는 조합인지 번호만 보고 알 수 있다.
 - v1.0 전까지는 `0.x`로 배포한다. 0.x에서는 마이너 버전에서도 바뀔 수 있음을 README에 밝힌다.
 - v1.0(Phase 9) 이후에는 Semver를 지킨다. 토큰 이름이 바뀌는 것은 메이저 변경이다.
+
+### 4. 짧은 이름 `otbon`은 쓰지 않는다 (2026-12-10 추가)
+
+- 0.1.0 배포 때 npm이 `otbon` 이름을 거절했다. 이미 있는 `motion` 패키지와 이름이 너무 비슷하다는 이유다(이름 사칭 방지 규칙).
+- 그래서 scope 없는 짧은 패키지는 두지 않는다. 설치 전에는 `npx @otbon/cli init`, `@otbon/cli`를 설치한 프로젝트에서는 `npx otbon init`(패키지의 실행 이름은 그대로 `otbon`)으로 쓴다.
+- `create-otbon-app`은 그대로 쓴다(`npm create otbon-app`).
 
 ## 검토한 대안
 

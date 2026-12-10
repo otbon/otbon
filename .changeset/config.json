@@ -5,8 +5,7 @@
   "fixed": [
     [
       "@otbon/*",
-      "create-otbon-app",
-      "otbon"
+      "create-otbon-app"
     ]
   ],
   "linked": [],
