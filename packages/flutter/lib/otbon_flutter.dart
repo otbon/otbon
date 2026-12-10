@@ -31,3 +31,6 @@ export 'src/feedback/skeleton.dart';
 export 'src/feedback/toast.dart';
 export 'src/overlay/menu.dart';
 export 'src/overlay/tooltip.dart';
+export 'src/navigation/tab_bar.dart';
+export 'src/navigation/tabs.dart';
+export 'src/navigation/top_bar.dart';
