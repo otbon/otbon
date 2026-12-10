@@ -100,8 +100,13 @@ export function OtpField({ label, isLabelHidden, length = 6, value, defaultValue
           selection={{ start: current.length, end: current.length }}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          // 칸 전체를 덮는 보이지 않는 입력칸(누르면 키보드가 뜬다). opacity 0이면 Android에서 포커스를 받지 않아 글자색만 지운다
-          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, color: 'transparent', backgroundColor: 'transparent', fontSize: 16, padding: 0 }}
+          // 칸 전체를 덮는 보이지 않는 입력칸(누르면 키보드가 뜬다).
+          // opacity 0이면 Android에서 포커스를 받지 않고, 글자색 transparent는 Android(새 구조)에서 무시돼 숫자가 비친다.
+          // 그래서 거의 0인 opacity로 숨긴다
+          underlineColorAndroid="transparent"
+          cursorColor="transparent"
+          selectionColor="transparent"
+          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.011, color: 'transparent', backgroundColor: 'transparent', fontSize: 16, padding: 0 }}
         />
       </View>
       <FieldFooter description={description} errorMessage={errorMessage} isInvalid={invalid} />
