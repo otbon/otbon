@@ -8,14 +8,15 @@ import { sections } from './src/sections';
 
 // 옷본 React Native 컴포넌트 미리보기. 웹 Storybook의 '모음'과 같은 내용을 기기에서 본다.
 export default function App() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     'Pretendard-Regular': require('pretendard/dist/public/static/Pretendard-Regular.otf'),
     'Pretendard-Medium': require('pretendard/dist/public/static/Pretendard-Medium.otf'),
     'Pretendard-SemiBold': require('pretendard/dist/public/static/Pretendard-SemiBold.otf'),
     'Pretendard-Bold': require('pretendard/dist/public/static/Pretendard-Bold.otf'),
   });
   const [mode, setMode] = useState<OtbonMode>('light');
-  if (!fontsLoaded) return null;
+  // 글꼴을 못 불러와도 빈 화면으로 멈추지 않고 기본 글꼴로 그린다
+  if (!fontsLoaded && !fontError) return null;
   return (
     <SafeAreaProvider>
       <OtbonProvider mode={mode}>
