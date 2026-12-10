@@ -5,7 +5,8 @@
   "description": "옷본 Flutter 위젯 미리보기(웹·iOS)",
   "scripts": {
     "build": "node tool/sync_themes.mjs",
-    "web": "node tool/sync_themes.mjs && node ../../packages/flutter/tool/flutter.mjs build web --release --no-web-resources-cdn"
+    "web": "node tool/sync_themes.mjs && node ../../packages/flutter/tool/flutter.mjs build web --release --no-web-resources-cdn",
+    "test": "node ../../packages/flutter/tool/flutter.mjs test && node ../../packages/flutter/tool/flutter.mjs analyze"
   },
   "dependencies": {
     "@otbon/tokens": "workspace:*",

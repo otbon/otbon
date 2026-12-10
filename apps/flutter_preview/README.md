@@ -17,3 +17,7 @@ pnpm --filter @otbon/flutter-preview build
 ```
 
 웹은 주소로 고를 수 있다: `?theme=finance&mode=dark&open=sheet` (`open`: sheet·dialog·menu·toast를 열어 둔 채로).
+
+iOS 빌드가 `resource fork, Finder information, or similar detritus not allowed`로 멈추면 저장소가 iCloud Drive로 동기화되는 폴더(예: '데스크탑 및 문서' 동기화를 켠 `~/Documents`) 안에 있어서다. `flutter clean && xattr -cr .`로 안 되면 동기화하지 않는 폴더에 저장소를 복제해 거기서 실행한다.
+
+Xcode 27부터는 Simulator 앱이 Device Hub(`Xcode.app/Contents/Applications/DeviceHub.app`)로 바뀌었다. 시뮬레이터는 `xcrun simctl boot "iPhone 17"`로 켠다.

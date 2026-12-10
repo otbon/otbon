@@ -95,5 +95,24 @@ void main() {
     expect(find.text('리뷰 내용'), findsOneWidget);
     expect(left(), closeTo(first + 120, 0.5));
     expect(find.bySemanticsLabel('리뷰 1,234'), findsOneWidget);
+
+    // 가로 스크롤 탭도 접근성 검사(탭 목록 아래는 탭만)를 통과한다
+    await tester.pumpWidget(
+      wrap(
+        SizedBox(
+          width: 200,
+          child: OtbonTabs(
+            variant: OtbonTabsVariant.scrollable,
+            selectedId: 'a',
+            semanticLabel: '카테고리',
+            items: [
+              for (final l in ['a', 'b', 'c', 'd', 'e']) OtbonTabsItem(id: l, label: '탭 $l'),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

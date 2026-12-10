@@ -172,19 +172,15 @@ class _OtbonTabsState extends State<OtbonTabs> {
           ),
       ],
     );
-    return Semantics(
-      container: true,
-      role: SemanticsRole.tabBar,
-      explicitChildNodes: true,
-      label: widget.semanticLabel,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(width: t.borderWidth.v1, color: tb.color.border),
-          ),
+    // 탭 목록 역할은 탭들을 바로 감싸야 한다(스크롤 노드가 사이에 끼면 접근성 검사에서 오류)
+    final list = Semantics(container: true, role: SemanticsRole.tabBar, explicitChildNodes: true, label: widget.semanticLabel, child: row);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(width: t.borderWidth.v1, color: tb.color.border),
         ),
-        child: fixed ? row : SingleChildScrollView(controller: _scroll, scrollDirection: Axis.horizontal, child: row),
       ),
+      child: fixed ? list : SingleChildScrollView(controller: _scroll, scrollDirection: Axis.horizontal, child: list),
     );
   }
 }
