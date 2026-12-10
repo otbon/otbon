@@ -8,14 +8,15 @@ import { Badge, Button, EmptyState, List, ListItem, OtbonProvider, TextField, To
 import themes from './otbon/dist/native';
 
 export default function App() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     'Pretendard-Regular': require('pretendard/dist/public/static/Pretendard-Regular.otf'),
     'Pretendard-Medium': require('pretendard/dist/public/static/Pretendard-Medium.otf'),
     'Pretendard-SemiBold': require('pretendard/dist/public/static/Pretendard-SemiBold.otf'),
     'Pretendard-Bold': require('pretendard/dist/public/static/Pretendard-Bold.otf'),
   });
   const scheme = useColorScheme();
-  if (!fontsLoaded) return null;
+  // 글꼴을 못 불러와도 빈 화면에 멈추지 않고 기본 글꼴로 그린다
+  if (!fontsLoaded && !fontError) return null;
   return (
     <SafeAreaProvider>
       <OtbonProvider themes={themes}>
