@@ -196,7 +196,9 @@ class _OtbonCalendarState extends State<OtbonCalendar> {
 
     return Padding(
       padding: EdgeInsets.fromLTRB(c.padding, 0, c.padding, c.padding),
+      // 가로로만 가운데에 둔다. 세로까지 늘어나면 시트가 최대 높이로 커진다
       child: Center(
+        heightFactor: 1,
         child: SizedBox(
           width: c.cell * 7,
           child: Column(

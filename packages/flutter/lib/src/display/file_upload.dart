@@ -123,8 +123,9 @@ class OtbonFileUpload extends StatelessWidget {
       width: f.tile,
       height: f.tile,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: f.color.thumbBg,
+      decoration: BoxDecoration(color: f.color.thumbBg, borderRadius: radius),
+      // 테두리는 사진·오류 덮개 위에 그린다. 아래에 두면 모서리에서 덮개에 가려 끊겨 보인다
+      foregroundDecoration: BoxDecoration(
         borderRadius: radius,
         border: Border.all(color: item.status == OtbonFileUploadStatus.error ? f.color.error : f.color.border),
       ),

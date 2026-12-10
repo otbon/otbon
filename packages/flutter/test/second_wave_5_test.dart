@@ -81,6 +81,9 @@ void main() {
     expect(find.text('2026년 12월 10일'), findsOneWidget);
     await tester.tap(find.text('2026년 12월 10일'));
     await tester.pumpAndSettle();
+    // 달력은 내용 높이만큼만 차지한다(시트가 최대 높이로 늘어나지 않는다)
+    final cal = tester.getSize(find.byType(OtbonCalendar));
+    expect(cal.height, lessThan(tester.view.physicalSize.height / tester.view.devicePixelRatio * 0.6));
     await tester.tap(find.bySemanticsLabel(RegExp(r'^12월 24일')));
     await tester.pumpAndSettle();
     expect(value, '2026-12-24');
