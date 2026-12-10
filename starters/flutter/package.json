@@ -1,0 +1,13 @@
+{
+  "name": "otbon-starter-flutter",
+  "version": "0.0.0",
+  "private": true,
+  "description": "브랜드 토큰을 만드는 옷본 CLI만 쓴다. 앱은 flutter 명령으로 실행한다",
+  "scripts": {
+    "otbon:build": "otbon build",
+    "build": "otbon build"
+  },
+  "devDependencies": {
+    "@otbon/cli": "workspace:*"
+  }
+}

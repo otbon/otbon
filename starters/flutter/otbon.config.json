@@ -1,0 +1,13 @@
+{
+  "name": "my-app",
+  "brandColor": "#3088ff",
+  "grayTemperature": "cool",
+  "font": [],
+  "shape": "rounded",
+  "density": "default",
+  "onAccent": "auto",
+  "contrast": "perceptual",
+  "out": "otbon",
+  "designMd": "DESIGN.md",
+  "dartTheme": "lib/otbon_theme.dart"
+}

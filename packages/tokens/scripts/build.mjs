@@ -144,4 +144,4 @@ mkdirSync(`${DIST}design`, { recursive: true });
 writeFileSync(`${DIST}design/DESIGN.md`, formatDesignMd(resolved, { brand: BRAND, config: brandConfig }));
 
 if (!DIST_OVERRIDE) await import('./preview.mjs');
-console.log(`\n옷본 토큰 빌드 완료 (브랜드: ${BRAND}) → packages/tokens/dist`);
+console.log(`\n옷본 토큰 빌드 완료 (브랜드: ${BRAND}) → ${DIST_OVERRIDE ?? 'packages/tokens/dist'}`);

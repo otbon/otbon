@@ -17,6 +17,7 @@ Phase 7은 세 번째 구현인 Flutter(`otbon_flutter`)다. 웹(@otbon/react)·
 
 1. **패키지**: `packages/flutter`(Dart 패키지 이름 `otbon_flutter`).
    - 처음에는 git 의존성으로 쓴다(ADR-0006): `git: {url, path: packages/flutter, ref: 태그}`.
+   - 태그는 Changesets가 npm 배포 때 만드는 `@otbon/cli@<버전>`을 쓴다(모든 패키지가 같은 번호). 시작 템플릿(`npm create otbon-app --template flutter`)이 이 태그로 고정한다.
    - 안정되면 pub.dev에 올린다.
    - 최소 버전은 Dart 3.8 / Flutter 3.32이다. 검사는 지금 안정판(3.50)으로 한다.
 2. **토큰은 타입이 있는 객체로 넘긴다**
@@ -62,6 +63,7 @@ Phase 7은 세 번째 구현인 Flutter(`otbon_flutter`)다. 웹(@otbon/react)·
     - 위젯 테스트(`flutter test`): 역할, 상태, 동작을 본다.
     - `flutter analyze`(`flutter_lints`): 코드 규칙을 본다.
     - 미리보기 앱(`apps/flutter_preview`): 웹으로 빌드해서 라이트·다크·브랜드 테마를 화면으로 확인한다. 실제 iOS 기기 확인은 미리보기 앱을 Mac에서 실행해 한다.
+    - 미리보기 앱 테스트는 앱 전체를 iPhone 크기로 그리고 스크롤한다. 시뮬레이터처럼 접근성 정보를 켠 채로 돌아서, 접근성 역할 검사(탭 목록 아래는 탭만 등)에 걸리는 실수를 잡는다.
 
 ## 검토한 대안
 

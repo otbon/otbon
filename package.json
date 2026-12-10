@@ -19,6 +19,7 @@
     "starter:vite": "turbo run build --filter=otbon-starter-vite-react^... && pnpm --filter otbon-starter-vite-react dev",
     "starter:next": "turbo run build --filter=otbon-starter-next^... && pnpm --filter otbon-starter-next dev",
     "starter:expo": "turbo run build --filter=otbon-starter-expo^... && pnpm --filter otbon-starter-expo start",
+    "starter:flutter": "turbo run build --filter=otbon-starter-flutter... && cd starters/flutter && flutter create --platforms=ios,android,web --empty --no-pub --project-name my_app . && flutter run",
     "site": "turbo run build --filter=@otbon/site^... && pnpm --filter @otbon/site dev"
   },
   "devDependencies": {

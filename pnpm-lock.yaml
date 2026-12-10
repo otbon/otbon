@@ -380,6 +380,12 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  starters/flutter:
+    devDependencies:
+      '@otbon/cli':
+        specifier: workspace:*
+        version: link:../../packages/theme-cli
+
   starters/next:
     dependencies:
       '@otbon/react':

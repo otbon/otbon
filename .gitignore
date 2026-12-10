@@ -43,4 +43,14 @@ starters/*/otbon/
 starters/*/DESIGN.md
 starters/next/.next/
 starters/next/next-env.d.ts
+starters/flutter/lib/otbon_theme.dart
+starters/flutter/.dart_tool/
+starters/flutter/build/
+starters/flutter/.metadata
+starters/flutter/pubspec.lock
+starters/flutter/web/
+starters/flutter/test/
+starters/flutter/.gitignore
+starters/flutter/*.iml
+starters/flutter/.idea/
 .expo/

@@ -50,9 +50,43 @@ function writePackageJson(dir, name) {
   writeFileSync(file, JSON.stringify(pkg, null, 2) + '\n');
 }
 
+/** Dart 패키지 이름: 소문자·숫자·밑줄, 숫자로 시작하지 않는다 */
+const dartName = (name) => {
+  const n = name.replace(/-/g, '_').replace(/[^a-z0-9_]/g, '');
+  return /^[a-z]/.test(n) ? n : `app_${n}`;
+};
+
+/**
+ * Flutter 템플릿: pubspec 이름을 바꾸고, 저장소 안 경로 의존성을 배포된 옷본(git 태그)으로 바꾼다.
+ * otbon_flutter 는 pub.dev 가 아니라 git 의존성이고, 같은 번호의 @otbon/cli 배포 태그에 고정한다(ADR-0014).
+ */
+function writePubspec(dir, name) {
+  const file = join(dir, 'pubspec.yaml');
+  if (!existsSync(file)) return;
+  const s = readFileSync(file, 'utf8')
+    .replace(/^name: .*$/m, `name: ${dartName(name)}`)
+    .replace(/  otbon_flutter:\n    path: .*\n/, `  otbon_flutter:\n    git:\n      url: https://github.com/otbon/otbon.git\n      path: packages/flutter\n      ref: '@otbon/cli@${VERSION}'\n`);
+  writeFileSync(file, s);
+}
+
+/** flutter 명령이 있으면 iOS·Android 프로젝트를 만든다(lib/ 등 이미 있는 파일은 그대로 둔다) */
+function flutterCreate(dir, name) {
+  try {
+    execFileSync('flutter', ['--version'], { stdio: 'ignore', shell: process.platform === 'win32' });
+  } catch {
+    return false;
+  }
+  execFileSync('flutter', ['create', '--platforms=ios,android', '--project-name', dartName(name), '--empty', '--no-pub', '.'], {
+    cwd: dir,
+    stdio: 'ignore',
+    shell: process.platform === 'win32',
+  });
+  return true;
+}
+
 /** 템플릿 안의 my-app 을 프로젝트 이름으로 */
 function rename(dir, name) {
-  for (const f of ['README.md', 'index.html', 'app.json', 'app/layout.tsx']) {
+  for (const f of ['README.md', 'index.html', 'app.json', 'app/layout.tsx', 'lib/main.dart']) {
     const file = join(dir, f);
     if (!existsSync(file)) continue;
     let s = readFileSync(file, 'utf8').replaceAll('my-app', name);
@@ -97,6 +131,7 @@ export async function main(argv = process.argv.slice(2)) {
   cpSync(join(templatesDir(), template), dir, { recursive: true, filter: (src) => !SKIP.has(basename(src)) });
   if (existsSync(join(dir, '_gitignore'))) renameSync(join(dir, '_gitignore'), join(dir, '.gitignore'));
   writePackageJson(dir, name);
+  writePubspec(dir, name);
   rename(dir, name);
   if (interactive) p.log.success(`${TEMPLATES[template].label} 템플릿을 ${relative(process.cwd(), dir) || '.'} 에 복사했다`);
 
@@ -113,7 +148,15 @@ export async function main(argv = process.argv.slice(2)) {
 
   const pm = packageManager();
   const run = pm === 'npm' ? 'npm run' : pm;
-  const steps = [`cd ${relative(process.cwd(), dir) || '.'}`, `${pm} install`, `${run} ${TEMPLATES[template].dev}`].join('\n');
+  const cd = `cd ${relative(process.cwd(), dir) || '.'}`;
+  let steps;
+  if (template === 'flutter') {
+    // 브랜드 토큰은 위 init 이 이미 만들었다. npm install 은 나중에 브랜드를 바꿀 때(otbon:build) 필요하다
+    const made = flutterCreate(dir, name);
+    steps = [cd, ...(made ? [] : ['flutter create --platforms=ios,android --empty .   # flutter 를 설치한 뒤']), `${pm} install`, 'flutter run'].join('\n');
+  } else {
+    steps = [cd, `${pm} install`, `${run} ${TEMPLATES[template].dev}`].join('\n');
+  }
   if (interactive) p.outro(`다음:\n${steps}`);
   else console.log(`\n다음:\n${steps}`);
 }

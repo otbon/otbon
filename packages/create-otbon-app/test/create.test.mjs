@@ -38,6 +38,16 @@ try {
     assert(out.includes(dev), `${template}: 다음 할 일 안내`);
   }
   assert(JSON.parse(read('Shop App expo', 'app.json')).expo.slug === 'shop-app-expo', 'expo: app.json slug');
+
+  // Flutter: 다트 이름, 배포 태그에 고정한 git 의존성, init 이 만든 테마 파일
+  const fout = run('Shop App flutter', '--template', 'flutter', ...brand);
+  const pubspec = read('Shop App flutter', 'pubspec.yaml');
+  assert(pubspec.includes('name: shop_app_flutter'), 'flutter: pubspec 이름은 밑줄로');
+  assert(!pubspec.includes('path: ../../packages/flutter') && pubspec.includes(`ref: '@otbon/cli@${version}'`), 'flutter: otbon_flutter 를 배포 태그의 git 의존성으로');
+  assert(read('Shop App flutter', 'lib/otbon_theme.dart').includes('0xFFFF6F0F'), 'flutter: 브랜드로 lib/otbon_theme.dart');
+  assert(JSON.parse(read('Shop App flutter', 'otbon.config.json')).dartTheme === 'lib/otbon_theme.dart', 'flutter: otbon.config.json 의 dartTheme');
+  assert(read('Shop App flutter', 'lib/main.dart').includes("title: 'shop-app-flutter'") && existsSync(join(root, 'Shop App flutter', 'AGENTS.md')), 'flutter: 진입 파일 이름과 AGENTS.md');
+  assert(!existsSync(join(root, 'Shop App flutter', '.dart_tool')) && fout.includes('flutter run'), 'flutter: 빌드 결과는 복사하지 않고 다음 할 일 안내');
   assert(fails('Shop App next', '--template', 'next', ...brand)?.includes('비어 있지 않다'), '비어 있지 않은 폴더는 --force 없이 만들지 않음');
   assert(fails('other', '--template', 'svelte', ...brand)?.includes('템플릿'), '없는 템플릿은 오류');
 } finally {

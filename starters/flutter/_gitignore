@@ -1,0 +1,11 @@
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+*.iml
+.idea/
+
+# 옷본 CLI(브랜드 토큰을 만드는 Node 도구)
+node_modules/
+
+.DS_Store

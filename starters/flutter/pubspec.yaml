@@ -1,0 +1,18 @@
+name: my_app
+description: 옷본 디자인 시스템이 연결된 Flutter 앱
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  otbon_flutter:
+    path: ../../packages/flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
