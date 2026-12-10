@@ -1,0 +1,23 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+html[data-mode='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--ob-color-bg-surface);
+  color: var(--ob-color-fg-default);
+  font-family: var(--ob-font-family-sans);
+  font-size: var(--ob-type-body-md-font-size);
+  line-height: var(--ob-type-body-md-line-height);
+  -webkit-font-smoothing: antialiased;
+}

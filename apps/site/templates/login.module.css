@@ -1,0 +1,112 @@
+/* 로그인. 400 한 줄 기둥, 가운데 정렬 */
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: var(--ob-space-3xl) var(--ob-layout-margin-mobile);
+  background: var(--ob-color-bg-surface);
+  color: var(--ob-color-fg-default);
+}
+
+.column {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-xl);
+}
+
+.logo {
+  align-self: flex-start;
+  font-size: var(--ob-type-title-sm-font-size);
+  font-weight: var(--ob-type-title-sm-font-weight);
+  color: var(--ob-color-fg-accent);
+  text-decoration: none;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--ob-type-title-lg-font-family);
+  font-size: var(--ob-type-title-lg-font-size);
+  font-weight: var(--ob-type-title-lg-font-weight);
+  line-height: var(--ob-type-title-lg-line-height);
+  letter-spacing: var(--ob-type-title-lg-letter-spacing);
+  word-break: keep-all;
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-sm);
+}
+
+.brand {
+  height: var(--ob-button-size-xl-height);
+  border: 0;
+  border-radius: var(--ob-radius-control-xl);
+  font: inherit;
+  font-size: var(--ob-type-label-lg-font-size);
+  font-weight: var(--ob-font-weight-semibold);
+  cursor: pointer;
+}
+
+.brand:focus-visible {
+  outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus);
+  outline-offset: var(--ob-focus-ring-offset);
+}
+
+/* 카카오·Apple 버튼 색은 각 회사 디자인 가이드 값이다(옷본 토큰이 아님) */
+.kakao {
+  background: #fee500;
+  color: rgb(0 0 0 / 0.85);
+}
+
+.apple {
+  background: #000;
+  color: #fff;
+}
+
+:global([data-mode='dark']) .apple {
+  background: #fff;
+  color: #000;
+}
+
+.or {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ob-space-md);
+  color: var(--ob-color-fg-tertiary);
+  font-size: var(--ob-type-caption-font-size);
+}
+
+.or::before,
+.or::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--ob-color-border-subtle);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-lg);
+}
+
+.form > button {
+  margin-top: var(--ob-space-sm);
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--ob-space-sm);
+  color: var(--ob-color-fg-tertiary);
+}
+
+@media (min-width: 600px) {
+  .page {
+    padding-top: calc(var(--ob-space-3xl) * 2);
+  }
+}

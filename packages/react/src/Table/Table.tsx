@@ -6,6 +6,9 @@ import { CaretDownIcon, CaretUpIcon, CheckIcon, MinusIcon } from '../icons/inter
 import { cx } from '../utils/cx';
 import styles from './Table.module.css';
 
+/** 폭을 정하지 않은 열의 최소 폭. 앱(RN·Flutter)의 기본 열 폭과 같다 */
+const MIN_COL = 120;
+
 export interface TableColumn<T> {
   key: string;
   label: string;
@@ -87,7 +90,8 @@ export function Table<T extends { id: string }>({
               allowsSorting={c.isSortable}
               className={styles.th}
               data-align={c.align ?? 'start'}
-              style={c.width !== undefined ? { width: c.width } : undefined}
+              // 좁은 화면에서 열이 글자 하나 폭까지 줄지 않게, 폭을 정하지 않은 열도 120은 지킨다(넘치면 표 안에서 가로 스크롤)
+              style={{ width: c.width, minWidth: typeof c.width === 'number' ? c.width : MIN_COL }}
             >
               {({ sortDirection }) => (
                 <span className={styles.headInner}>

@@ -1,0 +1,58 @@
+/* 설정. 휴대폰은 화면 가득, 넓은 화면은 가운데 좁은 기둥(640) */
+.page {
+  min-height: 100vh;
+  background: var(--ob-color-bg-surface);
+  color: var(--ob-color-fg-default);
+}
+
+.main {
+  max-width: var(--ob-layout-container-narrow);
+  margin: 0 auto;
+  padding-bottom: var(--ob-space-3xl);
+}
+
+/* 묶음 사이는 굵은 구분 면 */
+.group {
+  border-top: var(--ob-space-sm) solid var(--ob-color-bg-subtle);
+  padding-top: var(--ob-space-lg);
+}
+
+.groupTitle {
+  margin: 0;
+  padding: 0 var(--ob-layout-margin-mobile) var(--ob-space-xs);
+  color: var(--ob-color-fg-tertiary);
+  font-size: var(--ob-type-label-md-font-size);
+  font-weight: var(--ob-font-weight-medium);
+}
+
+.switches {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--ob-layout-margin-mobile);
+}
+
+.row {
+  padding: var(--ob-space-sm) var(--ob-layout-margin-mobile);
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ob-space-xs);
+  color: var(--ob-color-fg-tertiary);
+  font-size: var(--ob-type-body-md-font-size);
+}
+
+.chevron {
+  font-size: var(--ob-size-icon-sm);
+  color: var(--ob-color-fg-tertiary);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ob-space-md);
+  padding: var(--ob-space-2xl) var(--ob-layout-margin-mobile) 0;
+  border-top: var(--ob-space-sm) solid var(--ob-color-bg-subtle);
+}

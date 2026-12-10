@@ -1,4 +1,5 @@
-// 사이트 메뉴. 시작하기 · 기초 · 컴포넌트 · 패턴 (ADR-0013)
+// 사이트 메뉴. 시작하기 · 기초 · 컴포넌트 · 패턴 · 템플릿 (ADR-0013)
+import { TEMPLATES } from '../templates';
 import { getPatterns, getSpecs, SPEC_GROUPS } from './content';
 
 export interface NavLink {
@@ -62,6 +63,12 @@ export function getNav(): NavSection[] {
       label: '패턴',
       href: '/patterns/',
       groups: [{ links: [{ href: '/patterns/', label: '개요' }] }, { links: getPatterns().map((p) => ({ href: `/patterns/${p.slug}/`, label: p.name })) }],
+    },
+    {
+      key: 'templates',
+      label: '템플릿',
+      href: '/templates/',
+      groups: [{ links: [{ href: '/templates/', label: '개요' }] }, { links: TEMPLATES.map((t) => ({ href: `/templates/${t.slug}/`, label: t.name })) }],
     },
   ];
 }

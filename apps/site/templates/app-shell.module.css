@@ -1,0 +1,43 @@
+/* 앱 기본 틀. 휴대폰 화면 기준, 넓은 화면에서는 가운데 430 */
+.app {
+  min-height: 100vh;
+  max-width: 430px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--ob-color-bg-surface);
+  color: var(--ob-color-fg-default);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-lg);
+  padding: var(--ob-space-sm) var(--ob-layout-margin-mobile) var(--ob-space-2xl);
+}
+
+.heading {
+  margin: var(--ob-space-sm) 0 0;
+  font-size: var(--ob-type-title-sm-font-size);
+  font-weight: var(--ob-type-title-sm-font-weight);
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--ob-space-xl) var(--ob-layout-gutter-mobile);
+}
+
+.price {
+  font-size: var(--ob-type-label-lg-font-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabBar {
+  position: sticky;
+  bottom: 0;
+}

@@ -656,3 +656,46 @@ html[data-mode='dark'] .code span {
     padding-top: var(--ob-space-3xl);
   }
 }
+
+/* ── 화면 템플릿 미리보기 ───────────────── */
+.template-frame {
+  margin: 0;
+  border: 1px solid var(--ob-color-border-default);
+  border-radius: var(--ob-radius-card);
+  overflow: hidden;
+}
+
+.template-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ob-space-md);
+  padding: var(--ob-space-sm) var(--ob-space-md);
+  border-bottom: 1px solid var(--ob-color-border-subtle);
+  background: var(--ob-color-bg-surface);
+}
+
+.template-stage {
+  padding: var(--ob-space-lg);
+  background: var(--ob-color-bg-subtle);
+}
+
+.template-room {
+  display: flex;
+  justify-content: center;
+}
+
+.template-scaled {
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--ob-radius-control-lg);
+  box-shadow: var(--ob-elevation-2);
+}
+
+.template-scaled iframe {
+  display: block;
+  max-width: none;
+  border: 0;
+  transform-origin: 0 0;
+  background: var(--ob-color-bg-surface);
+}
