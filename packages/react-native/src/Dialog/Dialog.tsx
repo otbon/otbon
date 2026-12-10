@@ -48,7 +48,8 @@ export function Dialog({ isOpen, onOpenChange, variant = 'confirm', title, descr
     } else onOpenChange(false);
   };
   return (
-    <Modal visible={isOpen} transparent animationType="fade" statusBarTranslucent navigationBarTranslucent onRequestClose={() => (dismissable ? cancel() : undefined)}>
+    // 앱의 뒤로 가기는 웹의 Esc처럼 언제나 '취소'다(처리 중만 막는다). 바깥을 눌러 닫는 것만 dismissable을 따른다
+    <Modal visible={isOpen} transparent animationType="fade" statusBarTranslucent navigationBarTranslucent onRequestClose={cancel}>
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: d.margin }}>
         <Pressable importantForAccessibility="no" accessibilityElementsHidden style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: d.color.overlay }} onPress={dismissable ? cancel : undefined} />
         <Animated.View

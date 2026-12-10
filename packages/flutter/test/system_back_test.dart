@@ -41,7 +41,7 @@ void main() {
     expect(find.text('항목'), findsNothing);
   });
 
-  testWidgets('대화상자: 확인형은 닫히고(취소), 위험형은 남는다', (tester) async {
+  testWidgets('대화상자: 뒤로 가기는 위험형도 취소로 닫는다', (tester) async {
     final ctx = await open(tester);
     bool? result;
     showOtbonDialog(context: ctx, title: '저장할까요?').then((v) => result = v);
@@ -50,9 +50,11 @@ void main() {
     expect(find.text('저장할까요?'), findsNothing);
     expect(result, false);
 
-    showOtbonDialog(context: ctx, title: '삭제할까요?', variant: OtbonDialogVariant.danger);
+    bool? deleted;
+    showOtbonDialog(context: ctx, title: '삭제할까요?', variant: OtbonDialogVariant.danger).then((v) => deleted = v);
     await tester.pumpAndSettle();
     await back(tester);
-    expect(find.text('삭제할까요?'), findsOneWidget);
+    expect(find.text('삭제할까요?'), findsNothing);
+    expect(deleted, false);
   });
 }

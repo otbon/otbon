@@ -116,7 +116,8 @@ class _DialogBodyState extends State<_DialogBody> {
     final t = OtbonTheme.of(context);
     final d = t.dialog;
     return PopScope(
-      canPop: widget.dismissable && !_pending,
+      // 뒤로 가기는 웹의 Esc처럼 언제나 '취소'다(처리 중만 막는다). 바깥을 눌러 닫는 것만 dismissable을 따른다(barrierDismissible)
+      canPop: !_pending,
       child: SafeArea(
         child: Center(
           child: Padding(
