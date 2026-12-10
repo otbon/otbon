@@ -47,13 +47,13 @@ Text('안녕하세요', style: t.type.bodyLg.copyWith(color: t.color.fg.base));
 
 ## 컴포넌트
 
-웹·RN과 같은 43개(1차 26개 + 2차 17개). 이름은 `Otbon` + 컴포넌트 이름이다.
+웹·RN과 같은 46개(1차 26개 + 2차 20개, 웹 전용 SideNav 빼고). 이름은 `Otbon` + 컴포넌트 이름이다.
 
 | 묶음 | 위젯 |
 | --- | --- |
 | 행동 | `OtbonButton`, `OtbonIconButton`, `OtbonTextButton`, `OtbonSpinner`, `OtbonFab`, `OtbonSplitButton` |
-| 입력 | `OtbonTextField`, `OtbonTextArea`, `OtbonSelect`, `OtbonCheckbox`(+`Group`), `OtbonRadioGroup`·`OtbonRadio`, `OtbonSwitch`, `OtbonSearchField`, `OtbonSegmentedControl`, `OtbonSlider`·`OtbonRangeSlider`, `OtbonOtpField` |
-| 표시 | `OtbonBadge`, `OtbonTagGroup`·`OtbonTag`, `OtbonAvatar`(+`Group`), `OtbonCard`, `OtbonListItem`, `OtbonDivider`, `OtbonRating`, `OtbonAccordion`, `OtbonCarousel`, `OtbonTimeline` |
+| 입력 | `OtbonTextField`, `OtbonTextArea`, `OtbonSelect`, `OtbonCheckbox`(+`Group`), `OtbonRadioGroup`·`OtbonRadio`, `OtbonSwitch`, `OtbonSearchField`, `OtbonSegmentedControl`, `OtbonSlider`·`OtbonRangeSlider`, `OtbonOtpField`, `OtbonDatePicker`·`OtbonCalendar` |
+| 표시 | `OtbonBadge`, `OtbonTagGroup`·`OtbonTag`, `OtbonAvatar`(+`Group`), `OtbonCard`, `OtbonListItem`, `OtbonDivider`, `OtbonRating`, `OtbonAccordion`, `OtbonCarousel`, `OtbonTimeline`, `OtbonTable`, `OtbonFileUpload` |
 | 피드백 | `otbonToast`·`OtbonToastHost`, `showOtbonDialog`, `OtbonSkeleton`, `OtbonEmptyState`, `OtbonBanner`, `OtbonProgressBar` |
 | 겹침 | `showOtbonBottomSheet`, `OtbonTooltip`, `OtbonMenu`·`showOtbonMenu`, `OtbonPopover`·`showOtbonPopover`, `showOtbonDrawer` |
 | 탐색 | `OtbonTopBar`, `OtbonTabBar`, `OtbonTabs`·`OtbonTabPanel`, `OtbonStepper`, `OtbonPagination`, `OtbonBreadcrumb` |

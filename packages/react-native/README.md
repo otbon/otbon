@@ -48,6 +48,9 @@ export default function App() {
 | Drawer | [drawer.md](https://github.com/otbon/otbon/blob/main/docs/specs/drawer.md) |
 | Fab | [fab.md](https://github.com/otbon/otbon/blob/main/docs/specs/fab.md) |
 | SplitButton | [split-button.md](https://github.com/otbon/otbon/blob/main/docs/specs/split-button.md) |
+| Table | [table.md](https://github.com/otbon/otbon/blob/main/docs/specs/table.md) |
+| DatePicker, Calendar | [date-picker.md](https://github.com/otbon/otbon/blob/main/docs/specs/date-picker.md) |
+| FileUpload | [file-upload.md](https://github.com/otbon/otbon/blob/main/docs/specs/file-upload.md) |
 | Avatar, AvatarGroup | [avatar.md](https://github.com/otbon/otbon/blob/main/docs/specs/avatar.md) |
 | TagGroup, Tag | [tag.md](https://github.com/otbon/otbon/blob/main/docs/specs/tag.md) |
 | Card, CardMedia, CardBody, CardTitle, CardMeta | [card.md](https://github.com/otbon/otbon/blob/main/docs/specs/card.md) |

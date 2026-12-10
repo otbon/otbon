@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { Accordion, Avatar, AvatarGroup, Badge, Banner, Breadcrumb, Carousel, Drawer, Fab, SplitButton, Timeline, Pagination, Popover, OtpField, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
+import { Accordion, Avatar, AvatarGroup, Badge, Banner, Breadcrumb, Carousel, DatePicker, Drawer, Fab, FileUpload, Table, SplitButton, Timeline, Pagination, Popover, OtpField, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
 
 // 미리보기용 아이콘(Phosphor Heart). size·color를 받는 아이콘 요소 예시
 const Heart = ({ size = 20, color = '#000', fill = false }: { size?: number; color?: string; fill?: boolean }) => (
@@ -413,6 +413,34 @@ export const sections: Array<{ title: string; render: () => ReactNode }> = [
           <Fab icon={<Heart />} accessibilityLabel="추가" variant="neutral" placement="none" />
         </Row>
         <SplitButton label="저장" items={[{ id: 'as', label: '다른 이름으로 저장' }, { id: 'draft', label: '임시 저장' }]} />
+      </View>
+    ),
+  },
+  {
+    title: 'Table',
+    render: () => (
+      <Table
+        label="주문 내역"
+        columns={[
+          { key: 'name', label: '상품', width: 140, isRowHeader: true },
+          { key: 'status', label: '상태', width: 96 },
+          { key: 'price', label: '금액', align: 'end', width: 110, isSortable: true },
+        ]}
+        sort={{ column: 'price', direction: 'descending' }}
+        rows={[
+          { id: '1', name: '구스 이불 세트', status: '배송 중', price: '129,000원' },
+          { id: '2', name: '메모리폼 베개', status: '배송 완료', price: '39,000원' },
+        ]}
+      />
+    ),
+  },
+  { title: 'DatePicker', render: () => <DatePicker label="방문 날짜" defaultValue="2026-12-10" description="평일만 고를 수 있어요" /> },
+  {
+    title: 'FileUpload',
+    render: () => (
+      <View style={{ gap: 16 }}>
+        <FileUpload label="사진" maxCount={10} onAdd={() => {}} onRemove={() => {}} items={[{ id: '1', name: '거실.jpg', previewUrl: img }, { id: '2', name: '침실.jpg', status: 'uploading', progress: 60 }]} />
+        <FileUpload label="서류" variant="file" onAdd={() => {}} onRemove={() => {}} items={[{ id: '1', name: '사업자등록증.pdf', size: 204800 }]} />
       </View>
     ),
   },

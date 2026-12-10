@@ -64,6 +64,10 @@ import { Button } from '@otbon/react';
 | Drawer | [drawer.md](https://github.com/otbon/otbon/blob/main/docs/specs/drawer.md) |
 | Fab | [fab.md](https://github.com/otbon/otbon/blob/main/docs/specs/fab.md) |
 | SplitButton | [split-button.md](https://github.com/otbon/otbon/blob/main/docs/specs/split-button.md) |
+| Table | [table.md](https://github.com/otbon/otbon/blob/main/docs/specs/table.md) |
+| SideNav | [side-nav.md](https://github.com/otbon/otbon/blob/main/docs/specs/side-nav.md) |
+| DatePicker | [date-picker.md](https://github.com/otbon/otbon/blob/main/docs/specs/date-picker.md) |
+| FileUpload | [file-upload.md](https://github.com/otbon/otbon/blob/main/docs/specs/file-upload.md) |
 
 ## 개발
 

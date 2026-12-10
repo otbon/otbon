@@ -267,5 +267,87 @@
         "$description": "꾸밈. 오늘의집 #bdbdbd"
       }
     }
+  },
+  "side-nav": {
+    "$description": "docs/specs/side-nav.md",
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      },
+      "$description": "토스페이먼츠 개발자센터 236"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "토스페이먼츠 8"
+    },
+    "item-height": {
+      "$type": "dimension",
+      "$value": "{dimension.36}",
+      "$description": "토스페이먼츠 34"
+    },
+    "item-padding-x": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "토스페이먼츠 12"
+    },
+    "item-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "토스페이먼츠 10"
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$description": "토스페이먼츠 1"
+    },
+    "indent": {
+      "$type": "dimension",
+      "$value": "{dimension.28}",
+      "$description": "하위 항목 왼쪽 여백(토스페이먼츠 28)"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}"
+    },
+    "chevron": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}",
+      "$description": "토스페이먼츠 16"
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.body-sm}",
+      "$description": "토스페이먼츠 14/500"
+    },
+    "section-type": {
+      "$type": "typography",
+      "$value": "{type.label-sm}"
+    },
+    "color": {
+      "$type": "color",
+      "fg": {
+        "$value": "{color.fg.secondary}"
+      },
+      "fg-current": {
+        "$value": "{color.fg.default}"
+      },
+      "bg-current": {
+        "$value": "{color.bg.selected}",
+        "$description": "토스페이먼츠 네이비 5%"
+      },
+      "section": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "icon": {
+        "$value": "{color.fg.tertiary}"
+      }
+    }
   }
 }

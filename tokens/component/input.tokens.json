@@ -227,5 +227,71 @@
         "$value": "{color.border.focus}"
       }
     }
+  },
+  "calendar": {
+    "$description": "docs/specs/date-picker.md",
+    "cell": {
+      "$type": "dimension",
+      "$value": "{size.touch-min}",
+      "$description": "Seed 48, 원티드 36"
+    },
+    "day": {
+      "$type": "dimension",
+      "$value": "{dimension.40}",
+      "$description": "날짜 원(Seed 42)"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "원티드 12"
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "{dimension.48}",
+      "$description": "Seed 48"
+    },
+    "weekday-height": {
+      "$type": "dimension",
+      "$value": "{dimension.32}"
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.title-sm}",
+      "$description": "Seed t5 bold"
+    },
+    "weekday-type": {
+      "$type": "typography",
+      "$value": "{type.label-sm}"
+    },
+    "day-type": {
+      "$type": "typography",
+      "$value": "{type.label-lg}",
+      "$description": "Seed t5 medium, 원티드 label2 medium"
+    },
+    "color": {
+      "$type": "color",
+      "title": {
+        "$value": "{color.fg.default}"
+      },
+      "weekday": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "day": {
+        "$value": "{color.fg.default}"
+      },
+      "day-outside": {
+        "$value": "{color.fg.disabled}"
+      },
+      "today": {
+        "$value": "{color.fg.accent}",
+        "$description": "원티드: 오늘은 브랜드 글자"
+      },
+      "selected-bg": {
+        "$value": "{color.bg.accent-strong}"
+      },
+      "selected-fg": {
+        "$value": "{color.fg.on-accent-strong}"
+      }
+    }
   }
 }

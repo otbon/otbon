@@ -534,5 +534,183 @@
         "$value": "{color.fg.tertiary}"
       }
     }
+  },
+  "table": {
+    "$description": "docs/specs/table.md",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control-lg}",
+      "$description": "원티드 12"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "원티드 20"
+    },
+    "head-padding-y": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "원티드 8"
+    },
+    "head-height": {
+      "$type": "dimension",
+      "$value": "{size.touch-min}",
+      "$description": "원티드 44"
+    },
+    "cell-padding-y": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "원티드 16보다 촘촘하게"
+    },
+    "head-type": {
+      "$type": "typography",
+      "$value": "{type.label-md}",
+      "$description": "원티드 label2 bold"
+    },
+    "cell-type": {
+      "$type": "typography",
+      "$value": "{type.body-md}",
+      "$description": "원티드 body1, 토스 TableRow 16"
+    },
+    "sort-icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}"
+    },
+    "color": {
+      "$type": "color",
+      "head": {
+        "$value": "{color.fg.secondary}"
+      },
+      "cell": {
+        "$value": "{color.fg.default}"
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$description": "바깥 테두리"
+      },
+      "divider": {
+        "$value": "{color.border.subtle}",
+        "$description": "줄 사이"
+      },
+      "row-selected": {
+        "$value": "{color.bg.selected}"
+      },
+      "bg": {
+        "$value": "{color.bg.surface}"
+      }
+    }
+  },
+  "file-upload": {
+    "$description": "docs/specs/file-upload.md",
+    "tile": {
+      "$type": "dimension",
+      "$value": "{dimension.80}",
+      "$description": "Seed attachment 80"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control-lg}",
+      "$description": "Seed r3(12)"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Seed 8"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.lg}",
+      "$description": "Seed 24"
+    },
+    "count-type": {
+      "$type": "typography",
+      "$value": "{type.caption}",
+      "$description": "Seed t2"
+    },
+    "remove": {
+      "$type": "dimension",
+      "$value": "{dimension.24}",
+      "$description": "사진 칸 위 ✕(Seed 24)"
+    },
+    "row-height": {
+      "$type": "dimension",
+      "$value": "{dimension.56}",
+      "$description": "파일 줄"
+    },
+    "row-padding-x": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "thumb": {
+      "$type": "dimension",
+      "$value": "{dimension.40}"
+    },
+    "thumb-radius": {
+      "$type": "dimension",
+      "$value": "{radius.thumbnail}"
+    },
+    "name-type": {
+      "$type": "typography",
+      "$value": "{type.label-md}"
+    },
+    "meta-type": {
+      "$type": "typography",
+      "$value": "{type.caption}"
+    },
+    "dropzone-height": {
+      "$type": "dimension",
+      "$value": "{dimension.96}",
+      "$description": "Seed 120보다 낮게(웹)"
+    },
+    "dropzone-type": {
+      "$type": "typography",
+      "$value": "{type.body-sm}"
+    },
+    "color": {
+      "$type": "color",
+      "border": {
+        "$value": "{color.border.default}"
+      },
+      "border-dragging": {
+        "$value": "{color.border.focus}"
+      },
+      "bg-dragging": {
+        "$value": "{color.bg.selected}"
+      },
+      "icon": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "count": {
+        "$value": "{color.fg.secondary}"
+      },
+      "name": {
+        "$value": "{color.fg.default}"
+      },
+      "meta": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "thumb-bg": {
+        "$value": "{color.bg.subtle}"
+      },
+      "remove-bg": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.6,
+          "hex": "#000000"
+        },
+        "$description": "사진 위 ✕ 바탕"
+      },
+      "remove-fg": {
+        "$value": "{color.white}"
+      },
+      "error": {
+        "$value": "{color.border.danger}"
+      }
+    }
   }
 }

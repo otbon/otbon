@@ -127,6 +127,16 @@ for (const f of ['title', 'title-past', 'description', 'time']) add(`timeline.co
 add('drawer.color.title', 'drawer.color.bg', TEXT);
 add('fab.color.fg', 'fab.color.bg', ON_BRAND);
 add('fab.color.neutral-fg', 'fab.color.neutral-bg', UI);
+add('table.color.head', 'table.color.bg', TEXT);
+add('table.color.cell', 'table.color.bg', TEXT);
+add('table.color.cell', 'table.color.row-selected', TEXT);
+for (const f of ['fg', 'fg-current']) add(`side-nav.color.${f}`, 'color.bg.canvas', TEXT);
+add('side-nav.color.fg-current', 'side-nav.color.bg-current', TEXT);
+add('side-nav.color.section', 'color.bg.canvas', TEXT);
+for (const f of ['title', 'day', 'weekday', 'today']) add(`calendar.color.${f}`, 'color.bg.surface-raised', TEXT);
+add('calendar.color.selected-fg', 'calendar.color.selected-bg', TEXT);
+for (const f of ['count', 'name', 'meta']) add(`file-upload.color.${f}`, 'color.bg.surface', TEXT);
+add('file-upload.color.icon', 'color.bg.surface', UI);
 
 const hex = (t) => t.value.hex ?? t.value;
 const rgb = converter('rgb');

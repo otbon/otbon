@@ -1,0 +1,105 @@
+/* docs/specs/date-picker.md · 실측 component-metrics 24절 */
+.input { display: flex; flex: 1; min-width: 0; align-items: center; font-size: var(--ob-input-value-type-font-size); line-height: var(--ob-input-value-type-line-height); font-variant-numeric: tabular-nums; }
+.segment { padding: 0 var(--ob-dimension-2); border-radius: var(--ob-radius-4); outline: none; caret-color: transparent; }
+.segment[data-type="literal"] { padding: 0; }
+.segment[data-placeholder] { color: var(--ob-input-default-placeholder); }
+.segment[data-focused] { background: var(--ob-calendar-color-selected-bg); color: var(--ob-calendar-color-selected-fg); }
+.trigger {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ob-size-control-sm);
+  height: var(--ob-size-control-sm);
+  margin-right: calc(var(--ob-space-xs) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ob-radius-control);
+  background: transparent;
+  color: var(--ob-color-fg-tertiary);
+  cursor: pointer;
+  outline: none;
+}
+.trigger svg { width: var(--ob-input-icon); height: var(--ob-input-icon); }
+.trigger[data-hovered] { background: var(--ob-color-state-hover); }
+.trigger[data-pressed] { background: var(--ob-color-state-pressed); }
+.trigger[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); }
+
+.popover {
+  box-sizing: border-box;
+  border: var(--ob-border-width-1) solid var(--ob-popover-color-border);
+  border-radius: var(--ob-popover-radius);
+  background: var(--ob-popover-color-bg);
+  box-shadow: var(--ob-popover-elevation);
+  outline: none;
+}
+.popover[data-entering] { animation: ob-cal-in var(--ob-motion-duration-fast) var(--ob-motion-easing-enter); }
+@keyframes ob-cal-in { from { opacity: 0; translate: 0 calc(var(--ob-space-xs) * -1); } }
+@media (prefers-reduced-motion: reduce) { .popover[data-entering] { animation: none; } }
+.dialog { outline: none; }
+.calendar { padding: var(--ob-calendar-padding); }
+.header { display: flex; align-items: center; justify-content: space-between; height: var(--ob-calendar-header-height); }
+.title {
+  margin: 0;
+  color: var(--ob-calendar-color-title);
+  font-size: var(--ob-calendar-title-type-font-size);
+  line-height: var(--ob-calendar-title-type-line-height);
+  letter-spacing: var(--ob-calendar-title-type-letter-spacing);
+  font-weight: var(--ob-calendar-title-type-font-weight);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ob-calendar-cell);
+  height: var(--ob-calendar-cell);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ob-radius-full);
+  background: transparent;
+  color: var(--ob-calendar-color-title);
+  cursor: pointer;
+  outline: none;
+}
+.nav svg { width: var(--ob-size-icon-md); height: var(--ob-size-icon-md); }
+.nav[data-hovered] { background: var(--ob-color-state-hover); }
+.nav[data-pressed] { background: var(--ob-color-state-pressed); }
+.nav[data-disabled] { color: var(--ob-color-fg-disabled); background: transparent; cursor: default; }
+.nav[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); }
+.grid { border-collapse: collapse; }
+.weekday {
+  height: var(--ob-calendar-weekday-height);
+  padding: 0;
+  color: var(--ob-calendar-color-weekday);
+  font-size: var(--ob-calendar-weekday-type-font-size);
+  line-height: var(--ob-calendar-weekday-type-line-height);
+  font-weight: var(--ob-calendar-weekday-type-font-weight);
+}
+/* 칸은 44(누르는 자리), 날짜 원은 40 */
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ob-calendar-cell);
+  height: var(--ob-calendar-cell);
+  border: calc((var(--ob-calendar-cell) - var(--ob-calendar-day)) / 2) solid transparent;
+  border-radius: var(--ob-radius-full);
+  background-clip: padding-box;
+  color: var(--ob-calendar-color-day);
+  font-size: var(--ob-calendar-day-type-font-size);
+  line-height: var(--ob-calendar-day-type-line-height);
+  letter-spacing: var(--ob-calendar-day-type-letter-spacing);
+  font-weight: var(--ob-calendar-day-type-font-weight);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+}
+.cell[data-outside-month] { visibility: hidden; }
+.cell[data-today] { color: var(--ob-calendar-color-today); font-weight: var(--ob-font-weight-bold); }
+.cell[data-hovered] { background-color: var(--ob-color-state-hover); }
+.cell[data-pressed] { background-color: var(--ob-color-state-pressed); }
+.cell[data-selected] { background-color: var(--ob-calendar-color-selected-bg); color: var(--ob-calendar-color-selected-fg); font-weight: var(--ob-font-weight-semibold); }
+.cell[data-disabled], .cell[data-unavailable] { color: var(--ob-calendar-color-day-outside); cursor: default; background-color: transparent; }
+.cell[data-unavailable] { text-decoration: line-through; }
+.cell[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: calc((var(--ob-calendar-day) - var(--ob-calendar-cell)) / 2); }

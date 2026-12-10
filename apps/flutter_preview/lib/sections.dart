@@ -706,4 +706,58 @@ final sections = <Demo>[
       ],
     ),
   ),
+  Demo(
+    'Table',
+    (context) => OtbonTable<(String, String, String)>(
+      label: '주문 내역',
+      rowId: (r) => r.$1,
+      sort: const OtbonTableSort('price', OtbonSortDirection.descending),
+      onSortChange: (_) {},
+      columns: [
+        OtbonTableColumn(key: 'name', label: '상품', cell: (r) => r.$1, width: 140),
+        OtbonTableColumn(key: 'status', label: '상태', cell: (r) => r.$2, width: 96),
+        OtbonTableColumn(key: 'price', label: '금액', cell: (r) => r.$3, width: 110, align: OtbonTableAlign.end, isSortable: true),
+      ],
+      rows: const [('구스 이불 세트', '배송 중', '129,000원'), ('메모리폼 베개', '배송 완료', '39,000원'), ('수납 바구니', '취소', '18,900원')],
+    ),
+  ),
+  Demo(
+    'DatePicker',
+    (context) => OtbonDatePicker(
+      label: '방문 날짜',
+      defaultValue: '2026-12-10',
+      description: '평일만 고를 수 있어요',
+      isDateUnavailable: (d) => [6, 7].contains(DateTime.parse(d).weekday),
+    ),
+  ),
+  Demo(
+    'FileUpload',
+    (context) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 16,
+      children: [
+        OtbonFileUpload(
+          label: '사진',
+          maxCount: 10,
+          onAdd: () {},
+          onRemove: (_) {},
+          items: const [
+            OtbonFileUploadItem(id: '1', name: '거실.jpg'),
+            OtbonFileUploadItem(id: '2', name: '침실.jpg', status: OtbonFileUploadStatus.uploading, progress: 60),
+            OtbonFileUploadItem(id: '3', name: '주방.jpg', status: OtbonFileUploadStatus.error, errorMessage: '10MB보다 커요'),
+          ],
+        ),
+        OtbonFileUpload(
+          label: '서류',
+          variant: OtbonFileUploadVariant.file,
+          onAdd: () {},
+          onRemove: (_) {},
+          items: const [
+            OtbonFileUploadItem(id: '1', name: '사업자등록증.pdf', size: 204800),
+            OtbonFileUploadItem(id: '2', name: '통장 사본.png', status: OtbonFileUploadStatus.uploading, progress: 40),
+          ],
+        ),
+      ],
+    ),
+  ),
 ];

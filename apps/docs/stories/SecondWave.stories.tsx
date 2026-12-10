@@ -1,6 +1,6 @@
-import { List, MapTrifold, PencilSimple, Plus } from '@phosphor-icons/react';
+import { ChartBar, Gear, House, List, MapTrifold, PencilSimple, Plus, Receipt } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
-import { Accordion, Banner, Breadcrumb, Button, Carousel, Drawer, Fab, OtpField, SplitButton, Timeline, Pagination, Popover, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, TextButton } from '@otbon/react';
+import { Accordion, Banner, Breadcrumb, Button, Carousel, DatePicker, Drawer, Fab, FileUpload, SideNav, Table, OtpField, SplitButton, Timeline, Pagination, Popover, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, TextButton } from '@otbon/react';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({ title: '2차/모음', parameters: { controls: { disable: true } } });
@@ -237,6 +237,92 @@ export const FabStory = meta.story({
         <SplitButton label="저장" items={[{ id: 'as', label: '다른 이름으로 저장' }, { id: 'draft', label: '임시 저장' }]} />
         <SplitButton label="내보내기" variant="outline" size="sm" items={[{ id: 'pdf', label: 'PDF' }, { id: 'png', label: '이미지' }]} />
       </div>
+    </div>
+  ),
+});
+
+type Order = { id: string; no: string; name: string; status: string; price: number };
+const orders: Order[] = [
+  { id: '1', no: '20261210-001', name: '구스 이불 세트', status: '배송 중', price: 129000 },
+  { id: '2', no: '20261209-014', name: '메모리폼 베개', status: '배송 완료', price: 39000 },
+  { id: '3', no: '20261208-007', name: '수납 바구니 3종', status: '취소', price: 18900 },
+];
+
+export const TableStory = meta.story({
+  name: 'Table',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 640 }}>
+      <Table
+        label="주문 내역"
+        selectionMode="multiple"
+        sort={{ column: 'price', direction: 'descending' }}
+        columns={[
+          { key: 'no', label: '주문 번호', width: 140 },
+          { key: 'name', label: '상품', isRowHeader: true },
+          { key: 'status', label: '상태' },
+          { key: 'price', label: '금액', align: 'end', isSortable: true, render: (r: Order) => `${r.price.toLocaleString('ko-KR')}원` },
+        ]}
+        rows={orders}
+      />
+    </div>
+  ),
+});
+
+export const SideNavStory = meta.story({
+  name: 'SideNav',
+  render: () => (
+    <SideNav
+      currentId="flow"
+      sections={[
+        { id: 'main', items: [{ id: 'home', label: '홈', href: '#', icon: <House /> }, { id: 'stats', label: '통계', href: '#', icon: <ChartBar /> }] },
+        {
+          id: 'pay',
+          title: '결제',
+          items: [
+            { id: 'guide', label: '결제 연동하기', icon: <Receipt />, items: [{ id: 'flow', label: '결제 흐름', href: '#' }, { id: 'admin', label: '어드민 설정', href: '#' }] },
+            { id: 'settings', label: '설정', href: '#', icon: <Gear /> },
+          ],
+        },
+      ]}
+    />
+  ),
+});
+
+export const DatePickerStory = meta.story({
+  name: 'DatePicker',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 360, minHeight: 460 }}>
+      <DatePicker label="방문 날짜" defaultValue="2026-12-10" description="평일만 고를 수 있어요" isDateUnavailable={(d) => [0, 6].includes(new Date(d).getDay())} />
+      <DatePicker label="생일" />
+    </div>
+  ),
+});
+
+export const FileUploadStory = meta.story({
+  name: 'FileUpload',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 420 }}>
+      <FileUpload
+        label="사진"
+        maxCount={10}
+        onRemove={() => {}}
+        items={[
+          { id: '1', name: '거실.jpg', previewUrl: 'https://picsum.photos/seed/a/160' },
+          { id: '2', name: '침실.jpg', previewUrl: 'https://picsum.photos/seed/b/160', status: 'uploading', progress: 60 },
+          { id: '3', name: '주방.jpg', status: 'error', errorMessage: '10MB보다 커요' },
+        ]}
+      />
+      <FileUpload
+        label="서류"
+        variant="file"
+        accept={['.pdf', 'image/*']}
+        description="PDF나 사진, 10MB까지"
+        onRemove={() => {}}
+        items={[
+          { id: '1', name: '사업자등록증.pdf', size: 204800, status: 'done' },
+          { id: '2', name: '통장 사본.png', status: 'uploading', progress: 40 },
+        ]}
+      />
     </div>
   ),
 });

@@ -21,7 +21,7 @@ export default defineConfig({
       cssFileName: 'otbon',
     },
     rolldownOptions: {
-      external: [/^react($|\/)/, /^react-dom($|\/)/, /^react-aria-components($|\/)/],
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^react-aria-components($|\/)/, /^@internationalized\/date($|\/)/],
       // 모든 컴포넌트가 상태·이벤트를 쓰므로 Next.js App Router에서 클라이언트 컴포넌트로 읽히게 한다
       output: { banner: "'use client';" },
     },

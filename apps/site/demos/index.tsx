@@ -45,6 +45,10 @@ import Timeline from './timeline';
 import Drawer from './drawer';
 import Fab from './fab';
 import SplitButton from './split-button';
+import Table from './table';
+import SideNav from './side-nav';
+import DatePicker from './date-picker';
+import FileUpload from './file-upload';
 
 export const DEMOS: Record<string, ComponentType> = {
   'button': Button,
@@ -90,6 +94,10 @@ export const DEMOS: Record<string, ComponentType> = {
   'drawer': Drawer,
   'fab': Fab,
   'split-button': SplitButton,
+  'table': Table,
+  'side-nav': SideNav,
+  'date-picker': DatePicker,
+  'file-upload': FileUpload,
 };
 
 /** 서버 페이지에서 이름으로 미리보기를 그린다 */

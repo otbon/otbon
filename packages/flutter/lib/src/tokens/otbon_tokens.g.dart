@@ -39,6 +39,8 @@ class OtbonTokens {
     required this.accordion,
     required this.carousel,
     required this.timeline,
+    required this.table,
+    required this.fileUpload,
     required this.toast,
     required this.dialog,
     required this.skeleton,
@@ -50,12 +52,14 @@ class OtbonTokens {
     required this.input,
     required this.searchField,
     required this.otp,
+    required this.calendar,
     required this.topBar,
     required this.tabBar,
     required this.tabs,
     required this.stepper,
     required this.pagination,
     required this.breadcrumb,
+    required this.sideNav,
     required this.bottomSheet,
     required this.tooltip,
     required this.menu,
@@ -101,6 +105,8 @@ class OtbonTokens {
   final OtbonAccordionTokens accordion;
   final OtbonCarouselTokens carousel;
   final OtbonTimelineTokens timeline;
+  final OtbonTableTokens table;
+  final OtbonFileUploadTokens fileUpload;
   final OtbonToastTokens toast;
   final OtbonDialogTokens dialog;
   final OtbonSkeletonTokens skeleton;
@@ -112,12 +118,14 @@ class OtbonTokens {
   final OtbonInputTokens input;
   final OtbonSearchFieldTokens searchField;
   final OtbonOtpTokens otp;
+  final OtbonCalendarTokens calendar;
   final OtbonTopBarTokens topBar;
   final OtbonTabBarTokens tabBar;
   final OtbonTabsTokens tabs;
   final OtbonStepperTokens stepper;
   final OtbonPaginationTokens pagination;
   final OtbonBreadcrumbTokens breadcrumb;
+  final OtbonSideNavTokens sideNav;
   final OtbonBottomSheetTokens bottomSheet;
   final OtbonTooltipTokens tooltip;
   final OtbonMenuTokens menu;
@@ -682,6 +690,68 @@ class OtbonBottomSheetColorTokens {
   final Color overlay;
 }
 
+/// side-nav
+@immutable
+class OtbonSideNavTokens {
+  const OtbonSideNavTokens({
+    required this.width,
+    required this.paddingX,
+    required this.itemHeight,
+    required this.itemPaddingX,
+    required this.itemRadius,
+    required this.itemGap,
+    required this.indent,
+    required this.icon,
+    required this.chevron,
+    required this.sectionGap,
+    required this.type,
+    required this.sectionType,
+    required this.color,
+  });
+
+  /// 토스페이먼츠 개발자센터 236
+  final double width;
+  /// 토스페이먼츠 8
+  final double paddingX;
+  /// 토스페이먼츠 34
+  final double itemHeight;
+  /// 토스페이먼츠 12
+  final double itemPaddingX;
+  /// 토스페이먼츠 10
+  final double itemRadius;
+  /// 토스페이먼츠 1
+  final double itemGap;
+  /// 하위 항목 왼쪽 여백(토스페이먼츠 28)
+  final double indent;
+  final double icon;
+  /// 토스페이먼츠 16
+  final double chevron;
+  final double sectionGap;
+  /// 토스페이먼츠 14/500
+  final TextStyle type;
+  final TextStyle sectionType;
+  final OtbonSideNavColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonSideNavColorTokens {
+  const OtbonSideNavColorTokens({
+    required this.fg,
+    required this.fgCurrent,
+    required this.bgCurrent,
+    required this.section,
+    required this.icon,
+  });
+
+  final Color fg;
+  final Color fgCurrent;
+  /// 토스페이먼츠 네이비 5%
+  final Color bgCurrent;
+  final Color section;
+  final Color icon;
+}
+
 /// breadcrumb
 @immutable
 class OtbonBreadcrumbTokens {
@@ -930,6 +1000,61 @@ class OtbonTopBarColorTokens {
   final Color bg;
   final Color fg;
   final Color border;
+}
+
+/// calendar
+@immutable
+class OtbonCalendarTokens {
+  const OtbonCalendarTokens({
+    required this.cell,
+    required this.day,
+    required this.padding,
+    required this.headerHeight,
+    required this.weekdayHeight,
+    required this.titleType,
+    required this.weekdayType,
+    required this.dayType,
+    required this.color,
+  });
+
+  /// Seed 48, 원티드 36
+  final double cell;
+  /// 날짜 원(Seed 42)
+  final double day;
+  /// 원티드 12
+  final double padding;
+  /// Seed 48
+  final double headerHeight;
+  final double weekdayHeight;
+  /// Seed t5 bold
+  final TextStyle titleType;
+  final TextStyle weekdayType;
+  /// Seed t5 medium, 원티드 label2 medium
+  final TextStyle dayType;
+  final OtbonCalendarColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonCalendarColorTokens {
+  const OtbonCalendarColorTokens({
+    required this.title,
+    required this.weekday,
+    required this.day,
+    required this.dayOutside,
+    required this.today,
+    required this.selectedBg,
+    required this.selectedFg,
+  });
+
+  final Color title;
+  final Color weekday;
+  final Color day;
+  final Color dayOutside;
+  /// 원티드: 오늘은 브랜드 글자
+  final Color today;
+  final Color selectedBg;
+  final Color selectedFg;
 }
 
 /// otp
@@ -1517,6 +1642,138 @@ class OtbonToastColorTokens {
 
   final Color bg;
   final Color fg;
+}
+
+/// file-upload
+@immutable
+class OtbonFileUploadTokens {
+  const OtbonFileUploadTokens({
+    required this.tile,
+    required this.radius,
+    required this.gap,
+    required this.icon,
+    required this.countType,
+    required this.remove,
+    required this.rowHeight,
+    required this.rowPaddingX,
+    required this.thumb,
+    required this.thumbRadius,
+    required this.nameType,
+    required this.metaType,
+    required this.dropzoneHeight,
+    required this.dropzoneType,
+    required this.color,
+  });
+
+  /// Seed attachment 80
+  final double tile;
+  /// Seed r3(12)
+  final double radius;
+  /// Seed 8
+  final double gap;
+  /// Seed 24
+  final double icon;
+  /// Seed t2
+  final TextStyle countType;
+  /// 사진 칸 위 ✕(Seed 24)
+  final double remove;
+  /// 파일 줄
+  final double rowHeight;
+  final double rowPaddingX;
+  final double thumb;
+  final double thumbRadius;
+  final TextStyle nameType;
+  final TextStyle metaType;
+  /// Seed 120보다 낮게(웹)
+  final double dropzoneHeight;
+  final TextStyle dropzoneType;
+  final OtbonFileUploadColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonFileUploadColorTokens {
+  const OtbonFileUploadColorTokens({
+    required this.border,
+    required this.borderDragging,
+    required this.bgDragging,
+    required this.icon,
+    required this.count,
+    required this.name,
+    required this.meta,
+    required this.thumbBg,
+    required this.removeBg,
+    required this.removeFg,
+    required this.error,
+  });
+
+  final Color border;
+  final Color borderDragging;
+  final Color bgDragging;
+  final Color icon;
+  final Color count;
+  final Color name;
+  final Color meta;
+  final Color thumbBg;
+  /// 사진 위 ✕ 바탕
+  final Color removeBg;
+  final Color removeFg;
+  final Color error;
+}
+
+/// table
+@immutable
+class OtbonTableTokens {
+  const OtbonTableTokens({
+    required this.radius,
+    required this.paddingX,
+    required this.headPaddingY,
+    required this.headHeight,
+    required this.cellPaddingY,
+    required this.headType,
+    required this.cellType,
+    required this.sortIcon,
+    required this.color,
+  });
+
+  /// 원티드 12
+  final double radius;
+  /// 원티드 20
+  final double paddingX;
+  /// 원티드 8
+  final double headPaddingY;
+  /// 원티드 44
+  final double headHeight;
+  /// 원티드 16보다 촘촘하게
+  final double cellPaddingY;
+  /// 원티드 label2 bold
+  final TextStyle headType;
+  /// 원티드 body1, 토스 TableRow 16
+  final TextStyle cellType;
+  final double sortIcon;
+  final OtbonTableColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonTableColorTokens {
+  const OtbonTableColorTokens({
+    required this.head,
+    required this.cell,
+    required this.border,
+    required this.divider,
+    required this.rowSelected,
+    required this.bg,
+  });
+
+  final Color head;
+  final Color cell;
+  /// 바깥 테두리
+  final Color border;
+  /// 줄 사이
+  final Color divider;
+  final Color rowSelected;
+  final Color bg;
 }
 
 /// timeline

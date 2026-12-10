@@ -44,6 +44,7 @@
     "react-dom": ">=19"
   },
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "@otbon/tokens": "workspace:*",
     "react-aria-components": "^1.23.0"
   },
