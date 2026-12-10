@@ -53,7 +53,7 @@ export function Popover({ trigger, title, description, children, actions, hasClo
   return (
     <View ref={anchorRef} collapsable={false} style={{ alignSelf: 'flex-start' }}>
       {child}
-      <Modal transparent visible={open} animationType="fade" onRequestClose={() => setOpen(false)} statusBarTranslucent>
+      <Modal transparent visible={open} animationType="fade" onRequestClose={() => setOpen(false)} statusBarTranslucent navigationBarTranslucent>
         <Pressable accessible={false} style={{ flex: 1 }} onPress={() => setOpen(false)}>
           <View
             role="dialog"

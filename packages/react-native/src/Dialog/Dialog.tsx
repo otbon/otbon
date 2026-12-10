@@ -48,7 +48,7 @@ export function Dialog({ isOpen, onOpenChange, variant = 'confirm', title, descr
     } else onOpenChange(false);
   };
   return (
-    <Modal visible={isOpen} transparent animationType="fade" statusBarTranslucent onRequestClose={() => (dismissable ? cancel() : undefined)}>
+    <Modal visible={isOpen} transparent animationType="fade" statusBarTranslucent navigationBarTranslucent onRequestClose={() => (dismissable ? cancel() : undefined)}>
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: d.margin }}>
         <Pressable importantForAccessibility="no" accessibilityElementsHidden style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: d.color.overlay }} onPress={dismissable ? cancel : undefined} />
         <Animated.View

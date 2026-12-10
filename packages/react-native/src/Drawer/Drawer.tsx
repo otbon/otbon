@@ -48,7 +48,7 @@ export function Drawer({ isOpen, onOpenChange, title, accessibilityLabel, placem
   return (
     <Modal transparent visible={visible} animationType="none" onRequestClose={() => {
       if (isDismissable) close();
-    }} statusBarTranslucent>
+    }} statusBarTranslucent navigationBarTranslucent>
       <Animated.View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: d.color.overlay, opacity: anim }}>
         <Pressable accessible={false} style={{ flex: 1 }} onPress={() => {
             if (isDismissable) close();
