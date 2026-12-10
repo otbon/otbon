@@ -221,10 +221,20 @@ function buildProject(dir, settings, { quiet = false } = {}) {
 function usage(dir, platforms, result) {
   const rel = (f) => relative(dir, f).split('\\').join('/');
   const dist = rel(result.distDir) + '/';
+  // 웹 진입 파일(src/main.tsx 등)에서 본 경로
+  const entryDir = existsSync(join(dir, 'src')) ? join(dir, 'src') : dir;
+  const fromEntry = (f) => {
+    const r = relative(entryDir, f).split('\\').join('/');
+    return r.startsWith('.') ? r : `./${r}`;
+  };
   const lines = [];
   if (!platforms.length || platforms.includes('web')) lines.push(
-    '웹: 앱 진입점에서 옷본 기본 토큰 대신 이 CSS를 불러온다',
-    `  import './${dist}css/tokens.css';`,
+    // 진입점은 보통 src/ 안에 있으므로 그 기준 경로로 보여 준다
+    `웹: 앱 진입점(${existsSync(join(dir, 'src')) ? 'src/main.tsx 등' : '진입 파일'})에서 아래를 불러온다. create-otbon-app으로 만들었으면 이미 들어 있다`,
+    `  import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'; // 기본 글꼴(npm i pretendard)`,
+    `  import '${fromEntry(join(result.distDir, 'css/tokens.css'))}'; // 이 프로젝트의 토큰`,
+    `  import '@otbon/react/styles.css';`,
+    '  Toast를 쓰면 앱을 <ToastProvider>로 감싼다',
   );
   if (platforms.includes('native')) lines.push(
     'React Native: OtbonProvider에 이 테마를 넘긴다',

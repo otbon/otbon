@@ -51,7 +51,7 @@ try {
   const web = mkdtempSync(join(tmpdir(), 'otbon-init-'));
   writeFileSync(join(web, 'package.json'), JSON.stringify({ name: 'landing', dependencies: { next: '16.0.0' } }));
   const webOut = run(web, 'init', 'client-b', ...brandArgs, '--out', 'src/otbon', '--design-md', 'none');
-  assert(webOut.includes("import './src/otbon/dist/css/tokens.css'") && !existsSync(join(web, 'DESIGN.md')), 'init: 웹 사용법, --out, --design-md none');
+  assert(webOut.includes("import './otbon/dist/css/tokens.css'") && !existsSync(join(web, 'DESIGN.md')), 'init: 웹 사용법, --out, --design-md none');
   rmSync(web, { recursive: true, force: true });
 } finally {
   rmSync(project, { recursive: true, force: true });
