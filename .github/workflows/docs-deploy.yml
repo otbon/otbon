@@ -1,0 +1,37 @@
+name: 문서 사이트 배포
+
+# 문서 사이트(apps/site)를 정적으로 빌드해 Cloudflare Pages(otbon-docs)에 올린다. 주소: https://otbon.yunjichoi.dev
+# 저장소는 비공개로 두고, 빌드한 결과(out/)만 올린다(ADR-0013).
+# - 릴리스 태그(create-otbon-app@x.y.z)가 올라가면 자동으로 배포한다. 배포한 패키지와 문서가 늘 같은 버전이다.
+# - 손으로 배포할 때는 Actions 탭에서 'Run workflow'.
+# 필요한 저장소 Secrets: CLOUDFLARE_API_TOKEN(Cloudflare Pages: Edit 권한), CLOUDFLARE_ACCOUNT_ID
+
+on:
+  push:
+    tags: ['create-otbon-app@*']
+  workflow_dispatch:
+
+concurrency:
+  group: docs-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: 문서 사이트 빌드
+        run: pnpm turbo run build --filter=@otbon/site...
+
+      - name: Cloudflare Pages에 올리기
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages deploy apps/site/out --project-name=otbon-docs --branch=main --commit-dirty=true

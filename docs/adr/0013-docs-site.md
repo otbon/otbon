@@ -61,4 +61,12 @@ Phase 6의 마지막은 문서 사이트다. 외주 프로젝트를 시작할 �
 - 스펙·토큰이 바뀌면 사이트를 다시 빌드하는 것만으로 문서가 맞춰진다.
 - 검색은 아직 없다. 문서가 늘어나면 정적 검색(Pagefind 등)을 더한다.
 - React Native 미리보기는 아직 없다. 불러오는 코드만 보이고, 실제 앱 화면은 `apps/native`에서 본다.
-- 배포(주소, 호스팅)는 npm 첫 배포와 함께 정한다.
+- 배포(주소, 호스팅)는 아래 덧붙임에서 정했다.
+
+## 덧붙임 (2026-12-11): 배포
+
+- **주소**: https://otbon.yunjichoi.dev. npm 패키지와 pub.dev의 `homepage`가 이 주소를 가리킨다.
+- **호스팅**: Cloudflare Pages(무료, 프로젝트 `otbon-docs`). 빌드한 정적 결과(`apps/site/out`)만 올리고 저장소는 비공개로 둔다.
+- **언제**: 릴리스 태그(`create-otbon-app@x.y.z`)가 올라가면 GitHub Actions(`docs-deploy.yml`)가 빌드해 올린다. 배포한 패키지와 문서가 늘 같은 버전이다. 손으로는 Actions 탭의 'Run workflow'.
+- **다른 곳들**: 국내 회사 디자인 시스템(토스 TDS, 원티드 Montage)은 자체 인프라(S3 + CloudFront)에, 당근 Seed는 Cloudflare에, 구름 Vapor UI·Chakra UI는 Vercel에, Mantine은 GitHub Pages에 정적 문서를 올린다(2026-12-11 응답 헤더로 확인).
+- **고르지 않은 것**: GitHub Pages는 무료 요금제에서 공개 저장소만 된다. Vercel 무료 요금제는 비상업 용도로 제한되고, GitHub 조직(`otbon`) 저장소 연결은 유료다. 옷본은 외주 작업에도 쓰므로 Cloudflare Pages로 했다.
