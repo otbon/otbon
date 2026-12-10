@@ -99,5 +99,6 @@ import themes from './otbon/dist/native';
 
 ## 지금 상태
 
-- 패키지는 아직 npm에 올리기 전(버전 0.0.0)이에요. 지금은 옷본 저장소 안에서 시작 템플릿을 실행해 볼 수 있어요: `pnpm starter:vite`, `pnpm starter:next`, `pnpm starter:expo`.
+- 지금은 0.x 버전이에요. 1.0 전까지는 0.1 → 0.2처럼 가운데 숫자가 바뀔 때 쓰는 법이 바뀔 수 있어요. 바뀐 점은 패키지마다 `CHANGELOG.md`에 적어요.
+- `@otbon/cli`와 `create-otbon-app`은 Node.js 22 이상에서 돌아가요.
 - Flutter 패키지는 Phase 7에서, Android 기기 확인은 Phase 9에서 해요.

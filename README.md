@@ -6,6 +6,13 @@
 옷본은 옷을 재단할 때 대는 종이 본입니다. 본 하나로 원단만 바꿔 여러 벌을 만들듯,
 옷본은 하나의 뼈대(토큰·컴포넌트 스펙)에 브랜드 값 다섯 개만 바꿔 서로 다른 서비스를 만듭니다.
 
+## 상태
+
+지금은 **0.x** 버전이에요. 1.0 전까지는 0.1 → 0.2처럼 가운데 숫자가 바뀔 때 쓰는 법(토큰 이름, props)이 바뀔 수 있어요. 바뀐 점은 패키지마다 `CHANGELOG.md`에 적어요.
+
+- 웹(`@otbon/react`)과 iOS(`@otbon/react-native`)는 실제 화면에서 확인했어요. Android 확인은 Phase 9에서 해요.
+- Node.js 22 이상이 필요해요(`@otbon/cli`, `create-otbon-app`).
+
 ## 원칙
 
 - 원본은 `tokens/`의 DTCG JSON 하나. 나머지(CSS·TS·Dart·Figma 변수·DESIGN.md)는 모두 생성물이다.

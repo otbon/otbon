@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const bin = fileURLToPath(new URL('../bin/create-otbon-app.mjs', import.meta.url));
-const version = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+const version = JSON.parse(readFileSync(new URL('../../theme-cli/package.json', import.meta.url), 'utf8')).version;
 const assert = (cond, msg) => { if (!cond) { console.error('✗ ' + msg); process.exitCode = 1; } else console.log('✓ ' + msg); };
 const root = mkdtempSync(join(tmpdir(), 'otbon-create-'));
 // 안내 문구는 실행한 패키지 매니저를 따르므로 npm 으로 고정한다

@@ -8,7 +8,8 @@ import * as p from '@clack/prompts';
 import { SKIP, TEMPLATES, templatesDir } from './templates.mjs';
 
 const require = createRequire(import.meta.url);
-const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+// 템플릿의 @otbon/* 버전은 함께 설치된 @otbon/cli 버전을 따른다(모두 같은 번호, ADR-0006)
+const VERSION = JSON.parse(readFileSync(require.resolve('@otbon/cli/package.json'), 'utf8')).version;
 
 const HELP = `옷본 새 프로젝트 만들기
 

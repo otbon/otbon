@@ -1,8 +1,19 @@
 {
   "name": "@otbon/cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "옷본 명령 도구: 고객 프로젝트에 브랜드 토큰과 DESIGN.md를 만들고(otbon init·build), 브랜드 값 다섯 개로 테마를 만들어 WCAG AA 대비를 검사한다",
+  "keywords": [
+    "design-system",
+    "theme",
+    "cli",
+    "design-tokens"
+  ],
+  "homepage": "https://github.com/otbon/otbon/tree/main/packages/theme-cli#readme",
+  "bugs": {
+    "url": "https://github.com/otbon/otbon/issues"
+  },
   "license": "MIT",
+  "author": "Yunji Choi",
   "type": "module",
   "repository": {
     "type": "git",
@@ -17,7 +28,8 @@
     "./palette": "./src/palette.mjs",
     "./check": "./src/check.mjs",
     "./preview": "./src/preview.mjs",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./cli": "./src/cli.mjs"
   },
   "files": [
     "bin",
@@ -30,5 +42,11 @@
     "@clack/prompts": "^1.9.0",
     "culori": "^4.0.2",
     "@otbon/tokens": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

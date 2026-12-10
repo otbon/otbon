@@ -5,7 +5,7 @@
 ## 쓰기
 
 ```tsx
-import '@otbon/tokens/css';        // 토큰(기본 테마). 다른 테마는 otbon build --brand 이름
+import '@otbon/tokens/css';        // 기본 테마. 내 브랜드는 npx otbon init 후 './otbon/dist/css/tokens.css'
 import '@otbon/react/styles.css';  // 컴포넌트 스타일
 import { Button } from '@otbon/react';
 
@@ -21,32 +21,32 @@ import { Button } from '@otbon/react';
 
 | 컴포넌트 | 스펙 |
 | --- | --- |
-| Button | [button.md](../../docs/specs/button.md) |
-| IconButton | [icon-button.md](../../docs/specs/icon-button.md) |
-| TextButton | [text-button.md](../../docs/specs/text-button.md) |
-| Spinner | [spinner.md](../../docs/specs/spinner.md) |
-| TextField | [text-field.md](../../docs/specs/text-field.md) |
-| TextArea | [text-area.md](../../docs/specs/text-area.md) |
-| Select | [select.md](../../docs/specs/select.md) (좁은 화면의 BottomSheet 목록은 BottomSheet 구현 때) |
-| Checkbox, CheckboxGroup | [checkbox.md](../../docs/specs/checkbox.md) |
-| RadioGroup, Radio | [radio.md](../../docs/specs/radio.md) |
-| Switch | [switch.md](../../docs/specs/switch.md) |
-| Badge | [badge.md](../../docs/specs/badge.md) |
-| TagGroup, Tag | [tag.md](../../docs/specs/tag.md) |
-| Avatar, AvatarGroup | [avatar.md](../../docs/specs/avatar.md) |
-| Card, CardMedia, CardBody, CardTitle, CardMeta | [card.md](../../docs/specs/card.md) |
-| List, ListItem | [list-item.md](../../docs/specs/list-item.md) |
-| Toast(`ToastProvider`, `toast.show`) | [toast.md](../../docs/specs/toast.md) |
-| Dialog | [dialog.md](../../docs/specs/dialog.md) |
-| Skeleton | [skeleton.md](../../docs/specs/skeleton.md) |
-| EmptyState | [empty-state.md](../../docs/specs/empty-state.md) |
-| Tooltip | [tooltip.md](../../docs/specs/tooltip.md) |
-| BottomSheet | [bottom-sheet.md](../../docs/specs/bottom-sheet.md) |
-| Menu | [menu.md](../../docs/specs/menu.md) |
-| TopBar | [top-bar.md](../../docs/specs/top-bar.md) |
-| TabBar | [tab-bar.md](../../docs/specs/tab-bar.md) |
-| Tabs, TabPanel | [tabs.md](../../docs/specs/tabs.md) |
-| Divider | [divider.md](../../docs/specs/divider.md) |
+| Button | [button.md](https://github.com/otbon/otbon/blob/main/docs/specs/button.md) |
+| IconButton | [icon-button.md](https://github.com/otbon/otbon/blob/main/docs/specs/icon-button.md) |
+| TextButton | [text-button.md](https://github.com/otbon/otbon/blob/main/docs/specs/text-button.md) |
+| Spinner | [spinner.md](https://github.com/otbon/otbon/blob/main/docs/specs/spinner.md) |
+| TextField | [text-field.md](https://github.com/otbon/otbon/blob/main/docs/specs/text-field.md) |
+| TextArea | [text-area.md](https://github.com/otbon/otbon/blob/main/docs/specs/text-area.md) |
+| Select | [select.md](https://github.com/otbon/otbon/blob/main/docs/specs/select.md) (좁은 화면의 BottomSheet 목록은 BottomSheet 구현 때) |
+| Checkbox, CheckboxGroup | [checkbox.md](https://github.com/otbon/otbon/blob/main/docs/specs/checkbox.md) |
+| RadioGroup, Radio | [radio.md](https://github.com/otbon/otbon/blob/main/docs/specs/radio.md) |
+| Switch | [switch.md](https://github.com/otbon/otbon/blob/main/docs/specs/switch.md) |
+| Badge | [badge.md](https://github.com/otbon/otbon/blob/main/docs/specs/badge.md) |
+| TagGroup, Tag | [tag.md](https://github.com/otbon/otbon/blob/main/docs/specs/tag.md) |
+| Avatar, AvatarGroup | [avatar.md](https://github.com/otbon/otbon/blob/main/docs/specs/avatar.md) |
+| Card, CardMedia, CardBody, CardTitle, CardMeta | [card.md](https://github.com/otbon/otbon/blob/main/docs/specs/card.md) |
+| List, ListItem | [list-item.md](https://github.com/otbon/otbon/blob/main/docs/specs/list-item.md) |
+| Toast(`ToastProvider`, `toast.show`) | [toast.md](https://github.com/otbon/otbon/blob/main/docs/specs/toast.md) |
+| Dialog | [dialog.md](https://github.com/otbon/otbon/blob/main/docs/specs/dialog.md) |
+| Skeleton | [skeleton.md](https://github.com/otbon/otbon/blob/main/docs/specs/skeleton.md) |
+| EmptyState | [empty-state.md](https://github.com/otbon/otbon/blob/main/docs/specs/empty-state.md) |
+| Tooltip | [tooltip.md](https://github.com/otbon/otbon/blob/main/docs/specs/tooltip.md) |
+| BottomSheet | [bottom-sheet.md](https://github.com/otbon/otbon/blob/main/docs/specs/bottom-sheet.md) |
+| Menu | [menu.md](https://github.com/otbon/otbon/blob/main/docs/specs/menu.md) |
+| TopBar | [top-bar.md](https://github.com/otbon/otbon/blob/main/docs/specs/top-bar.md) |
+| TabBar | [tab-bar.md](https://github.com/otbon/otbon/blob/main/docs/specs/tab-bar.md) |
+| Tabs, TabPanel | [tabs.md](https://github.com/otbon/otbon/blob/main/docs/specs/tabs.md) |
+| Divider | [divider.md](https://github.com/otbon/otbon/blob/main/docs/specs/divider.md) |
 
 ## 개발
 

@@ -1,8 +1,19 @@
 {
   "name": "@otbon/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "옷본 웹 컴포넌트: React Aria Components 위에 CSS Modules와 옷본 토큰으로 모양을 입힌다",
+  "keywords": [
+    "react",
+    "design-system",
+    "components",
+    "react-aria"
+  ],
+  "homepage": "https://github.com/otbon/otbon/tree/main/packages/react#readme",
+  "bugs": {
+    "url": "https://github.com/otbon/otbon/issues"
+  },
   "license": "MIT",
+  "author": "Yunji Choi",
   "type": "module",
   "repository": {
     "type": "git",
@@ -51,5 +62,8 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

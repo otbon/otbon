@@ -1,8 +1,20 @@
 {
   "name": "@otbon/tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "옷본 디자인 토큰: CSS 변수, SCSS, TypeScript, React Native, Dart, DESIGN.md. 원본 토큰과 빌드 스크립트를 함께 담아 고객 프로젝트에서 브랜드 테마를 빌드할 수 있다",
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "dtcg",
+    "css-variables",
+    "react-native"
+  ],
+  "homepage": "https://github.com/otbon/otbon/tree/main/packages/tokens#readme",
+  "bugs": {
+    "url": "https://github.com/otbon/otbon/issues"
+  },
   "license": "MIT",
+  "author": "Yunji Choi",
   "type": "module",
   "repository": {
     "type": "git",
@@ -47,5 +59,11 @@
   "dependencies": {
     "culori": "^4.0.2",
     "style-dictionary": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -13,7 +13,7 @@
     "lint": "turbo run lint",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "turbo run build && changeset publish",
+    "release": "turbo run build test --filter=./packages/* && changeset publish",
     "tokens:generate": "node scripts/generate-palette.mjs && node scripts/generate-brands.mjs",
     "otbon": "node packages/theme-cli/bin/otbon.mjs",
     "starter:vite": "turbo run build --filter=otbon-starter-vite-react^... && pnpm --filter otbon-starter-vite-react dev",

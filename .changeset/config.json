@@ -2,7 +2,13 @@
   "$schema": "https://unpkg.com/@changesets/config/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [["@otbon/*"]],
+  "fixed": [
+    [
+      "@otbon/*",
+      "create-otbon-app",
+      "otbon"
+    ]
+  ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",

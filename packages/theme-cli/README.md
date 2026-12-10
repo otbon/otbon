@@ -2,7 +2,7 @@
 
 브랜드 값 다섯 개(브랜드 색, 회색 온도, 글꼴, 모서리 모양, 밀도)로 테마를 만들고 대비를 검사한다. 입력한 브랜드 색은 바꾸지 않는다.
 
-## 고객 프로젝트에서 ([ADR-0012](../../docs/adr/0012-client-project-setup.md))
+## 고객 프로젝트에서 ([ADR-0012](https://github.com/otbon/otbon/blob/main/docs/adr/0012-client-project-setup.md))
 
 ```bash
 npm i -D @otbon/cli
@@ -60,7 +60,7 @@ pnpm otbon theme create client-b --color "#2457c5" --gray cool --shape sharp --d
 | `--shape` | `sharp` 버튼 2px · `rounded` 10px · `pill` 완전히 둥글게 |
 | `--density` | `compact` 버튼 36px · `default` 40px · `comfortable` 44px |
 | `--font` | 글꼴 이름, 쉼표로 구분 |
-| `--on-accent` | `auto`(기본) · `white` · `dark`: 브랜드 색 위 글자 색 ([ADR-0008](../../docs/adr/0008-brand-color-contrast.md)) |
+| `--on-accent` | `auto`(기본) · `white` · `dark`: 브랜드 색 위 글자 색 ([ADR-0008](https://github.com/otbon/otbon/blob/main/docs/adr/0008-brand-color-contrast.md)) |
 | `--contrast` | `perceptual`(기본) · `wcag2`: 버튼 글자 검사 기준. 공공기관·접근성 인증 프로젝트는 `wcag2` |
 
 테마는 `tokens/brands/<이름>/`에 생긴다. `config.json`만 사람이 고치고, 나머지 `*.tokens.json`은 `pnpm tokens:generate`로 다시 만든다.

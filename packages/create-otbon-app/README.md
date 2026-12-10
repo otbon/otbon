@@ -19,7 +19,7 @@ npm create otbon-app shop -- --template next --color "#00b386" --gray neutral --
 2. `otbon init`으로 브랜드 값을 받아 `otbon.config.json`, `otbon/`(토큰), `DESIGN.md`를 만든다.
 3. 설치·실행 명령을 알려 준다.
 
-브랜드 옵션은 [`otbon init`](../theme-cli/README.md)과 같다. 결정 배경은 [ADR-0012](../../docs/adr/0012-client-project-setup.md).
+브랜드 옵션은 [`otbon init`](https://github.com/otbon/otbon/blob/main/packages/theme-cli/README.md)과 같다. 결정 배경은 [ADR-0012](https://github.com/otbon/otbon/blob/main/docs/adr/0012-client-project-setup.md).
 
 ## 검사
 

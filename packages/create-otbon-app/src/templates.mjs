@@ -9,7 +9,7 @@ export const TEMPLATES = {
 };
 
 /** 템플릿에 넣지 않는 것: 설치·빌드 결과와 init이 다시 만드는 파일 */
-export const SKIP = new Set(['node_modules', 'dist', '.next', '.expo', 'otbon', 'DESIGN.md', 'next-env.d.ts', 'otbon.config.json']);
+export const SKIP = new Set(['node_modules', 'dist', '.next', '.expo', '.turbo', 'tsconfig.tsbuildinfo', '.DS_Store', 'otbon', 'DESIGN.md', 'next-env.d.ts', 'otbon.config.json']);
 
 const inPkg = fileURLToPath(new URL('../templates/', import.meta.url));
 const inRepo = fileURLToPath(new URL('../../../starters/', import.meta.url));
