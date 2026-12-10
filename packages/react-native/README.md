@@ -43,6 +43,11 @@ export default function App() {
 | Pagination | [pagination.md](https://github.com/otbon/otbon/blob/main/docs/specs/pagination.md) |
 | Breadcrumb | [breadcrumb.md](https://github.com/otbon/otbon/blob/main/docs/specs/breadcrumb.md) |
 | Popover | [popover.md](https://github.com/otbon/otbon/blob/main/docs/specs/popover.md) |
+| Carousel | [carousel.md](https://github.com/otbon/otbon/blob/main/docs/specs/carousel.md) |
+| Timeline | [timeline.md](https://github.com/otbon/otbon/blob/main/docs/specs/timeline.md) |
+| Drawer | [drawer.md](https://github.com/otbon/otbon/blob/main/docs/specs/drawer.md) |
+| Fab | [fab.md](https://github.com/otbon/otbon/blob/main/docs/specs/fab.md) |
+| SplitButton | [split-button.md](https://github.com/otbon/otbon/blob/main/docs/specs/split-button.md) |
 | Avatar, AvatarGroup | [avatar.md](https://github.com/otbon/otbon/blob/main/docs/specs/avatar.md) |
 | TagGroup, Tag | [tag.md](https://github.com/otbon/otbon/blob/main/docs/specs/tag.md) |
 | Card, CardMedia, CardBody, CardTitle, CardMeta | [card.md](https://github.com/otbon/otbon/blob/main/docs/specs/card.md) |

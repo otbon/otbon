@@ -59,6 +59,11 @@ import { Button } from '@otbon/react';
 | Pagination | [pagination.md](https://github.com/otbon/otbon/blob/main/docs/specs/pagination.md) |
 | Breadcrumb | [breadcrumb.md](https://github.com/otbon/otbon/blob/main/docs/specs/breadcrumb.md) |
 | Popover | [popover.md](https://github.com/otbon/otbon/blob/main/docs/specs/popover.md) |
+| Carousel | [carousel.md](https://github.com/otbon/otbon/blob/main/docs/specs/carousel.md) |
+| Timeline | [timeline.md](https://github.com/otbon/otbon/blob/main/docs/specs/timeline.md) |
+| Drawer | [drawer.md](https://github.com/otbon/otbon/blob/main/docs/specs/drawer.md) |
+| Fab | [fab.md](https://github.com/otbon/otbon/blob/main/docs/specs/fab.md) |
+| SplitButton | [split-button.md](https://github.com/otbon/otbon/blob/main/docs/specs/split-button.md) |
 
 ## 개발
 

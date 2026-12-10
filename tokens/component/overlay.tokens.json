@@ -297,5 +297,59 @@
         "$value": "{color.fg.secondary}"
       }
     }
+  },
+  "drawer": {
+    "$description": "docs/specs/drawer.md",
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "앱·좁은 웹. 화면의 85%를 넘지 않는다(Seed 80%)"
+    },
+    "width-wide": {
+      "$type": "dimension",
+      "$value": {
+        "value": 480,
+        "unit": "px"
+      },
+      "$description": "넓은 웹(Seed small 480)"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{dimension.20}",
+      "$description": "BottomSheet와 같음(Seed 24)"
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "{dimension.56}",
+      "$description": "TopBar와 같은 높이"
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.title-md}",
+      "$description": "18 bold. Seed t8"
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.normal}"
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.3}"
+    },
+    "color": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.bg.surface-raised}"
+      },
+      "overlay": {
+        "$value": "{color.bg.overlay}"
+      },
+      "title": {
+        "$value": "{color.fg.default}"
+      }
+    }
   }
 }

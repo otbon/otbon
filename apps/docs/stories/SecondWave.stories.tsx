@@ -1,6 +1,6 @@
-import { List, MapTrifold } from '@phosphor-icons/react';
+import { List, MapTrifold, PencilSimple, Plus } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
-import { Accordion, Banner, Breadcrumb, Button, OtpField, Pagination, Popover, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, TextButton } from '@otbon/react';
+import { Accordion, Banner, Breadcrumb, Button, Carousel, Drawer, Fab, OtpField, SplitButton, Timeline, Pagination, Popover, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, TextButton } from '@otbon/react';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({ title: '2차/모음', parameters: { controls: { disable: true } } });
@@ -171,6 +171,72 @@ export const PopoverStory = meta.story({
         hasCloseButton
         defaultOpen
       />
+    </div>
+  ),
+});
+
+const banner = (bg: string, text: string) => (
+  <div style={{ height: 180, display: 'grid', placeItems: 'center', background: bg, color: '#fff', fontWeight: 700, fontSize: 20 }}>{text}</div>
+);
+
+export const CarouselStory = meta.story({
+  name: 'Carousel',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 375 }}>
+      <Carousel label="기획전" indicator="counter">
+        {banner('#3b6fd8', '겨울 이불 기획전')}
+        {banner('#c2410c', '주방 정리 특가')}
+        {banner('#15803d', '반려식물 모음')}
+      </Carousel>
+      <Carousel label="추천 상품" isPeek>
+        {banner('#475569', '추천 1')}
+        {banner('#6d28d9', '추천 2')}
+        {banner('#0f766e', '추천 3')}
+        {banner('#9f1239', '추천 4')}
+      </Carousel>
+    </div>
+  ),
+});
+
+export const TimelineStory = meta.story({
+  name: 'Timeline',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 375 }}>
+      <Timeline
+        label="배송 조회"
+        items={[
+          { id: '4', title: '배송 출발', description: '서울 송파 배송 기사님이 출발했어요', time: '12월 11일 오전 9:02' },
+          { id: '3', title: '간선 하차', description: '서울 송파 터미널', time: '12월 11일 오전 4:31' },
+          { id: '2', title: '집화 처리', time: '12월 10일 오후 6:40' },
+          { id: '1', title: '주문 접수', time: '12월 10일 오후 2:14' },
+        ]}
+      />
+    </div>
+  ),
+});
+
+export const DrawerStory = meta.story({
+  name: 'Drawer',
+  render: () => (
+    <Drawer isOpen title="전체 메뉴" onOpenChange={() => {}} footer={<Button variant="secondary">로그아웃</Button>}>
+      <div style={{ padding: '0 20px' }}>주문 내역 · 찜 · 설정</div>
+    </Drawer>
+  ),
+});
+
+export const FabStory = meta.story({
+  name: 'FAB · SplitButton',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 375 }}>
+      <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+        <Fab icon={<Plus weight="bold" />} accessibilityLabel="추가" placement="none" />
+        <Fab icon={<PencilSimple />} label="글쓰기" placement="none" />
+        <Fab icon={<Plus weight="bold" />} accessibilityLabel="추가" variant="neutral" placement="none" />
+      </div>
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <SplitButton label="저장" items={[{ id: 'as', label: '다른 이름으로 저장' }, { id: 'draft', label: '임시 저장' }]} />
+        <SplitButton label="내보내기" variant="outline" size="sm" items={[{ id: 'pdf', label: 'PDF' }, { id: 'png', label: '이미지' }]} />
+      </div>
     </div>
   ),
 });

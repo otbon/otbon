@@ -1,0 +1,48 @@
+/* docs/specs/fab.md · 실측 component-metrics 23절 */
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ob-fab-extended-gap);
+  box-sizing: border-box;
+  width: var(--ob-fab-size);
+  height: var(--ob-fab-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-fab-color-bg);
+  color: var(--ob-fab-color-fg);
+  box-shadow: var(--ob-fab-elevation);
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--ob-motion-duration-fast) var(--ob-motion-easing-standard), background-color var(--ob-motion-duration-fast) var(--ob-motion-easing-standard);
+}
+.root[data-variant="neutral"] { background: var(--ob-fab-color-neutral-bg); color: var(--ob-fab-color-neutral-fg); }
+.root[data-hovered] { background-image: linear-gradient(var(--ob-color-state-hover), var(--ob-color-state-hover)); }
+.root[data-pressed] { transform: scale(0.96); background-image: linear-gradient(var(--ob-color-state-pressed), var(--ob-color-state-pressed)); }
+.root[data-variant="accent"][data-pressed] { background-color: var(--ob-fab-color-bg-pressed); background-image: none; }
+.root[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+.root[data-disabled] { opacity: var(--ob-opacity-disabled); cursor: default; transform: none; }
+.icon { display: flex; width: var(--ob-fab-icon); height: var(--ob-fab-icon); }
+.icon > svg { width: 100%; height: 100%; }
+.root[data-extended] { width: auto; height: var(--ob-fab-extended-height); padding: 0 var(--ob-fab-extended-padding-x); }
+.root[data-extended] .icon { width: var(--ob-fab-extended-icon); height: var(--ob-fab-extended-icon); }
+.label {
+  font-size: var(--ob-fab-label-type-font-size);
+  line-height: var(--ob-fab-label-type-line-height);
+  letter-spacing: var(--ob-fab-label-type-letter-spacing);
+  font-weight: var(--ob-fab-label-type-font-weight);
+  white-space: nowrap;
+}
+/* 화면에 붙일 때: 아래 안전 영역과 TabBar 높이(--ob-fab-bottom-inset, 화면 쪽에서 준다) 위에 */
+.root[data-placement="bottom-end"],
+.root[data-placement="bottom-center"] {
+  position: fixed;
+  z-index: var(--ob-z-sticky);
+  bottom: calc(var(--ob-fab-offset) + env(safe-area-inset-bottom) + var(--ob-fab-bottom-inset, 0px));
+}
+.root[data-placement="bottom-end"] { right: calc(var(--ob-fab-offset) + env(safe-area-inset-right)); }
+.root[data-placement="bottom-center"] { left: 50%; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { .root { transition: none; } .root[data-pressed] { transform: none; } }

@@ -40,6 +40,11 @@ import Accordion from './accordion';
 import Pagination from './pagination';
 import Breadcrumb from './breadcrumb';
 import Popover from './popover';
+import Carousel from './carousel';
+import Timeline from './timeline';
+import Drawer from './drawer';
+import Fab from './fab';
+import SplitButton from './split-button';
 
 export const DEMOS: Record<string, ComponentType> = {
   'button': Button,
@@ -80,6 +85,11 @@ export const DEMOS: Record<string, ComponentType> = {
   'pagination': Pagination,
   'breadcrumb': Breadcrumb,
   'popover': Popover,
+  'carousel': Carousel,
+  'timeline': Timeline,
+  'drawer': Drawer,
+  'fab': Fab,
+  'split-button': SplitButton,
 };
 
 /** 서버 페이지에서 이름으로 미리보기를 그린다 */

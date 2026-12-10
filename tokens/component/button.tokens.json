@@ -188,5 +188,82 @@
       "$value": "{font-weight.semibold}",
       "$description": "버튼 글자는 크기와 관계없이 굵게(ADR-0008: 브랜드 색 위 글자 가독성)"
     }
+  },
+  "fab": {
+    "$description": "docs/specs/fab.md",
+    "size": {
+      "$type": "dimension",
+      "$value": "{dimension.56}",
+      "$description": "Seed 56"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.lg}",
+      "$description": "Seed 24"
+    },
+    "extended-height": {
+      "$type": "dimension",
+      "$value": "{dimension.48}",
+      "$description": "Seed extended 48"
+    },
+    "extended-padding-x": {
+      "$type": "dimension",
+      "$value": "{dimension.20}",
+      "$description": "Seed 18"
+    },
+    "extended-icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}"
+    },
+    "extended-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "label-type": {
+      "$type": "typography",
+      "$value": "{type.title-sm}",
+      "$description": "16 bold. Seed t5 bold"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "화면 끝에서"
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.3}"
+    },
+    "color": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.bg.accent}"
+      },
+      "bg-pressed": {
+        "$value": "{color.bg.accent-pressed}"
+      },
+      "fg": {
+        "$value": "{color.fg.on-accent}"
+      },
+      "neutral-bg": {
+        "$value": "{color.bg.surface-raised}",
+        "$description": "Seed layerFloating: 브랜드 색이 화면에 이미 많을 때"
+      },
+      "neutral-fg": {
+        "$value": "{color.fg.default}"
+      }
+    }
+  },
+  "split-button": {
+    "$description": "docs/specs/split-button.md",
+    "divider": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$description": "두 칸 사이 틈"
+    },
+    "arrow-width": {
+      "$type": "dimension",
+      "$value": "{size.control.md}",
+      "$description": "오른쪽 ▾ 칸. sm은 size.control.sm"
+    }
   }
 }

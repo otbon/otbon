@@ -29,13 +29,14 @@
 
 | 묶음 | 컴포넌트 |
 | --- | --- |
+| 행동 | [FAB](fab.md), [SplitButton](split-button.md) |
 | 입력 | [SearchField](search-field.md), [SegmentedControl](segmented-control.md), [Slider](slider.md), [OtpField](otp-field.md) |
-| 표시 | [Rating](rating.md), [Accordion](accordion.md) |
+| 표시 | [Rating](rating.md), [Accordion](accordion.md), [Carousel](carousel.md), [Timeline](timeline.md) |
 | 피드백 | [Banner](banner.md), [ProgressBar](progress-bar.md) |
-| 겹침 | [Popover](popover.md) |
+| 겹침 | [Popover](popover.md), [Drawer](drawer.md) |
 | 탐색 | [Stepper](stepper.md), [Pagination](pagination.md), [Breadcrumb](breadcrumb.md) |
 
-자주 쓰는 것부터 네댓 개씩, 세 플랫폼 함께 만든다. 다음 차례: Carousel·Timeline·Drawer·FAB·SplitButton → Table·SideNav(웹)·DatePicker·FileUpload.
+자주 쓰는 것부터 네댓 개씩, 세 플랫폼 함께 만든다. 다음 차례: Table·SideNav(웹)·DatePicker·FileUpload.
 
 ## 공통 규칙
 

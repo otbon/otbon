@@ -1,0 +1,5 @@
+/* docs/specs/split-button.md · 실측 component-metrics 23절 */
+.root { display: inline-flex; gap: var(--ob-split-button-divider); }
+/* 붙는 쪽 모서리만 각지게(가로쓰기 기준 시작·끝) */
+.root > :first-child { border-start-end-radius: var(--ob-radius-4); border-end-end-radius: var(--ob-radius-4); }
+.root > :last-child { border-start-start-radius: var(--ob-radius-4); border-end-start-radius: var(--ob-radius-4); }

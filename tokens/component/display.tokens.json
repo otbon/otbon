@@ -371,5 +371,168 @@
         "$description": "separated 테두리(Seed stroke neutral-weak)"
       }
     }
+  },
+  "carousel": {
+    "$description": "docs/specs/carousel.md",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "슬라이드 사이"
+    },
+    "peek": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "다음 슬라이드가 보이는 폭(여러 장 보기)"
+    },
+    "dot": {
+      "$type": "dimension",
+      "$value": "{dimension.6}",
+      "$description": "원티드 small 8·medium 10보다 작게: 사진 위에서 덜 가린다"
+    },
+    "dot-active": {
+      "$type": "dimension",
+      "$value": "{dimension.16}",
+      "$description": "지금 장은 길쭉한 알약"
+    },
+    "dot-gap": {
+      "$type": "dimension",
+      "$value": "{dimension.6}"
+    },
+    "counter-padding-x": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "오늘의집 8"
+    },
+    "counter-padding-y": {
+      "$type": "dimension",
+      "$value": "{dimension.2}"
+    },
+    "counter-type": {
+      "$type": "typography",
+      "$value": "{type.label-sm}",
+      "$description": "오늘의집 12"
+    },
+    "arrow": {
+      "$type": "dimension",
+      "$value": "{size.control.md}",
+      "$description": "오늘의집 48 흰 원 + 그림자"
+    },
+    "arrow-elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.2}"
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.normal}"
+    },
+    "color": {
+      "$type": "color",
+      "dot": {
+        "$value": "{color.border.strong}"
+      },
+      "dot-active": {
+        "$value": "{color.fg.default}"
+      },
+      "dot-on-media": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.52,
+          "hex": "#ffffff"
+        },
+        "$description": "사진 위 점(원티드 흰색 52%)"
+      },
+      "dot-active-on-media": {
+        "$value": "{color.white}"
+      },
+      "counter-bg": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.4,
+          "hex": "#000000"
+        },
+        "$description": "오늘의집 검정 40%"
+      },
+      "counter-fg": {
+        "$value": "{color.white}"
+      },
+      "arrow-bg": {
+        "$value": "{color.bg.surface-raised}"
+      },
+      "arrow-fg": {
+        "$value": "{color.fg.default}"
+      }
+    }
+  },
+  "timeline": {
+    "$description": "docs/specs/timeline.md",
+    "dot": {
+      "$type": "dimension",
+      "$value": "{dimension.10}"
+    },
+    "line": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$description": "토스 Stepper 선 2"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "점과 글자 사이"
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "항목 사이"
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.label-lg}"
+    },
+    "description-type": {
+      "$type": "typography",
+      "$value": "{type.body-sm}"
+    },
+    "time-type": {
+      "$type": "typography",
+      "$value": "{type.caption}"
+    },
+    "color": {
+      "$type": "color",
+      "dot": {
+        "$value": "{color.border.strong}"
+      },
+      "dot-active": {
+        "$value": "{color.bg.accent-strong}"
+      },
+      "line": {
+        "$value": "{color.border.default}"
+      },
+      "title": {
+        "$value": "{color.fg.default}"
+      },
+      "title-past": {
+        "$value": "{color.fg.secondary}"
+      },
+      "description": {
+        "$value": "{color.fg.secondary}"
+      },
+      "time": {
+        "$value": "{color.fg.tertiary}"
+      }
+    }
   }
 }

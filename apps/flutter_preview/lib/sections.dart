@@ -638,4 +638,72 @@ final sections = <Demo>[
       ),
     ),
   ),
+  Demo(
+    'Carousel',
+    (context) => Column(
+      spacing: 16,
+      children: [
+        OtbonCarousel(
+          label: '기획전',
+          indicator: OtbonCarouselIndicator.counter,
+          children: [
+            for (final c in const [0xFF3B6FD8, 0xFFC2410C, 0xFF15803D]) ColoredBox(color: Color(c)),
+          ],
+        ),
+        OtbonCarousel(
+          label: '추천 상품',
+          isPeek: true,
+          children: [
+            for (final c in const [0xFF475569, 0xFF6D28D9, 0xFF0F766E, 0xFF9F1239]) ColoredBox(color: Color(c)),
+          ],
+        ),
+      ],
+    ),
+  ),
+  Demo(
+    'Timeline',
+    (context) => const OtbonTimeline(
+      label: '배송 조회',
+      items: [
+        OtbonTimelineItem(id: '3', title: '배송 출발', description: '서울 송파 배송 기사님이 출발했어요', time: '12월 11일 오전 9:02'),
+        OtbonTimelineItem(id: '2', title: '집화 처리', time: '12월 10일 오후 6:40'),
+        OtbonTimelineItem(id: '1', title: '주문 접수', time: '12월 10일 오후 2:14'),
+      ],
+    ),
+  ),
+  Demo(
+    'Drawer · FAB · SplitButton',
+    (context) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        OtbonButton(
+          label: '전체 메뉴 열기',
+          size: OtbonButtonSize.sm,
+          variant: OtbonButtonVariant.secondary,
+          onPress: () => showOtbonDrawer<void>(
+            context: context,
+            title: '전체 메뉴',
+            builder: (_) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: OtbonTextButton(label: '주문 내역', onPress: () {}),
+            ),
+          ),
+        ),
+        row([
+          OtbonFab(icon: heart, semanticLabel: '추가', placement: OtbonFabPlacement.none, onPress: () {}),
+          OtbonFab(icon: heart, label: '글쓰기', placement: OtbonFabPlacement.none, onPress: () {}),
+          OtbonFab(icon: heart, semanticLabel: '추가', variant: OtbonFabVariant.neutral, placement: OtbonFabPlacement.none, onPress: () {}),
+        ]),
+        OtbonSplitButton(
+          label: '저장',
+          items: const [
+            OtbonMenuItem(id: 'as', label: '다른 이름으로 저장'),
+            OtbonMenuItem(id: 'draft', label: '임시 저장'),
+          ],
+          onPress: () {},
+        ),
+      ],
+    ),
+  ),
 ];

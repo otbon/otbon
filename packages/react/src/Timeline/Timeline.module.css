@@ -1,0 +1,41 @@
+/* docs/specs/timeline.md · 실측 component-metrics 23절 */
+.root { margin: 0; padding: 0; list-style: none; }
+.item { display: flex; gap: var(--ob-timeline-gap); }
+/* 점은 제목 첫 줄 가운데. 선은 점 아래에서 다음 점까지 */
+.marker {
+  --_lh: calc(var(--ob-timeline-title-type-line-height) * var(--ob-timeline-title-type-font-size));
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: var(--ob-timeline-dot);
+  padding-top: calc((var(--_lh) - var(--ob-timeline-dot)) / 2);
+}
+.dot { flex: none; width: var(--ob-timeline-dot); height: var(--ob-timeline-dot); border-radius: var(--ob-radius-full); background: var(--ob-timeline-color-dot); }
+.item[data-latest] .dot { background: var(--ob-timeline-color-dot-active); }
+.line { flex: 1; width: var(--ob-timeline-line); margin-top: var(--ob-space-xs); background: var(--ob-timeline-color-line); }
+.body { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: var(--ob-space-2xs); padding-bottom: var(--ob-timeline-item-gap); }
+.item:last-child .body { padding-bottom: 0; }
+.title {
+  color: var(--ob-timeline-color-title-past);
+  font-size: var(--ob-timeline-title-type-font-size);
+  line-height: var(--ob-timeline-title-type-line-height);
+  letter-spacing: var(--ob-timeline-title-type-letter-spacing);
+  font-weight: var(--ob-timeline-title-type-font-weight);
+}
+.item[data-latest] .title { color: var(--ob-timeline-color-title); font-weight: var(--ob-font-weight-semibold); }
+.description {
+  color: var(--ob-timeline-color-description);
+  font-size: var(--ob-timeline-description-type-font-size);
+  line-height: var(--ob-timeline-description-type-line-height);
+  letter-spacing: var(--ob-timeline-description-type-letter-spacing);
+  font-weight: var(--ob-timeline-description-type-font-weight);
+}
+.time {
+  color: var(--ob-timeline-color-time);
+  font-size: var(--ob-timeline-time-type-font-size);
+  line-height: var(--ob-timeline-time-type-line-height);
+  letter-spacing: var(--ob-timeline-time-type-letter-spacing);
+  font-weight: var(--ob-timeline-time-type-font-weight);
+  font-variant-numeric: tabular-nums;
+}

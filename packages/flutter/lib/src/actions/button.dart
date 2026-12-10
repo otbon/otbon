@@ -72,6 +72,7 @@ class OtbonButton extends StatelessWidget {
     this.semanticLabel,
     this.focusNode,
     this.autofocus = false,
+    this.borderRadius,
   });
 
   final String label;
@@ -87,6 +88,9 @@ class OtbonButton extends StatelessWidget {
 
   /// 처리 중: 누를 수 없고 라벨 자리에 스피너
   final bool isPending;
+
+  /// 모서리를 바꿀 때만(SplitButton처럼 버튼을 붙여 쓸 때). 기본은 크기별 모서리
+  final BorderRadius? borderRadius;
   final bool isFullWidth;
 
   /// 라벨만으로 뜻이 부족할 때 읽어 줄 이름
@@ -140,7 +144,7 @@ class OtbonButton extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: s.paddingX),
           decoration: BoxDecoration(
             color: bg,
-            borderRadius: BorderRadius.circular(s.radius),
+            borderRadius: borderRadius ?? BorderRadius.circular(s.radius),
             border: Border.all(color: border, width: t.borderWidth.v1),
           ),
           child: isPending

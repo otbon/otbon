@@ -27,6 +27,8 @@ class OtbonTokens {
     required this.layout,
     required this.elevation,
     required this.button,
+    required this.fab,
+    required this.splitButton,
     required this.badge,
     required this.tag,
     required this.avatar,
@@ -35,6 +37,8 @@ class OtbonTokens {
     required this.divider,
     required this.rating,
     required this.accordion,
+    required this.carousel,
+    required this.timeline,
     required this.toast,
     required this.dialog,
     required this.skeleton,
@@ -56,6 +60,7 @@ class OtbonTokens {
     required this.tooltip,
     required this.menu,
     required this.popover,
+    required this.drawer,
     required this.selection,
     required this.toggle,
     required this.segmentedControl,
@@ -84,6 +89,8 @@ class OtbonTokens {
   final OtbonLayoutTokens layout;
   final OtbonElevationTokens elevation;
   final OtbonButtonTokens button;
+  final OtbonFabTokens fab;
+  final OtbonSplitButtonTokens splitButton;
   final OtbonBadgeTokens badge;
   final OtbonTagTokens tag;
   final OtbonAvatarTokens avatar;
@@ -92,6 +99,8 @@ class OtbonTokens {
   final OtbonDividerTokens divider;
   final OtbonRatingTokens rating;
   final OtbonAccordionTokens accordion;
+  final OtbonCarouselTokens carousel;
+  final OtbonTimelineTokens timeline;
   final OtbonToastTokens toast;
   final OtbonDialogTokens dialog;
   final OtbonSkeletonTokens skeleton;
@@ -113,6 +122,7 @@ class OtbonTokens {
   final OtbonTooltipTokens tooltip;
   final OtbonMenuTokens menu;
   final OtbonPopoverTokens popover;
+  final OtbonDrawerTokens drawer;
   final OtbonSelectionTokens selection;
   final OtbonToggleTokens toggle;
   final OtbonSegmentedControlTokens segmentedControl;
@@ -409,6 +419,49 @@ class OtbonSelectionColorTokens {
   final Color borderError;
   final Color disabled;
   final Color bgDisabled;
+}
+
+/// drawer
+@immutable
+class OtbonDrawerTokens {
+  const OtbonDrawerTokens({
+    required this.width,
+    required this.widthWide,
+    required this.paddingX,
+    required this.headerHeight,
+    required this.titleType,
+    required this.duration,
+    required this.elevation,
+    required this.color,
+  });
+
+  /// 앱·좁은 웹. 화면의 85%를 넘지 않는다(Seed 80%)
+  final double width;
+  /// 넓은 웹(Seed small 480)
+  final double widthWide;
+  /// BottomSheet와 같음(Seed 24)
+  final double paddingX;
+  /// TopBar와 같은 높이
+  final double headerHeight;
+  /// 18 bold. Seed t8
+  final TextStyle titleType;
+  final Duration duration;
+  final List<BoxShadow> elevation;
+  final OtbonDrawerColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonDrawerColorTokens {
+  const OtbonDrawerColorTokens({
+    required this.bg,
+    required this.overlay,
+    required this.title,
+  });
+
+  final Color bg;
+  final Color overlay;
+  final Color title;
 }
 
 /// popover
@@ -1466,6 +1519,122 @@ class OtbonToastColorTokens {
   final Color fg;
 }
 
+/// timeline
+@immutable
+class OtbonTimelineTokens {
+  const OtbonTimelineTokens({
+    required this.dot,
+    required this.line,
+    required this.gap,
+    required this.itemGap,
+    required this.titleType,
+    required this.descriptionType,
+    required this.timeType,
+    required this.color,
+  });
+
+  final double dot;
+  /// 토스 Stepper 선 2
+  final double line;
+  /// 점과 글자 사이
+  final double gap;
+  /// 항목 사이
+  final double itemGap;
+  final TextStyle titleType;
+  final TextStyle descriptionType;
+  final TextStyle timeType;
+  final OtbonTimelineColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonTimelineColorTokens {
+  const OtbonTimelineColorTokens({
+    required this.dot,
+    required this.dotActive,
+    required this.line,
+    required this.title,
+    required this.titlePast,
+    required this.description,
+    required this.time,
+  });
+
+  final Color dot;
+  final Color dotActive;
+  final Color line;
+  final Color title;
+  final Color titlePast;
+  final Color description;
+  final Color time;
+}
+
+/// carousel
+@immutable
+class OtbonCarouselTokens {
+  const OtbonCarouselTokens({
+    required this.radius,
+    required this.gap,
+    required this.peek,
+    required this.dot,
+    required this.dotActive,
+    required this.dotGap,
+    required this.counterPaddingX,
+    required this.counterPaddingY,
+    required this.counterType,
+    required this.arrow,
+    required this.arrowElevation,
+    required this.duration,
+    required this.color,
+  });
+
+  final double radius;
+  /// 슬라이드 사이
+  final double gap;
+  /// 다음 슬라이드가 보이는 폭(여러 장 보기)
+  final double peek;
+  /// 원티드 small 8·medium 10보다 작게: 사진 위에서 덜 가린다
+  final double dot;
+  /// 지금 장은 길쭉한 알약
+  final double dotActive;
+  final double dotGap;
+  /// 오늘의집 8
+  final double counterPaddingX;
+  final double counterPaddingY;
+  /// 오늘의집 12
+  final TextStyle counterType;
+  /// 오늘의집 48 흰 원 + 그림자
+  final double arrow;
+  final List<BoxShadow> arrowElevation;
+  final Duration duration;
+  final OtbonCarouselColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonCarouselColorTokens {
+  const OtbonCarouselColorTokens({
+    required this.dot,
+    required this.dotActive,
+    required this.dotOnMedia,
+    required this.dotActiveOnMedia,
+    required this.counterBg,
+    required this.counterFg,
+    required this.arrowBg,
+    required this.arrowFg,
+  });
+
+  final Color dot;
+  final Color dotActive;
+  /// 사진 위 점(원티드 흰색 52%)
+  final Color dotOnMedia;
+  final Color dotActiveOnMedia;
+  /// 오늘의집 검정 40%
+  final Color counterBg;
+  final Color counterFg;
+  final Color arrowBg;
+  final Color arrowFg;
+}
+
 /// accordion
 @immutable
 class OtbonAccordionTokens {
@@ -1825,6 +1994,73 @@ class OtbonBadgeCountTokens {
   final Color fg;
   /// 채운 배지는 굵게(Seed solid 700)
   final FontWeight fontWeight;
+}
+
+/// split-button
+@immutable
+class OtbonSplitButtonTokens {
+  const OtbonSplitButtonTokens({
+    required this.divider,
+    required this.arrowWidth,
+  });
+
+  /// 두 칸 사이 틈
+  final double divider;
+  /// 오른쪽 ▾ 칸. sm은 size.control.sm
+  final double arrowWidth;
+}
+
+/// fab
+@immutable
+class OtbonFabTokens {
+  const OtbonFabTokens({
+    required this.size,
+    required this.icon,
+    required this.extendedHeight,
+    required this.extendedPaddingX,
+    required this.extendedIcon,
+    required this.extendedGap,
+    required this.labelType,
+    required this.offset,
+    required this.elevation,
+    required this.color,
+  });
+
+  /// Seed 56
+  final double size;
+  /// Seed 24
+  final double icon;
+  /// Seed extended 48
+  final double extendedHeight;
+  /// Seed 18
+  final double extendedPaddingX;
+  final double extendedIcon;
+  final double extendedGap;
+  /// 16 bold. Seed t5 bold
+  final TextStyle labelType;
+  /// 화면 끝에서
+  final double offset;
+  final List<BoxShadow> elevation;
+  final OtbonFabColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonFabColorTokens {
+  const OtbonFabColorTokens({
+    required this.bg,
+    required this.bgPressed,
+    required this.fg,
+    required this.neutralBg,
+    required this.neutralFg,
+  });
+
+  final Color bg;
+  final Color bgPressed;
+  final Color fg;
+  /// Seed layerFloating: 브랜드 색이 화면에 이미 많을 때
+  final Color neutralBg;
+  final Color neutralFg;
 }
 
 /// button

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { Accordion, Avatar, AvatarGroup, Badge, Banner, Breadcrumb, Pagination, Popover, OtpField, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
+import { Accordion, Avatar, AvatarGroup, Badge, Banner, Breadcrumb, Carousel, Drawer, Fab, SplitButton, Timeline, Pagination, Popover, OtpField, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
 
 // 미리보기용 아이콘(Phosphor Heart). size·color를 받는 아이콘 요소 예시
 const Heart = ({ size = 20, color = '#000', fill = false }: { size?: number; color?: string; fill?: boolean }) => (
@@ -55,6 +55,24 @@ function ProgressDemo() {
     </View>
   );
 }
+
+function DrawerDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button size="sm" variant="secondary" onPress={() => setOpen(true)}>
+        전체 메뉴 열기
+      </Button>
+      <Drawer isOpen={open} onOpenChange={setOpen} title="전체 메뉴">
+        <View style={{ paddingHorizontal: 20 }}>
+          <TextButton>주문 내역</TextButton>
+        </View>
+      </Drawer>
+    </>
+  );
+}
+
+const slide = (bg: string) => <View style={{ height: 160, backgroundColor: bg }} />;
 
 const img = 'https://picsum.photos/seed/otbon/400/400';
 
@@ -352,6 +370,50 @@ export const sections: Array<{ title: string; render: () => ReactNode }> = [
     title: 'Popover',
     render: () => (
       <Popover trigger={<Button size="sm" variant="secondary">수수료 안내</Button>} title="송금 수수료" description="한 달에 10번까지 무료예요. 그 뒤로는 건당 500원이 붙어요." hasCloseButton actions={<TextButton size="sm">자세히 보기</TextButton>} />
+    ),
+  },
+  {
+    title: 'Carousel',
+    render: () => (
+      <View style={{ gap: 16 }}>
+        <Carousel label="기획전" indicator="counter">
+          {slide('#3b6fd8')}
+          {slide('#c2410c')}
+          {slide('#15803d')}
+        </Carousel>
+        <Carousel label="추천 상품" isPeek>
+          {slide('#475569')}
+          {slide('#6d28d9')}
+          {slide('#0f766e')}
+        </Carousel>
+      </View>
+    ),
+  },
+  {
+    title: 'Timeline',
+    render: () => (
+      <Timeline
+        label="배송 조회"
+        items={[
+          { id: '3', title: '배송 출발', description: '서울 송파 배송 기사님이 출발했어요', time: '12월 11일 오전 9:02' },
+          { id: '2', title: '집화 처리', time: '12월 10일 오후 6:40' },
+          { id: '1', title: '주문 접수', time: '12월 10일 오후 2:14' },
+        ]}
+      />
+    ),
+  },
+  { title: 'Drawer', render: () => <DrawerDemo /> },
+  {
+    title: 'FAB · SplitButton',
+    render: () => (
+      <View style={{ gap: 16 }}>
+        <Row>
+          <Fab icon={<Heart />} accessibilityLabel="추가" placement="none" />
+          <Fab icon={<Heart />} label="글쓰기" placement="none" />
+          <Fab icon={<Heart />} accessibilityLabel="추가" variant="neutral" placement="none" />
+        </Row>
+        <SplitButton label="저장" items={[{ id: 'as', label: '다른 이름으로 저장' }, { id: 'draft', label: '임시 저장' }]} />
+      </View>
     ),
   },
 ];

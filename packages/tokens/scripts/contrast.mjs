@@ -120,6 +120,13 @@ add('pagination.color.fg', 'color.bg.surface', TEXT);
 add('pagination.color.fg-selected', 'pagination.color.bg-selected', TEXT);
 for (const f of ['link', 'current']) add(`breadcrumb.color.${f}`, 'color.bg.surface', TEXT);
 for (const f of ['title', 'description']) add(`popover.color.${f}`, 'popover.color.bg', TEXT);
+add('carousel.color.dot-active', 'color.bg.surface', UI);
+add('carousel.color.arrow-fg', 'carousel.color.arrow-bg', UI);
+add('timeline.color.dot-active', 'color.bg.surface', UI);
+for (const f of ['title', 'title-past', 'description', 'time']) add(`timeline.color.${f}`, 'color.bg.surface', TEXT);
+add('drawer.color.title', 'drawer.color.bg', TEXT);
+add('fab.color.fg', 'fab.color.bg', ON_BRAND);
+add('fab.color.neutral-fg', 'fab.color.neutral-bg', UI);
 
 const hex = (t) => t.value.hex ?? t.value;
 const rgb = converter('rgb');

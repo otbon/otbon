@@ -763,3 +763,44 @@ TopBar·TabBar·Tabs. Seed는 seed-design.io 스타일시트(`.seed-app-bar*`, `
 | Seed `help-bubble` | 12 | 12/10 | 최대 280 | t3 bold / t3, 검정 면 | 옷본 Tooltip 자리 |
 
 - r16, 여백 16, 폭 200~320, 버튼에서 8. 면은 옷본 Menu와 같게(`surface-raised` + `border.subtle` + `elevation.2`): 블러 면은 다크에서 글자 대비가 흔들린다.
+
+## 23. 2차 묶음 4: Carousel, Timeline, Drawer, FAB, SplitButton (2026-12-10)
+
+오늘의집 홈 배너는 화면에서 직접 쟀고, 원티드(Montage)와 Seed는 저장소 원본에서 값을 읽었다. 토스 TDS Mobile 문서에는 다섯 가지 모두 없다(세로 단계 목록 `Stepper`만 Timeline 자리에 가깝다). SplitButton은 세 곳 모두 없어서 Button·Menu 규칙을 이어 붙였다.
+
+### Carousel
+
+| 출처 | 표시 | 그 밖 |
+| --- | --- | --- |
+| 오늘의집 홈 배너 | "1/17" 알약: 52×24, 검정 40%, 위아래 4·좌우 8, 12/16 흰 글자 | 화살표 48 흰 원 + 그림자 0 2 5 15%, `role=region` + `aria-roledescription=carousel` |
+| 원티드 `PaginationDots` | 점 small 8·medium 10, 사이 = 점 크기, 끝 점은 작게 | 바탕 위: 진한 색 16% / 지금 100%. 사진 위: 흰색 52% / 100%, 0.2s |
+| Seed `image-frame-indicator` | 사진 위 숫자 알약, 검정 80%, 좌우 6, t1 medium | |
+
+- counter는 오늘의집 그대로(검정 40%, 좌우 8, 12px). 점은 6으로 작게 하고 지금 장은 16 알약: 원티드처럼 점만 키우면 6에서는 차이가 잘 안 보인다.
+- 화살표 40(오늘의집 48): 옷본 컨트롤 md. 마우스로 쓸 때만 나타난다.
+
+### Timeline
+
+| 출처 | 모양 |
+| --- | --- |
+| 토스 `Stepper`(세로) | 번호 아이콘 + 2px gray200 선, 제목 17/700, 설명 15, 단계 사이 74 |
+
+- 선 2는 토스. 번호 대신 점 10(지난 일 회색, 최근 브랜드 색)으로 Stepper(앞으로 할 단계)와 구분.
+
+### Drawer
+
+| 출처 | 폭 | 머리 | 그 밖 |
+| --- | --- | --- | --- |
+| Seed `side-panel` | 화면 80%, small 480 / medium 720 | 최소 70, 좌우 24, 제목 t8 bold, 닫기 위 28·오른쪽 24 | 바깥 `bg.overlay`, 내용 스크롤되면 위에 1px 줄 |
+
+- md 320·lg 480, 화면 85%까지. 머리 56(옷본 TopBar), 좌우 20(옷본 BottomSheet).
+
+### FAB
+
+| 출처 | 크기 | 아이콘·글자 | 색·그림자 |
+| --- | --- | --- | --- |
+| Seed `floating-action-button` | 56 원 / extended 최소 48, 좌우 18, 사이 4 | 24 / extended 16 + t5 bold | 브랜드 면, `shadow.s3` |
+| Seed `extended-fab` | small 40·medium 48 | 16, t4 medium / t5 bold | neutralSolid(검정)·layerFloating(흰 면), 그림자 0 2 6 15% |
+| Seed `fab` | 44 | 22 | 떠 있는 흰 면(보조 행동) |
+
+- 56 / extended 48, 아이콘 24 / 20, 글자 16 bold. 변형은 브랜드 면(accent)과 흰 면(neutral, Seed layerFloating) 둘.
