@@ -1,0 +1,44 @@
+/* docs/specs/pagination.md · 실측 component-metrics 22절 */
+.root { display: flex; align-items: center; justify-content: center; gap: var(--ob-pagination-gap); }
+.list { display: flex; align-items: center; gap: var(--ob-pagination-gap); margin: 0; padding: 0; list-style: none; }
+.item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--ob-pagination-item);
+  height: var(--ob-pagination-item);
+  padding: 0 var(--ob-space-xs);
+  border: 0;
+  border-radius: var(--ob-pagination-radius);
+  background: transparent;
+  color: var(--ob-pagination-color-fg);
+  font: inherit;
+  font-size: var(--ob-pagination-type-font-size);
+  line-height: var(--ob-pagination-type-line-height);
+  letter-spacing: var(--ob-pagination-type-letter-spacing);
+  font-weight: var(--ob-pagination-type-font-weight);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.item svg { width: var(--ob-pagination-icon); height: var(--ob-pagination-icon); }
+.item[data-hovered] { background: var(--ob-color-state-hover); }
+.item[data-pressed] { background: var(--ob-color-state-pressed); }
+.item[data-selected] { background: var(--ob-pagination-color-bg-selected); color: var(--ob-pagination-color-fg-selected); font-weight: var(--ob-font-weight-semibold); }
+.item[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: var(--ob-focus-ring-offset); }
+.item[data-disabled] { color: var(--ob-pagination-color-fg-disabled); background: transparent; cursor: default; }
+.gap { min-width: var(--ob-space-lg); text-align: center; color: var(--ob-pagination-color-fg); font-size: var(--ob-pagination-type-font-size); }
+.count {
+  min-width: var(--ob-size-control-lg);
+  padding: 0 var(--ob-space-sm);
+  text-align: center;
+  color: var(--ob-pagination-color-fg);
+  font-size: var(--ob-pagination-type-font-size);
+  line-height: var(--ob-pagination-type-line-height);
+  font-weight: var(--ob-pagination-type-font-weight);
+  font-variant-numeric: tabular-nums;
+}
+.current { color: var(--ob-pagination-color-fg-selected); font-weight: var(--ob-font-weight-semibold); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

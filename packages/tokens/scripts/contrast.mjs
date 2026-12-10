@@ -114,6 +114,12 @@ add('stepper.color.connector-done', 'color.bg.surface', UI);
 for (const f of ['label', 'label-active', 'description']) add(`stepper.color.${f}`, 'color.bg.surface', TEXT);
 // 별(rating.color.fill)은 검사하지 않는다: 옆의 숫자와 스크린리더 값이 뜻을 전한다(rating.md)
 for (const f of ['value', 'count']) add(`rating.color.${f}`, 'color.bg.surface', TEXT);
+for (const f of ['title', 'description', 'content']) add(`accordion.color.${f}`, 'color.bg.surface', TEXT);
+add('accordion.color.icon', 'color.bg.surface', UI);
+add('pagination.color.fg', 'color.bg.surface', TEXT);
+add('pagination.color.fg-selected', 'pagination.color.bg-selected', TEXT);
+for (const f of ['link', 'current']) add(`breadcrumb.color.${f}`, 'color.bg.surface', TEXT);
+for (const f of ['title', 'description']) add(`popover.color.${f}`, 'popover.color.bg', TEXT);
 
 const hex = (t) => t.value.hex ?? t.value;
 const rgb = converter('rgb');

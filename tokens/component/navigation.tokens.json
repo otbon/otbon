@@ -193,5 +193,79 @@
         "$value": "{color.fg.secondary}"
       }
     }
+  },
+  "pagination": {
+    "$description": "docs/specs/pagination.md",
+    "item": {
+      "$type": "dimension",
+      "$value": "{size.control.md}",
+      "$description": "Seed 40"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Seed r2(8)"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}",
+      "$description": "Seed 16"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.label-md}",
+      "$description": "14. Seed t4 bold, 원티드 body2"
+    },
+    "color": {
+      "$type": "color",
+      "fg": {
+        "$value": "{color.fg.secondary}"
+      },
+      "fg-selected": {
+        "$value": "{color.fg.default}"
+      },
+      "bg-selected": {
+        "$value": "{color.bg.selected}",
+        "$description": "원티드처럼 옅은 면 + 진한 글자. Seed는 검정 면"
+      },
+      "fg-disabled": {
+        "$value": "{color.fg.disabled}"
+      }
+    }
+  },
+  "breadcrumb": {
+    "$description": "docs/specs/breadcrumb.md",
+    "type": {
+      "$type": "typography",
+      "$value": "{type.body-sm}",
+      "$description": "오늘의집 15/18. 본문보다 한 단계 작게"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "오늘의집 5"
+    },
+    "separator": {
+      "$type": "dimension",
+      "$value": "{dimension.12}",
+      "$description": "오늘의집 10"
+    },
+    "color": {
+      "$type": "color",
+      "link": {
+        "$value": "{color.fg.secondary}"
+      },
+      "current": {
+        "$value": "{color.fg.default}"
+      },
+      "separator": {
+        "$value": "{color.border.strong}",
+        "$description": "꾸밈. 오늘의집 #bdbdbd"
+      }
+    }
   }
 }

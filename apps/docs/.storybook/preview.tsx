@@ -23,10 +23,17 @@ export default definePreview({
   initialGlobals: { theme: 'default', mode: 'light' },
   parameters: { layout: 'fullscreen' },
   decorators: [
-    (Story, { globals }) => (
-      <div className="sb-stage" data-theme={globals.theme} data-mode={globals.mode}>
-        <Story />
-      </div>
-    ),
+    (Story, { globals }) => {
+      // Popover·Menu처럼 body로 나가는 겹침도 같은 테마·모드를 받게 html에도 단다
+      if (typeof document !== 'undefined') {
+        document.documentElement.dataset.theme = globals.theme;
+        document.documentElement.dataset.mode = globals.mode;
+      }
+      return (
+        <div className="sb-stage" data-theme={globals.theme} data-mode={globals.mode}>
+          <Story />
+        </div>
+      );
+    },
   ],
 });

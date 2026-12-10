@@ -47,16 +47,16 @@ Text('안녕하세요', style: t.type.bodyLg.copyWith(color: t.color.fg.base));
 
 ## 컴포넌트
 
-웹·RN과 같은 34개(1차 26개 + 2차 8개). 이름은 `Otbon` + 컴포넌트 이름이다.
+웹·RN과 같은 38개(1차 26개 + 2차 12개). 이름은 `Otbon` + 컴포넌트 이름이다.
 
 | 묶음 | 위젯 |
 | --- | --- |
 | 행동 | `OtbonButton`, `OtbonIconButton`, `OtbonTextButton`, `OtbonSpinner` |
 | 입력 | `OtbonTextField`, `OtbonTextArea`, `OtbonSelect`, `OtbonCheckbox`(+`Group`), `OtbonRadioGroup`·`OtbonRadio`, `OtbonSwitch`, `OtbonSearchField`, `OtbonSegmentedControl`, `OtbonSlider`·`OtbonRangeSlider`, `OtbonOtpField` |
-| 표시 | `OtbonBadge`, `OtbonTagGroup`·`OtbonTag`, `OtbonAvatar`(+`Group`), `OtbonCard`, `OtbonListItem`, `OtbonDivider`, `OtbonRating` |
+| 표시 | `OtbonBadge`, `OtbonTagGroup`·`OtbonTag`, `OtbonAvatar`(+`Group`), `OtbonCard`, `OtbonListItem`, `OtbonDivider`, `OtbonRating`, `OtbonAccordion` |
 | 피드백 | `otbonToast`·`OtbonToastHost`, `showOtbonDialog`, `OtbonSkeleton`, `OtbonEmptyState`, `OtbonBanner`, `OtbonProgressBar` |
-| 겹침 | `showOtbonBottomSheet`, `OtbonTooltip`, `OtbonMenu`·`showOtbonMenu` |
-| 탐색 | `OtbonTopBar`, `OtbonTabBar`, `OtbonTabs`·`OtbonTabPanel`, `OtbonStepper` |
+| 겹침 | `showOtbonBottomSheet`, `OtbonTooltip`, `OtbonMenu`·`showOtbonMenu`, `OtbonPopover`·`showOtbonPopover` |
+| 탐색 | `OtbonTopBar`, `OtbonTabBar`, `OtbonTabs`·`OtbonTabPanel`, `OtbonStepper`, `OtbonPagination`, `OtbonBreadcrumb` |
 
 props 이름은 웹·RN과 같다(`onPress`, `onChange`, `isDisabled`, `value`). 비활성은 `isDisabled`로만 정하고, `onPress`를 비워도 비활성이 되지 않는다(스펙 공통 규칙). Flutter 쪽 차이: 창·시트·메뉴는 함수(`show…`)로 연다. Toast는 앱 최상단에 `OtbonToastHost`를 한 번 둔다. 범위 Slider는 `OtbonRangeSlider`(값은 `(double, double)`). 모든 위젯을 [미리보기 앱](https://github.com/otbon/otbon/tree/main/apps/flutter_preview)에서 볼 수 있다.
 

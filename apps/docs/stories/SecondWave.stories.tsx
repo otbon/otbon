@@ -1,6 +1,6 @@
 import { List, MapTrifold } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
-import { Banner, OtpField, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, TextButton } from '@otbon/react';
+import { Accordion, Banner, Breadcrumb, Button, OtpField, Pagination, Popover, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, TextButton } from '@otbon/react';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({ title: '2차/모음', parameters: { controls: { disable: true } } });
@@ -118,6 +118,59 @@ export const RatingStory = meta.story({
       <Rating isReadOnly value={4.5} isValueShown count={1280} />
       <Rating isReadOnly size="md" value={3.5} isValueShown />
       <Rating defaultValue={2} isDisabled />
+    </div>
+  ),
+});
+
+const faq = [
+  { id: 'a', title: '배송은 얼마나 걸려요?', content: '주문 후 평일 기준 2~3일이 걸려요. 제주·도서 지역은 하루 이틀 더 걸릴 수 있어요.' },
+  { id: 'b', title: '교환이나 반품을 할 수 있나요?', description: '받은 날부터 7일 이내', content: '상품을 받은 날부터 7일 안에 신청할 수 있어요.' },
+  { id: 'c', title: '해외로도 보내 주나요?', content: '아직 준비 중이에요.', isDisabled: true },
+];
+
+export const AccordionStory = meta.story({
+  name: 'Accordion',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 420 }}>
+      <Accordion items={faq} defaultExpandedKeys={['a']} />
+      <Accordion items={faq.slice(0, 2)} variant="separated" allowsMultipleExpanded />
+    </div>
+  ),
+});
+
+export const PaginationStory = meta.story({
+  name: 'Pagination',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 420 }}>
+      <Pagination pageCount={5} defaultValue={2} />
+      <Pagination pageCount={20} defaultValue={10} />
+      <Pagination pageCount={12} defaultValue={3} variant="compact" />
+    </div>
+  ),
+});
+
+export const BreadcrumbStory = meta.story({
+  name: 'Breadcrumb',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 420 }}>
+      <Breadcrumb items={[{ label: '가구', href: '#' }, { label: '침대', href: '#' }, { label: '침대 프레임' }]} />
+      <Breadcrumb items={[{ label: '홈', href: '#' }, { label: '설정' }]} />
+    </div>
+  ),
+});
+
+export const PopoverStory = meta.story({
+  name: 'Popover',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 420, minHeight: 280 }}>
+      <Popover
+        trigger={<Button variant="secondary" size="sm">수수료 안내</Button>}
+        title="송금 수수료"
+        description="한 달에 10번까지 무료예요. 그 뒤로는 건당 500원이 붙어요."
+        actions={<TextButton size="sm">자세히 보기</TextButton>}
+        hasCloseButton
+        defaultOpen
+      />
     </div>
   ),
 });

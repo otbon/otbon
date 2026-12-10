@@ -299,5 +299,77 @@
         "$value": "{color.fg.tertiary}"
       }
     }
+  },
+  "accordion": {
+    "$description": "docs/specs/accordion.md",
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "토스 24(왼쪽), Seed 화면 여백"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "토스·Seed medium 16 → 한 줄 56"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}",
+      "$description": "펼침 화살표. Seed 20, 토스 24"
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.label-xl}",
+      "$description": "16 medium. Seed t5 medium, 토스 17/500"
+    },
+    "description-type": {
+      "$type": "typography",
+      "$value": "{type.body-xs}"
+    },
+    "content-type": {
+      "$type": "typography",
+      "$value": "{type.body-md}",
+      "$description": "토스 15/22.5"
+    },
+    "separated-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Seed separated medium 12"
+    },
+    "separated-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control-lg}"
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.slow}",
+      "$description": "Seed d6, 원티드 0.3s"
+    },
+    "color": {
+      "$type": "color",
+      "title": {
+        "$value": "{color.fg.default}"
+      },
+      "description": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "content": {
+        "$value": "{color.fg.secondary}"
+      },
+      "icon": {
+        "$value": "{color.fg.tertiary}"
+      },
+      "divider": {
+        "$value": "{color.border.subtle}"
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$description": "separated 테두리(Seed stroke neutral-weak)"
+      }
+    }
   }
 }

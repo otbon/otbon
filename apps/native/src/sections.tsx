@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { Avatar, AvatarGroup, Badge, Banner, OtpField, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
+import { Accordion, Avatar, AvatarGroup, Badge, Banner, Breadcrumb, Pagination, Popover, OtpField, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
 
 // 미리보기용 아이콘(Phosphor Heart). size·color를 받는 아이콘 요소 예시
 const Heart = ({ size = 20, color = '#000', fill = false }: { size?: number; color?: string; fill?: boolean }) => (
@@ -323,6 +323,35 @@ export const sections: Array<{ title: string; render: () => ReactNode }> = [
         <Rating size="lg" defaultValue={4} />
         <Rating isReadOnly value={4.5} isValueShown count={1280} />
       </View>
+    ),
+  },
+  {
+    title: 'Accordion',
+    render: () => (
+      <Accordion
+        defaultExpandedKeys={['a']}
+        items={[
+          { id: 'a', title: '배송은 얼마나 걸려요?', content: '주문 후 평일 기준 2~3일이 걸려요.' },
+          { id: 'b', title: '교환이나 반품을 할 수 있나요?', description: '받은 날부터 7일 이내', content: '상품을 받은 날부터 7일 안에 신청할 수 있어요.' },
+          { id: 'c', title: '해외로도 보내 주나요?', content: '아직 준비 중이에요.', isDisabled: true },
+        ]}
+      />
+    ),
+  },
+  {
+    title: 'Pagination',
+    render: () => (
+      <View style={{ gap: 12 }}>
+        <Pagination pageCount={12} defaultValue={3} />
+        <Pagination pageCount={20} defaultValue={10} variant="pages" />
+      </View>
+    ),
+  },
+  { title: 'Breadcrumb', render: () => <Breadcrumb items={[{ label: '가구', onPress: () => {} }, { label: '침대', onPress: () => {} }, { label: '침대 프레임' }]} /> },
+  {
+    title: 'Popover',
+    render: () => (
+      <Popover trigger={<Button size="sm" variant="secondary">수수료 안내</Button>} title="송금 수수료" description="한 달에 10번까지 무료예요. 그 뒤로는 건당 500원이 붙어요." hasCloseButton actions={<TextButton size="sm">자세히 보기</TextButton>} />
     ),
   },
 ];

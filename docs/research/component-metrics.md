@@ -720,3 +720,46 @@ TopBar·TabBar·Tabs. Seed는 seed-design.io 스타일시트(`.seed-app-bar*`, `
 - 크기는 sm 16 / md 24 / lg 32, 사이 0 / 4 / 6. 보여 주기는 별을 붙이고(토스) 고르기는 띄운다.
 - 별 색: 토스 노랑(1.45:1)보다 진한 옷본 yellow.400(2.45:1). 3:1을 넘는 yellow.500(3.47:1)은 갈색으로 보여 쓰지 않고, 뜻은 숫자와 스크린리더 값이 전하게 했다.
 - 누른 자리 계산: 가장 가까운 값으로 반올림하면 셋째 별의 왼쪽 반을 눌렀을 때 2점이 된다. 별 칸 기준으로 올림한다.
+
+## 22. 2차 묶음 3: Accordion, Pagination, Breadcrumb, Popover (2026-12-10)
+
+토스(TDS Mobile `BoardRow`)와 오늘의집(가구 분류 화면의 Breadcrumb)은 화면에서 직접 쟀고, 원티드(Montage)와 Seed는 저장소 원본에서 값을 읽었다. 토스·원티드·Seed 어디에도 Breadcrumb은 없다.
+
+### Accordion
+
+| 출처 | 줄 | 제목 | 내용 | 화살표 | 그 밖 |
+| --- | --- | --- | --- | --- | --- |
+| 토스 `BoardRow` | 56, 여백 16·16·16·24 | 17/400, 펼치면 17/500 파랑 | 15/22.5 gray700, 위아래 16 | 24 gray400 | 앞에 "Q" 같은 접두어, 누르면 안쪽 6 띄운 둥근 회색 면 |
+| 원티드 `Accordion` | 목록 칸(위아래 16) | | label1 secondary | 0.3s 돌아감 | 높이 애니메이션 |
+| Seed `accordion-item` | medium 위아래 16 / large 20 | t5(16)/t7 medium | | 20 / 24, d6 | inline(사이 줄)·separated(r12 테두리, 사이 12·16) |
+
+- 줄 56, 제목 16 medium(Seed), 내용 15(토스), 화살표 20, 300ms.
+- inline·separated 둘 다(Seed). 펼친 제목을 브랜드 색으로 바꾸는 것(토스)은 하지 않는다: 화살표 방향으로 충분하다.
+
+### Pagination
+
+| 출처 | 칸 | 글자 | 지금 쪽 | 그 밖 |
+| --- | --- | --- | --- | --- |
+| 원티드 `Pagination` | 최소 20 글자 버튼, 사이 16(minimize 8) | body2 regular secondary | body2 medium primary + 옅은 면 | extended(쪽 이동 입력·씩 보기)·compact·minimize("1 / 10") |
+| Seed `pagination-page-item` | 40, r8 | t4(14) bold | 검정 면 + 흰 글자 | 이전·다음 40, 아이콘 16 |
+
+- 칸 40·r10·사이 4(Seed 크기), 지금 쪽은 원티드처럼 옅은 면(`bg.selected`) + 진한 글자. 검정 면은 화면에서 너무 눈에 띈다.
+- 앱 기본은 원티드 minimize 같은 "3 / 12".
+
+### Breadcrumb
+
+| 출처 | 글자 | 사이 | 구분 |
+| --- | --- | --- | --- |
+| 오늘의집 가구 분류 | 15/18 regular 검정(지금 쪽도 같음) | 앞뒤 5 | › 10(경로 8) `#bdbdbd` |
+
+- 14(`body-sm`)로 한 단계 작게, 지금 쪽만 `fg.default` medium으로 구분(오늘의집은 구분하지 않는다). 구분 › 12 `border.strong`.
+
+### Popover
+
+| 출처 | 모서리 | 여백 | 폭 | 제목·설명 | 그 밖 |
+| --- | --- | --- | --- | --- | --- |
+| 원티드 `Popover` | normal 12, custom 16 | 12/14, custom 16 | 최소 140, 최대 360 | body2 bold / label2 medium | 버튼에서 10, 88% 면 + 블러, 닫기 IconButton small |
+| Seed `popover` | 20 | 머리 24·24·16, 몸 24 | 320~480 | t7 bold / t4 | 버튼에서 8, 닫기 52 칸, 0.95 → 1 |
+| Seed `help-bubble` | 12 | 12/10 | 최대 280 | t3 bold / t3, 검정 면 | 옷본 Tooltip 자리 |
+
+- r16, 여백 16, 폭 200~320, 버튼에서 8. 면은 옷본 Menu와 같게(`surface-raised` + `border.subtle` + `elevation.2`): 블러 면은 다크에서 글자 대비가 흔들린다.

@@ -34,6 +34,7 @@ class OtbonTokens {
     required this.listItem,
     required this.divider,
     required this.rating,
+    required this.accordion,
     required this.toast,
     required this.dialog,
     required this.skeleton,
@@ -49,9 +50,12 @@ class OtbonTokens {
     required this.tabBar,
     required this.tabs,
     required this.stepper,
+    required this.pagination,
+    required this.breadcrumb,
     required this.bottomSheet,
     required this.tooltip,
     required this.menu,
+    required this.popover,
     required this.selection,
     required this.toggle,
     required this.segmentedControl,
@@ -87,6 +91,7 @@ class OtbonTokens {
   final OtbonListItemTokens listItem;
   final OtbonDividerTokens divider;
   final OtbonRatingTokens rating;
+  final OtbonAccordionTokens accordion;
   final OtbonToastTokens toast;
   final OtbonDialogTokens dialog;
   final OtbonSkeletonTokens skeleton;
@@ -102,9 +107,12 @@ class OtbonTokens {
   final OtbonTabBarTokens tabBar;
   final OtbonTabsTokens tabs;
   final OtbonStepperTokens stepper;
+  final OtbonPaginationTokens pagination;
+  final OtbonBreadcrumbTokens breadcrumb;
   final OtbonBottomSheetTokens bottomSheet;
   final OtbonTooltipTokens tooltip;
   final OtbonMenuTokens menu;
+  final OtbonPopoverTokens popover;
   final OtbonSelectionTokens selection;
   final OtbonToggleTokens toggle;
   final OtbonSegmentedControlTokens segmentedControl;
@@ -403,6 +411,57 @@ class OtbonSelectionColorTokens {
   final Color bgDisabled;
 }
 
+/// popover
+@immutable
+class OtbonPopoverTokens {
+  const OtbonPopoverTokens({
+    required this.radius,
+    required this.padding,
+    required this.minWidth,
+    required this.maxWidth,
+    required this.offset,
+    required this.gap,
+    required this.titleType,
+    required this.descriptionType,
+    required this.elevation,
+    required this.color,
+  });
+
+  /// 원티드 12(기본)·16(직접 꾸밈), Seed 20
+  final double radius;
+  /// 원티드 직접 꾸밈 16
+  final double padding;
+  /// Menu와 같음
+  final double minWidth;
+  /// 원티드 360, Seed 480보다 좁게: 화면 안의 짧은 설명
+  final double maxWidth;
+  /// 원티드 10, Seed 8
+  final double offset;
+  /// 제목과 설명 사이
+  final double gap;
+  /// 16 bold. 원티드 15 bold
+  final TextStyle titleType;
+  final TextStyle descriptionType;
+  final List<BoxShadow> elevation;
+  final OtbonPopoverColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonPopoverColorTokens {
+  const OtbonPopoverColorTokens({
+    required this.bg,
+    required this.border,
+    required this.title,
+    required this.description,
+  });
+
+  final Color bg;
+  final Color border;
+  final Color title;
+  final Color description;
+}
+
 /// menu
 @immutable
 class OtbonMenuTokens {
@@ -568,6 +627,81 @@ class OtbonBottomSheetColorTokens {
   final Color bg;
   final Color handle;
   final Color overlay;
+}
+
+/// breadcrumb
+@immutable
+class OtbonBreadcrumbTokens {
+  const OtbonBreadcrumbTokens({
+    required this.type,
+    required this.gap,
+    required this.separator,
+    required this.color,
+  });
+
+  /// 오늘의집 15/18. 본문보다 한 단계 작게
+  final TextStyle type;
+  /// 오늘의집 5
+  final double gap;
+  /// 오늘의집 10
+  final double separator;
+  final OtbonBreadcrumbColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonBreadcrumbColorTokens {
+  const OtbonBreadcrumbColorTokens({
+    required this.link,
+    required this.current,
+    required this.separator,
+  });
+
+  final Color link;
+  final Color current;
+  /// 꾸밈. 오늘의집 #bdbdbd
+  final Color separator;
+}
+
+/// pagination
+@immutable
+class OtbonPaginationTokens {
+  const OtbonPaginationTokens({
+    required this.item,
+    required this.radius,
+    required this.gap,
+    required this.icon,
+    required this.type,
+    required this.color,
+  });
+
+  /// Seed 40
+  final double item;
+  /// Seed r2(8)
+  final double radius;
+  final double gap;
+  /// Seed 16
+  final double icon;
+  /// 14. Seed t4 bold, 원티드 body2
+  final TextStyle type;
+  final OtbonPaginationColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonPaginationColorTokens {
+  const OtbonPaginationColorTokens({
+    required this.fg,
+    required this.fgSelected,
+    required this.bgSelected,
+    required this.fgDisabled,
+  });
+
+  final Color fg;
+  final Color fgSelected;
+  /// 원티드처럼 옅은 면 + 진한 글자. Seed는 검정 면
+  final Color bgSelected;
+  final Color fgDisabled;
 }
 
 /// stepper
@@ -1330,6 +1464,64 @@ class OtbonToastColorTokens {
 
   final Color bg;
   final Color fg;
+}
+
+/// accordion
+@immutable
+class OtbonAccordionTokens {
+  const OtbonAccordionTokens({
+    required this.paddingX,
+    required this.paddingY,
+    required this.gap,
+    required this.icon,
+    required this.titleType,
+    required this.descriptionType,
+    required this.contentType,
+    required this.separatedGap,
+    required this.separatedRadius,
+    required this.duration,
+    required this.color,
+  });
+
+  /// 토스 24(왼쪽), Seed 화면 여백
+  final double paddingX;
+  /// 토스·Seed medium 16 → 한 줄 56
+  final double paddingY;
+  final double gap;
+  /// 펼침 화살표. Seed 20, 토스 24
+  final double icon;
+  /// 16 medium. Seed t5 medium, 토스 17/500
+  final TextStyle titleType;
+  final TextStyle descriptionType;
+  /// 토스 15/22.5
+  final TextStyle contentType;
+  /// Seed separated medium 12
+  final double separatedGap;
+  final double separatedRadius;
+  /// Seed d6, 원티드 0.3s
+  final Duration duration;
+  final OtbonAccordionColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonAccordionColorTokens {
+  const OtbonAccordionColorTokens({
+    required this.title,
+    required this.description,
+    required this.content,
+    required this.icon,
+    required this.divider,
+    required this.border,
+  });
+
+  final Color title;
+  final Color description;
+  final Color content;
+  final Color icon;
+  final Color divider;
+  /// separated 테두리(Seed stroke neutral-weak)
+  final Color border;
 }
 
 /// rating

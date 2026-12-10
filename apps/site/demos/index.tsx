@@ -36,6 +36,10 @@ import Slider from './slider';
 import OtpField from './otp-field';
 import Stepper from './stepper';
 import Rating from './rating';
+import Accordion from './accordion';
+import Pagination from './pagination';
+import Breadcrumb from './breadcrumb';
+import Popover from './popover';
 
 export const DEMOS: Record<string, ComponentType> = {
   'button': Button,
@@ -72,6 +76,10 @@ export const DEMOS: Record<string, ComponentType> = {
   'otp-field': OtpField,
   'stepper': Stepper,
   'rating': Rating,
+  'accordion': Accordion,
+  'pagination': Pagination,
+  'breadcrumb': Breadcrumb,
+  'popover': Popover,
 };
 
 /** 서버 페이지에서 이름으로 미리보기를 그린다 */

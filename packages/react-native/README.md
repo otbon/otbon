@@ -39,6 +39,10 @@ export default function App() {
 | OtpField | [otp-field.md](https://github.com/otbon/otbon/blob/main/docs/specs/otp-field.md) |
 | Stepper | [stepper.md](https://github.com/otbon/otbon/blob/main/docs/specs/stepper.md) |
 | Rating | [rating.md](https://github.com/otbon/otbon/blob/main/docs/specs/rating.md) |
+| Accordion | [accordion.md](https://github.com/otbon/otbon/blob/main/docs/specs/accordion.md) |
+| Pagination | [pagination.md](https://github.com/otbon/otbon/blob/main/docs/specs/pagination.md) |
+| Breadcrumb | [breadcrumb.md](https://github.com/otbon/otbon/blob/main/docs/specs/breadcrumb.md) |
+| Popover | [popover.md](https://github.com/otbon/otbon/blob/main/docs/specs/popover.md) |
 | Avatar, AvatarGroup | [avatar.md](https://github.com/otbon/otbon/blob/main/docs/specs/avatar.md) |
 | TagGroup, Tag | [tag.md](https://github.com/otbon/otbon/blob/main/docs/specs/tag.md) |
 | Card, CardMedia, CardBody, CardTitle, CardMeta | [card.md](https://github.com/otbon/otbon/blob/main/docs/specs/card.md) |

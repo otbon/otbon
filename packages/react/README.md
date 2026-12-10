@@ -55,6 +55,10 @@ import { Button } from '@otbon/react';
 | OtpField | [otp-field.md](https://github.com/otbon/otbon/blob/main/docs/specs/otp-field.md) |
 | Stepper | [stepper.md](https://github.com/otbon/otbon/blob/main/docs/specs/stepper.md) |
 | Rating | [rating.md](https://github.com/otbon/otbon/blob/main/docs/specs/rating.md) |
+| Accordion | [accordion.md](https://github.com/otbon/otbon/blob/main/docs/specs/accordion.md) |
+| Pagination | [pagination.md](https://github.com/otbon/otbon/blob/main/docs/specs/pagination.md) |
+| Breadcrumb | [breadcrumb.md](https://github.com/otbon/otbon/blob/main/docs/specs/breadcrumb.md) |
+| Popover | [popover.md](https://github.com/otbon/otbon/blob/main/docs/specs/popover.md) |
 
 ## 개발
 

@@ -230,5 +230,72 @@
         "$value": "{color.fg.tertiary}"
       }
     }
+  },
+  "popover": {
+    "$description": "docs/specs/popover.md",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.16}",
+      "$description": "원티드 12(기본)·16(직접 꾸밈), Seed 20"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "원티드 직접 꾸밈 16"
+    },
+    "min-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 200,
+        "unit": "px"
+      },
+      "$description": "Menu와 같음"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "원티드 360, Seed 480보다 좁게: 화면 안의 짧은 설명"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "원티드 10, Seed 8"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "제목과 설명 사이"
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.title-sm}",
+      "$description": "16 bold. 원티드 15 bold"
+    },
+    "description-type": {
+      "$type": "typography",
+      "$value": "{type.body-sm}"
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.2}"
+    },
+    "color": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.bg.surface-raised}"
+      },
+      "border": {
+        "$value": "{color.border.subtle}"
+      },
+      "title": {
+        "$value": "{color.fg.default}"
+      },
+      "description": {
+        "$value": "{color.fg.secondary}"
+      }
+    }
   }
 }
