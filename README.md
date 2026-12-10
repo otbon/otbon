@@ -50,13 +50,13 @@ open packages/tokens/dist/preview/index.html   # 토큰 미리보기
 새 프로젝트는 시작 템플릿으로 만든다.
 
 ```bash
-npm create otbon-app          # 템플릿(React + Vite, Next.js, Expo)과 브랜드 값을 묻는다
+npm create otbon-app          # 템플릿(React + Vite, Next.js, Expo, Flutter)과 브랜드 값을 묻는다
 ```
 
 이미 있는 프로젝트에는 옷본을 붙인다.
 
 ```bash
-npm i @otbon/react            # 앱이면 @otbon/react-native
+npm i @otbon/react            # React Native 앱이면 @otbon/react-native, Flutter 앱이면 flutter pub add otbon_flutter
 npm i -D @otbon/cli
 npx otbon init                # otbon.config.json, otbon/(토큰), DESIGN.md 를 만든다
 ```
