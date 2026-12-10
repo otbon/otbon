@@ -29,3 +29,5 @@ export 'src/feedback/dialog.dart';
 export 'src/feedback/empty_state.dart';
 export 'src/feedback/skeleton.dart';
 export 'src/feedback/toast.dart';
+export 'src/overlay/menu.dart';
+export 'src/overlay/tooltip.dart';
