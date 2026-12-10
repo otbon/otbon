@@ -1,5 +1,6 @@
 {
   "name": "@otbon/flutter-workspace",
+  "version": "0.0.0",
   "private": true,
   "description": "otbon_flutter(Dart 패키지)를 저장소 빌드에 묶는 껍데기. 토큰 동기화와 검사만 한다",
   "scripts": {

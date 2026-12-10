@@ -1,5 +1,16 @@
 # create-otbon-app
 
+## 0.2.0
+
+### Minor Changes
+
+- b03467b: Flutter 시작 템플릿(`--template flutter`): 브랜드 테마 `lib/otbon_theme.dart`, 첫 화면 예시, `otbon_flutter`를 배포 태그에 고정한 git 의존성. flutter 명령이 있으면 iOS·Android 프로젝트도 만든다
+
+### Patch Changes
+
+- Updated dependencies [cd27045]
+  - @otbon/cli@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes

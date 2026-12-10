@@ -1,6 +1,6 @@
 {
   "name": "@otbon/lint-config",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "옷본 린트 규칙: 컴포넌트·화면 CSS에서 색·크기 값을 직접 쓰지 못하게 막는다",
   "keywords": [
     "stylelint",

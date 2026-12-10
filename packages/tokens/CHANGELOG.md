@@ -1,5 +1,16 @@
 # @otbon/tokens
 
+## 0.2.0
+
+### Minor Changes
+
+- cd27045: Flutter용 Dart 출력을 바꿨다. 고정 상수 클래스(`otbon_tokens.dart`) 대신, `otbon_flutter` 패키지의 `OtbonTokens` 클래스로 만든 값(`otbon_theme.dart`의 `otbonThemes`)을 낸다. Flutter 프로젝트에서 `otbon init`을 하면 `lib/otbon_theme.dart`를 만든다.
+- 32dc23e: 2차 컴포넌트 첫 묶음: SearchField, SegmentedControl, Banner, ProgressBar. 의미 토큰 `color.bg.thumb`(바탕 위에 떠 있는 손잡이, 다크에서도 보이게)를 더했다
+- fadd71a: 2차 컴포넌트 두 번째 묶음: Slider(값·범위), OtpField, Stepper(가로·세로), Rating(고르기·보여 주기)
+- 1bb60dc: 2차 컴포넌트 세 번째 묶음: Accordion(inline·separated), Pagination(번호·compact, 좁으면 줄어듦), Breadcrumb, Popover
+- 4042db0: 2차 컴포넌트 네 번째 묶음: Carousel(점·숫자, 다음 장 보기), Timeline, Drawer, Fab, SplitButton
+- da2f2e2: 2차 컴포넌트 다섯 번째 묶음: Table(정렬·고르기), SideNav(웹), DatePicker(웹 팝오버, 앱 아래 시트 달력), FileUpload(사진 칸·파일 줄)
+
 ## 0.1.1
 
 ### Patch Changes

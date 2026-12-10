@@ -1,5 +1,21 @@
 # @otbon/cli
 
+## 0.2.0
+
+### Minor Changes
+
+- cd27045: Flutter용 Dart 출력을 바꿨다. 고정 상수 클래스(`otbon_tokens.dart`) 대신, `otbon_flutter` 패키지의 `OtbonTokens` 클래스로 만든 값(`otbon_theme.dart`의 `otbonThemes`)을 낸다. Flutter 프로젝트에서 `otbon init`을 하면 `lib/otbon_theme.dart`를 만든다.
+
+### Patch Changes
+
+- Updated dependencies [cd27045]
+- Updated dependencies [32dc23e]
+- Updated dependencies [fadd71a]
+- Updated dependencies [1bb60dc]
+- Updated dependencies [4042db0]
+- Updated dependencies [da2f2e2]
+  - @otbon/tokens@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes

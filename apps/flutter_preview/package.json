@@ -1,5 +1,6 @@
 {
   "name": "@otbon/flutter-preview",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "description": "옷본 Flutter 위젯 미리보기(웹·iOS)",
