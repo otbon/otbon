@@ -55,3 +55,6 @@ starters/flutter/.gitignore
 starters/flutter/*.iml
 starters/flutter/.idea/
 .expo/
+
+# Cloudflare wrangler 로컬 캐시
+.wrangler/
