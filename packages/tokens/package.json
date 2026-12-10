@@ -1,6 +1,6 @@
 {
   "name": "@otbon/tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "옷본 디자인 토큰: CSS 변수, SCSS, TypeScript, React Native, Dart, DESIGN.md. 원본 토큰과 빌드 스크립트를 함께 담아 고객 프로젝트에서 브랜드 테마를 빌드할 수 있다",
   "keywords": [
     "design-tokens",

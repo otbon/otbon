@@ -42,6 +42,8 @@ open packages/tokens/dist/preview/index.html   # 토큰 미리보기
 | `pnpm build` | 모든 패키지 빌드 (Turborepo) |
 | `pnpm test` | 모든 검사 |
 | `pnpm changeset` | 패키지 변경 기록 남기기 (배포 전) |
+| `pnpm version-packages` | 버전 올리기. npm 패키지와 `otbon_flutter`(pubspec·변경 기록)를 같은 번호로 |
+| `pnpm release` → `cd packages/flutter && flutter pub publish` | npm 배포 후 pub.dev 배포 |
 
 ## 다른 프로젝트에서 쓰기
 

@@ -1,6 +1,6 @@
 {
   "name": "@otbon/react",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "옷본 웹 컴포넌트: React Aria Components 위에 CSS Modules와 옷본 토큰으로 모양을 입힌다",
   "keywords": [
     "react",

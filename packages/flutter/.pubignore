@@ -1,0 +1,11 @@
+# pub.dev에 올리지 않는 것(저장소 빌드용). .pubignore가 있으면 .gitignore 대신 이것을 따른다
+.dart_tool/
+build/
+pubspec.lock
+.flutter-plugins*
+.turbo/
+node_modules/
+package.json
+tool/
+test/
+analysis_options.yaml

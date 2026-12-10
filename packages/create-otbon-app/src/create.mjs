@@ -57,15 +57,15 @@ const dartName = (name) => {
 };
 
 /**
- * Flutter 템플릿: pubspec 이름을 바꾸고, 저장소 안 경로 의존성을 배포된 옷본(git 태그)으로 바꾼다.
- * otbon_flutter 는 pub.dev 가 아니라 git 의존성이고, 같은 번호의 @otbon/cli 배포 태그에 고정한다(ADR-0014).
+ * Flutter 템플릿: pubspec 이름을 바꾸고, 저장소 안 경로 의존성을 pub.dev의 otbon_flutter 로 바꾼다.
+ * 버전은 이 패키지(@otbon/cli와 같은 번호)에 맞춘다(ADR-0006).
  */
 function writePubspec(dir, name) {
   const file = join(dir, 'pubspec.yaml');
   if (!existsSync(file)) return;
   const s = readFileSync(file, 'utf8')
     .replace(/^name: .*$/m, `name: ${dartName(name)}`)
-    .replace(/  otbon_flutter:\n    path: .*\n/, `  otbon_flutter:\n    git:\n      url: https://github.com/otbon/otbon.git\n      path: packages/flutter\n      ref: '@otbon/cli@${VERSION}'\n`);
+    .replace(/  otbon_flutter:\n    path: .*\n/, `  otbon_flutter: ^${VERSION}\n`);
   writeFileSync(file, s);
 }
 

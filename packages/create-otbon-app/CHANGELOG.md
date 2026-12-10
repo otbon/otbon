@@ -1,5 +1,16 @@
 # create-otbon-app
 
+## 0.3.0
+
+### Minor Changes
+
+- Flutter 템플릿이 `otbon_flutter`를 GitHub 태그 대신 pub.dev에서 같은 번호(`^0.3.0`)로 받는다
+
+### Patch Changes
+
+- Updated dependencies [1e562f1]
+  - @otbon/cli@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes

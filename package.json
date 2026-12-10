@@ -12,7 +12,7 @@
     "test": "turbo run test",
     "lint": "turbo run lint",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && node scripts/sync-flutter-version.mjs",
     "release": "turbo run build test --filter=./packages/* && changeset publish",
     "tokens:generate": "node scripts/generate-palette.mjs && node scripts/generate-brands.mjs",
     "otbon": "node packages/theme-cli/bin/otbon.mjs",

@@ -1,6 +1,6 @@
 {
   "name": "@otbon/cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "옷본 명령 도구: 고객 프로젝트에 브랜드 토큰과 DESIGN.md를 만들고(otbon init·build), 브랜드 값 다섯 개로 테마를 만들어 WCAG AA 대비를 검사한다",
   "keywords": [
     "design-system",

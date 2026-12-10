@@ -16,7 +16,7 @@ Phase 7은 세 번째 구현인 Flutter(`otbon_flutter`)다. 웹(@otbon/react)·
 ## 결정
 
 1. **패키지**: `packages/flutter`(Dart 패키지 이름 `otbon_flutter`).
-   - 처음에는 git 의존성으로 쓴다(ADR-0006): `git: {url, path: packages/flutter, ref: 태그}`.
+   - 처음에는 git 의존성으로 썼고, 0.3.0부터 pub.dev에 올린다(ADR-0006 고친 것).
    - 태그는 Changesets가 npm 배포 때 만드는 `@otbon/cli@<버전>`을 쓴다(모든 패키지가 같은 번호). 시작 템플릿(`npm create otbon-app --template flutter`)이 이 태그로 고정한다.
    - 안정되면 pub.dev에 올린다.
    - 최소 버전은 Dart 3.8 / Flutter 3.32이다. 검사는 지금 안정판(3.50)으로 한다.

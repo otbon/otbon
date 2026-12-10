@@ -10,15 +10,11 @@
 npm create otbon-app my-app -- --template flutter
 ```
 
-있는 프로젝트에는 git 의존성으로 넣는다(pub.dev에 올리기 전까지). `ref`는 배포 태그로 고정한다.
+있는 프로젝트에는 pub.dev 패키지로 넣는다(`flutter pub add otbon_flutter`). 버전 번호는 npm의 `@otbon/*`와 같다.
 
 ```yaml
 dependencies:
-  otbon_flutter:
-    git:
-      url: https://github.com/otbon/otbon.git
-      path: packages/flutter
-      ref: '@otbon/cli@0.2.0'
+  otbon_flutter: ^0.3.0
 ```
 
 그리고 프로젝트 폴더에서 `npx @otbon/cli init`으로 브랜드 테마를 만든다.

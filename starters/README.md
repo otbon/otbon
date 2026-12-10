@@ -24,4 +24,4 @@ Flutter 템플릿
 
 - 브랜드 토큰은 `lib/otbon_theme.dart`(`otbonThemes`)로 나온다. 옷본 CLI는 Node 도구라 `package.json`에 `@otbon/cli`만 있다.
 - `ios/`·`android/`는 넣지 않는다. `create-otbon-app`이 `flutter create --empty`로 만들고(`lib/` 등 있는 파일은 그대로), flutter가 없으면 만드는 명령을 안내한다.
-- 저장소 안에서는 `otbon_flutter`를 경로(`../../packages/flutter`)로 쓰고, `create-otbon-app`이 같은 번호의 배포 태그(`@otbon/cli@<버전>`)에 고정한 git 의존성으로 바꾼다.
+- 저장소 안에서는 `otbon_flutter`를 경로(`../../packages/flutter`)로 쓰고, `create-otbon-app`이 pub.dev의 같은 번호 버전(`otbon_flutter: ^<버전>`)으로 바꾼다.

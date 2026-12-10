@@ -43,7 +43,7 @@ try {
   const fout = run('Shop App flutter', '--template', 'flutter', ...brand);
   const pubspec = read('Shop App flutter', 'pubspec.yaml');
   assert(pubspec.includes('name: shop_app_flutter'), 'flutter: pubspec 이름은 밑줄로');
-  assert(!pubspec.includes('path: ../../packages/flutter') && pubspec.includes(`ref: '@otbon/cli@${version}'`), 'flutter: otbon_flutter 를 배포 태그의 git 의존성으로');
+  assert(!pubspec.includes('path: ../../packages/flutter') && pubspec.includes(`otbon_flutter: ^${version}`), 'flutter: otbon_flutter 를 pub.dev 같은 번호 버전으로');
   assert(read('Shop App flutter', 'lib/otbon_theme.dart').includes('0xFFFF6F0F'), 'flutter: 브랜드로 lib/otbon_theme.dart');
   assert(JSON.parse(read('Shop App flutter', 'otbon.config.json')).dartTheme === 'lib/otbon_theme.dart', 'flutter: otbon.config.json 의 dartTheme');
   assert(read('Shop App flutter', 'lib/main.dart').includes("title: 'shop-app-flutter'") && existsSync(join(root, 'Shop App flutter', 'AGENTS.md')), 'flutter: 진입 파일 이름과 AGENTS.md');
