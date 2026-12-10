@@ -80,11 +80,11 @@ otbon/
 │   ├── react-native/       @otbon/react-native  RN 컴포넌트 (Expo 호환)
 │   ├── icons/              @otbon/icons         SVG → React, RN, Flutter
 │   └── lint-config/        @otbon/lint-config   값 직접 입력 금지 규칙
-├── flutter/otbon_flutter/  Flutter 패키지 (ThemeExtension)
 ├── apps/
 │   ├── site/               문서 사이트 (Next.js 정적 사이트, 옷본으로 그림)
 │   ├── docs/               Storybook (웹 컴포넌트 상태 점검표)
 │   ├── native/             RN 미리보기 앱 (Expo)
+│   ├── flutter_preview/    Flutter 미리보기 앱 (웹·iOS)
 │   └── screens/            토큰으로 그린 화면 시안
 ├── starters/               vite-react, next, expo 시작 템플릿 (flutter는 Phase 7)
 ├── scripts/                토큰 생성 스크립트 (packages/theme-cli 의 생성기를 호출)
@@ -105,7 +105,7 @@ otbon/
 | 4 | 웹 컴포넌트 | 완료 (`@otbon/react` 27개, 스펙 26개 전부: 행동 4개, 입력 7개, 표시 6개, 피드백 4개, 겹침 3개, 탐색 3개. 컴포넌트마다 레퍼런스 실측 후 값 확정. Storybook `apps/docs`) |
 | 5 | React Native 컴포넌트 | 완료 (ADR-0011: Expo SDK 58·RN 0.88, StyleSheet + 토큰. `@otbon/react-native` 26개, 미리보기 앱 `apps/native`, iOS 기기 확인. Android 확인은 Phase 9) |
 | 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 완료 (DESIGN.md 생성: `@otbon/tokens/design.md`. 고객 프로젝트 `otbon init`·`otbon build`, ADR-0012. 시작 템플릿 vite-react·next·expo와 `npm create otbon-app`. 문서 사이트 `apps/site`, ADR-0013. 배포는 npm 첫 배포와 함께) |
-| 7 | Flutter | 진행 중 (ADR-0014. `packages/flutter`: 테마·토큰·상태 처리 기반) |
+| 7 | Flutter | 진행 중 (ADR-0014. `otbon_flutter` 위젯 26개, widgets 계층만 사용. 미리보기 앱 `apps/flutter_preview`(웹·iOS). iOS 기기 확인과 시작 템플릿 남음) |
 | 8 | 2차 컴포넌트, 패턴, 화면 템플릿 | 예정 |
 | 9 | 검증과 v1.0 | 예정 |
 

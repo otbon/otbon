@@ -13,10 +13,11 @@ flutter/**/.dart_tool/
 flutter/**/build/
 flutter/**/.flutter-plugins*
 
-# Expo
+# Expo(prebuild가 만드는 네이티브 폴더). Flutter 미리보기의 iOS 프로젝트는 저장소에 둔다
 .expo/
 ios/
 android/
+!apps/flutter_preview/ios/
 
 # 환경·OS·편집기
 .env

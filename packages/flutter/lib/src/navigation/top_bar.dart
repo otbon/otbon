@@ -101,7 +101,13 @@ class OtbonTopBar extends StatelessWidget implements PreferredSizeWidget {
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: tb.paddingX),
                   child: NavigationToolbar(
-                    leading: startNode,
+                    // 아이콘 버튼이 아닌 것(글자 버튼)은 막대 끝에서 조금 더 띄운다(RN과 같음)
+                    leading: startNode == null || startNode is OtbonIconButton
+                        ? startNode
+                        : Padding(
+                            padding: EdgeInsets.symmetric(horizontal: t.space.md),
+                            child: startNode,
+                          ),
                     middle: title != null && variant != OtbonTopBarVariant.large
                         ? Semantics(
                             header: true,
@@ -113,7 +119,12 @@ class OtbonTopBar extends StatelessWidget implements PreferredSizeWidget {
                             ),
                           )
                         : null,
-                    trailing: actions.isEmpty ? null : Row(mainAxisSize: MainAxisSize.min, children: actions),
+                    trailing: actions.isEmpty
+                        ? null
+                        : Padding(
+                            padding: EdgeInsets.only(right: actions.every((a) => a is OtbonIconButton) ? 0 : t.space.md),
+                            child: Row(mainAxisSize: MainAxisSize.min, children: actions),
+                          ),
                     middleSpacing: t.space.sm,
                   ),
                 ),

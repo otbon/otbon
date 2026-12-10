@@ -1,0 +1,9 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - lib/themes/*.g.dart
+    - node_modules/**
+    - build/**
+    - ios/**
+    - web/**

@@ -24,7 +24,7 @@ export function Badge({ variant = 'label', tone = 'neutral', count, max = 99, ch
     if (!count) return null;
     const label = count > max ? `${max}+` : String(count);
     return (
-      <View style={[{ minWidth: b.height, height: b.height, paddingHorizontal: label.length > 1 ? b.paddingX : 0, borderRadius: b.radius, backgroundColor: b.count.bg, alignItems: 'center', justifyContent: 'center' }, ring]}>
+      <View style={[{ minWidth: b.height, height: b.height, paddingHorizontal: label.length > 1 ? b.paddingX : 0, borderRadius: t.radius.full, backgroundColor: b.count.bg, alignItems: 'center', justifyContent: 'center' }, ring]}>
         <Text style={[text(b.type, String(b.count.fontWeight)), { color: b.count.fg }]}>{label}</Text>
       </View>
     );

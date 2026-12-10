@@ -25,6 +25,11 @@ void main() {
     expect(find.text('99+'), findsOneWidget);
     expect(find.bySemanticsLabel('읽지 않은 알림 120개'), findsOneWidget);
     expect(tester.getSize(find.byType(OtbonBadge).first).height, t.badge.height);
+
+    // 넓은 자리에서도 글자만큼만 차지하고, 한 자리 숫자는 정원
+    await tester.pumpWidget(wrap(const SizedBox(width: 300, child: Wrap(children: [OtbonBadge('품절'), OtbonBadge.count(3)]))));
+    expect(tester.getSize(find.byType(OtbonBadge).first).width, lessThan(60));
+    expect(tester.getSize(find.byType(OtbonBadge).last), Size(t.badge.height, t.badge.height));
   });
 
   testWidgets('Avatar: 이미지가 없으면 첫 글자, 이름 없으면 아이콘. 묶음은 +n', (tester) async {

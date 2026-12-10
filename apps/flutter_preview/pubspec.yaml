@@ -1,0 +1,20 @@
+name: otbon_flutter_preview
+description: 옷본 Flutter 위젯 미리보기 앱. 웹 Storybook의 '모음', RN 미리보기 앱(apps/native)과 같은 내용을 본다.
+publish_to: none
+version: 0.0.0
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  otbon_flutter:
+    path: ../../packages/flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - assets/

@@ -60,6 +60,15 @@ importers:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)
 
+  apps/flutter_preview:
+    dependencies:
+      '@otbon/flutter-workspace':
+        specifier: workspace:*
+        version: link:../../packages/flutter
+      '@otbon/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+
   apps/native:
     dependencies:
       '@expo/metro-runtime':

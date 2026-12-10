@@ -67,11 +67,14 @@ class OtbonBadge extends StatelessWidget {
             constraints: BoxConstraints(minWidth: b.height),
             height: b.height,
             padding: EdgeInsets.symmetric(horizontal: text.length > 1 ? b.paddingX : 0),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: b.count.bg, borderRadius: BorderRadius.circular(b.radius), border: ring),
-            child: Text(
-              text,
-              style: b.type.copyWith(fontWeight: b.count.fontWeight, color: b.count.fg),
+            // 한 자리는 정원, 길어지면 가로로 늘어나는 알약(스펙)
+            decoration: BoxDecoration(color: b.count.bg, borderRadius: BorderRadius.circular(t.radius.full), border: ring),
+            child: Center(
+              widthFactor: 1,
+              child: Text(
+                text,
+                style: b.type.copyWith(fontWeight: b.count.fontWeight, color: b.count.fg),
+              ),
             ),
           ),
         );
@@ -87,12 +90,14 @@ class OtbonBadge extends StatelessWidget {
         return Container(
           height: b.height,
           padding: EdgeInsets.symmetric(horizontal: b.paddingX),
-          alignment: Alignment.center,
           decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(b.radius)),
-          child: Text(
-            label!,
-            maxLines: 1,
-            style: b.type.copyWith(fontWeight: b.fontWeight, color: fg),
+          child: Center(
+            widthFactor: 1,
+            child: Text(
+              label!,
+              maxLines: 1,
+              style: b.type.copyWith(fontWeight: b.fontWeight, color: fg),
+            ),
           ),
         );
     }
