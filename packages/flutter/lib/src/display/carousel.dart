@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../foundation/pressable.dart';
@@ -95,9 +97,11 @@ class _OtbonCarouselState extends State<OtbonCarousel> {
           LayoutBuilder(
             builder: (context, box) {
               final width = box.maxWidth;
+              // Android는 첫 프레임을 폭 0으로 그리기도 한다. 그때는 자리만 비워 두고 다음 프레임에 그린다
+              if (!width.isFinite || width <= 0) return SizedBox(height: widget.height ?? 0);
               // 여러 장 보기: 슬라이드 폭 + 사이 = 한 칸(PageView는 칸 단위로 멈춘다). 한 장이면 화면 폭 그대로
               final gap = widget.isPeek ? c.gap : 0.0;
-              final slideW = widget.isPeek ? width - c.peek - c.gap : width;
+              final slideW = math.max(0.0, widget.isPeek ? width - c.peek - c.gap : width);
               final fraction = ((slideW + gap) / width).clamp(0.1, 1.0);
               if (_controller == null || _fraction != fraction) {
                 _controller?.dispose();
