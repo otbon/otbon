@@ -105,7 +105,7 @@ class OtbonTopBar extends StatelessWidget implements PreferredSizeWidget {
                     leading: startNode == null || startNode is OtbonIconButton
                         ? startNode
                         : Padding(
-                            padding: EdgeInsets.symmetric(horizontal: t.space.md),
+                            padding: EdgeInsets.symmetric(horizontal: t.layout.margin.mobile - tb.paddingX),
                             child: startNode,
                           ),
                     middle: title != null && variant != OtbonTopBarVariant.large
@@ -122,7 +122,9 @@ class OtbonTopBar extends StatelessWidget implements PreferredSizeWidget {
                     trailing: actions.isEmpty
                         ? null
                         : Padding(
-                            padding: EdgeInsets.only(right: actions.every((a) => a is OtbonIconButton) ? 0 : t.space.md),
+                            padding: EdgeInsets.only(
+                              right: actions.every((a) => a is OtbonIconButton) ? 0 : t.layout.margin.mobile - tb.paddingX,
+                            ),
                             child: Row(mainAxisSize: MainAxisSize.min, children: actions),
                           ),
                     middleSpacing: t.space.sm,
@@ -131,7 +133,7 @@ class OtbonTopBar extends StatelessWidget implements PreferredSizeWidget {
               ),
               if (variant == OtbonTopBarVariant.large && title != null)
                 Padding(
-                  padding: EdgeInsets.fromLTRB(t.space.lg, t.space.xs, t.space.lg, t.space.sm),
+                  padding: EdgeInsets.fromLTRB(t.layout.margin.mobile, t.space.xs, t.layout.margin.mobile, t.space.sm),
                   child: Semantics(
                     header: true,
                     child: Text(title, style: tb.largeTitleType.copyWith(color: tb.color.fg)),

@@ -38,7 +38,7 @@
 .root[data-variant="large"] .title { transition: opacity var(--ob-motion-duration-fast) var(--ob-motion-easing-standard); }
 .largeTitle {
   margin: 0;
-  padding: var(--ob-space-xs) var(--ob-space-lg) var(--ob-space-sm);
+  padding: var(--ob-space-xs) var(--ob-layout-margin-mobile) var(--ob-space-sm);
   font-size: var(--ob-top-bar-large-title-type-font-size);
   line-height: var(--ob-top-bar-large-title-type-line-height);
   letter-spacing: var(--ob-top-bar-large-title-type-letter-spacing);
@@ -46,6 +46,6 @@
   color: var(--ob-top-bar-color-fg);
 }
 .sentinel { height: var(--ob-border-width-1); margin-bottom: calc(var(--ob-border-width-1) * -1); }
-/* 아이콘 버튼이 아닌 것(TextButton, 로고)은 글자가 화면 여백 16에 오도록 */
-.start > :not([class*="IconButton"]) { margin-left: var(--ob-space-md); }
-.end > :not([class*="IconButton"]) { margin-right: var(--ob-space-md); }
+/* 아이콘 버튼이 아닌 것(TextButton, 로고)은 글자가 화면 가장자리 여백에 오도록 */
+.start > :not([class*="IconButton"]) { margin-left: calc(var(--ob-layout-margin-mobile) - var(--ob-top-bar-padding-x)); }
+.end > :not([class*="IconButton"]) { margin-right: calc(var(--ob-layout-margin-mobile) - var(--ob-top-bar-padding-x)); }

@@ -26,7 +26,7 @@ export function TopBar({ title, variant = 'default', start, onBack, backLabel = 
   const insets = useSafeAreaInsets();
   const tb = t.topBar;
   const startNode = start === 'back' ? <IconButton icon={<CaretLeftIcon />} accessibilityLabel={backLabel} size="lg" onPress={onBack} /> : start === 'close' ? <IconButton icon={<XIcon />} accessibilityLabel="닫기" size="lg" onPress={onBack} /> : start;
-  const pad = (n: ReactNode) => (typeof n === 'string' || (n && start !== 'back' && start !== 'close') ? { paddingHorizontal: t.space.md } : null);
+  const pad = (n: ReactNode) => (typeof n === 'string' || (n && start !== 'back' && start !== 'close') ? { paddingHorizontal: t.layout.margin.mobile - tb.paddingX } : null);
   return (
     <View style={{ paddingTop: withSafeArea ? insets.top : 0, backgroundColor: variant === 'transparent' && !isScrolled ? 'transparent' : tb.color.bg, borderBottomWidth: t.borderWidth['1'], borderBottomColor: isScrolled ? tb.color.border : 'transparent' }}>
       <View style={{ height: tb.height, paddingHorizontal: tb.paddingX, flexDirection: 'row', alignItems: 'center' }}>
@@ -36,10 +36,10 @@ export function TopBar({ title, variant = 'default', start, onBack, backLabel = 
             {title}
           </Text>
         )}
-        <View style={[{ flex: 1, flexDirection: 'row', justifyContent: 'flex-end' }, end && !isIconOnly(end) ? { paddingRight: t.space.md } : null]}>{end}</View>
+        <View style={[{ flex: 1, flexDirection: 'row', justifyContent: 'flex-end' }, end && !isIconOnly(end) ? { paddingRight: t.layout.margin.mobile - tb.paddingX } : null]}>{end}</View>
       </View>
       {variant === 'large' && title && (
-        <Text role="heading" style={[text(tb.largeTitleType), { color: tb.color.fg, paddingHorizontal: t.space.lg, paddingTop: t.space.xs, paddingBottom: t.space.sm }]}>
+        <Text role="heading" style={[text(tb.largeTitleType), { color: tb.color.fg, paddingHorizontal: t.layout.margin.mobile, paddingTop: t.space.xs, paddingBottom: t.space.sm }]}>
           {title}
         </Text>
       )}
