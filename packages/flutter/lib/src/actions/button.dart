@@ -162,11 +162,12 @@ class OtbonButton extends StatelessWidget {
     return OtbonTouchTarget(
       minSize: Size.square(t.size.touchMin),
       child: Semantics(
+        container: true,
         button: true,
         enabled: !disabled && !isPending,
         label: semanticLabel,
-        excludeSemantics: semanticLabel != null,
         child: OtbonPressable(
+          excludeChildSemantics: semanticLabel != null,
           focusNode: focusNode,
           autofocus: autofocus,
           onPressed: disabled || isPending ? null : onPressed,

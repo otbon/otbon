@@ -38,6 +38,7 @@ class OtbonPressable extends StatefulWidget {
     this.autofocus = false,
     this.cursor,
     this.behavior = HitTestBehavior.opaque,
+    this.excludeChildSemantics = false,
   });
 
   final Widget Function(BuildContext context, OtbonPressState state) builder;
@@ -47,6 +48,9 @@ class OtbonPressable extends StatefulWidget {
   final bool autofocus;
   final MouseCursor? cursor;
   final HitTestBehavior behavior;
+
+  /// 안쪽 글자·아이콘을 읽지 않는다. 부르는 쪽 [Semantics]의 label로 이름을 대신할 때. 누르기·포커스 동작은 남는다
+  final bool excludeChildSemantics;
 
   @override
   State<OtbonPressable> createState() => _OtbonPressableState();
@@ -92,10 +96,12 @@ class _OtbonPressableState extends State<OtbonPressable> {
         SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
       },
       actions: {
-        ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-          widget.onPressed?.call();
-          return null;
-        }),
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onPressed?.call();
+            return null;
+          },
+        ),
       },
       child: GestureDetector(
         behavior: widget.behavior,
@@ -104,9 +110,17 @@ class _OtbonPressableState extends State<OtbonPressable> {
         onTapCancel: enabled ? () => _set(pressed: false) : null,
         onTap: widget.onPressed,
         onLongPress: widget.onLongPress,
-        child: widget.builder(
-          context,
-          OtbonPressState(hovered: _hovered && enabled, pressed: _pressed && enabled, focusVisible: _focusVisible && enabled, enabled: enabled),
+        child: ExcludeSemantics(
+          excluding: widget.excludeChildSemantics,
+          child: widget.builder(
+            context,
+            OtbonPressState(
+              hovered: _hovered && enabled,
+              pressed: _pressed && enabled,
+              focusVisible: _focusVisible && enabled,
+              enabled: enabled,
+            ),
+          ),
         ),
       ),
     );

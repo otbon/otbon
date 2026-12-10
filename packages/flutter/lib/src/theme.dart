@@ -68,11 +68,25 @@ class OtbonTheme extends StatelessWidget {
   }
 }
 
-class _OtbonScope extends InheritedWidget {
+/// Navigator 위에 뜨는 면(BottomSheet·Menu·Tooltip)이 [InheritedTheme.capture]로 테마를 그대로 가져가게 한다.
+class _OtbonScope extends InheritedTheme {
   const _OtbonScope({required this.tokens, required this.brightness, required super.child});
 
   final OtbonTokens tokens;
   final Brightness brightness;
+
+  @override
+  Widget wrap(BuildContext context, Widget child) => _OtbonScope(
+    tokens: tokens,
+    brightness: brightness,
+    child: DefaultTextStyle.merge(
+      style: tokens.type.bodyMd.copyWith(color: tokens.color.fg.base),
+      child: IconTheme.merge(
+        data: IconThemeData(color: tokens.color.fg.base, size: tokens.size.icon.md),
+        child: child,
+      ),
+    ),
+  );
 
   @override
   bool updateShouldNotify(_OtbonScope old) => old.tokens != tokens || old.brightness != brightness;

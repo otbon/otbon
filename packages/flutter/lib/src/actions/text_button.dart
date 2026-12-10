@@ -55,12 +55,13 @@ class OtbonTextButton extends StatelessWidget {
     return OtbonTouchTarget(
       minSize: Size(0, t.size.touchMin),
       child: Semantics(
+        container: true,
         button: !isLink,
         link: isLink,
         enabled: !disabled,
         label: isExternal ? '$label, 새 창' : label,
-        excludeSemantics: true,
         child: OtbonPressable(
+          excludeChildSemantics: true,
           focusNode: focusNode,
           onPressed: onPressed,
           builder: (context, state) {

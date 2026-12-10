@@ -17,7 +17,7 @@ void main() {
     await tester.tap(find.text('저장'));
     expect(n, 1);
     expect(
-      tester.getSemantics(find.byType(OtbonButton)),
+      semanticsOf(tester, find.byType(OtbonButton)),
       matchesSemantics(
         label: '저장',
         isButton: true,
@@ -35,7 +35,7 @@ void main() {
     final t = otbonDefaultThemes.light;
     final box = tester.widget<AnimatedContainer>(find.byType(AnimatedContainer)).decoration! as BoxDecoration;
     expect(box.color, t.button.disabled.bg);
-    expect(tester.getSemantics(find.byType(OtbonButton)).flagsCollection.isEnabled, Tristate.isFalse);
+    expect(semanticsOf(tester, find.byType(OtbonButton)).flagsCollection.isEnabled, Tristate.isFalse);
 
     var n = 0;
     await tester.pumpWidget(wrap(OtbonButton(label: '결제', isPending: true, onPressed: () => n++)));
@@ -68,17 +68,17 @@ void main() {
         ),
       ),
     );
-    expect(tester.getSemantics(find.byType(OtbonIconButton)).label, '찜하기');
-    expect(tester.getSemantics(find.byType(OtbonIconButton)).flagsCollection.isToggled, Tristate.isFalse);
+    expect(semanticsOf(tester, find.byType(OtbonIconButton)).label, '찜하기');
+    expect(semanticsOf(tester, find.byType(OtbonIconButton)).flagsCollection.isToggled, Tristate.isFalse);
     await tester.tap(find.byType(OtbonIconButton));
     await tester.pump();
     expect(on, isTrue);
-    expect(tester.getSemantics(find.byType(OtbonIconButton)).flagsCollection.isToggled, Tristate.isTrue);
+    expect(semanticsOf(tester, find.byType(OtbonIconButton)).flagsCollection.isToggled, Tristate.isTrue);
   });
 
   testWidgets('TextButton: 링크 역할, 바깥 링크는 "새 창"', (tester) async {
     await tester.pumpWidget(wrap(OtbonTextButton(label: '이용약관', isLink: true, isExternal: true, onPressed: () {})));
-    final s = tester.getSemantics(find.byType(OtbonTextButton));
+    final s = semanticsOf(tester, find.byType(OtbonTextButton));
     expect(s.label, '이용약관, 새 창');
     expect(s.flagsCollection.isLink, isTrue);
   });

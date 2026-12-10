@@ -10,15 +10,17 @@ void main() {
   testWidgets('OtbonTheme: 기기 밝기를 따르고, mode로 고정할 수 있다', (tester) async {
     late OtbonTokens seen;
     Widget app(OtbonThemeMode mode) => MediaQuery(
-          data: const MediaQueryData(platformBrightness: Brightness.dark),
-          child: OtbonTheme(
-            mode: mode,
-            child: Builder(builder: (context) {
-              seen = OtbonTheme.of(context);
-              return const SizedBox();
-            }),
-          ),
-        );
+      data: const MediaQueryData(platformBrightness: Brightness.dark),
+      child: OtbonTheme(
+        mode: mode,
+        child: Builder(
+          builder: (context) {
+            seen = OtbonTheme.of(context);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
     await tester.pumpWidget(app(OtbonThemeMode.system));
     expect(seen, same(otbonDefaultThemes.dark));
     await tester.pumpWidget(app(OtbonThemeMode.light));
@@ -52,19 +54,21 @@ void main() {
     var pressed = 0;
     OtbonPressState? state;
     final focus = FocusNode();
-    await tester.pumpWidget(WidgetsApp(
-      color: const Color(0xFF000000),
-      builder: (context, _) => OtbonTheme(
-        child: OtbonPressable(
-          focusNode: focus,
-          onPressed: () => pressed++,
-          builder: (context, s) {
-            state = s;
-            return const SizedBox(key: Key('target'), width: 40, height: 40);
-          },
+    await tester.pumpWidget(
+      WidgetsApp(
+        color: const Color(0xFF000000),
+        builder: (context, _) => OtbonTheme(
+          child: OtbonPressable(
+            focusNode: focus,
+            onPressed: () => pressed++,
+            builder: (context, s) {
+              state = s;
+              return const SizedBox(key: Key('target'), width: 40, height: 40);
+            },
+          ),
         ),
       ),
-    ));
+    );
     await tester.tap(find.byKey(const Key('target')));
     await tester.pump();
     expect(pressed, 1);

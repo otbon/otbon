@@ -117,10 +117,7 @@ class OtbonTextButtonTokens {
 /// size
 @immutable
 class OtbonTextButtonSizeTokens {
-  const OtbonTextButtonSizeTokens({
-    required this.sm,
-    required this.md,
-  });
+  const OtbonTextButtonSizeTokens({required this.sm, required this.md});
 
   final OtbonTextButtonSizeValueTokens sm;
   final OtbonTextButtonSizeValueTokens md;
@@ -129,9 +126,7 @@ class OtbonTextButtonSizeTokens {
 /// sm
 @immutable
 class OtbonTextButtonSizeValueTokens {
-  const OtbonTextButtonSizeValueTokens({
-    required this.type,
-  });
+  const OtbonTextButtonSizeValueTokens({required this.type});
 
   final TextStyle type;
 }
@@ -139,10 +134,7 @@ class OtbonTextButtonSizeValueTokens {
 /// underline
 @immutable
 class OtbonTextButtonUnderlineTokens {
-  const OtbonTextButtonUnderlineTokens({
-    required this.thickness,
-    required this.offset,
-  });
+  const OtbonTextButtonUnderlineTokens({required this.thickness, required this.offset});
 
   final double thickness;
   final double offset;
@@ -151,10 +143,7 @@ class OtbonTextButtonUnderlineTokens {
 /// neutral
 @immutable
 class OtbonTextButtonNeutralTokens {
-  const OtbonTextButtonNeutralTokens({
-    required this.fg,
-    required this.fgHover,
-  });
+  const OtbonTextButtonNeutralTokens({required this.fg, required this.fgHover});
 
   final Color fg;
   final Color fgHover;
@@ -163,9 +152,7 @@ class OtbonTextButtonNeutralTokens {
 /// accent
 @immutable
 class OtbonTextButtonFgTokens {
-  const OtbonTextButtonFgTokens({
-    required this.fg,
-  });
+  const OtbonTextButtonFgTokens({required this.fg});
 
   final Color fg;
 }
@@ -173,10 +160,7 @@ class OtbonTextButtonFgTokens {
 /// switch
 @immutable
 class OtbonToggleTokens {
-  const OtbonToggleTokens({
-    required this.size,
-    required this.color,
-  });
+  const OtbonToggleTokens({required this.size, required this.color});
 
   final OtbonToggleSizeTokens size;
   final OtbonToggleColorTokens color;
@@ -205,10 +189,7 @@ class OtbonToggleColorTokens {
 /// size
 @immutable
 class OtbonToggleSizeTokens {
-  const OtbonToggleSizeTokens({
-    required this.md,
-    required this.lg,
-  });
+  const OtbonToggleSizeTokens({required this.md, required this.lg});
 
   final OtbonToggleSizeValueTokens md;
   final OtbonToggleSizeValueTokens lg;
@@ -217,11 +198,7 @@ class OtbonToggleSizeTokens {
 /// md
 @immutable
 class OtbonToggleSizeValueTokens {
-  const OtbonToggleSizeValueTokens({
-    required this.trackWidth,
-    required this.trackHeight,
-    required this.thumb,
-  });
+  const OtbonToggleSizeValueTokens({required this.trackWidth, required this.trackHeight, required this.thumb});
 
   final double trackWidth;
   final double trackHeight;
@@ -243,6 +220,7 @@ class OtbonSelectionTokens {
   final double box;
   final double borderWidth;
   final double checkboxRadius;
+
   /// 상자와 라벨 사이
   final double gap;
   final TextStyle labelType;
@@ -292,16 +270,22 @@ class OtbonMenuTokens {
 
   /// 토스·Seed 20
   final double radius;
+
   /// 위아래 여백(토스 10, Seed 8). 항목 면은 좌우 끝까지 닿는다
   final double paddingY;
+
   /// Seed small 200, Montage 최소 140
   final double minWidth;
+
   /// Montage 최대 320
   final double maxWidth;
+
   /// 넘으면 스크롤(Montage 400, Seed 480)
   final double maxHeight;
+
   /// 48. Montage 48, Seed 46
   final double itemHeight;
+
   /// 토스·원티드 20
   final double itemPaddingX;
   final double itemGap;
@@ -326,6 +310,7 @@ class OtbonMenuColorTokens {
   });
 
   final Color bg;
+
   /// 다크 모드에서 떠 있는 면과 바탕을 가른다(Montage도 1px 테두리 + 그림자)
   final Color border;
   final Color itemFg;
@@ -354,11 +339,14 @@ class OtbonTooltipTokens {
   final double paddingX;
   final double paddingY;
   final double offset;
+
   /// Montage 280
   final double maxWidth;
   final TextStyle type;
+
   /// 마우스를 올린 뒤 나타나기까지(Montage 200). 한 번 뜬 뒤 옆 요소로 옮기면 바로
   final Duration delay;
+
   /// 벗어난 뒤 사라지기까지(Montage 250)
   final Duration closeDelay;
   final OtbonTooltipColorTokens color;
@@ -367,10 +355,7 @@ class OtbonTooltipTokens {
 /// color
 @immutable
 class OtbonTooltipColorTokens {
-  const OtbonTooltipColorTokens({
-    required this.bg,
-    required this.fg,
-  });
+  const OtbonTooltipColorTokens({required this.bg, required this.fg});
 
   final Color bg;
   final Color fg;
@@ -399,25 +384,34 @@ class OtbonBottomSheetTokens {
 
   /// 위 두 모서리. 테마 모양을 따른다: rounded 28, pill 32, sharp 8. 토스 28, 원티드(Montage) 32, Seed 24, 오늘의집 16(component-metrics 16절)
   final double radius;
+
   /// 내용 좌우(토스 24, 원티드 20, Seed 16)
   final double paddingX;
+
   /// 기기 안전 영역(홈 표시줄)에 더한다
   final double paddingBottom;
+
   /// 하단 고정 버튼 위(Seed 12)
   final double footerPaddingTop;
   final double handleWidth;
   final double handleHeight;
+
   /// 면 위 가장자리에서 손잡이까지(Seed 6)
   final double handleTop;
+
   /// 면 위에서 제목까지. 손잡이는 이 여백 안에 떠 있다(Seed 24)
   final double headerPaddingTop;
+
   /// 제목 아래(Seed 16)
   final double headerPaddingBottom;
   final TextStyle titleType;
+
   /// 화면 양옆·아래에서 띄우는 거리. 기본 0(아래에 붙음: 원티드·오늘의집·Seed). 토스처럼 띄우려면 테마에서 10
   final double inset;
+
   /// 화면 높이 대비
   final double maxHeight;
+
   /// 넓은 화면에서 가운데. Seed·Montage 모두 480
   final double maxWidth;
   final List<BoxShadow> elevation;
@@ -427,11 +421,7 @@ class OtbonBottomSheetTokens {
 /// color
 @immutable
 class OtbonBottomSheetColorTokens {
-  const OtbonBottomSheetColorTokens({
-    required this.bg,
-    required this.handle,
-    required this.overlay,
-  });
+  const OtbonBottomSheetColorTokens({required this.bg, required this.handle, required this.overlay});
 
   final Color bg;
   final Color handle;
@@ -454,15 +444,20 @@ class OtbonTabsTokens {
 
   /// md. Montage medium 48, 무신사 48, Seed medium 44
   final double height;
+
   /// sm. Seed small 40, Montage small 40, 오늘의집 40
   final double heightSm;
+
   /// 탭 하나의 좌우 여백(Montage 12, Seed 10)
   final double paddingX;
+
   /// scrollable 목록 양 끝. 첫 탭 글자가 화면 여백 16에 맞는다
   final double listPaddingX;
   final double indicator;
+
   /// md 16 굵게. 선택과 상관없이 굵게 두고 색으로 구분한다(Seed·Montage·오늘의집 모두)
   final TextStyle type;
+
   /// sm 14 굵게
   final TextStyle typeSm;
   final OtbonTabsColorTokens color;
@@ -471,15 +466,11 @@ class OtbonTabsTokens {
 /// color
 @immutable
 class OtbonTabsColorTokens {
-  const OtbonTabsColorTokens({
-    required this.fg,
-    required this.fgSelected,
-    required this.indicator,
-    required this.border,
-  });
+  const OtbonTabsColorTokens({required this.fg, required this.fgSelected, required this.indicator, required this.border});
 
   final Color fg;
   final Color fgSelected;
+
   /// 선택 표시줄. 글자와 같은 진한 색(Seed·Montage 검정)
   final Color indicator;
   final Color border;
@@ -488,13 +479,7 @@ class OtbonTabsColorTokens {
 /// tab-bar
 @immutable
 class OtbonTabBarTokens {
-  const OtbonTabBarTokens({
-    required this.height,
-    required this.icon,
-    required this.gap,
-    required this.labelType,
-    required this.color,
-  });
+  const OtbonTabBarTokens({required this.height, required this.icon, required this.gap, required this.labelType, required this.color});
 
   /// 기기 안전 영역(홈 표시줄)은 따로 더한다
   final double height;
@@ -507,12 +492,7 @@ class OtbonTabBarTokens {
 /// color
 @immutable
 class OtbonTabBarColorTokens {
-  const OtbonTabBarColorTokens({
-    required this.bg,
-    required this.border,
-    required this.fg,
-    required this.fgSelected,
-  });
+  const OtbonTabBarColorTokens({required this.bg, required this.border, required this.fg, required this.fgSelected});
 
   final Color bg;
   final Color border;
@@ -533,10 +513,13 @@ class OtbonTopBarTokens {
   });
 
   final double height;
+
   /// layout.breakpoint.lg 이상: 머리글(Header). 실측 60~73
   final double heightDesktop;
+
   /// 양 끝 IconButton(lg 48)이 터치 영역을 갖도록 작게
   final double paddingX;
+
   /// 18 굵게. Seed 18/24 700, Montage 17/24 굵게(component-metrics 15절)
   final TextStyle titleType;
   final TextStyle largeTitleType;
@@ -546,11 +529,7 @@ class OtbonTopBarTokens {
 /// color
 @immutable
 class OtbonTopBarColorTokens {
-  const OtbonTopBarColorTokens({
-    required this.bg,
-    required this.fg,
-    required this.border,
-  });
+  const OtbonTopBarColorTokens({required this.bg, required this.fg, required this.border});
 
   final Color bg;
   final Color fg;
@@ -584,6 +563,7 @@ class OtbonInputTokens {
   final double icon;
   final OtbonInputTextareaTokens textarea;
   final OtbonInputSearchTokens search;
+
   /// 입력 글자 16px. 웹 iOS Safari는 16px 미만 입력창에 포커스하면 화면을 확대한다
   final TextStyle valueType;
 }
@@ -591,11 +571,7 @@ class OtbonInputTokens {
 /// search
 @immutable
 class OtbonInputSearchTokens {
-  const OtbonInputSearchTokens({
-    required this.bg,
-    required this.bgFocus,
-    required this.radius,
-  });
+  const OtbonInputSearchTokens({required this.bg, required this.bgFocus, required this.radius});
 
   final Color bg;
   final Color bgFocus;
@@ -605,10 +581,7 @@ class OtbonInputSearchTokens {
 /// textarea
 @immutable
 class OtbonInputTextareaTokens {
-  const OtbonInputTextareaTokens({
-    required this.minHeight,
-    required this.paddingY,
-  });
+  const OtbonInputTextareaTokens({required this.minHeight, required this.paddingY});
 
   final double minHeight;
   final double paddingY;
@@ -617,17 +590,13 @@ class OtbonInputTextareaTokens {
 /// description
 @immutable
 class OtbonInputDescriptionTokens {
-  const OtbonInputDescriptionTokens({
-    required this.type,
-    required this.fg,
-    required this.fgError,
-    required this.gap,
-  });
+  const OtbonInputDescriptionTokens({required this.type, required this.fg, required this.fgError, required this.gap});
 
   /// 13. 토스 13
   final TextStyle type;
   final Color fg;
   final Color fgError;
+
   /// 입력창-도움말 간격
   final double gap;
 }
@@ -635,11 +604,7 @@ class OtbonInputDescriptionTokens {
 /// label
 @immutable
 class OtbonInputLabelTokens {
-  const OtbonInputLabelTokens({
-    required this.type,
-    required this.fg,
-    required this.gap,
-  });
+  const OtbonInputLabelTokens({required this.type, required this.fg, required this.gap});
 
   /// 14 medium. 토스 13, 원티드(Montage) 14, Seed 16
   final TextStyle type;
@@ -650,10 +615,7 @@ class OtbonInputLabelTokens {
 /// size
 @immutable
 class OtbonInputSizeTokens {
-  const OtbonInputSizeTokens({
-    required this.md,
-    required this.lg,
-  });
+  const OtbonInputSizeTokens({required this.md, required this.lg});
 
   final OtbonInputSizeMdTokens md;
   final OtbonInputSizeLgTokens lg;
@@ -662,11 +624,7 @@ class OtbonInputSizeTokens {
 /// lg
 @immutable
 class OtbonInputSizeLgTokens {
-  const OtbonInputSizeLgTokens({
-    required this.height,
-    required this.radius,
-    required this.paddingX,
-  });
+  const OtbonInputSizeLgTokens({required this.height, required this.radius, required this.paddingX});
 
   final double height;
   final double radius;
@@ -676,10 +634,7 @@ class OtbonInputSizeLgTokens {
 /// md
 @immutable
 class OtbonInputSizeMdTokens {
-  const OtbonInputSizeMdTokens({
-    required this.height,
-    required this.radius,
-  });
+  const OtbonInputSizeMdTokens({required this.height, required this.radius});
 
   final double height;
   final double radius;
@@ -688,11 +643,7 @@ class OtbonInputSizeMdTokens {
 /// disabled
 @immutable
 class OtbonInputDisabledTokens {
-  const OtbonInputDisabledTokens({
-    required this.bg,
-    required this.fg,
-    required this.border,
-  });
+  const OtbonInputDisabledTokens({required this.bg, required this.fg, required this.border});
 
   final Color bg;
   final Color fg;
@@ -715,6 +666,7 @@ class OtbonInputBaseTokens {
   final Color bg;
   final Color fg;
   final Color placeholder;
+
   /// Seed·Montage·인프런처럼 연한 테두리. 라벨이 입력창을 알려 주므로 테두리 대비 3:1은 요구하지 않는다(component-metrics 10절)
   final Color border;
   final Color borderHover;
@@ -725,10 +677,7 @@ class OtbonInputBaseTokens {
 /// icon-button
 @immutable
 class OtbonIconButtonTokens {
-  const OtbonIconButtonTokens({
-    required this.radius,
-    required this.size,
-  });
+  const OtbonIconButtonTokens({required this.radius, required this.size});
 
   final double radius;
   final OtbonIconButtonSizeTokens size;
@@ -737,12 +686,7 @@ class OtbonIconButtonTokens {
 /// size
 @immutable
 class OtbonIconButtonSizeTokens {
-  const OtbonIconButtonSizeTokens({
-    required this.sm,
-    required this.md,
-    required this.lg,
-    required this.xl,
-  });
+  const OtbonIconButtonSizeTokens({required this.sm, required this.md, required this.lg, required this.xl});
 
   final OtbonIconButtonSizeValueTokens sm;
   final OtbonIconButtonSizeValueTokens md;
@@ -753,10 +697,7 @@ class OtbonIconButtonSizeTokens {
 /// sm
 @immutable
 class OtbonIconButtonSizeValueTokens {
-  const OtbonIconButtonSizeValueTokens({
-    required this.box,
-    required this.icon,
-  });
+  const OtbonIconButtonSizeValueTokens({required this.box, required this.icon});
 
   final double box;
   final double icon;
@@ -787,11 +728,7 @@ class OtbonEmptyStateTokens {
 /// color
 @immutable
 class OtbonEmptyStateColorTokens {
-  const OtbonEmptyStateColorTokens({
-    required this.icon,
-    required this.title,
-    required this.body,
-  });
+  const OtbonEmptyStateColorTokens({required this.icon, required this.title, required this.body});
 
   final Color icon;
   final Color title;
@@ -801,15 +738,11 @@ class OtbonEmptyStateColorTokens {
 /// spinner
 @immutable
 class OtbonSpinnerTokens {
-  const OtbonSpinnerTokens({
-    required this.size,
-    required this.duration,
-    required this.delay,
-    required this.color,
-  });
+  const OtbonSpinnerTokens({required this.size, required this.duration, required this.delay, required this.color});
 
   final OtbonSpinnerSizeTokens size;
   final Duration duration;
+
   /// 이보다 빨리 끝나면 보이지 않는다
   final Duration delay;
   final OtbonSpinnerColorTokens color;
@@ -818,10 +751,7 @@ class OtbonSpinnerTokens {
 /// color
 @immutable
 class OtbonSpinnerColorTokens {
-  const OtbonSpinnerColorTokens({
-    required this.base,
-    required this.track,
-  });
+  const OtbonSpinnerColorTokens({required this.base, required this.track});
 
   final Color base;
   final Color track;
@@ -830,11 +760,7 @@ class OtbonSpinnerColorTokens {
 /// size
 @immutable
 class OtbonSpinnerSizeTokens {
-  const OtbonSpinnerSizeTokens({
-    required this.sm,
-    required this.md,
-    required this.lg,
-  });
+  const OtbonSpinnerSizeTokens({required this.sm, required this.md, required this.lg});
 
   final double sm;
   final double md;
@@ -844,11 +770,7 @@ class OtbonSpinnerSizeTokens {
 /// skeleton
 @immutable
 class OtbonSkeletonTokens {
-  const OtbonSkeletonTokens({
-    required this.radius,
-    required this.duration,
-    required this.color,
-  });
+  const OtbonSkeletonTokens({required this.radius, required this.duration, required this.color});
 
   final double radius;
   final Duration duration;
@@ -858,10 +780,7 @@ class OtbonSkeletonTokens {
 /// color
 @immutable
 class OtbonSkeletonColorTokens {
-  const OtbonSkeletonColorTokens({
-    required this.bg,
-    required this.highlight,
-  });
+  const OtbonSkeletonColorTokens({required this.bg, required this.highlight});
 
   final Color bg;
   final Color highlight;
@@ -888,9 +807,11 @@ class OtbonDialogTokens {
   final double padding;
   final double gap;
   final double actionsGap;
+
   /// 확인·경고 창. Seed alert 272, Montage alert 320(component-metrics 13절)
   final double maxWidth;
   final double maxWidthLg;
+
   /// 화면 가장자리와 최소 거리
   final double margin;
   final TextStyle titleType;
@@ -902,12 +823,7 @@ class OtbonDialogTokens {
 /// color
 @immutable
 class OtbonDialogColorTokens {
-  const OtbonDialogColorTokens({
-    required this.bg,
-    required this.title,
-    required this.body,
-    required this.overlay,
-  });
+  const OtbonDialogColorTokens({required this.bg, required this.title, required this.body, required this.overlay});
 
   final Color bg;
   final Color title;
@@ -938,11 +854,14 @@ class OtbonToastTokens {
   final double paddingY;
   final double gap;
   final double maxWidth;
+
   /// 화면 가장자리·TabBar에서 띄우는 거리
   final double offset;
+
   /// 15 medium. 토스·원티드 15 굵게
   final TextStyle type;
   final List<BoxShadow> elevation;
+
   /// 행동 버튼이 없을 때 보이는 시간. 버튼이 있으면 6000
   final Duration duration;
   final Duration durationAction;
@@ -952,10 +871,7 @@ class OtbonToastTokens {
 /// color
 @immutable
 class OtbonToastColorTokens {
-  const OtbonToastColorTokens({
-    required this.bg,
-    required this.fg,
-  });
+  const OtbonToastColorTokens({required this.bg, required this.fg});
 
   final Color bg;
   final Color fg;
@@ -964,11 +880,7 @@ class OtbonToastColorTokens {
 /// divider
 @immutable
 class OtbonDividerTokens {
-  const OtbonDividerTokens({
-    required this.width,
-    required this.thick,
-    required this.color,
-  });
+  const OtbonDividerTokens({required this.width, required this.thick, required this.color});
 
   final double width;
   final double thick;
@@ -978,10 +890,7 @@ class OtbonDividerTokens {
 /// color
 @immutable
 class OtbonDividerColorTokens {
-  const OtbonDividerColorTokens({
-    required this.base,
-    required this.thick,
-  });
+  const OtbonDividerColorTokens({required this.base, required this.thick});
 
   final Color base;
   final Color thick;
@@ -1014,11 +923,7 @@ class OtbonListItemTokens {
 /// color
 @immutable
 class OtbonListItemColorTokens {
-  const OtbonListItemColorTokens({
-    required this.title,
-    required this.description,
-    required this.bgSelected,
-  });
+  const OtbonListItemColorTokens({required this.title, required this.description, required this.bgSelected});
 
   final Color title;
   final Color description;
@@ -1042,6 +947,7 @@ class OtbonCardTokens {
   final double gap;
   final OtbonCardColorTokens color;
   final List<BoxShadow> elevation;
+
   /// 카드·목록 이미지 모서리
   final double mediaRadius;
 }
@@ -1049,10 +955,7 @@ class OtbonCardTokens {
 /// color
 @immutable
 class OtbonCardColorTokens {
-  const OtbonCardColorTokens({
-    required this.bg,
-    required this.border,
-  });
+  const OtbonCardColorTokens({required this.bg, required this.border});
 
   final Color bg;
   final Color border;
@@ -1061,11 +964,7 @@ class OtbonCardColorTokens {
 /// avatar
 @immutable
 class OtbonAvatarTokens {
-  const OtbonAvatarTokens({
-    required this.size,
-    required this.radius,
-    required this.color,
-  });
+  const OtbonAvatarTokens({required this.size, required this.radius, required this.color});
 
   final OtbonAvatarSizeTokens size;
   final double radius;
@@ -1075,12 +974,7 @@ class OtbonAvatarTokens {
 /// color
 @immutable
 class OtbonAvatarColorTokens {
-  const OtbonAvatarColorTokens({
-    required this.bg,
-    required this.fg,
-    required this.border,
-    required this.ring,
-  });
+  const OtbonAvatarColorTokens({required this.bg, required this.fg, required this.border, required this.ring});
 
   final Color bg;
   final Color fg;
@@ -1091,13 +985,7 @@ class OtbonAvatarColorTokens {
 /// size
 @immutable
 class OtbonAvatarSizeTokens {
-  const OtbonAvatarSizeTokens({
-    required this.xs,
-    required this.sm,
-    required this.md,
-    required this.lg,
-    required this.xl,
-  });
+  const OtbonAvatarSizeTokens({required this.xs, required this.sm, required this.md, required this.lg, required this.xl});
 
   final double xs;
   final double sm;
@@ -1165,11 +1053,14 @@ class OtbonBadgeTokens {
   });
 
   final double height;
+
   /// Seed medium·컬리 6(component-metrics 11절)
   final double paddingX;
+
   /// 오늘의집·무신사 4(component-metrics 11절). 토스의 알약 모양은 따르지 않는다
   final double radius;
   final TextStyle type;
+
   /// 라벨도 굵게(토스 700)
   final FontWeight fontWeight;
   final double dot;
@@ -1181,10 +1072,7 @@ class OtbonBadgeTokens {
 /// neutral
 @immutable
 class OtbonBadgeBgFgTokens {
-  const OtbonBadgeBgFgTokens({
-    required this.bg,
-    required this.fg,
-  });
+  const OtbonBadgeBgFgTokens({required this.bg, required this.fg});
 
   final Color bg;
   final Color fg;
@@ -1193,14 +1081,11 @@ class OtbonBadgeBgFgTokens {
 /// count
 @immutable
 class OtbonBadgeCountTokens {
-  const OtbonBadgeCountTokens({
-    required this.bg,
-    required this.fg,
-    required this.fontWeight,
-  });
+  const OtbonBadgeCountTokens({required this.bg, required this.fg, required this.fontWeight});
 
   final Color bg;
   final Color fg;
+
   /// 채운 배지는 굵게(Seed solid 700)
   final FontWeight fontWeight;
 }
@@ -1231,6 +1116,7 @@ class OtbonButtonTokens {
   final OtbonButtonBgFgTokens danger;
   final OtbonButtonBgFgTokens disabled;
   final OtbonButtonSizeTokens size;
+
   /// 버튼 글자는 크기와 관계없이 굵게(ADR-0008: 브랜드 색 위 글자 가독성)
   final FontWeight fontWeight;
 }
@@ -1238,12 +1124,7 @@ class OtbonButtonTokens {
 /// size
 @immutable
 class OtbonButtonSizeTokens {
-  const OtbonButtonSizeTokens({
-    required this.sm,
-    required this.md,
-    required this.lg,
-    required this.xl,
-  });
+  const OtbonButtonSizeTokens({required this.sm, required this.md, required this.lg, required this.xl});
 
   final OtbonButtonSizeValueTokens sm;
   final OtbonButtonSizeValueTokens md;
@@ -1274,9 +1155,7 @@ class OtbonButtonSizeValueTokens {
 /// ghost
 @immutable
 class OtbonButtonGhostTokens {
-  const OtbonButtonGhostTokens({
-    required this.fg,
-  });
+  const OtbonButtonGhostTokens({required this.fg});
 
   final Color fg;
 }
@@ -1284,11 +1163,7 @@ class OtbonButtonGhostTokens {
 /// outline
 @immutable
 class OtbonButtonOutlineTokens {
-  const OtbonButtonOutlineTokens({
-    required this.bg,
-    required this.fg,
-    required this.border,
-  });
+  const OtbonButtonOutlineTokens({required this.bg, required this.fg, required this.border});
 
   final Color bg;
   final Color fg;
@@ -1298,10 +1173,7 @@ class OtbonButtonOutlineTokens {
 /// secondary
 @immutable
 class OtbonButtonBgFgTokens {
-  const OtbonButtonBgFgTokens({
-    required this.bg,
-    required this.fg,
-  });
+  const OtbonButtonBgFgTokens({required this.bg, required this.fg});
 
   final Color bg;
   final Color fg;
@@ -1310,12 +1182,7 @@ class OtbonButtonBgFgTokens {
 /// primary
 @immutable
 class OtbonButtonPrimaryTokens {
-  const OtbonButtonPrimaryTokens({
-    required this.bg,
-    required this.bgHover,
-    required this.bgPressed,
-    required this.fg,
-  });
+  const OtbonButtonPrimaryTokens({required this.bg, required this.bgHover, required this.bgPressed, required this.fg});
 
   final Color bg;
   final Color bgHover;
@@ -1326,14 +1193,10 @@ class OtbonButtonPrimaryTokens {
 /// elevation
 @immutable
 class OtbonElevationTokens {
-  const OtbonElevationTokens({
-    required this.v0,
-    required this.v1,
-    required this.v2,
-    required this.v3,
-  });
+  const OtbonElevationTokens({required this.v0, required this.v1, required this.v2, required this.v3});
 
   final List<BoxShadow> v0;
+
   /// 가장자리 1px 고리 + 아래로 옅은 그림자. 위쪽 가장자리도 보이게 둘레 고리를 둔다(Montage 메뉴의 1px 테두리, 쏘카 카드의 둘레 번짐과 같은 역할)
   final List<BoxShadow> v1;
   final List<BoxShadow> v2;
@@ -1361,11 +1224,7 @@ class OtbonLayoutTokens {
 /// columns
 @immutable
 class OtbonLayoutColumnsTokens {
-  const OtbonLayoutColumnsTokens({
-    required this.mobile,
-    required this.tablet,
-    required this.desktop,
-  });
+  const OtbonLayoutColumnsTokens({required this.mobile, required this.tablet, required this.desktop});
 
   final double mobile;
   final double tablet;
@@ -1375,10 +1234,7 @@ class OtbonLayoutColumnsTokens {
 /// gutter
 @immutable
 class OtbonLayoutGutterTokens {
-  const OtbonLayoutGutterTokens({
-    required this.mobile,
-    required this.desktop,
-  });
+  const OtbonLayoutGutterTokens({required this.mobile, required this.desktop});
 
   final double mobile;
   final double desktop;
@@ -1387,11 +1243,7 @@ class OtbonLayoutGutterTokens {
 /// margin
 @immutable
 class OtbonLayoutMarginTokens {
-  const OtbonLayoutMarginTokens({
-    required this.mobile,
-    required this.tablet,
-    required this.desktop,
-  });
+  const OtbonLayoutMarginTokens({required this.mobile, required this.tablet, required this.desktop});
 
   final double mobile;
   final double tablet;
@@ -1401,11 +1253,7 @@ class OtbonLayoutMarginTokens {
 /// container
 @immutable
 class OtbonLayoutContainerTokens {
-  const OtbonLayoutContainerTokens({
-    required this.base,
-    required this.wide,
-    required this.narrow,
-  });
+  const OtbonLayoutContainerTokens({required this.base, required this.wide, required this.narrow});
 
   final double base;
   final double wide;
@@ -1415,12 +1263,7 @@ class OtbonLayoutContainerTokens {
 /// breakpoint
 @immutable
 class OtbonLayoutBreakpointTokens {
-  const OtbonLayoutBreakpointTokens({
-    required this.sm,
-    required this.md,
-    required this.lg,
-    required this.xl,
-  });
+  const OtbonLayoutBreakpointTokens({required this.sm, required this.md, required this.lg, required this.xl});
 
   final double sm;
   final double md;
@@ -1453,35 +1296,50 @@ class OtbonTypeTokens {
 
   /// 데스크톱 페이지 큰 제목(소개·랜딩)
   final TextStyle displayLg;
+
   /// 데스크톱 페이지 제목
   final TextStyle displayMd;
+
   /// 화면 큰 제목(TopBar large)
   final TextStyle titleLg;
+
   /// TopBar·Dialog·BottomSheet 제목
   final TextStyle titleMd;
+
   /// 묶음 제목, 카드 제목, Tabs
   final TextStyle titleSm;
+
   /// 작은 굵은 글자(작은 탭). Seed tabs small 14/19 700
   final TextStyle titleXs;
+
   /// 목록 제목, 입력 글자, 강조 본문
   final TextStyle bodyLg;
+
   /// 기본 본문, 확인 창 설명
   final TextStyle bodyMd;
+
   /// 목록 설명, 보조 본문
   final TextStyle bodySm;
+
   /// 메타 정보(날짜·위치), 목록 설명
   final TextStyle bodyXs;
+
   /// 길게 읽는 본문(글 상세, 약관)
   final TextStyle bodyReading;
+
   /// 큰 버튼 글자. 토스 Button L·XL 17
   final TextStyle label2xl;
+
   /// 가장 큰 버튼(하단 고정)
   final TextStyle labelXl;
+
   /// 큰 버튼
   final TextStyle labelLg;
+
   /// 버튼, 칩, 입력 라벨
   final TextStyle labelMd;
   final TextStyle labelSm;
+
   /// 작은 메타, 배지
   final TextStyle caption;
 }
@@ -1489,10 +1347,7 @@ class OtbonTypeTokens {
 /// motion
 @immutable
 class OtbonMotionTokens {
-  const OtbonMotionTokens({
-    required this.duration,
-    required this.easing,
-  });
+  const OtbonMotionTokens({required this.duration, required this.easing});
 
   final OtbonMotionDurationTokens duration;
   final OtbonMotionEasingTokens easing;
@@ -1501,11 +1356,7 @@ class OtbonMotionTokens {
 /// easing
 @immutable
 class OtbonMotionEasingTokens {
-  const OtbonMotionEasingTokens({
-    required this.standard,
-    required this.enter,
-    required this.exit,
-  });
+  const OtbonMotionEasingTokens({required this.standard, required this.enter, required this.exit});
 
   final Cubic standard;
   final Cubic enter;
@@ -1515,11 +1366,7 @@ class OtbonMotionEasingTokens {
 /// duration
 @immutable
 class OtbonMotionDurationTokens {
-  const OtbonMotionDurationTokens({
-    required this.fast,
-    required this.normal,
-    required this.slow,
-  });
+  const OtbonMotionDurationTokens({required this.fast, required this.normal, required this.slow});
 
   final Duration fast;
   final Duration normal;
@@ -1529,13 +1376,7 @@ class OtbonMotionDurationTokens {
 /// z
 @immutable
 class OtbonZTokens {
-  const OtbonZTokens({
-    required this.dropdown,
-    required this.sticky,
-    required this.overlay,
-    required this.modal,
-    required this.toast,
-  });
+  const OtbonZTokens({required this.dropdown, required this.sticky, required this.overlay, required this.modal, required this.toast});
 
   final double dropdown;
   final double sticky;
@@ -1547,10 +1388,7 @@ class OtbonZTokens {
 /// focus-ring
 @immutable
 class OtbonFocusRingTokens {
-  const OtbonFocusRingTokens({
-    required this.width,
-    required this.offset,
-  });
+  const OtbonFocusRingTokens({required this.width, required this.offset});
 
   final double width;
   final double offset;
@@ -1583,14 +1421,11 @@ class OtbonSpaceTokens {
 /// size
 @immutable
 class OtbonSizeTokens {
-  const OtbonSizeTokens({
-    required this.control,
-    required this.icon,
-    required this.touchMin,
-  });
+  const OtbonSizeTokens({required this.control, required this.icon, required this.touchMin});
 
   final OtbonSizeControlTokens control;
   final OtbonSizeIconTokens icon;
+
   /// 앱에서 누를 수 있는 요소의 최소 크기
   final double touchMin;
 }
@@ -1598,11 +1433,7 @@ class OtbonSizeTokens {
 /// icon
 @immutable
 class OtbonSizeIconTokens {
-  const OtbonSizeIconTokens({
-    required this.sm,
-    required this.md,
-    required this.lg,
-  });
+  const OtbonSizeIconTokens({required this.sm, required this.md, required this.lg});
 
   final double sm;
   final double md;
@@ -1612,12 +1443,7 @@ class OtbonSizeIconTokens {
 /// control
 @immutable
 class OtbonSizeControlTokens {
-  const OtbonSizeControlTokens({
-    required this.sm,
-    required this.md,
-    required this.lg,
-    required this.xl,
-  });
+  const OtbonSizeControlTokens({required this.sm, required this.md, required this.lg, required this.xl});
 
   final double sm;
   final double md;
@@ -1628,9 +1454,7 @@ class OtbonSizeControlTokens {
 /// font
 @immutable
 class OtbonFontTokens {
-  const OtbonFontTokens({
-    required this.family,
-  });
+  const OtbonFontTokens({required this.family});
 
   final OtbonFontFamilyTokens family;
 }
@@ -1638,10 +1462,7 @@ class OtbonFontTokens {
 /// family
 @immutable
 class OtbonFontFamilyTokens {
-  const OtbonFontFamilyTokens({
-    required this.sans,
-    required this.mono,
-  });
+  const OtbonFontFamilyTokens({required this.sans, required this.mono});
 
   final String sans;
   final String mono;
@@ -1672,12 +1493,7 @@ class OtbonLetterSpacingTokens {
 /// font-weight
 @immutable
 class OtbonFontWeightTokens {
-  const OtbonFontWeightTokens({
-    required this.regular,
-    required this.medium,
-    required this.semibold,
-    required this.bold,
-  });
+  const OtbonFontWeightTokens({required this.regular, required this.medium, required this.semibold, required this.bold});
 
   final FontWeight regular;
   final FontWeight medium;
@@ -1688,12 +1504,7 @@ class OtbonFontWeightTokens {
 /// line-height
 @immutable
 class OtbonLineHeightTokens {
-  const OtbonLineHeightTokens({
-    required this.tight,
-    required this.snug,
-    required this.normal,
-    required this.relaxed,
-  });
+  const OtbonLineHeightTokens({required this.tight, required this.snug, required this.normal, required this.relaxed});
 
   final double tight;
   final double snug;
@@ -1740,13 +1551,7 @@ class OtbonFontSizeTokens {
 /// opacity
 @immutable
 class OtbonOpacityTokens {
-  const OtbonOpacityTokens({
-    required this.v40,
-    required this.v50,
-    required this.v64,
-    required this.disabled,
-    required this.overlay,
-  });
+  const OtbonOpacityTokens({required this.v40, required this.v50, required this.v64, required this.disabled, required this.overlay});
 
   final double v40;
   final double v50;
@@ -1758,16 +1563,14 @@ class OtbonOpacityTokens {
 /// easing
 @immutable
 class OtbonEasingTokens {
-  const OtbonEasingTokens({
-    required this.standard,
-    required this.enter,
-    required this.exit,
-  });
+  const OtbonEasingTokens({required this.standard, required this.enter, required this.exit});
 
   /// 대부분의 상태 변화
   final Cubic standard;
+
   /// 나타날 때 (감속)
   final Cubic enter;
+
   /// 사라질 때 (가속)
   final Cubic exit;
 }
@@ -1775,12 +1578,7 @@ class OtbonEasingTokens {
 /// duration
 @immutable
 class OtbonDurationTokens {
-  const OtbonDurationTokens({
-    required this.v100,
-    required this.v200,
-    required this.v300,
-    required this.v400,
-  });
+  const OtbonDurationTokens({required this.v100, required this.v200, required this.v300, required this.v400});
 
   final Duration v100;
   final Duration v200;
@@ -1791,12 +1589,7 @@ class OtbonDurationTokens {
 /// border-width
 @immutable
 class OtbonBorderWidthTokens {
-  const OtbonBorderWidthTokens({
-    required this.v1,
-    required this.v2,
-    required this.base,
-    required this.strong,
-  });
+  const OtbonBorderWidthTokens({required this.v1, required this.v2, required this.base, required this.strong});
 
   final double v1;
   final double v2;
@@ -1947,13 +1740,11 @@ class OtbonColorTokens {
 /// state
 @immutable
 class OtbonColorStateTokens {
-  const OtbonColorStateTokens({
-    required this.hover,
-    required this.pressed,
-  });
+  const OtbonColorStateTokens({required this.hover, required this.pressed});
 
   /// 마우스를 올렸을 때(포인터 기기만)
   final Color hover;
+
   /// 누르는 동안
   final Color pressed;
 }
@@ -1975,12 +1766,14 @@ class OtbonColorBorderTokens {
 
   final Color base;
   final Color subtle;
+
   /// 입력창 테두리 등 눈에 띄어야 하는 경계
   final Color strong;
   final Color success;
   final Color warning;
   final Color danger;
   final Color info;
+
   /// 키보드 포커스 링. 브랜드와 관계없이 늘 파랑(ADR-0008 보충). 모든 바탕 위 3:1 이상
   final Color focus;
   final Color accent;
@@ -2022,11 +1815,14 @@ class OtbonColorFgTokens {
   final Color onDanger;
   final Color info;
   final Color onInfo;
+
   /// bg.accent-strong 위의 표시(체크 표시, 스위치 손잡이)
   final Color onAccentStrong;
+
   /// 바탕 위 브랜드 색 글자·링크
   final Color accent;
   final Color accentSubtle;
+
   /// 브랜드 색 배경 위 글자
   final Color onAccent;
 }
@@ -2061,13 +1857,17 @@ class OtbonColorBgTokens {
 
   /// 페이지 바닥
   final Color canvas;
+
   /// 카드·시트
   final Color surface;
+
   /// 떠 있는 면
   final Color surfaceRaised;
+
   /// 구분 띠, 보조 버튼
   final Color subtle;
   final Color inverse;
+
   /// 모달 뒤 딤
   final Color overlay;
   final Color success;
@@ -2078,12 +1878,16 @@ class OtbonColorBgTokens {
   final Color dangerSubtle;
   final Color info;
   final Color infoSubtle;
+
   /// 작은 컨트롤(체크박스·스위치·탭 표시줄)의 브랜드 색. 바탕 대비 3:1 이상이 보장되는 단계
   final Color accentStrong;
+
   /// 고른 항목의 연한 면(사이드 내비 등). 진한 선택은 bg.inverse
   final Color selected;
+
   /// Skeleton 위를 지나가는 밝은 띠. 바탕(bg.subtle)보다 밝다
   final Color shimmer;
+
   /// 브랜드 색 배경 (주요 버튼 등). 입력한 브랜드 색 그대로
   final Color accent;
   final Color accentHover;
