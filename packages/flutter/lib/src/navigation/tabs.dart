@@ -60,7 +60,7 @@ class _OtbonTabsState extends State<OtbonTabs> {
 
   GlobalKey _keyOf(String id) => _keys.putIfAbsent(id, GlobalKey.new);
 
-  void _measure() {
+  void _measure({bool reveal = false}) {
     final row = _rowKey.currentContext?.findRenderObject() as RenderBox?;
     final tab = _keyOf(widget.selectedId).currentContext?.findRenderObject() as RenderBox?;
     if (row == null || tab == null || !tab.hasSize) return;
@@ -68,26 +68,35 @@ class _OtbonTabsState extends State<OtbonTabs> {
     final topLeft = tab.localToGlobal(Offset.zero, ancestor: row);
     final r = Rect.fromLTWH(topLeft.dx + inset, 0, tab.size.width - inset * 2, 0);
     if (r != _indicator) setState(() => _indicator = r);
-    // 고른 탭이 화면 밖이면 보이게 스크롤
-    if (widget.variant == OtbonTabsVariant.scrollable) {
-      Scrollable.ensureVisible(
-        _keyOf(widget.selectedId).currentContext!,
-        alignment: 0.5,
-        duration: OtbonTheme.of(context).motion.duration.normal,
-      );
+    // 고른 탭이 바뀌었을 때만, 탭 줄 안에서만 가운데로 스크롤한다.
+    // Scrollable.ensureVisible은 바깥 화면 스크롤까지 움직여서(화면이 탭 쪽으로 끌려 내려감) 쓰지 않는다
+    if (reveal && widget.variant == OtbonTabsVariant.scrollable && _scroll.hasClients) {
+      final pos = _scroll.position;
+      final target = (topLeft.dx + tab.size.width / 2 - pos.viewportDimension / 2).clamp(pos.minScrollExtent, pos.maxScrollExtent);
+      final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+      if (reduce) {
+        _scroll.jumpTo(target);
+      } else {
+        _scroll.animateTo(
+          target,
+          duration: OtbonTheme.of(context).motion.duration.normal,
+          curve: OtbonTheme.of(context).motion.easing.standard,
+        );
+      }
     }
   }
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _measure() : null);
+    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _measure(reveal: true) : null);
   }
 
   @override
   void didUpdateWidget(OtbonTabs old) {
     super.didUpdateWidget(old);
-    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _measure() : null);
+    final changed = old.selectedId != widget.selectedId;
+    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _measure(reveal: changed) : null);
   }
 
   @override

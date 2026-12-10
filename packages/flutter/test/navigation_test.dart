@@ -115,4 +115,46 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Tabs: 화면을 위로 올려도 가로 탭 쪽으로 끌려 내려가지 않는다', (tester) async {
+    final page = ScrollController();
+    var rebuild = 0;
+    await tester.pumpWidget(
+      wrap(
+        SizedBox(
+          width: 300,
+          height: 400,
+          child: StatefulBuilder(
+            builder: (context, set) => NotificationListener<ScrollUpdateNotification>(
+              // 미리보기 앱처럼 스크롤할 때마다 화면을 다시 그린다
+              onNotification: (_) {
+                set(() => rebuild++);
+                return false;
+              },
+              child: SingleChildScrollView(
+                controller: page,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 900),
+                    OtbonTabs(
+                      variant: OtbonTabsVariant.scrollable,
+                      selectedId: 'e',
+                      items: [
+                        for (final l in ['a', 'b', 'c', 'd', 'e']) OtbonTabsItem(id: l, label: '긴 탭 이름 $l'),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    page.jumpTo(0);
+    await tester.pumpAndSettle();
+    expect(page.offset, 0);
+    expect(rebuild, greaterThan(0));
+  });
 }
