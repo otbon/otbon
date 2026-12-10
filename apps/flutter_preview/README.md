@@ -4,10 +4,16 @@
 예시 테마 4개(기본·금융·커머스·라이프스타일)와 라이트·다크를 위쪽에서 바꾼다.
 
 ```sh
-pnpm --filter @otbon/flutter-preview build   # 예시 테마를 lib/themes/*.g.dart로 만든다
 cd apps/flutter_preview
 flutter run -d chrome                         # 웹
 open -a Simulator && flutter run -d ios       # iOS 시뮬레이터
+```
+
+예시 테마(`lib/themes/*.g.dart`)는 저장소에 들어 있어 바로 실행된다. 토큰을 바꿨을 때만 다시 만든다.
+
+```sh
+pnpm install                                  # 이 앱을 처음 받았을 때 한 번(작업 공간 연결)
+pnpm --filter @otbon/flutter-preview build
 ```
 
 웹은 주소로 고를 수 있다: `?theme=finance&mode=dark&open=sheet` (`open`: sheet·dialog·menu·toast를 열어 둔 채로).

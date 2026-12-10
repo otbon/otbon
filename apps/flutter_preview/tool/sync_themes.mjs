@@ -7,7 +7,13 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 const require = createRequire(import.meta.url);
-const tokensDir = dirname(require.resolve('@otbon/tokens/package.json'));
+let tokensDir;
+try {
+  tokensDir = dirname(require.resolve('@otbon/tokens/package.json'));
+} catch {
+  console.error('@otbon/tokens를 찾지 못했다. 저장소 루트에서 pnpm install을 먼저 실행한다.');
+  process.exit(1);
+}
 const brands = { default: 'defaultThemes', 'example-finance': 'financeThemes', 'example-commerce': 'commerceThemes', 'example-lifestyle': 'lifestyleThemes' };
 
 for (const [brand, name] of Object.entries(brands)) {
