@@ -16,3 +16,4 @@
 .sb-table tbody th { border-top: var(--ob-border-width-1) solid var(--ob-color-border-subtle); color: var(--ob-color-fg-secondary); }
 .sb-na { color: var(--ob-color-fg-disabled); }
 .sb-note { margin: 0 0 var(--ob-space-lg); font-size: var(--ob-type-body-sm-font-size); color: var(--ob-color-fg-tertiary); }
+.sb-stack { display: flex; flex-direction: column; gap: var(--ob-space-lg); margin-bottom: var(--ob-space-lg); }

@@ -430,4 +430,90 @@ final sections = <Demo>[
     'Spinner',
     (context) => row(const [OtbonSpinner(size: OtbonSpinnerSize.sm), OtbonSpinner(), OtbonSpinner(size: OtbonSpinnerSize.lg)]),
   ),
+  Demo(
+    'SearchField',
+    (context) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
+      children: [
+        OtbonSearchField(onCancel: () => FocusScope.of(context).unfocus()),
+        const OtbonSearchField(defaultValue: '옷본', isDisabled: true),
+      ],
+    ),
+  ),
+  Demo(
+    'SegmentedControl',
+    (context) => const Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
+      children: [
+        OtbonSegmentedControl(
+          label: '기간',
+          defaultValue: 'w',
+          items: [
+            OtbonSegmentedControlItem(id: 'd', label: '일'),
+            OtbonSegmentedControlItem(id: 'w', label: '주'),
+            OtbonSegmentedControlItem(id: 'm', label: '월'),
+            OtbonSegmentedControlItem(id: 'y', label: '연'),
+          ],
+        ),
+        OtbonSegmentedControl(
+          label: '정렬',
+          size: OtbonSegmentedControlSize.sm,
+          isFitContent: true,
+          defaultValue: 'new',
+          items: [
+            OtbonSegmentedControlItem(id: 'new', label: '최신순'),
+            OtbonSegmentedControlItem(id: 'pop', label: '인기순'),
+          ],
+        ),
+      ],
+    ),
+  ),
+  Demo(
+    'Banner',
+    (context) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
+      children: [
+        OtbonBanner(title: '새 기능이 나왔어요', description: '설정에서 바로 써 볼 수 있어요', onClose: () {}),
+        const OtbonBanner(tone: OtbonBannerTone.info, title: '점검 안내', description: '오늘 밤 2시부터 30분 동안 쓸 수 없어요'),
+        const OtbonBanner(tone: OtbonBannerTone.success, title: '본인 인증을 마쳤어요'),
+        OtbonBanner(
+          tone: OtbonBannerTone.warning,
+          title: '저장 공간이 거의 찼어요',
+          action: OtbonTextButton(label: '정리하기', size: OtbonTextButtonSize.sm, onPress: () {}),
+        ),
+        const OtbonBanner(tone: OtbonBannerTone.danger, title: '결제에 실패했어요', description: '카드 정보를 확인해 주세요'),
+      ],
+    ),
+  ),
+  Demo(
+    'ProgressBar',
+    (context) => Stateful<double>(
+      initial: 40,
+      builder: (context, v, set) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 16,
+        children: [
+          OtbonProgressBar(label: '업로드', value: v),
+          const OtbonProgressBar(label: '끝을 모르는 진행', isLabelHidden: true, size: OtbonProgressBarSize.sm),
+          row([
+            OtbonButton(
+              label: '-20',
+              size: OtbonButtonSize.sm,
+              variant: OtbonButtonVariant.secondary,
+              onPress: () => set((v - 20).clamp(0, 100)),
+            ),
+            OtbonButton(
+              label: '+20',
+              size: OtbonButtonSize.sm,
+              variant: OtbonButtonVariant.secondary,
+              onPress: () => set((v + 20).clamp(0, 100)),
+            ),
+          ]),
+        ],
+      ),
+    ),
+  ),
 ];

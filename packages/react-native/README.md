@@ -31,6 +31,10 @@ export default function App() {
 | Switch | [switch.md](https://github.com/otbon/otbon/blob/main/docs/specs/switch.md) |
 | Badge | [badge.md](https://github.com/otbon/otbon/blob/main/docs/specs/badge.md) |
 | Divider | [divider.md](https://github.com/otbon/otbon/blob/main/docs/specs/divider.md) |
+| SearchField | [search-field.md](https://github.com/otbon/otbon/blob/main/docs/specs/search-field.md) |
+| SegmentedControl | [segmented-control.md](https://github.com/otbon/otbon/blob/main/docs/specs/segmented-control.md) |
+| Banner | [banner.md](https://github.com/otbon/otbon/blob/main/docs/specs/banner.md) |
+| ProgressBar | [progress-bar.md](https://github.com/otbon/otbon/blob/main/docs/specs/progress-bar.md) |
 | Avatar, AvatarGroup | [avatar.md](https://github.com/otbon/otbon/blob/main/docs/specs/avatar.md) |
 | TagGroup, Tag | [tag.md](https://github.com/otbon/otbon/blob/main/docs/specs/tag.md) |
 | Card, CardMedia, CardBody, CardTitle, CardMeta | [card.md](https://github.com/otbon/otbon/blob/main/docs/specs/card.md) |

@@ -1,0 +1,46 @@
+/* docs/specs/banner.md · 실측 component-metrics 20절 */
+.root {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ob-banner-gap);
+  box-sizing: border-box;
+  padding: var(--ob-banner-padding);
+  border-radius: var(--ob-banner-radius);
+}
+.root[data-tone="neutral"] { background: var(--ob-banner-color-neutral-bg); --_icon: var(--ob-banner-color-neutral-icon); }
+.root[data-tone="info"] { background: var(--ob-banner-color-info-bg); --_icon: var(--ob-banner-color-info-icon); }
+.root[data-tone="success"] { background: var(--ob-banner-color-success-bg); --_icon: var(--ob-banner-color-success-icon); }
+.root[data-tone="warning"] { background: var(--ob-banner-color-warning-bg); --_icon: var(--ob-banner-color-warning-icon); }
+.root[data-tone="danger"] { background: var(--ob-banner-color-danger-bg); --_icon: var(--ob-banner-color-danger-icon); }
+
+/* 아이콘은 제목 첫 줄 가운데에 맞춘다 */
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--ob-banner-title-type-line-height);
+  font-size: var(--ob-banner-icon);
+  color: var(--_icon);
+}
+.body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ob-space-2xs); }
+.title {
+  margin: 0;
+  color: var(--ob-banner-color-title);
+  font-size: var(--ob-banner-title-type-font-size);
+  line-height: var(--ob-banner-title-type-line-height);
+  letter-spacing: var(--ob-banner-title-type-letter-spacing);
+  font-weight: var(--ob-banner-title-type-font-weight);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.description {
+  color: var(--ob-banner-color-description);
+  font-size: var(--ob-banner-description-type-font-size);
+  line-height: var(--ob-banner-description-type-line-height);
+  letter-spacing: var(--ob-banner-description-type-letter-spacing);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.action { display: inline-flex; flex: none; align-items: center; min-height: var(--ob-banner-title-type-line-height); }
+/* 닫기 버튼은 상자 모서리 쪽으로 붙인다(누르는 영역은 그대로 44) */
+.close { margin: calc(var(--ob-space-xs) * -1) calc(var(--ob-space-xs) * -1) 0 0; }

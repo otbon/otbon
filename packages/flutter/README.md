@@ -47,14 +47,14 @@ Text('안녕하세요', style: t.type.bodyLg.copyWith(color: t.color.fg.base));
 
 ## 컴포넌트
 
-웹·RN과 같은 26개. 이름은 `Otbon` + 컴포넌트 이름이다.
+웹·RN과 같은 30개(1차 26개 + 2차 4개). 이름은 `Otbon` + 컴포넌트 이름이다.
 
 | 묶음 | 위젯 |
 | --- | --- |
 | 행동 | `OtbonButton`, `OtbonIconButton`, `OtbonTextButton`, `OtbonSpinner` |
-| 입력 | `OtbonTextField`, `OtbonTextArea`, `OtbonSelect`, `OtbonCheckbox`(+`Group`), `OtbonRadioGroup`·`OtbonRadio`, `OtbonSwitch` |
+| 입력 | `OtbonTextField`, `OtbonTextArea`, `OtbonSelect`, `OtbonCheckbox`(+`Group`), `OtbonRadioGroup`·`OtbonRadio`, `OtbonSwitch`, `OtbonSearchField`, `OtbonSegmentedControl` |
 | 표시 | `OtbonBadge`, `OtbonTagGroup`·`OtbonTag`, `OtbonAvatar`(+`Group`), `OtbonCard`, `OtbonListItem`, `OtbonDivider` |
-| 피드백 | `otbonToast`·`OtbonToastHost`, `showOtbonDialog`, `OtbonSkeleton`, `OtbonEmptyState` |
+| 피드백 | `otbonToast`·`OtbonToastHost`, `showOtbonDialog`, `OtbonSkeleton`, `OtbonEmptyState`, `OtbonBanner`, `OtbonProgressBar` |
 | 겹침 | `showOtbonBottomSheet`, `OtbonTooltip`, `OtbonMenu`·`showOtbonMenu` |
 | 탐색 | `OtbonTopBar`, `OtbonTabBar`, `OtbonTabs`·`OtbonTabPanel` |
 

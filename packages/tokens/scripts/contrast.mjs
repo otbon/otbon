@@ -88,6 +88,19 @@ add('menu.color.item-fg-danger', 'color.state.hover', TEXT, 'menu.color.bg');
 add('tab-bar.color.fg', 'tab-bar.color.bg', TEXT);
 add('tabs.color.fg', 'color.bg.surface', TEXT);
 add('tabs.color.indicator', 'color.bg.surface', UI);
+// 2차 컴포넌트
+add('search-field.icon-color', 'search-field.bg', UI);
+add('input.default.placeholder', 'search-field.bg', TEXT);
+for (const f of ['fg', 'fg-selected']) add(`segmented-control.color.${f}`, 'segmented-control.color.track', TEXT);
+add('segmented-control.color.fg-selected', 'segmented-control.color.thumb', TEXT);
+for (const t of ['neutral', 'info', 'success', 'warning', 'danger']) {
+  add('banner.color.title', `banner.color.${t}.bg`, TEXT);
+  add('banner.color.description', `banner.color.${t}.bg`, TEXT);
+  add(`banner.color.${t}.icon`, `banner.color.${t}.bg`, UI);
+}
+add('progress-bar.color.fill', 'progress-bar.color.track', UI);
+add('progress-bar.color.fill', 'color.bg.surface', UI);
+add('progress-bar.color.label', 'color.bg.surface', TEXT);
 
 const hex = (t) => t.value.hex ?? t.value;
 const rgb = converter('rgb');

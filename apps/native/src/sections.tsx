@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { Avatar, AvatarGroup, Badge, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
+import { Avatar, AvatarGroup, Badge, Banner, ProgressBar, SearchField, SegmentedControl, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
 
 // 미리보기용 아이콘(Phosphor Heart). size·color를 받는 아이콘 요소 예시
 const Heart = ({ size = 20, color = '#000', fill = false }: { size?: number; color?: string; fill?: boolean }) => (
@@ -40,6 +40,20 @@ function DialogDemo() {
 function TabBarDemo() {
   const [id, setId] = useState('home');
   return <TabBar selectedId={id} onChange={setId} items={[{ id: 'home', label: '홈', icon: <Heart /> }, { id: 'map', label: '지도', icon: <Heart /> }, { id: 'like', label: '찜', icon: <Heart />, iconSelected: <Heart fill />, badge: 3 }, { id: 'my', label: '마이', icon: <Heart /> }]} />;
+}
+
+function ProgressDemo() {
+  const [v, setV] = useState(40);
+  return (
+    <View style={{ gap: 16 }}>
+      <ProgressBar label="업로드" value={v} />
+      <ProgressBar label="끝을 모르는 진행" isLabelHidden size="sm" />
+      <Row>
+        <Button size="sm" variant="secondary" onPress={() => setV((x) => Math.max(0, x - 20))}>-20</Button>
+        <Button size="sm" variant="secondary" onPress={() => setV((x) => Math.min(100, x + 20))}>+20</Button>
+      </Row>
+    </View>
+  );
 }
 
 const img = 'https://picsum.photos/seed/otbon/400/400';
@@ -238,4 +252,35 @@ export const sections: Array<{ title: string; render: () => ReactNode }> = [
       </Row>
     ),
   },
+  {
+    title: 'SearchField',
+    render: () => (
+      <View style={{ gap: 12 }}>
+        <SearchField onCancel={() => {}} />
+        <SearchField defaultValue="옷본" isDisabled />
+      </View>
+    ),
+  },
+  {
+    title: 'SegmentedControl',
+    render: () => (
+      <View style={{ gap: 12 }}>
+        <SegmentedControl label="기간" items={[{ id: 'd', label: '일' }, { id: 'w', label: '주' }, { id: 'm', label: '월' }, { id: 'y', label: '연' }]} defaultValue="w" />
+        <SegmentedControl label="정렬" size="sm" isFitContent items={[{ id: 'new', label: '최신순' }, { id: 'pop', label: '인기순' }]} defaultValue="new" />
+      </View>
+    ),
+  },
+  {
+    title: 'Banner',
+    render: () => (
+      <View style={{ gap: 12 }}>
+        <Banner title="새 기능이 나왔어요" description="설정에서 바로 써 볼 수 있어요" onClose={() => {}} />
+        <Banner tone="info" title="점검 안내" description="오늘 밤 2시부터 30분 동안 쓸 수 없어요" />
+        <Banner tone="success" title="본인 인증을 마쳤어요" />
+        <Banner tone="warning" title="저장 공간이 거의 찼어요" action={<TextButton size="sm">정리하기</TextButton>} />
+        <Banner tone="danger" title="결제에 실패했어요" description="카드 정보를 확인해 주세요" />
+      </View>
+    ),
+  },
+  { title: 'ProgressBar', render: () => <ProgressDemo /> },
 ];

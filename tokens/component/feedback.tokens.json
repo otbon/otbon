@@ -230,5 +230,127 @@
         "$value": "{color.fg.tertiary}"
       }
     }
+  },
+  "banner": {
+    "$description": "docs/specs/banner.md · 화면 안에 놓이는 안내 상자(원티드 SectionMessage, Seed Callout). 실측 component-metrics 20절",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control-lg}",
+      "$description": "원티드 12, Seed 10. Toast와 같은 단계"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "원티드 12, Seed 14"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "아이콘과 글 사이. Seed 12"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}"
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.label-lg}",
+      "$description": "원티드 15 medium"
+    },
+    "description-type": {
+      "$type": "typography",
+      "$value": "{type.body-sm}",
+      "$description": "원티드 14 회색"
+    },
+    "color": {
+      "$type": "color",
+      "title": {
+        "$value": "{color.fg.default}"
+      },
+      "description": {
+        "$value": "{color.fg.secondary}"
+      },
+      "neutral": {
+        "bg": {
+          "$value": "{color.bg.subtle}"
+        },
+        "icon": {
+          "$value": "{color.fg.secondary}"
+        }
+      },
+      "info": {
+        "bg": {
+          "$value": "{color.bg.info-subtle}"
+        },
+        "icon": {
+          "$value": "{color.fg.info}"
+        }
+      },
+      "success": {
+        "bg": {
+          "$value": "{color.bg.success-subtle}"
+        },
+        "icon": {
+          "$value": "{color.fg.success}"
+        }
+      },
+      "warning": {
+        "bg": {
+          "$value": "{color.bg.warning-subtle}"
+        },
+        "icon": {
+          "$value": "{color.fg.warning}"
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{color.bg.danger-subtle}"
+        },
+        "icon": {
+          "$value": "{color.fg.danger}"
+        }
+      }
+    }
+  },
+  "progress-bar": {
+    "$description": "docs/specs/progress-bar.md · 실측 component-metrics 20절",
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{dimension.2}",
+        "$description": "토스 light 2, 원티드 2"
+      },
+      "md": {
+        "$value": "{dimension.4}",
+        "$description": "토스 normal 5를 4px 격자에 맞춤"
+      },
+      "lg": {
+        "$value": "{dimension.8}",
+        "$description": "토스 bold 8"
+      }
+    },
+    "label-type": {
+      "$type": "typography",
+      "$value": "{type.label-md}"
+    },
+    "color": {
+      "$type": "color",
+      "track": {
+        "$value": "{color.border.default}",
+        "$description": "토스 회색 200"
+      },
+      "fill": {
+        "$value": "{color.bg.accent-strong}",
+        "$description": "작은 표시는 바탕 대비가 보장되는 브랜드 단계(스펙 README)"
+      },
+      "label": {
+        "$value": "{color.fg.secondary}"
+      }
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.slow}",
+      "$description": "토스 500ms, 원티드 200ms"
+    }
   }
 }

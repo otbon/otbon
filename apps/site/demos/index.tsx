@@ -28,6 +28,10 @@ import Menu from './menu';
 import TopBar from './top-bar';
 import TabBar from './tab-bar';
 import Tabs from './tabs';
+import SearchField from './search-field';
+import SegmentedControl from './segmented-control';
+import Banner from './banner';
+import ProgressBar from './progress-bar';
 
 export const DEMOS: Record<string, ComponentType> = {
   'button': Button,
@@ -56,6 +60,10 @@ export const DEMOS: Record<string, ComponentType> = {
   'top-bar': TopBar,
   'tab-bar': TabBar,
   'tabs': Tabs,
+  'search-field': SearchField,
+  'segmented-control': SegmentedControl,
+  'banner': Banner,
+  'progress-bar': ProgressBar,
 };
 
 /** 서버 페이지에서 이름으로 미리보기를 그린다 */

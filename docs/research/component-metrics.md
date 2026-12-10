@@ -626,3 +626,51 @@ TopBar·TabBar·Tabs. Seed는 seed-design.io 스타일시트(`.seed-app-bar*`, `
 
 - 두 곳 모두 '아래에 고정된 것을 가리지 않는다'가 규칙이다. 키보드는 그중 가장 큰 하단 고정 요소이므로 같은 규칙을 적용한다: Toast의 아래 기준 = 키보드 높이와 (안전 영역 + 하단 고정 영역) 가운데 큰 쪽 + `toast.offset`.
 - Android 확인은 Phase 9(edge-to-edge 화면에서 키보드 높이를 그대로 더하는 방식이 맞는지).
+
+## 20. 2차 묶음 1: SearchField, SegmentedControl, Banner, ProgressBar (2026-12-10)
+
+토스는 TDS Mobile 문서 화면에서 직접 재고, 원티드(Montage)와 Seed는 저장소 원본(css·yaml)에서 값을 읽었다.
+
+### SearchField
+
+| 출처 | 높이 | 모서리 | 바탕 | 아이콘 | 글자 | 그 밖 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 토스 `SearchField` | 44 | 12 | 네이비 5% | 24, gray600 | 16 | 지우기 버튼, 위에 고정(`fixed`) 옵션. 취소 버튼 없음 |
+| 원티드 `SearchField` | lg 48 / md 40 | 14 / 12 | 채운 면 | 20 / 18 | 15 / 14 | |
+| Seed `search-field` | 44 | 10 | 채운 면 | 지우기 20 | 18 | 왼쪽 여백 16 |
+
+- 44로 정했다(토스·Seed). 모서리는 옷본 입력과 같은 14, 바탕은 TextField search 변형과 같은 `input.search.bg`.
+- 글자 16: iOS는 16보다 작으면 포커스 때 화면을 확대하므로 줄이지 않는다.
+- '취소'는 토스에 없지만 iOS 검색 화면의 관례라 선택으로 둔다.
+
+### SegmentedControl
+
+| 출처 | 트랙 | 손잡이 | 글자 |
+| --- | --- | --- | --- |
+| 토스 `SegmentedControl` | 48, r14, 네이비 5%, 여백 4~5 | 40, r10, 흰색 + 그림자 0 1 2 / 9% | 17, 고른 것 600 gray800, 나머지 500 gray600. small은 39 |
+| 원티드 `SegmentedControl` | 48/40/32, r14/12/10, 여백 4 | r10/8/8, 떠 있는 면 + xsmall 그림자 | 15 medium |
+| Seed `segmented-control` | 알약 모양, 여백 4 | 알약 | 16 bold, 칸 최소 높이 34 |
+
+- 크기는 원티드의 48/40/32, 모서리는 옷본 control(10)·control-lg(14). 손잡이 = 트랙 − 4.
+- 손잡이 하나가 미끄러지는 방식은 토스·원티드 공통.
+- 다크 손잡이: 토스·원티드는 흰 손잡이를 쓰는 라이트 기준만 문서에 있다. 옷본 다크는 트랙(`bg.subtle`)과 `surface-raised`가 같은 gray.800이라 손잡이가 사라져서, 의미 토큰 `bg.thumb`(라이트 흰색, 다크 gray.700)를 새로 만들었다.
+
+### Banner
+
+| 출처 | 여백 | 모서리 | 글자 | 그 밖 |
+| --- | --- | --- | --- | --- |
+| 원티드 `SectionMessage` | 12 | 12 | 제목 15/500, 설명 14 secondary, 사이 4 | tone 5% 바탕, `role=alert` |
+| Seed `callout` | 14, 사이 12 | 10 | 14/19 | 최소 높이 50, tone별 weak 바탕 |
+
+- 여백 12, 사이 12, 모서리 14(옷본 카드·입력과 같게). 제목 15/500, 설명 14.
+- 원티드는 늘 `role=alert`이지만, 처음부터 있는 안내까지 알림으로 읽으면 시끄러워서 옷본은 `isLive`일 때만 역할을 준다.
+
+### ProgressBar
+
+| 출처 | 높이 | 트랙 | 채움 | 움직임 |
+| --- | --- | --- | --- | --- |
+| 토스 `ProgressBar` | 2 / 5 / 8 | gray200 | blue400 | transform 0.5s ease-in-out |
+| 원티드 `ProgressIndicator` | 2 | | | transform 200ms |
+
+- 2/4/8. 5는 옷본 크기 단위가 아니라 4로.
+- 움직임 300ms(`motion.duration.slow`): 토스 0.5s는 값이 자주 바뀌는 업로드에서 늦게 따라온다.

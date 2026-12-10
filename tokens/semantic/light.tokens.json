@@ -66,6 +66,10 @@
         "$value": "{color.gray.100}",
         "$description": "고른 항목의 연한 면(사이드 내비 등). 진한 선택은 bg.inverse"
       },
+      "thumb": {
+        "$value": "{color.white}",
+        "$description": "연한 면(bg.subtle) 위에 떠 있는 손잡이(SegmentedControl·Slider). 다크에서는 바탕보다 밝게"
+      },
       "shimmer": {
         "$value": "{color.white}",
         "$description": "Skeleton 위를 지나가는 밝은 띠. 바탕(bg.subtle)보다 밝다"

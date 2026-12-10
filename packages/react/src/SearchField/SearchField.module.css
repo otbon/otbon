@@ -1,0 +1,83 @@
+/* docs/specs/search-field.md · 실측 component-metrics 20절 */
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--ob-space-md);
+}
+.field { flex: 1; min-width: 0; }
+.cancel { display: inline-flex; flex: none; }
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--ob-search-field-gap);
+  box-sizing: border-box;
+  height: var(--ob-search-field-height);
+  padding: 0 var(--ob-search-field-padding-x);
+  border: var(--ob-border-width-1) solid transparent;
+  border-radius: var(--ob-search-field-radius);
+  background: var(--ob-search-field-bg);
+  cursor: text;
+  transition-property: border-color, background-color;
+  transition-duration: var(--ob-motion-duration-fast);
+  transition-timing-function: var(--ob-motion-easing-standard);
+}
+.box[data-hovered]:not([data-focus-within], [data-disabled]) { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); }
+/* 포커스: TextField처럼 안쪽 2px 테두리, 바탕은 그대로(토스·원티드는 면을 유지한다) */
+.box[data-focus-within] {
+  border-color: var(--ob-input-default-border-focus);
+  outline: var(--ob-border-width-1) solid var(--ob-input-default-border-focus);
+  outline-offset: calc(var(--ob-border-width-1) * -2);
+}
+.box[data-disabled] { background: var(--ob-input-disabled-bg); color: var(--ob-input-disabled-fg); cursor: not-allowed; }
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  font-size: var(--ob-search-field-icon);
+  color: var(--ob-search-field-icon-color);
+}
+.input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ob-input-default-fg);
+  font-family: inherit;
+  font-size: var(--ob-search-field-value-type-font-size);
+  line-height: var(--ob-search-field-value-type-line-height);
+  letter-spacing: var(--ob-search-field-value-type-letter-spacing);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.input::placeholder { color: var(--ob-input-default-placeholder); opacity: 1; }
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-decoration { display: none; }
+.box[data-disabled] .input { cursor: not-allowed; }
+
+/* 지우기: 값이 있을 때. 누르는 영역 32, 아이콘 16 */
+.clear {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--ob-size-control-sm);
+  height: var(--ob-size-control-sm);
+  margin-right: calc(var(--ob-space-sm) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ob-radius-full);
+  background: transparent;
+  color: var(--ob-search-field-icon-color);
+  font-size: var(--ob-size-icon-sm);
+  cursor: pointer;
+}
+.box[data-has-value]:not([data-disabled]) .clear { display: inline-flex; }
+.clear[data-hovered] { background-image: linear-gradient(var(--ob-color-state-hover) 0 0); }
+.clear[data-pressed] { background-image: linear-gradient(var(--ob-color-state-pressed) 0 0); }
+.clear[data-focus-visible] { outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus); outline-offset: calc(var(--ob-focus-ring-width) * -1); }

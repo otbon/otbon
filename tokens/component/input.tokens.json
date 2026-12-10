@@ -140,5 +140,47 @@
       "$value": "{type.body-lg}",
       "$description": "입력 글자 16px. 웹 iOS Safari는 16px 미만 입력창에 포커스하면 화면을 확대한다"
     }
+  },
+  "search-field": {
+    "$description": "docs/specs/search-field.md · 실측 component-metrics 20절",
+    "height": {
+      "$type": "dimension",
+      "$value": "{dimension.44}",
+      "$description": "토스 44, Seed 44, 원티드 40·48"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{input.search.radius}",
+      "$description": "토스·원티드 12, Seed 10. TextField search와 같게 둔다"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "토스 10, 원티드 8+4, Seed 16"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}",
+      "$description": "원티드 18~20, Seed 20, 토스 24"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{input.search.bg}",
+      "$description": "토스 남색 5%, 원티드·Seed 연한 회색 면"
+    },
+    "icon-color": {
+      "$type": "color",
+      "$value": "{color.fg.tertiary}",
+      "$description": "토스 회색 600"
+    },
+    "value-type": {
+      "$type": "typography",
+      "$value": "{input.value-type}",
+      "$description": "토스 16"
+    }
   }
 }

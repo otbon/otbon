@@ -47,6 +47,10 @@ import { Button } from '@otbon/react';
 | TabBar | [tab-bar.md](https://github.com/otbon/otbon/blob/main/docs/specs/tab-bar.md) |
 | Tabs, TabPanel | [tabs.md](https://github.com/otbon/otbon/blob/main/docs/specs/tabs.md) |
 | Divider | [divider.md](https://github.com/otbon/otbon/blob/main/docs/specs/divider.md) |
+| SearchField | [search-field.md](https://github.com/otbon/otbon/blob/main/docs/specs/search-field.md) |
+| SegmentedControl | [segmented-control.md](https://github.com/otbon/otbon/blob/main/docs/specs/segmented-control.md) |
+| Banner | [banner.md](https://github.com/otbon/otbon/blob/main/docs/specs/banner.md) |
+| ProgressBar | [progress-bar.md](https://github.com/otbon/otbon/blob/main/docs/specs/progress-bar.md) |
 
 ## 개발
 

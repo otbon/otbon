@@ -1,0 +1,49 @@
+/* docs/specs/progress-bar.md · 실측 component-metrics 20절 */
+.root {
+  --_h: var(--ob-progress-bar-size-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-xs);
+}
+.root[data-size="sm"] { --_h: var(--ob-progress-bar-size-sm); }
+.root[data-size="lg"] { --_h: var(--ob-progress-bar-size-lg); }
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ob-space-sm);
+  color: var(--ob-progress-bar-color-label);
+  font-size: var(--ob-progress-bar-label-type-font-size);
+  line-height: var(--ob-progress-bar-label-type-line-height);
+  letter-spacing: var(--ob-progress-bar-label-type-letter-spacing);
+  font-weight: var(--ob-progress-bar-label-type-font-weight);
+}
+.value { font-variant-numeric: tabular-nums; }
+.track {
+  position: relative;
+  height: var(--_h);
+  overflow: hidden;
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-progress-bar-color-track);
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ob-progress-bar-color-fill);
+  transform-origin: left;
+  transition: transform var(--ob-progress-bar-duration) var(--ob-motion-easing-standard);
+}
+/* 끝을 모를 때: 짧은 막대가 왼쪽에서 오른쪽으로 지나간다 */
+.fill[data-indeterminate] {
+  right: auto;
+  width: 40%;
+  animation: ob-progress-slide 1.2s var(--ob-motion-easing-standard) infinite;
+}
+@keyframes ob-progress-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill { transition: none; }
+  .fill[data-indeterminate] { animation: none; width: 100%; opacity: 0.4; }
+}

@@ -96,5 +96,86 @@
         "$value": "{color.fg.disabled}"
       }
     }
+  },
+  "segmented-control": {
+    "$description": "docs/specs/segmented-control.md · 실측 component-metrics 20절. 손잡이 모서리는 바깥 모서리에서 안쪽 여백을 뺀 값(토스 14→10, 원티드 12→8)",
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "토스 4·5, 원티드 4, Seed 4"
+    },
+    "size": {
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control}",
+          "$description": "원티드 32→10"
+        },
+        "type": {
+          "$type": "typography",
+          "$value": "{type.label-md}"
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control}",
+          "$description": "원티드 40→12"
+        },
+        "type": {
+          "$type": "typography",
+          "$value": "{type.label-lg}",
+          "$description": "원티드 15 medium"
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control-lg}",
+          "$description": "토스·원티드 48→14"
+        },
+        "type": {
+          "$type": "typography",
+          "$value": "{type.label-2xl}",
+          "$description": "토스 17"
+        }
+      }
+    },
+    "color": {
+      "$type": "color",
+      "track": {
+        "$value": "{color.bg.subtle}",
+        "$description": "토스 남색 5%, 원티드 회색 면"
+      },
+      "thumb": {
+        "$value": "{color.bg.thumb}",
+        "$description": "흰 손잡이 + 옅은 그림자(토스·원티드). 다크는 바탕보다 밝은 회색"
+      },
+      "fg": {
+        "$value": "{color.fg.tertiary}",
+        "$description": "토스 회색 600, 굵기 500"
+      },
+      "fg-selected": {
+        "$value": "{color.fg.default}",
+        "$description": "굵기 600"
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.1}",
+      "$description": "토스 0 1 2 9%, 원티드 xsmall"
+    }
   }
 }

@@ -144,6 +144,7 @@ const lifestyleThemes = OtbonThemes(
         infoSubtle: Color(0xFFEFF8FF),
         accentStrong: Color(0xFF427138),
         selected: Color(0xFFEEECEB),
+        thumb: Color(0xFFFFFFFF),
         shimmer: Color(0xFFFFFFFF),
         accent: Color(0xFF5B8C51),
         accentHover: Color(0xFF427138),
@@ -621,6 +622,52 @@ const lifestyleThemes = OtbonThemes(
         body: Color(0xFF726C66),
       ),
     ),
+    banner: OtbonBannerTokens(
+      radius: 14.0,
+      padding: 12.0,
+      gap: 12.0,
+      icon: 20.0,
+      titleType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 15.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+      descriptionType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 14.0, fontWeight: FontWeight.w400, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+      color: OtbonBannerColorTokens(
+        title: Color(0xFF34312E),
+        description: Color(0xFF5C5752),
+        neutral: OtbonBannerColorValueTokens(
+          bg: Color(0xFFF7F7F6),
+          icon: Color(0xFF5C5752),
+        ),
+        info: OtbonBannerColorValueTokens(
+          bg: Color(0xFFEFF8FF),
+          icon: Color(0xFF0050BB),
+        ),
+        success: OtbonBannerColorValueTokens(
+          bg: Color(0xFFEFFAF2),
+          icon: Color(0xFF006D29),
+        ),
+        warning: OtbonBannerColorValueTokens(
+          bg: Color(0xFFFFF4EC),
+          icon: Color(0xFF943600),
+        ),
+        danger: OtbonBannerColorValueTokens(
+          bg: Color(0xFFFFF2F0),
+          icon: Color(0xFFA7051A),
+        ),
+      ),
+    ),
+    progressBar: OtbonProgressBarTokens(
+      size: OtbonProgressBarSizeTokens(
+        sm: 2.0,
+        md: 4.0,
+        lg: 8.0,
+      ),
+      labelType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 14.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+      color: OtbonProgressBarColorTokens(
+        track: Color(0xFFDDDAD7),
+        fill: Color(0xFF427138),
+        label: Color(0xFF5C5752),
+      ),
+      duration: Duration(milliseconds: 300),
+    ),
     iconButton: OtbonIconButtonTokens(
       radius: 10.0,
       size: OtbonIconButtonSizeTokens(
@@ -691,6 +738,16 @@ const lifestyleThemes = OtbonThemes(
         bgFocus: Color(0xFFFFFFFF),
         radius: 14.0,
       ),
+      valueType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 16.0, fontWeight: FontWeight.w400, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+    ),
+    searchField: OtbonSearchFieldTokens(
+      height: 44.0,
+      radius: 14.0,
+      paddingX: 12.0,
+      gap: 8.0,
+      icon: 20.0,
+      bg: Color(0xFFF7F7F6),
+      iconColor: Color(0xFF726C66),
       valueType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 16.0, fontWeight: FontWeight.w400, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
     ),
     topBar: OtbonTopBarTokens(
@@ -827,6 +884,33 @@ const lifestyleThemes = OtbonThemes(
         trackDisabled: Color(0xFFF7F7F6),
         thumbDisabled: Color(0xFFAAA59F),
       ),
+    ),
+    segmentedControl: OtbonSegmentedControlTokens(
+      padding: 4.0,
+      size: OtbonSegmentedControlSizeTokens(
+        sm: OtbonSegmentedControlSizeValueTokens(
+          height: 36.0,
+          radius: 10.0,
+          type: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 14.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+        md: OtbonSegmentedControlSizeValueTokens(
+          height: 44.0,
+          radius: 10.0,
+          type: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 15.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+        lg: OtbonSegmentedControlSizeValueTokens(
+          height: 52.0,
+          radius: 14.0,
+          type: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 17.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+      ),
+      color: OtbonSegmentedControlColorTokens(
+        track: Color(0xFFF7F7F6),
+        thumb: Color(0xFFFFFFFF),
+        fg: Color(0xFF726C66),
+        fgSelected: Color(0xFF34312E),
+      ),
+      elevation: [BoxShadow(color: Color(0x0F000000), offset: Offset(0.0, 0.0), blurRadius: 0.0, spreadRadius: 1.0), BoxShadow(color: Color(0x14000000), offset: Offset(0.0, 1.0), blurRadius: 4.0, spreadRadius: 0.0)],
     ),
     textButton: OtbonTextButtonTokens(
       accent: OtbonTextButtonFgTokens(
@@ -991,6 +1075,7 @@ const lifestyleThemes = OtbonThemes(
         infoSubtle: Color(0xFF001C4B),
         accentStrong: Color(0xFFA7C6A0),
         selected: Color(0xFF5C5752),
+        thumb: Color(0xFF5C5752),
         shimmer: Color(0xFF5C5752),
         accent: Color(0xFF5B8C51),
         accentHover: Color(0xFF427138),
@@ -1468,6 +1553,52 @@ const lifestyleThemes = OtbonThemes(
         body: Color(0xFFC6C2BD),
       ),
     ),
+    banner: OtbonBannerTokens(
+      radius: 14.0,
+      padding: 12.0,
+      gap: 12.0,
+      icon: 20.0,
+      titleType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 15.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+      descriptionType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 14.0, fontWeight: FontWeight.w400, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+      color: OtbonBannerColorTokens(
+        title: Color(0xFFF7F7F6),
+        description: Color(0xFFDDDAD7),
+        neutral: OtbonBannerColorValueTokens(
+          bg: Color(0xFF484440),
+          icon: Color(0xFFDDDAD7),
+        ),
+        info: OtbonBannerColorValueTokens(
+          bg: Color(0xFF001C4B),
+          icon: Color(0xFF94C4FF),
+        ),
+        success: OtbonBannerColorValueTokens(
+          bg: Color(0xFF00290B),
+          icon: Color(0xFF91D5A3),
+        ),
+        warning: OtbonBannerColorValueTokens(
+          bg: Color(0xFF3D0C00),
+          icon: Color(0xFFFDAD80),
+        ),
+        danger: OtbonBannerColorValueTokens(
+          bg: Color(0xFF420105),
+          icon: Color(0xFFFFC7C0),
+        ),
+      ),
+    ),
+    progressBar: OtbonProgressBarTokens(
+      size: OtbonProgressBarSizeTokens(
+        sm: 2.0,
+        md: 4.0,
+        lg: 8.0,
+      ),
+      labelType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 14.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+      color: OtbonProgressBarColorTokens(
+        track: Color(0xFF5C5752),
+        fill: Color(0xFFA7C6A0),
+        label: Color(0xFFDDDAD7),
+      ),
+      duration: Duration(milliseconds: 300),
+    ),
     iconButton: OtbonIconButtonTokens(
       radius: 10.0,
       size: OtbonIconButtonSizeTokens(
@@ -1538,6 +1669,16 @@ const lifestyleThemes = OtbonThemes(
         bgFocus: Color(0xFF34312E),
         radius: 14.0,
       ),
+      valueType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 16.0, fontWeight: FontWeight.w400, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+    ),
+    searchField: OtbonSearchFieldTokens(
+      height: 44.0,
+      radius: 14.0,
+      paddingX: 12.0,
+      gap: 8.0,
+      icon: 20.0,
+      bg: Color(0xFF484440),
+      iconColor: Color(0xFFC6C2BD),
       valueType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 16.0, fontWeight: FontWeight.w400, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
     ),
     topBar: OtbonTopBarTokens(
@@ -1674,6 +1815,33 @@ const lifestyleThemes = OtbonThemes(
         trackDisabled: Color(0xFF484440),
         thumbDisabled: Color(0xFF726C66),
       ),
+    ),
+    segmentedControl: OtbonSegmentedControlTokens(
+      padding: 4.0,
+      size: OtbonSegmentedControlSizeTokens(
+        sm: OtbonSegmentedControlSizeValueTokens(
+          height: 36.0,
+          radius: 10.0,
+          type: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 14.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+        md: OtbonSegmentedControlSizeValueTokens(
+          height: 44.0,
+          radius: 10.0,
+          type: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 15.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+        lg: OtbonSegmentedControlSizeValueTokens(
+          height: 52.0,
+          radius: 14.0,
+          type: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 17.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+      ),
+      color: OtbonSegmentedControlColorTokens(
+        track: Color(0xFF484440),
+        thumb: Color(0xFF5C5752),
+        fg: Color(0xFFC6C2BD),
+        fgSelected: Color(0xFFF7F7F6),
+      ),
+      elevation: [BoxShadow(color: Color(0x66000000), offset: Offset(0.0, 1.0), blurRadius: 3.0, spreadRadius: 0.0)],
     ),
     textButton: OtbonTextButtonTokens(
       accent: OtbonTextButtonFgTokens(
