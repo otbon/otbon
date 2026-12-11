@@ -109,7 +109,7 @@ otbon/
 | 6 | 시작 템플릿, DESIGN.md, 문서 (MVP) | 완료 (DESIGN.md 생성: `@otbon/tokens/design.md`. 고객 프로젝트 `otbon init`·`otbon build`, ADR-0012. 시작 템플릿 vite-react·next·expo와 `npm create otbon-app`. 문서 사이트 `apps/site`, ADR-0013. 배포는 npm 첫 배포와 함께) |
 | 7 | Flutter | 완료 (ADR-0014. `otbon_flutter` 위젯 26개, widgets 계층만 사용. 미리보기 앱 `apps/flutter_preview`(웹·iOS). 시작 템플릿 `--template flutter`. iOS 시뮬레이터 확인. 배포는 0.2.0과 함께) |
 | 8 | 2차 컴포넌트, 패턴, 화면 템플릿 | 완료 (2차 컴포넌트 21개 웹·RN·Flutter(SideNav는 웹만), 패턴 6개와 말투 가이드 `docs/patterns`, 웹 화면 템플릿 6개 `apps/site/templates`. 배포는 0.2.0과 함께) |
-| 9 | 검증과 v1.0 | 예정 |
+| 9 | 검증과 v1.0 | 진행 중 (Android 확인, 실제 적용 피드백 반영(TimePicker·QuantityPicker·링크·아이콘 추가), 가상 외주 두 개로 적용 시간 측정, 문서 사이트 배포 `otbon.yunjichoi.dev`. 0.4.0 배포: 웹 49개, RN 48개, Flutter 48개. 남은 것: 10분 적용 시나리오 실측, v1.0) |
 
 ## 라이선스
 
