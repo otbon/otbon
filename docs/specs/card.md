@@ -37,6 +37,7 @@ Card는 **틀**만 정한다. 안쪽 내용은 다른 컴포넌트와 글자 토
 
 ## 상태와 동작
 
+- **글자**: plain 카드 제목은 본문 크기 `type.body-sm`(14, regular), 상자가 있는 카드(outline·elevated·filled) 제목은 `type.title-sm`(16, bold), 메타는 `type.body-xs`(13, `fg.tertiary`). 상품 목록은 가격이 가장 굵은 줄이라 제목을 보통 굵기로 둔다(당근 16/400, 오늘의집 13/400). 가격 같은 굵은 줄이 없는 글 카드(게시물·공고)는 `CardTitle`의 `isStrong`으로 같은 크기에서 semibold(원티드 공고 15/600). 웹·RN·Flutter가 같다(docs/research/component-metrics.md 30).
 - **누를 수 있는 카드**(`onPress` 또는 `href`): 카드 전체가 하나의 누름 영역이다. 면이 없는 컴포넌트라 상태 층 대신 내용이 반응한다: hover는 제목 밑줄(포인터 기기만), pressed는 썸네일 `opacity.64`. 포커스 링은 카드 바깥이고, plain은 썸네일 모서리, outline은 `card.radius`를 따른다.
 - 누를 수 있는 카드 안에 버튼을 또 넣지 않는다. 꼭 필요하면(좋아요) 그 버튼만 따로 포커스되고, 누름이 카드로 번지지 않게 한다.
 - 이미지 비율은 고정(`aspectRatio`)해 불러오는 동안 레이아웃이 밀리지 않게 한다. 불러오는 중에는 [Skeleton](skeleton.md).
@@ -57,6 +58,7 @@ Card는 **틀**만 정한다. 안쪽 내용은 다른 컴포넌트와 글자 토
 | `variant` | `'plain' \| 'outline' \| 'elevated' \| 'filled'` | `'plain'` | | 모두 |
 | `onPress` | `() => void` | | 있으면 버튼 카드 | 모두 |
 | `href` | string | | 있으면 링크 카드 | 모두 |
+| `isStrong` (CardTitle) | boolean | `false` | plain 카드 제목을 semibold로. 가격 같은 굵은 줄이 없는 글 카드 | 모두 |
 | `isExternal` | boolean | `false` | `href`와 함께. 바깥 사이트를 새 창으로 열고 스크린리더에 알린다. `onPress`를 같이 주면 열면서 함께 불려 클릭을 셀 수 있다 | 웹 |
 | `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | `none`은 미디어만 있는 카드 | 모두 |
 | `children` | | | | 모두 |

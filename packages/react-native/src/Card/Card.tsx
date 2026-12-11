@@ -3,7 +3,7 @@ import { Image, Text, View } from 'react-native';
 import { useOtbon } from '../theme';
 import { Press } from '../utils/Press';
 
-const CardContext = createContext<{ padX: number }>({ padX: 0 });
+const CardContext = createContext<{ padX: number; isPlain: boolean }>({ padX: 0, isPlain: true });
 
 export interface CardProps {
   /** plain(기본): 상자 없음 · outline · elevated · filled */
@@ -30,7 +30,7 @@ export function Card({ variant = 'plain', onPress, accessibilityLabel, padding, 
           : null;
   const pad = padding ?? (variant === 'plain' ? 'none' : 'md');
   const style = [{ borderRadius: variant === 'plain' ? 0 : c.radius, gap: c.gap, overflow: variant === 'plain' ? 'visible' : 'hidden' } as const, box, pad === 'none' ? null : { paddingBottom: pad === 'lg' ? t.space.xl : c.padding }];
-  const ctx = { padX: pad === 'none' ? 0 : pad === 'lg' ? t.space.xl : c.padding };
+  const ctx = { padX: pad === 'none' ? 0 : pad === 'lg' ? t.space.xl : c.padding, isPlain: variant === 'plain' };
   if (!onPress) return <CardContext.Provider value={ctx}><View style={style}>{children}</View></CardContext.Provider>;
   return (
     <CardContext.Provider value={ctx}>
@@ -67,10 +67,16 @@ export function CardBody({ children }: { children: ReactNode }) {
   return <View style={{ gap: t.space.xs, paddingHorizontal: padX }}>{children}</View>;
 }
 
-export function CardTitle({ children, numberOfLines = 2 }: { children: string; numberOfLines?: number }) {
+/**
+ * 카드 제목. plain 카드는 본문 크기(상품 목록처럼 가격이 굵은 줄), 상자가 있는 카드는 제목 크기.
+ * isStrong: plain 카드에서 semibold. 가격 같은 굵은 줄이 없는 글 카드(게시물·공고)에 쓴다
+ */
+export function CardTitle({ children, numberOfLines = 2, isStrong }: { children: string; numberOfLines?: number; isStrong?: boolean }) {
   const { t, text } = useOtbon();
+  const { isPlain } = useContext(CardContext);
+  const type = isPlain ? text(t.type.bodySm, isStrong ? String(t.fontWeight.semibold) : undefined) : text(t.type.titleSm);
   return (
-    <Text role="heading" numberOfLines={numberOfLines} style={[text(t.type.titleSm), { color: t.color.fg.default }]}>
+    <Text role="heading" numberOfLines={numberOfLines} style={[type, { color: t.color.fg.default }]}>
       {children}
     </Text>
   );
@@ -78,5 +84,5 @@ export function CardTitle({ children, numberOfLines = 2 }: { children: string; n
 
 export function CardMeta({ children }: { children: ReactNode }) {
   const { t, text } = useOtbon();
-  return <Text style={[text(t.type.bodySm), { color: t.color.fg.tertiary }]}>{children}</Text>;
+  return <Text style={[text(t.type.bodyXs), { color: t.color.fg.tertiary }]}>{children}</Text>;
 }

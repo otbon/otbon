@@ -65,10 +65,12 @@ export interface CardTitleProps {
   children: ReactNode;
   /** 제목 요소 단계. 목록 화면의 구조에 맞춘다 */
   level?: 2 | 3 | 4;
+  /** plain 카드에서 제목을 semibold로. 가격처럼 굵은 줄이 없는 글 카드(게시물·공고)에 쓴다 */
+  isStrong?: boolean;
 }
 
 /** 카드 제목. 카드에 href·onPress가 있으면 링크·버튼이 되어 카드 전체를 덮는다 */
-export function CardTitle({ children, level = 3 }: CardTitleProps) {
+export function CardTitle({ children, level = 3, isStrong }: CardTitleProps) {
   const { href, isExternal, onPress } = useContext(CardContext);
   const H = `h${level}` as const;
   let content: ReactNode = children;
@@ -92,7 +94,11 @@ export function CardTitle({ children, level = 3 }: CardTitleProps) {
       </Button>
     );
   }
-  return <H className={styles.title}>{content}</H>;
+  return (
+    <H className={styles.title} data-strong={isStrong || undefined}>
+      {content}
+    </H>
+  );
 }
 
 /** 가격 아래 위치·시간 같은 작은 회색 글자 */

@@ -14,12 +14,13 @@ enum OtbonCardVariant {
 enum OtbonCardPadding { none, md, lg }
 
 class _CardScope extends InheritedWidget {
-  const _CardScope({required this.padX, required super.child});
+  const _CardScope({required this.padX, required this.isPlain, required super.child});
 
   final double padX;
+  final bool isPlain;
 
   @override
-  bool updateShouldNotify(_CardScope old) => old.padX != padX;
+  bool updateShouldNotify(_CardScope old) => old.padX != padX || old.isPlain != isPlain;
 }
 
 /// 상품·글 한 덩어리. docs/specs/card.md
@@ -83,7 +84,7 @@ class OtbonCard extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, spacing: c.gap, children: children),
       ),
     );
-    Widget scoped(Widget w) => _CardScope(padX: padX, child: w);
+    Widget scoped(Widget w) => _CardScope(padX: padX, isPlain: variant == OtbonCardVariant.plain, child: w);
     if (onPress == null) return scoped(box(1));
     return scoped(
       Semantics(
@@ -160,21 +161,27 @@ class OtbonCardBody extends StatelessWidget {
 }
 
 class OtbonCardTitle extends StatelessWidget {
-  const OtbonCardTitle(this.text, {super.key, this.maxLines = 2});
+  const OtbonCardTitle(this.text, {super.key, this.maxLines = 2, this.isStrong = false});
 
   final String text;
   final int maxLines;
 
+  /// plain 카드에서 semibold. 가격 같은 굵은 줄이 없는 글 카드(게시물·공고)에 쓴다
+  final bool isStrong;
+
   @override
   Widget build(BuildContext context) {
     final t = OtbonTheme.of(context);
+    // plain 카드는 본문 크기(상품 목록처럼 가격이 굵은 줄), 상자가 있는 카드는 제목 크기
+    final isPlain = context.dependOnInheritedWidgetOfExactType<_CardScope>()?.isPlain ?? true;
+    final style = isPlain ? t.type.bodySm.copyWith(fontWeight: isStrong ? t.fontWeight.semibold : null) : t.type.titleSm;
     return Semantics(
       header: true,
       child: Text(
         text,
         maxLines: maxLines,
         overflow: TextOverflow.ellipsis,
-        style: t.type.titleSm.copyWith(color: t.color.fg.base),
+        style: style.copyWith(color: t.color.fg.base),
       ),
     );
   }
@@ -188,6 +195,6 @@ class OtbonCardMeta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = OtbonTheme.of(context);
-    return Text(text, style: t.type.bodySm.copyWith(color: t.color.fg.tertiary));
+    return Text(text, style: t.type.bodyXs.copyWith(color: t.color.fg.tertiary));
   }
 }

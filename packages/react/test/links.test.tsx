@@ -76,3 +76,24 @@ describe('링크', () => {
     expect(navigate).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('CardTitle 굵기', () => {
+  it('plain 카드 제목은 기본 regular, isStrong이면 semibold 표시', () => {
+    render(
+      <>
+        <Card>
+          <CardBody>
+            <CardTitle>상품</CardTitle>
+          </CardBody>
+        </Card>
+        <Card>
+          <CardBody>
+            <CardTitle isStrong>게시물</CardTitle>
+          </CardBody>
+        </Card>
+      </>,
+    );
+    expect(screen.getByRole('heading', { name: '상품' }).getAttribute('data-strong')).toBeNull();
+    expect(screen.getByRole('heading', { name: '게시물' }).getAttribute('data-strong')).toBe('true');
+  });
+});

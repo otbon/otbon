@@ -47,6 +47,8 @@
   letter-spacing: var(--ob-type-body-sm-letter-spacing);
   font-weight: var(--ob-font-weight-regular);
 }
+/* 글 카드(가격 같은 굵은 줄이 없을 때): 같은 크기에서 semibold. 원티드 공고 카드 15/600 (component-metrics 30) */
+.title[data-strong] { font-weight: var(--ob-font-weight-semibold); }
 .root:not([data-variant="plain"]) .title {
   font-size: var(--ob-type-title-sm-font-size);
   line-height: var(--ob-type-title-sm-line-height);
