@@ -51,7 +51,10 @@
 
 .icon { display: inline-flex; font-size: var(--ob-tag-icon); }
 .icon > svg { width: 1em; height: 1em; }
+/* position: relative — 알약의 넓힌 누르는 영역(::before, absolute)이 지우기 버튼을 덮어
+   클릭을 가로채지 않게, 버튼을 그 위에 쌓는다 */
 .remove {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
