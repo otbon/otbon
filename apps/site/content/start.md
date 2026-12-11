@@ -45,7 +45,7 @@ npm create otbon-app
 ## 이미 있는 프로젝트
 
 ```bash
-npm i @otbon/react          # React Native 앱이면 @otbon/react-native
+npm i @otbon/react pretendard     # React Native 앱이면 @otbon/react-native pretendard expo-font
 npm i -D @otbon/cli
 npx otbon init              # 브랜드 색·회색 온도·모서리·밀도를 물어봐요
 ```
