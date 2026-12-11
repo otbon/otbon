@@ -40,14 +40,12 @@
 .root[data-variant="plain"] .media + .body { padding-top: var(--ob-space-sm); }
 .root:not([data-variant="plain"]) .body { gap: var(--ob-card-gap); }
 
-/* plain 카드(사진 아래 글) 제목. 바로 아래 메타(13px·흐린 색)와 크기 차이가 1px뿐이라
-   굵기로 구분한다(semibold). 사진 목록에서 제목이 먼저 읽힌다 */
 .title {
   margin: 0;
   font-size: var(--ob-type-body-sm-font-size);
   line-height: var(--ob-type-body-sm-line-height);
   letter-spacing: var(--ob-type-body-sm-letter-spacing);
-  font-weight: var(--ob-font-weight-semibold);
+  font-weight: var(--ob-font-weight-regular);
 }
 .root:not([data-variant="plain"]) .title {
   font-size: var(--ob-type-title-sm-font-size);
