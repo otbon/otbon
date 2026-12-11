@@ -2,13 +2,15 @@ name: 문서 사이트 배포
 
 # 문서 사이트(apps/site)를 정적으로 빌드해 Cloudflare Pages(otbon-docs)에 올린다. 주소: https://otbon.yunjichoi.dev
 # 저장소는 비공개로 두고, 빌드한 결과(out/)만 올린다(ADR-0013).
-# - 릴리스 태그(create-otbon-app@x.y.z)가 올라가면 자동으로 배포한다. 배포한 패키지와 문서가 늘 같은 버전이다.
+# - 배포 준비 커밋(패키지 버전이 바뀐 커밋)이 main에 올라가면 자동으로 배포한다. 패키지와 문서가 같은 버전이다.
+#   태그로 시작하지 않는다: GitHub은 태그를 한 번에 4개 이상 올리면 태그 이벤트를 만들지 않는데, 배포 때마다 태그가 6개다.
 # - 손으로 배포할 때는 Actions 탭에서 'Run workflow'.
 # 필요한 저장소 Secrets: CLOUDFLARE_API_TOKEN(Cloudflare Pages: Edit 권한), CLOUDFLARE_ACCOUNT_ID
 
 on:
   push:
-    tags: ['create-otbon-app@*']
+    branches: [main]
+    paths: ['packages/react/package.json']
   workflow_dispatch:
 
 concurrency:

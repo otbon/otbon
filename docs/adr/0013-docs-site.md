@@ -67,6 +67,6 @@ Phase 6의 마지막은 문서 사이트다. 외주 프로젝트를 시작할 �
 
 - **주소**: https://otbon.yunjichoi.dev. npm 패키지와 pub.dev의 `homepage`가 이 주소를 가리킨다.
 - **호스팅**: Cloudflare Pages(무료, 프로젝트 `otbon-docs`). 빌드한 정적 결과(`apps/site/out`)만 올리고 저장소는 비공개로 둔다.
-- **언제**: 릴리스 태그(`create-otbon-app@x.y.z`)가 올라가면 GitHub Actions(`docs-deploy.yml`)가 빌드해 올린다. 배포한 패키지와 문서가 늘 같은 버전이다. 손으로는 Actions 탭의 'Run workflow'.
+- **언제**: 패키지 버전을 올린 배포 준비 커밋(`packages/react/package.json`이 바뀐 커밋)이 main에 올라가면 GitHub Actions(`docs-deploy.yml`)가 빌드해 올린다. 처음엔 릴리스 태그로 시작했지만, GitHub은 태그를 한 번에 4개 이상 올리면 태그 이벤트를 만들지 않아 0.4.0 때 돌지 않았다. 손으로는 Actions 탭의 'Run workflow'.
 - **다른 곳들**: 국내 회사 디자인 시스템(토스 TDS, 원티드 Montage)은 자체 인프라(S3 + CloudFront)에, 당근 Seed는 Cloudflare에, 구름 Vapor UI·Chakra UI는 Vercel에, Mantine은 GitHub Pages에 정적 문서를 올린다(2026-12-11 응답 헤더로 확인).
 - **고르지 않은 것**: GitHub Pages는 무료 요금제에서 공개 저장소만 된다. Vercel 무료 요금제는 비상업 용도로 제한되고, GitHub 조직(`otbon`) 저장소 연결은 유료다. 옷본은 외주 작업에도 쓰므로 Cloudflare Pages로 했다.
