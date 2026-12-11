@@ -12,9 +12,9 @@
 
 | 패키지 | 들어 있는 것 | 내 프로젝트에서 |
 | --- | --- | --- |
-| `@otbon/react` | 웹 컴포넌트 48개 | 화면에 가져다 써요 |
-| `@otbon/react-native` | 앱 컴포넌트 47개 | 화면에 가져다 써요 |
-| `otbon_flutter`(pub.dev) | Flutter 위젯 47개 | 화면에 가져다 써요 |
+| `@otbon/react` | 웹 컴포넌트 49개 | 화면에 가져다 써요 |
+| `@otbon/react-native` | 앱 컴포넌트 48개 | 화면에 가져다 써요 |
+| `otbon_flutter`(pub.dev) | Flutter 위젯 48개 | 화면에 가져다 써요 |
 | `@otbon/tokens` | 색·글자·간격·모서리 값. 웹 CSS 변수, React Native 객체, Flutter Dart, DESIGN.md | 직접 쓰기보다 `@otbon/cli`가 써요 |
 | `@otbon/cli` | `otbon` 명령 | 프로젝트 전용 토큰을 만들어요 |
 | `create-otbon-app` | 시작 템플릿 | 새 프로젝트를 만들어요 |

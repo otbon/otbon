@@ -20,10 +20,10 @@ export default function App() {
 
 ## 컴포넌트
 
-47종(웹 전용 SideNav 빼고). 이름과 props는 웹·Flutter와 같다.
+48종(웹 전용 SideNav 빼고). 이름과 props는 웹·Flutter와 같다.
 
 - **행동**: Button, IconButton, TextButton, Fab, SplitButton
-- **입력**: TextField, TextArea, Select, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, SearchField, SegmentedControl, Slider, OtpField, DatePicker, Calendar, TimePicker, TimeColumns
+- **입력**: TextField, TextArea, Select, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, SearchField, SegmentedControl, Slider, OtpField, DatePicker, Calendar, TimePicker, TimeColumns, QuantityPicker
 - **표시**: Badge, Divider, Rating, Accordion, Carousel, Timeline, Table, FileUpload, Avatar, AvatarGroup, TagGroup, Tag, Card, CardMedia, CardBody, CardTitle, CardMeta, List, ListItem
 - **피드백**: Spinner, Banner, ProgressBar, Toast(`ToastProvider`, `toast.show`), Dialog, Skeleton, EmptyState
 - **겹침**: Popover, Drawer, Tooltip(길게 누르기), BottomSheet, Menu(늘 시트로)

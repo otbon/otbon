@@ -17,6 +17,7 @@ export 'src/foundation/touch_target.dart';
 export 'src/inputs/editable.dart' show OtbonEditable, OtbonTextContextMenu, otbonTextSelectionControls;
 export 'src/inputs/date_picker.dart';
 export 'src/inputs/time_picker.dart';
+export 'src/inputs/quantity_picker.dart';
 export 'src/inputs/field.dart';
 export 'src/inputs/search_field.dart';
 export 'src/inputs/segmented_control.dart';

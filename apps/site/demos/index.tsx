@@ -49,6 +49,7 @@ import Table from './table';
 import SideNav from './side-nav';
 import DatePicker from './date-picker';
 import TimePicker from './time-picker';
+import QuantityPicker from './quantity-picker';
 import FileUpload from './file-upload';
 
 export const DEMOS: Record<string, ComponentType> = {
@@ -99,6 +100,7 @@ export const DEMOS: Record<string, ComponentType> = {
   'side-nav': SideNav,
   'date-picker': DatePicker,
   'time-picker': TimePicker,
+  'quantity-picker': QuantityPicker,
   'file-upload': FileUpload,
 };
 

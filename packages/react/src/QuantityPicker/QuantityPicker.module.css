@@ -1,0 +1,82 @@
+/* docs/specs/quantity-picker.md · 실측 component-metrics 29절 */
+.field { width: max-content; }
+
+/* 테두리 상자 하나에 − 숫자 + (Seed QuantityPicker). 높이는 옷본 컨트롤 크기 */
+.root {
+  --qp-h: var(--ob-quantity-picker-size-md-height);
+  display: inline-flex;
+  align-items: stretch;
+  /* 설명 글이 길어도 상자는 내용 폭 그대로 */
+  width: max-content;
+  height: var(--qp-h);
+  border: var(--ob-border-width-1) solid var(--ob-quantity-picker-color-border);
+  border-radius: var(--ob-quantity-picker-size-md-radius);
+  background: var(--ob-quantity-picker-color-bg);
+  color: var(--ob-quantity-picker-color-value);
+  font-size: var(--ob-quantity-picker-size-md-value-type-font-size);
+  line-height: var(--ob-quantity-picker-size-md-value-type-line-height);
+  letter-spacing: var(--ob-quantity-picker-size-md-value-type-letter-spacing);
+  font-weight: var(--ob-quantity-picker-size-md-value-type-font-weight);
+  overflow: hidden;
+}
+.root[data-size="sm"] {
+  --qp-h: var(--ob-quantity-picker-size-sm-height);
+  border-radius: var(--ob-quantity-picker-size-sm-radius);
+  font-size: var(--ob-quantity-picker-size-sm-value-type-font-size);
+  line-height: var(--ob-quantity-picker-size-sm-value-type-line-height);
+}
+.root[data-size="lg"] {
+  --qp-h: var(--ob-quantity-picker-size-lg-height);
+  border-radius: var(--ob-quantity-picker-size-lg-radius);
+  font-size: var(--ob-quantity-picker-size-lg-value-type-font-size);
+  line-height: var(--ob-quantity-picker-size-lg-value-type-line-height);
+}
+.root[data-focus-within] {
+  border-color: var(--ob-input-default-border-focus);
+  outline: var(--ob-border-width-1) solid var(--ob-input-default-border-focus);
+  outline-offset: calc(var(--ob-border-width-1) * -2);
+}
+.root[data-invalid] { border-color: var(--ob-quantity-picker-color-border-invalid); }
+.root[data-invalid][data-focus-within] { outline-color: var(--ob-quantity-picker-color-border-invalid); }
+.root[data-disabled] { color: var(--ob-quantity-picker-color-disabled); }
+
+/* 버튼은 높이와 같은 정사각형. 누르면 상태 면이 깔린다 */
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--qp-h) - var(--ob-border-width-1) * 2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ob-quantity-picker-color-icon);
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--ob-motion-duration-fast) var(--ob-motion-easing-standard);
+}
+.button svg { width: var(--ob-quantity-picker-size-md-icon); height: var(--ob-quantity-picker-size-md-icon); }
+.root[data-size="sm"] .button svg { width: var(--ob-quantity-picker-size-sm-icon); height: var(--ob-quantity-picker-size-sm-icon); }
+.root[data-size="lg"] .button svg { width: var(--ob-quantity-picker-size-lg-icon); height: var(--ob-quantity-picker-size-lg-icon); }
+.button[data-hovered] { background: var(--ob-color-state-hover); }
+.button[data-pressed] { background: var(--ob-color-state-pressed); }
+.button[data-disabled] { color: var(--ob-quantity-picker-color-disabled); cursor: default; background: transparent; }
+.button[data-focus-visible] {
+  outline: var(--ob-focus-ring-width) solid var(--ob-color-border-focus);
+  outline-offset: calc(var(--ob-focus-ring-width) * -1);
+}
+
+.value {
+  width: var(--ob-quantity-picker-value-min-width);
+  min-width: 0;
+  padding: 0 var(--ob-quantity-picker-value-padding-x);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  box-sizing: content-box;
+}

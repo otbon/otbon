@@ -955,6 +955,38 @@ const otbonDefaultThemes = OtbonThemes(
         selectedFg: Color(0xFF2F3236),
       ),
     ),
+    quantityPicker: OtbonQuantityPickerTokens(
+      size: OtbonQuantityPickerSizeTokens(
+        sm: OtbonQuantityPickerSizeValueTokens(
+          height: 32.0,
+          radius: 10.0,
+          icon: 16.0,
+          valueType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 14.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+        md: OtbonQuantityPickerSizeValueTokens(
+          height: 40.0,
+          radius: 10.0,
+          icon: 16.0,
+          valueType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 15.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+        lg: OtbonQuantityPickerSizeValueTokens(
+          height: 48.0,
+          radius: 14.0,
+          icon: 20.0,
+          valueType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 16.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+      ),
+      valueMinWidth: 32.0,
+      valuePaddingX: 4.0,
+      color: OtbonQuantityPickerColorTokens(
+        bg: Color(0xFFFFFFFF),
+        border: Color(0xFFD8DBDE),
+        borderInvalid: Color(0xFFC71F2A),
+        value: Color(0xFF2F3236),
+        icon: Color(0xFF2F3236),
+        disabled: Color(0xFFA1A7AE),
+      ),
+    ),
     topBar: OtbonTopBarTokens(
       height: 56.0,
       heightDesktop: 64.0,
@@ -2200,6 +2232,38 @@ const otbonDefaultThemes = OtbonThemes(
         itemDisabled: Color(0xFF686E75),
         selectedBg: Color(0xFF53595F),
         selectedFg: Color(0xFFF6F7F8),
+      ),
+    ),
+    quantityPicker: OtbonQuantityPickerTokens(
+      size: OtbonQuantityPickerSizeTokens(
+        sm: OtbonQuantityPickerSizeValueTokens(
+          height: 32.0,
+          radius: 10.0,
+          icon: 16.0,
+          valueType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 14.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+        md: OtbonQuantityPickerSizeValueTokens(
+          height: 40.0,
+          radius: 10.0,
+          icon: 16.0,
+          valueType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 15.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+        lg: OtbonQuantityPickerSizeValueTokens(
+          height: 48.0,
+          radius: 14.0,
+          icon: 20.0,
+          valueType: TextStyle(fontFamily: 'Pretendard', package: 'otbon_flutter', fontSize: 16.0, fontWeight: FontWeight.w500, height: 1.375, letterSpacing: -0.2, leadingDistribution: TextLeadingDistribution.even),
+        ),
+      ),
+      valueMinWidth: 32.0,
+      valuePaddingX: 4.0,
+      color: OtbonQuantityPickerColorTokens(
+        bg: Color(0xFF2F3236),
+        border: Color(0xFF53595F),
+        borderInvalid: Color(0xFFEB4848),
+        value: Color(0xFFF6F7F8),
+        icon: Color(0xFFF6F7F8),
+        disabled: Color(0xFF686E75),
       ),
     ),
     topBar: OtbonTopBarTokens(

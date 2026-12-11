@@ -735,6 +735,10 @@ final sections = <Demo>[
     (context) => const OtbonTimePicker(label: '공개 시간', defaultValue: '15:30', minuteStep: 10, description: '10분 단위로 골라요'),
   ),
   Demo(
+    'QuantityPicker',
+    (context) => const OtbonQuantityPicker(label: '인원', defaultValue: 2, minValue: 1, maxValue: 4, description: '최대 4명까지 예약할 수 있어요'),
+  ),
+  Demo(
     'FileUpload',
     (context) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

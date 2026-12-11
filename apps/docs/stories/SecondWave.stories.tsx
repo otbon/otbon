@@ -1,6 +1,6 @@
 import { ChartBar, Gear, House, List, MapTrifold, PencilSimple, Plus, Receipt } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
-import { Accordion, Banner, Breadcrumb, Button, Carousel, DatePicker, Drawer, TimePicker, Fab, FileUpload, SideNav, Table, OtpField, SplitButton, Timeline, Pagination, Popover, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, TextButton } from '@otbon/react';
+import { Accordion, Banner, Breadcrumb, Button, Carousel, DatePicker, Drawer, TimePicker, QuantityPicker, Fab, FileUpload, SideNav, Table, OtpField, SplitButton, Timeline, Pagination, Popover, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, TextButton } from '@otbon/react';
 import preview from '../.storybook/preview';
 
 const meta = preview.meta({ title: '2차/모음', parameters: { controls: { disable: true } } });
@@ -304,6 +304,18 @@ export const TimePickerStory = meta.story({
     <div className="sb-stack" style={{ maxWidth: 360, minHeight: 420 }}>
       <TimePicker label="공개 시간" defaultValue="15:30" minuteStep={10} />
       <TimePicker label="방문 시간" minValue="09:00" maxValue="18:00" minuteStep={30} />
+    </div>
+  ),
+});
+
+export const QuantityPickerStory = meta.story({
+  name: 'QuantityPicker',
+  render: () => (
+    <div className="sb-stack" style={{ maxWidth: 360 }}>
+      <QuantityPicker label="작게" size="sm" defaultValue={1} />
+      <QuantityPicker label="기본" defaultValue={2} />
+      <QuantityPicker label="크게" size="lg" defaultValue={3} />
+      <QuantityPicker label="인원" defaultValue={2} minValue={1} maxValue={4} errorMessage="최대 4명까지예요" />
     </div>
   ),
 });

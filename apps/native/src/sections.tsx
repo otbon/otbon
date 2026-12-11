@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { Accordion, Avatar, AvatarGroup, Badge, Banner, Breadcrumb, Carousel, DatePicker, TimePicker, Drawer, Fab, FileUpload, Table, SplitButton, Timeline, Pagination, Popover, OtpField, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
+import { Accordion, Avatar, AvatarGroup, Badge, Banner, Breadcrumb, Carousel, DatePicker, TimePicker, QuantityPicker, Drawer, Fab, FileUpload, Table, SplitButton, Timeline, Pagination, Popover, OtpField, ProgressBar, Rating, SearchField, SegmentedControl, Slider, Stepper, BottomSheet, Button, Card, CardBody, CardMedia, CardMeta, CardTitle, Checkbox, CheckboxGroup, Dialog, Divider, EmptyState, IconButton, List, ListItem, Menu, Radio, RadioGroup, Select, Skeleton, Spinner, Switch, TabBar, TabPanel, Tabs, Tag, TagGroup, TextArea, TextButton, TextField, Tooltip, TopBar, toast } from '@otbon/react-native';
 
 // 미리보기용 아이콘(Phosphor Heart). size·color를 받는 아이콘 요소 예시
 const Heart = ({ size = 20, color = '#000', fill = false }: { size?: number; color?: string; fill?: boolean }) => (
@@ -436,6 +436,7 @@ export const sections: Array<{ title: string; render: () => ReactNode }> = [
   },
   { title: 'DatePicker', render: () => <DatePicker label="방문 날짜" defaultValue="2026-12-10" description="평일만 고를 수 있어요" /> },
   { title: 'TimePicker', render: () => <TimePicker label="공개 시간" defaultValue="15:30" minuteStep={10} description="10분 단위로 골라요" /> },
+  { title: 'QuantityPicker', render: () => <QuantityPicker label="인원" defaultValue={2} minValue={1} maxValue={4} description="최대 4명까지 예약할 수 있어요" /> },
   {
     title: 'FileUpload',
     render: () => (

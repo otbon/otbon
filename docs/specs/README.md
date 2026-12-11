@@ -30,7 +30,7 @@
 | 묶음 | 컴포넌트 |
 | --- | --- |
 | 행동 | [FAB](fab.md), [SplitButton](split-button.md) |
-| 입력 | [SearchField](search-field.md), [SegmentedControl](segmented-control.md), [Slider](slider.md), [OtpField](otp-field.md), [DatePicker](date-picker.md), [TimePicker](time-picker.md) |
+| 입력 | [SearchField](search-field.md), [SegmentedControl](segmented-control.md), [Slider](slider.md), [OtpField](otp-field.md), [DatePicker](date-picker.md), [TimePicker](time-picker.md), [QuantityPicker](quantity-picker.md) |
 | 표시 | [Rating](rating.md), [Accordion](accordion.md), [Carousel](carousel.md), [Timeline](timeline.md), [Table](table.md), [FileUpload](file-upload.md) |
 | 피드백 | [Banner](banner.md), [ProgressBar](progress-bar.md) |
 | 겹침 | [Popover](popover.md), [Drawer](drawer.md) |

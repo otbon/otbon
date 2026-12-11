@@ -337,5 +337,99 @@
         "$value": "{color.fg.default}"
       }
     }
+  },
+  "quantity-picker": {
+    "$description": "docs/specs/quantity-picker.md",
+    "size": {
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}"
+        },
+        "value-type": {
+          "$type": "typography",
+          "$value": "{type.label-md}"
+        },
+        "$description": "토스 small 39/r10, Seed small 36/r8"
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}"
+        },
+        "value-type": {
+          "$type": "typography",
+          "$value": "{type.label-lg}"
+        },
+        "$description": "토스 39~50, Seed medium 40/r8"
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control-lg}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
+        },
+        "value-type": {
+          "$type": "typography",
+          "$value": "{type.label-xl}"
+        },
+        "$description": "토스 medium 50/r14, Seed large 52/r12"
+      }
+    },
+    "value-min-width": {
+      "$type": "dimension",
+      "$value": "{dimension.32}",
+      "$description": "세 자리까지 흔들리지 않게"
+    },
+    "value-padding-x": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Seed 8의 절반: 버튼이 이미 여백을 갖는다"
+    },
+    "color": {
+      "$type": "color",
+      "bg": {
+        "$value": "{input.default.bg}"
+      },
+      "border": {
+        "$value": "{input.default.border}",
+        "$description": "Seed stroke.neutral-weak 1px, TextField와 같다"
+      },
+      "border-invalid": {
+        "$value": "{input.default.border-error}"
+      },
+      "value": {
+        "$value": "{color.fg.default}"
+      },
+      "icon": {
+        "$value": "{color.fg.default}"
+      },
+      "disabled": {
+        "$value": "{color.fg.disabled}"
+      }
+    }
   }
 }

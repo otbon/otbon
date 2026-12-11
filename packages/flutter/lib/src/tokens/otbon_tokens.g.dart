@@ -54,6 +54,7 @@ class OtbonTokens {
     required this.otp,
     required this.calendar,
     required this.timePicker,
+    required this.quantityPicker,
     required this.topBar,
     required this.tabBar,
     required this.tabs,
@@ -121,6 +122,7 @@ class OtbonTokens {
   final OtbonOtpTokens otp;
   final OtbonCalendarTokens calendar;
   final OtbonTimePickerTokens timePicker;
+  final OtbonQuantityPickerTokens quantityPicker;
   final OtbonTopBarTokens topBar;
   final OtbonTabBarTokens tabBar;
   final OtbonTabsTokens tabs;
@@ -1002,6 +1004,75 @@ class OtbonTopBarColorTokens {
   final Color bg;
   final Color fg;
   final Color border;
+}
+
+/// quantity-picker
+@immutable
+class OtbonQuantityPickerTokens {
+  const OtbonQuantityPickerTokens({
+    required this.size,
+    required this.valueMinWidth,
+    required this.valuePaddingX,
+    required this.color,
+  });
+
+  final OtbonQuantityPickerSizeTokens size;
+  /// 세 자리까지 흔들리지 않게
+  final double valueMinWidth;
+  /// Seed 8의 절반: 버튼이 이미 여백을 갖는다
+  final double valuePaddingX;
+  final OtbonQuantityPickerColorTokens color;
+}
+
+/// color
+@immutable
+class OtbonQuantityPickerColorTokens {
+  const OtbonQuantityPickerColorTokens({
+    required this.bg,
+    required this.border,
+    required this.borderInvalid,
+    required this.value,
+    required this.icon,
+    required this.disabled,
+  });
+
+  final Color bg;
+  /// Seed stroke.neutral-weak 1px, TextField와 같다
+  final Color border;
+  final Color borderInvalid;
+  final Color value;
+  final Color icon;
+  final Color disabled;
+}
+
+/// size
+@immutable
+class OtbonQuantityPickerSizeTokens {
+  const OtbonQuantityPickerSizeTokens({
+    required this.sm,
+    required this.md,
+    required this.lg,
+  });
+
+  final OtbonQuantityPickerSizeValueTokens sm;
+  final OtbonQuantityPickerSizeValueTokens md;
+  final OtbonQuantityPickerSizeValueTokens lg;
+}
+
+/// sm
+@immutable
+class OtbonQuantityPickerSizeValueTokens {
+  const OtbonQuantityPickerSizeValueTokens({
+    required this.height,
+    required this.radius,
+    required this.icon,
+    required this.valueType,
+  });
+
+  final double height;
+  final double radius;
+  final double icon;
+  final TextStyle valueType;
 }
 
 /// time-picker
