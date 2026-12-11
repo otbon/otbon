@@ -13,7 +13,7 @@
       },
       "anchorStep": 700,
       "achromatic": false,
-      "generatedBy": "tokens/brands/example-finance/config.json 에서 만든 파일. 직접 고치지 않는다."
+      "generatedBy": "example-finance 테마의 config.json 에서 만든 파일. 직접 고치지 않는다."
     }
   },
   "color": {
