@@ -1,5 +1,17 @@
 # @otbon/cli
 
+## 0.4.0
+
+### Patch Changes
+
+- 46e4595: 패키지 정보의 홈페이지가 문서 사이트(https://otbon.yunjichoi.dev)를 가리켜요.
+- 46b438b: README와 DESIGN.md에서 비공개 저장소의 문서(.md)로 가는 링크를 뺐어요. 컴포넌트 목록은 묶음별 이름으로 정리했어요
+- Updated dependencies [46e4595]
+- Updated dependencies [7bfe3c6]
+- Updated dependencies [46b438b]
+- Updated dependencies [c95271f]
+  - @otbon/tokens@0.4.0
+
 ## 0.3.0
 
 ### Patch Changes

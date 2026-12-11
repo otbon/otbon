@@ -1,5 +1,17 @@
 # @otbon/tokens
 
+## 0.4.0
+
+### Minor Changes
+
+- 7bfe3c6: QuantityPicker를 더했어요(웹·RN·Flutter). 주문 수량이나 인원처럼 정수를 −/+로 정해요. 범위 끝에서는 그쪽 버튼이 막히고, 웹은 숫자를 바로 칠 수도 있어요.
+- c95271f: TimePicker를 더했어요(웹·RN·Flutter). 오전/오후·시·분 세 열에서 시간을 고르고, 값은 'HH:mm' 글자로 주고받아요. 분 간격(`minuteStep`)과 고를 수 있는 범위(`minValue`·`maxValue`)를 정할 수 있어요.
+
+### Patch Changes
+
+- 46e4595: 패키지 정보의 홈페이지가 문서 사이트(https://otbon.yunjichoi.dev)를 가리켜요.
+- 46b438b: README와 DESIGN.md에서 비공개 저장소의 문서(.md)로 가는 링크를 뺐어요. 컴포넌트 목록은 묶음별 이름으로 정리했어요
+
 ## 0.3.0
 
 ### Minor Changes
