@@ -1,6 +1,7 @@
 // Flutter용 Dart 출력(ADR-0014).
 // - otbon_tokens.g.dart: 토큰 트리 모양의 클래스(모든 브랜드가 같은 모양). otbon_flutter 패키지에 들어간다.
 // - otbon_theme.dart: 그 클래스로 만든 값(라이트·다크). 패키지에는 기본 테마, 고객 프로젝트에는 브랜드 테마.
+import { appModes, appTokens } from './app-tokens.mjs';
 import { argb, camel, ms, nativeFamily, px } from './values.mjs';
 
 const HEADER = '// 옷본 토큰. 자동 생성 파일이므로 직접 고치지 않는다.\n';
@@ -106,6 +107,7 @@ function value(token) {
 
 /** 클래스 정의 (트리 모양) */
 export function formatDartTypes(resolved) {
+  resolved = appTokens(resolved);
   const classes = [];
   const done = new Set();
   const walk = (node, base, doc) => {
@@ -155,6 +157,7 @@ function instance(node, base, indent) {
  *   library 'package': 고객 프로젝트용(package:otbon_flutter를 가져온다), 'internal': 패키지 안 기본 테마용
  */
 export function formatDartTheme(resolved, { name = 'otbonThemes', brand = 'default', library = 'package' } = {}) {
+  resolved = appModes(resolved);
   const imports =
     library === 'package'
       ? `import 'package:flutter/widgets.dart';\nimport 'package:otbon_flutter/otbon_flutter.dart';`

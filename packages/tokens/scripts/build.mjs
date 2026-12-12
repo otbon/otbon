@@ -7,6 +7,7 @@ import { formatJs, formatDts, formatNative, formatNativeDts } from './format-js.
 import { formatDartTheme, formatDartTypes } from './format-dart.mjs';
 
 import { SOURCE } from './paths.mjs';
+import { appModes } from './app-tokens.mjs';
 const DIST = process.env.OTBON_DIST ?? fileURLToPath(new URL('../dist/', import.meta.url));
 const BRAND = process.env.OTBON_BRAND ?? 'default';
 const MODES = ['light', 'dark'];
@@ -128,7 +129,9 @@ writeFileSync(`${DIST}css/tokens.css`, css);
 rmSync(`${DIST}tmp`, { recursive: true, force: true });
 
 // React Native·Flutter: 해석된 값으로 만든다
-const resolved = Object.fromEntries(MODES.map((m) => [m, JSON.parse(readFileSync(`${DIST}json/${m}.json`, 'utf8'))]));
+// 레시피 토큰(recipe.*)은 웹(@otbon/recipes)만 쓰므로 앱 출력에서는 뺀다(ADR-0015)
+const appOnly = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith('recipe.')));
+const resolved = Object.fromEntries(MODES.map((m) => [m, appOnly(JSON.parse(readFileSync(`${DIST}json/${m}.json`, 'utf8')))]));
 mkdirSync(`${DIST}native`, { recursive: true });
 writeFileSync(`${DIST}native/index.js`, formatNative(resolved));
 writeFileSync(`${DIST}native/index.d.ts`, formatNativeDts(resolved));

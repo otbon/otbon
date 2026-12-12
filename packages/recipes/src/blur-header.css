@@ -1,0 +1,108 @@
+/*
+ * 흐림 처리한 떠 있는 머리글 (docs/recipes/blur-header.md)
+ *
+ * <header data-recipe="blur-header">           늘 흐린 반투명 배경, 내리면 아래 선
+ * <header data-recipe="blur-header" data-recipe-reveal="scroll">   맨 위에서는 투명, 내리면 배경이 차오름
+ *
+ * 스크롤에 따라 바뀌는 부분은 스크롤 연동 애니메이션(animation-timeline)으로 한다. 자바스크립트가 없다.
+ * 지원하지 않는 브라우저에서는 늘 흐린 배경, 선 없음으로 남는다.
+ */
+
+@property --ob-blur-header-fill {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --ob-blur-header-line {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+[data-recipe~='blur-header'] {
+  --_bg-opacity: var(--ob-recipe-blur-header-bg-opacity);
+  --ob-blur-header-shadow: inset 0 calc(-1 * var(--ob-border-width-1)) 0
+    color-mix(in srgb, var(--ob-recipe-blur-header-border) calc(var(--ob-blur-header-line) * 100%), transparent);
+
+  position: sticky;
+  top: 0;
+  z-index: var(--ob-z-sticky);
+  background-color: color-mix(
+    in srgb,
+    var(--ob-recipe-blur-header-bg) calc(var(--_bg-opacity) * var(--ob-blur-header-fill) * 100%),
+    transparent
+  );
+  /* 아래 선. 높이가 바뀌지 않게 테두리 대신 안쪽 그림자로 */
+  box-shadow: var(--ob-blur-header-shadow);
+  backdrop-filter: saturate(calc(1 + (var(--ob-recipe-blur-header-saturate) - 1) * var(--ob-blur-header-fill)))
+    blur(calc(var(--ob-recipe-blur-header-blur) * var(--ob-blur-header-fill)));
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-recipe~='blur-header'] {
+    animation: ob-blur-header-line linear both;
+    animation-timeline: scroll(nearest block);
+    animation-range: 0 var(--ob-recipe-blur-header-reveal-distance);
+  }
+
+  [data-recipe~='blur-header'][data-recipe-reveal='scroll'] {
+    animation-name: ob-blur-header-reveal;
+  }
+}
+
+@keyframes ob-blur-header-line {
+  from {
+    --ob-blur-header-line: 0;
+  }
+
+  to {
+    --ob-blur-header-line: 1;
+  }
+}
+
+@keyframes ob-blur-header-reveal {
+  from {
+    --ob-blur-header-fill: 0;
+    --ob-blur-header-line: 0;
+  }
+
+  to {
+    --ob-blur-header-fill: 1;
+    --ob-blur-header-line: 1;
+  }
+}
+
+/* 맨 위에서 투명할 때는 첫 화면(큰 사진·제목)이 머리글 밑으로 들어가야 비친다.
+   머리글 높이만큼 뒤 내용을 끌어올린다. 높이가 TopBar와 다르면 --ob-blur-header-height를 고친다 */
+[data-recipe~='blur-header'][data-recipe-reveal='scroll'] {
+  --ob-blur-header-height: var(--ob-top-bar-height);
+
+  margin-block-end: calc(-1 * var(--ob-blur-header-height));
+}
+
+/* 흐림을 그리지 못하는 브라우저: 반투명 대신 꽉 찬 배경 */
+@supports not (backdrop-filter: blur(1px)) {
+  [data-recipe~='blur-header'] {
+    --_bg-opacity: 1;
+  }
+}
+
+/* 투명도 줄이기: 비치는 배경을 끈다 */
+@media (prefers-reduced-transparency: reduce) {
+  [data-recipe~='blur-header'] {
+    --_bg-opacity: 1;
+
+    backdrop-filter: none;
+  }
+}
+
+/* 동작 줄이기: 스크롤에 따라 바뀌지 않고, 처음부터 배경과 선이 있다 */
+@media (prefers-reduced-motion: reduce) {
+  [data-recipe~='blur-header'] {
+    --ob-blur-header-fill: 1;
+    --ob-blur-header-line: 1;
+
+    animation: none;
+  }
+}

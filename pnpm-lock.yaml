@@ -304,6 +304,21 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  packages/recipes:
+    devDependencies:
+      '@otbon/lint-config':
+        specifier: workspace:*
+        version: link:../lint-config
+      '@otbon/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      stylelint:
+        specifier: ^18.2.0
+        version: 18.2.0
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+
   packages/theme-cli:
     dependencies:
       '@clack/prompts':

@@ -78,8 +78,9 @@ otbon/
 │   ├── theme-cli/          @otbon/cli           브랜드 입력 → 테마 생성, 대비 검사, 고객 프로젝트 init
 │   ├── create-otbon-app/   create-otbon-app     시작 템플릿으로 새 프로젝트 만들기
 │   ├── react/              @otbon/react         웹 컴포넌트 (CSS Modules + CSS 변수)
-│   ├── flutter/            otbon_flutter        Flutter 컴포넌트(Dart 패키지, git 의존성)
+│   ├── flutter/            otbon_flutter        Flutter 컴포넌트(Dart 패키지, pub.dev)
 │   ├── react-native/       @otbon/react-native  RN 컴포넌트 (Expo 호환)
+│   ├── recipes/            @otbon/recipes       골라 쓰는 웹 표현(움직임·효과), ADR-0015
 │   ├── icons/              @otbon/icons         SVG → React, RN, Flutter
 │   └── lint-config/        @otbon/lint-config   값 직접 입력 금지 규칙
 ├── apps/

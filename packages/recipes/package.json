@@ -1,0 +1,49 @@
+{
+  "name": "@otbon/recipes",
+  "version": "0.4.0",
+  "description": "옷본 레시피: 골라 쓰는 웹 표현(움직임·효과). 옷본 토큰만 쓰고, 동작 줄이기를 켜면 움직임을 끈다",
+  "keywords": [
+    "design-system",
+    "css",
+    "motion",
+    "effects"
+  ],
+  "homepage": "https://otbon.yunjichoi.dev",
+  "bugs": {
+    "url": "https://github.com/otbon/otbon/issues"
+  },
+  "license": "MIT",
+  "author": "Yunji Choi",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/otbon/otbon.git",
+    "directory": "packages/recipes"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./styles.css": "./dist/recipes.css"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "lint": "stylelint \"src/**/*.css\""
+  },
+  "peerDependencies": {
+    "@otbon/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@otbon/lint-config": "workspace:*",
+    "@otbon/tokens": "workspace:*",
+    "stylelint": "^18.2.0",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

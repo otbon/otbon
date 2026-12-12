@@ -1,0 +1,40 @@
+{
+  "recipe": {
+    "$description": "@otbon/recipes(ADR-0015). 골라 쓰는 표현의 값. 웹만 쓴다",
+    "blur-header": {
+      "$description": "흐림 처리한 떠 있는 머리글. 실측(component-metrics 31절): 토스 흰색 75%·blur 20, 원티드 흰색 88%·saturate 1.5·blur 32. 오늘의집·뱅크샐러드는 흐림 없이 흰색, 당근은 고정하지 않음",
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface}"
+      },
+      "bg-opacity": {
+        "$type": "number",
+        "$value": 0.85,
+        "$description": "토스 0.75와 원티드 0.88 사이에서 글자가 잘 읽히는 쪽으로"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "토스 20, 원티드 32"
+      },
+      "saturate": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "흐려진 뒤 배경색이 바래지 않게(원티드 1.5)"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.subtle}",
+        "$description": "스크롤하면 아래에 1px 선(원티드)"
+      },
+      "reveal-distance": {
+        "$type": "dimension",
+        "$value": "{dimension.64}",
+        "$description": "reveal=scroll일 때 이만큼 내리면 배경이 다 차오른다(머리글 높이쯤)"
+      }
+    }
+  }
+}

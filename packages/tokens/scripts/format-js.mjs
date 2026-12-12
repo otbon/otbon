@@ -1,3 +1,4 @@
+import { appModes } from './app-tokens.mjs';
 import { nest, typeOf, colorString, px, ms, nativeFamily, shadowCss } from './values.mjs';
 
 const HEADER = '// 옷본 토큰. 자동 생성 파일이므로 직접 고치지 않는다.\n';
@@ -36,6 +37,7 @@ function nativeValue({ type, value }) {
 const nativeTree = (json) => nest(Object.entries(json).map(([path, t]) => [path.split('.'), nativeValue(t)]));
 
 export function formatNative(resolved) {
+  resolved = appModes(resolved);
   const light = nativeTree(resolved.light);
   const dark = nativeTree(resolved.dark);
   return (
@@ -47,6 +49,7 @@ export function formatNative(resolved) {
   );
 }
 export function formatNativeDts(resolved) {
+  resolved = appModes(resolved);
   const t = typeOf(nativeTree(resolved.light));
   return (
     HEADER +
