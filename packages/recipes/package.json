@@ -1,6 +1,6 @@
 {
   "name": "@otbon/recipes",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "옷본 레시피: 골라 쓰는 웹 표현(움직임·효과). 옷본 토큰만 쓰고, 동작 줄이기를 켜면 움직임을 끈다",
   "keywords": [
     "design-system",

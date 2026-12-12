@@ -2,6 +2,11 @@
 
 버전 번호는 npm의 `@otbon/*`와 같다. 웹·React Native와 같은 스펙의 변경이 함께 들어간다.
 
+## 0.5.0
+
+- 이름을 웹·React Native와 맞췄어요(1.0 전 마지막 이름 정리): `semanticLabel` → `accessibilityLabel`, OtbonTooltip `message` → `content`, OtbonTopBar `actions` → `end`, OtbonDivider·OtbonCheckboxGroup·OtbonRadioGroup `axis` → `orientation`.
+- 웹에 레시피 패키지(`@otbon/recipes`)가 생겼어요. 레시피 토큰은 Flutter 출력에 들어가지 않아요.
+
 ## 0.4.0
 
 - Card: `CardTitle`에 `isStrong`이 생겼어요. 가격이 없는 글 카드(게시물·공고)에서 제목을 같은 크기로 굵게 해요. RN·Flutter의 plain 카드 제목(14)과 메타(13) 크기를 웹과 같게 맞췄어요.

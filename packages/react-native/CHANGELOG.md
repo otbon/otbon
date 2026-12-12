@@ -1,5 +1,16 @@
 # @otbon/react-native
 
+## 0.5.0
+
+### Minor Changes
+
+- 8070cf4: React Native: Spinner·ProgressBar·Rating, FileUpload 오류 표시가 화면 읽기 프로그램에서 하나로 읽히도록 고쳤어요. 이전에는 VoiceOver가 Spinner를 건너뛰거나 별점의 숫자를 따로 읽었어요.
+
+### Patch Changes
+
+- Updated dependencies [933d65d]
+  - @otbon/tokens@0.5.0
+
 ## 0.4.0
 
 ### Minor Changes

@@ -1,5 +1,11 @@
 # @otbon/tokens
 
+## 0.5.0
+
+### Minor Changes
+
+- 933d65d: 레시피 패키지 `@otbon/recipes`를 새로 냈어요. 첫 레시피는 흐림 머리글(`data-recipe="blur-header"`)이에요. 토큰에는 레시피 값(`recipe.*`)이 더해졌고, 앱 출력에는 들어가지 않아요.
+
 ## 0.4.0
 
 ### Minor Changes

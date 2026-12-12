@@ -1,5 +1,12 @@
 # @otbon/cli
 
+## 0.5.0
+
+### Patch Changes
+
+- Updated dependencies [933d65d]
+  - @otbon/tokens@0.5.0
+
 ## 0.4.0
 
 ### Patch Changes

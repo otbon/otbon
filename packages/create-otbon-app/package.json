@@ -1,6 +1,6 @@
 {
   "name": "create-otbon-app",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "옷본 디자인 시스템이 연결된 새 프로젝트 만들기 (React + Vite, Next.js, Expo, Flutter)",
   "keywords": [
     "create",

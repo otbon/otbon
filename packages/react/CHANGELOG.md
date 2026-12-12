@@ -1,5 +1,17 @@
 # @otbon/react
 
+## 0.5.0
+
+### Minor Changes
+
+- 10ceb76: 레시피 튕김(`bounce`)과 유리(`glass`)를 더했어요. 웹 Button·IconButton도 `data-recipe`를 받아요.
+- 048bf09: 레시피 위로 뜨는 카드(`lift`)와 그림 확대(`zoom`)를 더했어요. 웹 Card는 `data-recipe`를 받아 바깥 상자에 붙여요.
+
+### Patch Changes
+
+- Updated dependencies [933d65d]
+  - @otbon/tokens@0.5.0
+
 ## 0.4.0
 
 ### Minor Changes
