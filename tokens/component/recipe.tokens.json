@@ -35,6 +35,48 @@
         "$value": "{dimension.64}",
         "$description": "reveal=scroll일 때 이만큼 내리면 배경이 다 차오른다(머리글 높이쯤)"
       }
+    },
+    "lift": {
+      "$description": "마우스를 올리면 카드가 살짝 떠오른다. 국내 서비스는 카드를 띄우지 않고 그림만 키워서(component-metrics 32절), 띄우는 거리는 작게 두고 그림자로 높이를 보여 준다",
+      "distance": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "갤러리 사이트들은 4~8. 옷본은 화면이 흔들리지 않게 2"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.2}",
+        "$description": "떠오른 높이"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.normal}",
+        "$description": "토스·원티드 0.2초, 당근 0.22초"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}"
+      }
+    },
+    "zoom": {
+      "$description": "마우스를 올리면 카드 안 그림이 살짝 커진다. 토스·당근 1.05, 원티드 1.025, 오늘의집은 없음",
+      "scale": {
+        "$type": "number",
+        "$value": 1.04,
+        "$description": "토스·당근 1.05와 원티드 1.025 사이, 덜 요란한 쪽"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.normal}",
+        "$description": "토스·원티드 0.2초, 당근 0.22초"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}"
+      }
     }
   }
 }

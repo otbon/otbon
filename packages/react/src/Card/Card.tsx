@@ -25,13 +25,15 @@ export interface CardProps {
   as?: 'article' | 'li' | 'div';
   children: ReactNode;
   className?: string;
+  /** @otbon/recipes 레시피 이름(띄어 써서 여러 개). 예: 'lift zoom' */
+  'data-recipe'?: string;
 }
 
 /** 관련 내용을 한 덩어리로 묶는 틀. 안쪽은 CardMedia·CardBody·CardTitle로 채운다. docs/specs/card.md */
-export function Card({ variant = 'plain', href, isExternal = false, onPress, padding = 'lg', as: Tag = 'article', children, className }: CardProps) {
+export function Card({ variant = 'plain', href, isExternal = false, onPress, padding = 'lg', as: Tag = 'article', children, className, 'data-recipe': recipe }: CardProps) {
   return (
     <CardContext.Provider value={{ href, isExternal, onPress }}>
-      <Tag className={cx(styles.root, className)} data-variant={variant} data-padding={padding}>
+      <Tag className={cx(styles.root, className)} data-variant={variant} data-padding={padding} data-recipe={recipe}>
         {children}
       </Tag>
     </CardContext.Provider>

@@ -1,0 +1,27 @@
+/*
+ * 그림 확대 (docs/recipes/zoom.md)
+ *
+ * <Card data-recipe="zoom">  마우스를 올리거나 키보드로 안의 링크에 닿으면 안의 그림(img, video)이 살짝 커진다.
+ * 그림을 감싼 상자가 overflow: hidden이어야 테두리 밖으로 넘치지 않는다. 옷본 CardMedia는 이미 그렇다.
+ */
+
+[data-recipe~='zoom'] :is(img, video) {
+  transition: transform var(--ob-recipe-zoom-duration) var(--ob-recipe-zoom-easing);
+}
+
+@media (hover: hover) {
+  [data-recipe~='zoom']:is(:hover, :has(:focus-visible)) :is(img, video) {
+    transform: scale(var(--ob-recipe-zoom-scale));
+  }
+}
+
+/* 동작 줄이기: 커지지 않는다 */
+@media (prefers-reduced-motion: reduce) {
+  [data-recipe~='zoom'] :is(img, video) {
+    transition: none;
+  }
+
+  [data-recipe~='zoom']:is(:hover, :has(:focus-visible)) :is(img, video) {
+    transform: none;
+  }
+}

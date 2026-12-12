@@ -96,4 +96,15 @@ describe('CardTitle 굵기', () => {
     expect(screen.getByRole('heading', { name: '상품' }).getAttribute('data-strong')).toBeNull();
     expect(screen.getByRole('heading', { name: '게시물' }).getAttribute('data-strong')).toBe('true');
   });
+
+  it('Card: data-recipe를 바깥 상자에 그대로 붙인다(@otbon/recipes)', () => {
+    const { container } = render(
+      <Card data-recipe="lift zoom" href="/p/1">
+        <CardBody>
+          <CardTitle>모카빵</CardTitle>
+        </CardBody>
+      </Card>,
+    );
+    expect(container.querySelector('article')?.getAttribute('data-recipe')).toBe('lift zoom');
+  });
 });

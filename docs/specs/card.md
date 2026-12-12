@@ -61,6 +61,7 @@ Card는 **틀**만 정한다. 안쪽 내용은 다른 컴포넌트와 글자 토
 | `isStrong` (CardTitle) | boolean | `false` | plain 카드 제목을 semibold로. 가격 같은 굵은 줄이 없는 글 카드 | 모두 |
 | `isExternal` | boolean | `false` | `href`와 함께. 바깥 사이트를 새 창으로 열고 스크린리더에 알린다. `onPress`를 같이 주면 열면서 함께 불려 클릭을 셀 수 있다 | 웹 |
 | `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | `none`은 미디어만 있는 카드 | 모두 |
+| `data-recipe` | string | | `@otbon/recipes` 레시피 이름(`'lift zoom'`). 바깥 상자에 그대로 붙인다(ADR-0015) | 웹 |
 | `children` | | | | 모두 |
 | `Card.Media` | `src`, `aspectRatio`, `alt` | | 하위 요소 | 모두 |
 

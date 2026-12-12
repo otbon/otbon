@@ -1,0 +1,34 @@
+/*
+ * 위로 뜨는 카드 (docs/recipes/lift.md)
+ *
+ * <Card data-recipe="lift">  마우스를 올리거나 키보드로 안의 링크에 닿으면 살짝 떠오르고 그림자가 짙어진다.
+ * 누르는 동안은 제자리로 내려온다. 마우스가 없는 기기(터치)에서는 움직이지 않는다.
+ */
+
+[data-recipe~='lift'] {
+  transition:
+    transform var(--ob-recipe-lift-duration) var(--ob-recipe-lift-easing),
+    box-shadow var(--ob-recipe-lift-duration) var(--ob-recipe-lift-easing);
+}
+
+@media (hover: hover) {
+  [data-recipe~='lift']:is(:hover, :has(:focus-visible)) {
+    box-shadow: var(--ob-recipe-lift-shadow);
+    transform: translateY(calc(-1 * var(--ob-recipe-lift-distance)));
+  }
+
+  [data-recipe~='lift']:active {
+    transform: none;
+  }
+}
+
+/* 동작 줄이기: 움직이지 않고 그림자만 짙어진다 */
+@media (prefers-reduced-motion: reduce) {
+  [data-recipe~='lift'] {
+    transition: none;
+  }
+
+  [data-recipe~='lift']:is(:hover, :has(:focus-visible)) {
+    transform: none;
+  }
+}
