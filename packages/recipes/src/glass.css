@@ -1,0 +1,54 @@
+/*
+ * 유리 (docs/recipes/glass.md)
+ *
+ * <div data-recipe="glass">                       사진·색 배경 위의 밝은 반투명 판
+ * <div data-recipe="glass" data-recipe-tone="dark">  어두운 사진 위의 어두운 반투명 판, 글자는 흰색
+ *
+ * 모양(크기, 모서리, 안쪽 여백)은 쓰는 쪽에서 정한다. 이 레시피는 바탕만 바꾼다.
+ */
+
+[data-recipe~='glass'] {
+  --_opacity: var(--ob-recipe-glass-light-opacity);
+
+  background-color: color-mix(in srgb, var(--ob-recipe-glass-light-bg) calc(var(--_opacity) * 100%), transparent);
+  border: var(--ob-border-width-1) solid var(--ob-recipe-glass-light-edge);
+  backdrop-filter: saturate(var(--ob-recipe-glass-saturate)) blur(var(--ob-recipe-glass-blur));
+}
+
+[data-recipe~='glass'][data-recipe-tone='dark'] {
+  --_opacity: var(--ob-recipe-glass-dark-opacity);
+
+  background-color: color-mix(in srgb, var(--ob-recipe-glass-dark-bg) calc(var(--_opacity) * 100%), transparent);
+  border-color: color-mix(in srgb, var(--ob-recipe-glass-dark-fg) calc(var(--ob-recipe-glass-dark-edge-opacity) * 100%), transparent);
+  color: var(--ob-recipe-glass-dark-fg);
+}
+
+/* 흐림을 그리지 못하는 브라우저와 투명도 줄이기: 비치지 않는 판으로 글자가 늘 읽히게 */
+@supports not (backdrop-filter: blur(1px)) {
+  [data-recipe~='glass'] {
+    --_opacity: 0.94;
+  }
+
+  [data-recipe~='glass'][data-recipe-tone='dark'] {
+    --_opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-recipe~='glass'] {
+    --_opacity: 1;
+
+    backdrop-filter: none;
+  }
+
+  [data-recipe~='glass'][data-recipe-tone='dark'] {
+    --_opacity: 0.85;
+  }
+}
+
+/* 고대비 모드: 판의 테두리가 보이게 */
+@media (forced-colors: active) {
+  [data-recipe~='glass'] {
+    border-color: CanvasText;
+  }
+}

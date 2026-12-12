@@ -29,6 +29,8 @@ export interface IconButtonProps {
   isExternal?: boolean;
   type?: 'button' | 'submit' | 'reset';
   className?: string;
+  /** @otbon/recipes 레시피 이름(띄어 써서 여러 개). 예: 'bounce' */
+  'data-recipe'?: string;
   ref?: Ref<HTMLButtonElement | HTMLAnchorElement>;
 }
 
@@ -49,6 +51,7 @@ export function IconButton({
   isExternal = false,
   type = 'button',
   className,
+  'data-recipe': recipe,
   ref,
 }: IconButtonProps) {
   useEffect(() => {
@@ -61,6 +64,7 @@ export function IconButton({
     className: cx(styles.root, className),
     'data-variant': variant,
     'data-size': size,
+    'data-recipe': recipe,
   } as const;
   if (href !== undefined) {
     return (

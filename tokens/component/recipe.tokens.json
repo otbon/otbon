@@ -145,6 +145,78 @@
         ],
         "$description": "빠르게 출발해 길게 멈추는 expo-out. 갤러리 사이트 11곳의 주류(디자인 레퍼런스 노트)"
       }
+    },
+    "bounce": {
+      "$description": "누르면 살짝 작아졌다가 손을 떼면 한 번 튕기며 돌아온다. 처음 나타날 때 튕기며 커지게도 할 수 있다. 국내 디자인 시스템은 튕김을 아주 작게 쓴다(component-metrics 35절). 버튼은 1.006배, 나타날 때는 1.016배까지만 넘친다",
+      "easing": {
+        "$value": "linear(0, 0.11, 0.362, 0.652, 0.906, 1.086, 1.182, 1.205, 1.178, 1.124, 1.065, 1.014, 0.979, 0.961, 0.958, 0.965, 0.976, 0.988, 0.998, 1.005, 1)",
+        "$description": "감쇠비 0.45 스프링을 21점으로 그린 곡선. 움직인 거리의 20%를 넘었다가 한 번 작게 되돌아온다. Montage 표시 막대 곡선(cubic-bezier(0.25, 1.25, 0.4, 0.99))은 큰 거리용이라 3%만 움직이는 버튼에서는 튕김이 보이지 않았다(0.97 → 최대 1.0005)"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 500,
+          "unit": "ms"
+        },
+        "$description": "Montage 표시 막대와 같은 0.5초. 스프링이 멈추기까지의 시간"
+      },
+      "pressed-scale": {
+        "$type": "number",
+        "$value": "{motion.pressed-scale}",
+        "$description": "기본 컴포넌트의 누를 때 크기와 같다(0.97)"
+      },
+      "appear-scale": {
+        "$type": "number",
+        "$value": 0.92,
+        "$description": "나타날 때 이 크기에서 시작한다"
+      }
+    },
+    "glass": {
+      "$description": "사진이나 색 배경 위에 뜨는 반투명 판(유리). 실측(component-metrics 36절): 당근 회사소개 사진 위 알약 버튼 검정 30%·blur 10, 원티드랩 첫 화면 동그란 버튼 흰색 12%·blur 16·흰 테두리 6%, 머리글은 토스 흰색 75%·원티드 88%. 굴절·색 번짐이 있는 진짜 Liquid Glass는 WebGL이 필요해 넣지 않았다",
+      "light-bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface}"
+      },
+      "light-opacity": {
+        "$type": "number",
+        "$value": 0.7,
+        "$description": "머리글(토스 0.75, 원티드 0.88)보다 조금 더 비치게. 뒤가 검정이어도 진한 글자의 대비가 4.5:1을 넘는다"
+      },
+      "light-edge": {
+        "$type": "color",
+        "$value": "{color.border.subtle}"
+      },
+      "dark-bg": {
+        "$type": "color",
+        "$value": "{color.black}"
+      },
+      "dark-opacity": {
+        "$type": "number",
+        "$value": 0.56,
+        "$description": "당근 사진 위 아이콘 버튼은 0.3. 흰 글자를 올리면 아주 밝은 사진 위에서도 대비 4.5:1이 되도록 0.56(뒤가 흰색일 때 #707070)"
+      },
+      "dark-edge-opacity": {
+        "$type": "number",
+        "$value": 0.06,
+        "$description": "원티드랩 흰 테두리 6%"
+      },
+      "dark-fg": {
+        "$type": "color",
+        "$value": "{color.white}"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "당근 10, 원티드랩 16"
+      },
+      "saturate": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "원티드 머리글 1.5"
+      }
     }
   }
 }

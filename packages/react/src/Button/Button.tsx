@@ -32,6 +32,8 @@ export interface ButtonProps {
   /** 처음 열린 창에서 포커스를 받을 버튼 */
   autoFocus?: boolean;
   className?: string;
+  /** @otbon/recipes 레시피 이름(띄어 써서 여러 개). 예: 'bounce' */
+  'data-recipe'?: string;
   ref?: Ref<HTMLButtonElement | HTMLAnchorElement>;
 }
 
@@ -53,6 +55,7 @@ export function Button({
   form,
   autoFocus,
   className,
+  'data-recipe': recipe,
   ref,
 }: ButtonProps) {
   const common = {
@@ -61,6 +64,7 @@ export function Button({
     'data-variant': variant,
     'data-size': size,
     'data-full-width': isFullWidth || undefined,
+    'data-recipe': recipe,
   };
   const inner = (
     <>

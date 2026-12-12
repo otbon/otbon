@@ -3,6 +3,8 @@
 
 import type { ComponentType } from 'react';
 import BlurHeader from './blur-header';
+import Bounce from './bounce';
+import Glass from './glass';
 import HeroTitle from './hero-title';
 import Lift from './lift';
 import TextRoll from './text-roll';
@@ -14,6 +16,8 @@ const DEMOS: Record<string, ComponentType> = {
   'zoom': Zoom,
   'hero-title': HeroTitle,
   'text-roll': TextRoll,
+  'bounce': Bounce,
+  'glass': Glass,
 };
 
 export function RecipeDemoView({ slug }: { slug: string }) {

@@ -1,0 +1,49 @@
+/*
+ * 튕김 (docs/recipes/bounce.md)
+ *
+ * <Button data-recipe="bounce">            누르면 살짝 작아졌다가, 손을 떼면 한 번 튕기며 돌아온다
+ * <span data-recipe="bounce" data-recipe-appear>   처음 나타날 때 작은 크기에서 튕기며 커진다(배지, 찜 하트)
+ *
+ * 옷본 Button·IconButton은 원래 눌림 크기가 있어서, 이 레시피는 돌아오는 곡선만 바꾼다.
+ */
+
+/* 전환할 속성을 정하지 않은 요소에만 transform을 더한다(:where는 우선순위가 0이라 컴포넌트 설정이 이긴다) */
+:where([data-recipe~='bounce']) {
+  transition-property: transform;
+}
+
+[data-recipe~='bounce'] {
+  transition-duration: var(--ob-recipe-bounce-duration);
+  transition-timing-function: var(--ob-recipe-bounce-easing);
+}
+
+/* 누르는 동안은 빠르게 작아지고, 떼는 순간 위 곡선으로 튕기며 돌아온다 */
+[data-recipe~='bounce']:is(:active, [data-pressed]):not([data-disabled], :disabled) {
+  transform: scale(var(--ob-recipe-bounce-pressed-scale));
+  transition-duration: var(--ob-motion-duration-fast);
+  transition-timing-function: var(--ob-motion-easing-standard);
+}
+
+[data-recipe~='bounce'][data-recipe-appear] {
+  animation: ob-bounce-appear var(--ob-recipe-bounce-duration) var(--ob-recipe-bounce-easing) both;
+}
+
+@keyframes ob-bounce-appear {
+  from {
+    opacity: 0;
+    transform: scale(var(--ob-recipe-bounce-appear-scale));
+  }
+}
+
+/* 동작 줄이기: 크기가 변하지 않고, 나타날 때도 바로 보인다 */
+@media (prefers-reduced-motion: reduce) {
+  [data-recipe~='bounce'],
+  [data-recipe~='bounce']:is(:active, [data-pressed]):not([data-disabled], :disabled) {
+    transform: none;
+    transition-duration: 0s;
+  }
+
+  [data-recipe~='bounce'][data-recipe-appear] {
+    animation: none;
+  }
+}
