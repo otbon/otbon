@@ -66,7 +66,7 @@ export function Rating({ label = '별점', value, defaultValue, onChange, maxVal
     // 스타일 안에 `x.value`를 그대로 쓰면 reanimated의 Babel 플러그인이 공유 값으로 착각해 reanimated를 불러오는 코드를 끼워 넣는다
     const valueColor = r.color.value;
     return (
-      <View role="img" aria-label={`${label} ${maxValue}점 만점에 ${textValue}점${n !== undefined ? `, ${n}개` : ''}`} style={{ flexDirection: 'row', alignItems: 'center', gap: size === 'sm' || !size ? t.space['2xs'] : t.space.xs, alignSelf: 'flex-start' }}>
+      <View accessible role="img" aria-label={`${label} ${maxValue}점 만점에 ${textValue}점${n !== undefined ? `, ${n}개` : ''}`} style={{ flexDirection: 'row', alignItems: 'center', gap: size === 'sm' || !size ? t.space['2xs'] : t.space.xs, alignSelf: 'flex-start' }}>
         {stars}
         {isValueShown && <Text style={[text(r.valueType, String(t.fontWeight.semibold)), { color: valueColor, fontVariant: ['tabular-nums'] }]}>{textValue}</Text>}
         {n !== undefined && <Text style={[text(r.countType), { color: r.color.count }]}>({n})</Text>}

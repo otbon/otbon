@@ -44,6 +44,7 @@ export function ProgressBar({ label, isLabelHidden, value, minValue = 0, maxValu
   const showHead = !isLabelHidden || (!isValueHidden && !indeterminate);
   return (
     <View
+      accessible
       role="progressbar"
       aria-label={label}
       aria-valuemin={indeterminate ? undefined : minValue}

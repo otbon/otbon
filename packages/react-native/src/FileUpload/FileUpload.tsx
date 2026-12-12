@@ -73,7 +73,7 @@ export function FileUpload({ label, variant = 'image', items, onAdd, onRemove, m
                 </View>
               )}
               {item.status === 'error' && (
-                <View role="img" aria-label={item.errorMessage ?? '올리지 못했어요'} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: t.color.bg.overlay }}>
+                <View accessible role="img" aria-label={item.errorMessage ?? '올리지 못했어요'} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: t.color.bg.overlay }}>
                   <WarningIcon size={f.icon} color={f.color.removeFg} />
                 </View>
               )}

@@ -66,7 +66,7 @@ describe('2차 컴포넌트 묶음 2', () => {
     expect(onChange).toHaveBeenLastCalledWith(2);
     await act(async () => fireEvent(s, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } }));
     expect(onChange).toHaveBeenLastCalledWith(3);
-    expect(screen.getByLabelText('별점 5점 만점에 4.5점, 1,280개')).toBeTruthy();
+    expect(screen.getByRole('img', { name: '별점 5점 만점에 4.5점, 1,280개' })).toBeTruthy();
     expect(screen.getByText('(1,280)')).toBeTruthy();
   });
 });

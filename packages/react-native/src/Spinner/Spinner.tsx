@@ -31,7 +31,7 @@ export function Spinner({ size = 'md', color, accessibilityLabel = '불러오는
   const c = 2 * Math.PI * r;
   const decorative = accessibilityLabel === '';
   return (
-    <View role={decorative ? undefined : 'progressbar'} aria-label={decorative ? undefined : accessibilityLabel} aria-busy={!decorative || undefined} importantForAccessibility={decorative ? 'no-hide-descendants' : undefined} accessibilityElementsHidden={decorative}>
+    <View accessible={!decorative} role={decorative ? undefined : 'progressbar'} aria-label={decorative ? undefined : accessibilityLabel} aria-busy={!decorative || undefined} importantForAccessibility={decorative ? 'no-hide-descendants' : undefined} accessibilityElementsHidden={decorative}>
       <Animated.View style={{ width: px, height: px, transform: [{ rotate }] }}>
         <Svg width={px} height={px}>
           <Circle cx={px / 2} cy={px / 2} r={r} stroke={color ?? t.spinner.color.track} strokeOpacity={color ? 0.24 : 1} strokeWidth={stroke} fill="none" />

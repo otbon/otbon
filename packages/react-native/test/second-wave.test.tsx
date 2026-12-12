@@ -63,7 +63,7 @@ describe('2차 컴포넌트', () => {
         <ProgressBar label="불러오는 중" />
       </>,
     );
-    const bars = [screen.getByLabelText('업로드'), screen.getByLabelText('불러오는 중')];
+    const bars = [screen.getByRole('progressbar', { name: '업로드' }), screen.getByRole('progressbar', { name: '불러오는 중' })];
     expect(bars[0].props.role).toBe('progressbar');
     expect(bars[0].props['aria-valuenow']).toBe(40);
     expect(screen.getByText('40%')).toBeTruthy();
