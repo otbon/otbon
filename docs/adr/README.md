@@ -37,3 +37,4 @@
 | [0012](0012-client-project-setup.md) | 고객 프로젝트: `otbon init`으로 브랜드 토큰과 DESIGN.md 만들기 | 확정 |
 | [0013](0013-docs-site.md) | 문서 사이트: Next.js 정적 사이트, 옷본 컴포넌트로 그림 | 확정 |
 | [0014](0014-flutter-stack.md) | Flutter: 위젯 계층 위에 직접 그리기, 타입이 있는 토큰 객체 | 확정 |
+| [0015](0015-recipe-layer.md) | 골라 쓰는 표현은 레시피 층(`@otbon/recipes`)으로 따로 | 제안 |
