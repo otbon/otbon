@@ -213,7 +213,7 @@ class _PopoverCard extends StatelessWidget {
                     offset: Offset(t.space.xs, -t.space.xs),
                     child: OtbonIconButton(
                       icon: const OtbonPathIcon(OtbonIcons.x),
-                      semanticLabel: '닫기',
+                      accessibilityLabel: '닫기',
                       size: OtbonButtonSize.sm,
                       onPress: () => Navigator.of(context).pop(),
                     ),

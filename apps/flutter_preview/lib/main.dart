@@ -90,7 +90,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
               OtbonTopBar(
                 title: '옷본 미리보기',
                 isScrolled: _scrolled,
-                actions: [
+                end: [
                   OtbonTextButton(
                     label: widget.mode == OtbonThemeMode.dark ? '라이트로' : '다크로',
                     onPress: () => widget.onMode(widget.mode == OtbonThemeMode.dark ? OtbonThemeMode.light : OtbonThemeMode.dark),
@@ -100,7 +100,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
               OtbonTabs(
                 variant: OtbonTabsVariant.fixed,
                 size: OtbonTabsSize.sm,
-                semanticLabel: '테마',
+                accessibilityLabel: '테마',
                 selectedId: widget.theme,
                 onChange: widget.onTheme,
                 items: [for (final e in themeNames.entries) OtbonTabsItem(id: e.key, label: e.value)],

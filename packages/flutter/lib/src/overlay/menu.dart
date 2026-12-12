@@ -50,7 +50,7 @@ Future<void> showOtbonMenu({
   return showOtbonBottomSheet<void>(
     context: context,
     title: title,
-    semanticLabel: label,
+    accessibilityLabel: label,
     edgeToEdge: true,
     builder: (context) => _MenuList(
       items: items,
@@ -69,7 +69,7 @@ Future<void> showOtbonMenu({
 ///   label: '더보기',
 ///   items: const [OtbonMenuItem(id: 'edit', label: '수정'), OtbonMenuItem(id: 'delete', label: '삭제', isDanger: true)],
 ///   onAction: handle,
-///   builder: (context, open) => OtbonIconButton(icon: ..., semanticLabel: '더보기', onPress: open),
+///   builder: (context, open) => OtbonIconButton(icon: ..., accessibilityLabel: '더보기', onPress: open),
 /// )
 /// ```
 class OtbonMenu extends StatelessWidget {

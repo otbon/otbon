@@ -175,7 +175,7 @@ class _OtbonTextFieldState extends State<OtbonTextField> with OtbonOwnedTextStat
                 controller: controller,
                 focusNode: focusNode,
                 style: i.valueType.copyWith(color: fg),
-                semanticLabel: widget.isRequired ? '${widget.label}, 필수' : widget.label,
+                accessibilityLabel: widget.isRequired ? '${widget.label}, 필수' : widget.label,
                 placeholder: widget.placeholder,
                 placeholderColor: i.base.placeholder,
                 obscureText: type == OtbonTextFieldType.password && !_reveal,

@@ -23,7 +23,7 @@ Future<T?> showOtbonBottomSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   String? title,
-  String? semanticLabel,
+  String? accessibilityLabel,
   OtbonSheetHeight height = OtbonSheetHeight.auto,
   List<Widget>? footer,
   bool isDismissable = true,
@@ -31,7 +31,7 @@ Future<T?> showOtbonBottomSheet<T>({
   bool scrollable = true,
   bool edgeToEdge = false,
 }) {
-  assert(title != null || semanticLabel != null, '[otbon] 제목이 없으면 semanticLabel이 필요합니다.');
+  assert(title != null || accessibilityLabel != null, '[otbon] 제목이 없으면 accessibilityLabel이 필요합니다.');
   final navigator = Navigator.of(context);
   final t = OtbonTheme.of(context);
   return navigator.push(
@@ -40,7 +40,7 @@ Future<T?> showOtbonBottomSheet<T>({
       themes: InheritedTheme.capture(from: context, to: navigator.context),
       builder: builder,
       title: title,
-      semanticLabel: semanticLabel ?? title!,
+      accessibilityLabel: accessibilityLabel ?? title!,
       height: height,
       footer: footer,
       isDismissable: isDismissable,
@@ -57,7 +57,7 @@ class _OtbonSheetRoute<T> extends PopupRoute<T> {
     required this.themes,
     required this.builder,
     required this.title,
-    required this.semanticLabel,
+    required this.accessibilityLabel,
     required this.height,
     required this.footer,
     required this.isDismissable,
@@ -70,7 +70,7 @@ class _OtbonSheetRoute<T> extends PopupRoute<T> {
   final CapturedThemes themes;
   final WidgetBuilder builder;
   final String? title;
-  final String semanticLabel;
+  final String accessibilityLabel;
   final OtbonSheetHeight height;
   final List<Widget>? footer;
   final bool isDismissable;
@@ -180,7 +180,7 @@ class _SheetBodyState extends State<_SheetBody> {
                   if (r.showClose)
                     OtbonIconButton(
                       icon: const OtbonPathIcon(OtbonIcons.x),
-                      semanticLabel: '닫기',
+                      accessibilityLabel: '닫기',
                       size: OtbonButtonSize.sm,
                       onPress: () => Navigator.of(context).pop(),
                     ),
@@ -260,7 +260,7 @@ class _SheetBodyState extends State<_SheetBody> {
         scopesRoute: true,
         namesRoute: true,
         explicitChildNodes: true,
-        label: r.semanticLabel,
+        label: r.accessibilityLabel,
         child: MediaQuery.removePadding(context: context, removeTop: true, removeBottom: true, child: sheet),
       ),
     );

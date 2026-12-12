@@ -14,13 +14,13 @@ class OtbonFab extends StatelessWidget {
     super.key,
     required this.icon,
     this.label,
-    this.semanticLabel,
+    this.accessibilityLabel,
     this.onPress,
     this.variant = OtbonFabVariant.accent,
     this.placement = OtbonFabPlacement.bottomEnd,
     this.bottomInset = 0,
     this.isDisabled = false,
-  }) : assert(label != null || semanticLabel != null, '[otbon] OtbonFab: label이 없으면 semanticLabel이 필요합니다.');
+  }) : assert(label != null || accessibilityLabel != null, '[otbon] OtbonFab: label이 없으면 accessibilityLabel이 필요합니다.');
 
   final Widget icon;
 
@@ -28,7 +28,7 @@ class OtbonFab extends StatelessWidget {
   final String? label;
 
   /// label이 없을 때 스크린리더 이름
-  final String? semanticLabel;
+  final String? accessibilityLabel;
   final VoidCallback? onPress;
   final OtbonFabVariant variant;
   final OtbonFabPlacement placement;
@@ -50,7 +50,7 @@ class OtbonFab extends StatelessWidget {
       container: true,
       button: true,
       enabled: !isDisabled,
-      label: label ?? semanticLabel,
+      label: label ?? accessibilityLabel,
       child: ExcludeSemantics(
         child: OtbonPressable(
           onPress: isDisabled ? null : (onPress ?? () {}),

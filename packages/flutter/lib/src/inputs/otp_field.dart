@@ -139,7 +139,7 @@ class _OtbonOtpFieldState extends State<OtbonOtpField> with OtbonOwnedTextState<
               controller: controller,
               focusNode: focusNode,
               style: o.valueType.copyWith(color: const Color(0x00000000)),
-              semanticLabel: widget.label,
+              accessibilityLabel: widget.label,
               enabled: !disabled,
               autofocus: widget.autofocus,
               keyboardType: TextInputType.number,

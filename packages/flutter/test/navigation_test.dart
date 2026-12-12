@@ -104,7 +104,7 @@ void main() {
           child: OtbonTabs(
             variant: OtbonTabsVariant.scrollable,
             selectedId: 'a',
-            semanticLabel: '카테고리',
+            accessibilityLabel: '카테고리',
             items: [
               for (final l in ['a', 'b', 'c', 'd', 'e']) OtbonTabsItem(id: l, label: '탭 $l'),
             ],

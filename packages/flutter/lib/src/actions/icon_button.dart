@@ -13,7 +13,7 @@ class OtbonIconButton extends StatelessWidget {
   const OtbonIconButton({
     super.key,
     required this.icon,
-    required this.semanticLabel,
+    required this.accessibilityLabel,
     this.onPress,
     this.onChange,
     this.isDisabled = false,
@@ -33,7 +33,7 @@ class OtbonIconButton extends StatelessWidget {
   final Widget? selectedIcon;
 
   /// 행동 이름(필수). "닫기", "찜하기"
-  final String semanticLabel;
+  final String accessibilityLabel;
 
   final VoidCallback? onPress;
 
@@ -74,7 +74,7 @@ class OtbonIconButton extends StatelessWidget {
         button: true,
         enabled: !disabled && !isPending,
         toggled: isSelected,
-        label: semanticLabel,
+        label: accessibilityLabel,
         child: OtbonPressable(
           pressScale: true,
           excludeChildSemantics: true,
@@ -107,7 +107,7 @@ class OtbonIconButton extends StatelessWidget {
                   ? OtbonSpinner(
                       size: size == OtbonButtonSize.sm ? OtbonSpinnerSize.sm : OtbonSpinnerSize.md,
                       color: fg,
-                      semanticLabel: null,
+                      accessibilityLabel: null,
                     )
                   : IconTheme.merge(
                       data: IconThemeData(size: s.icon, color: fg),

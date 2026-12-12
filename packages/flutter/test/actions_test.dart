@@ -63,7 +63,7 @@ void main() {
           builder: (context, set) => OtbonIconButton(
             icon: const OtbonPathIcon(OtbonIcons.heart),
             selectedIcon: const OtbonPathIcon(OtbonIcons.check),
-            semanticLabel: '찜하기',
+            accessibilityLabel: '찜하기',
             isSelected: on,
             onPress: () => set(() => on = !on),
           ),

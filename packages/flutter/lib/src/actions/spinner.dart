@@ -8,7 +8,7 @@ enum OtbonSpinnerSize { sm, md, lg }
 
 /// 돌아가는 원. docs/specs/spinner.md
 class OtbonSpinner extends StatefulWidget {
-  const OtbonSpinner({super.key, this.size = OtbonSpinnerSize.md, this.color, this.semanticLabel = '불러오는 중'});
+  const OtbonSpinner({super.key, this.size = OtbonSpinnerSize.md, this.color, this.accessibilityLabel = '불러오는 중'});
 
   final OtbonSpinnerSize size;
 
@@ -16,7 +16,7 @@ class OtbonSpinner extends StatefulWidget {
   final Color? color;
 
   /// 읽어 줄 말. 버튼 안처럼 장식이면 null
-  final String? semanticLabel;
+  final String? accessibilityLabel;
 
   @override
   State<OtbonSpinner> createState() => _OtbonSpinnerState();
@@ -66,7 +66,7 @@ class _OtbonSpinnerState extends State<OtbonSpinner> with SingleTickerProviderSt
         ),
       ),
     );
-    final label = widget.semanticLabel;
+    final label = widget.accessibilityLabel;
     if (label == null || label.isEmpty) return ExcludeSemantics(child: ring);
     return Semantics(
       label: label,

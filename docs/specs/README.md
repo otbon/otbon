@@ -57,6 +57,12 @@
 | 접근성 이름 | `accessibilityLabel` | 웹은 `aria-label`도 받는다 |
 
 - 플랫폼에만 있는 props는 스펙의 'props' 표에 플랫폼을 적는다(예: 웹의 `type="submit"`).
+- Flutter만 다르게 쓰는 것은 아래뿐이다. 언어나 Flutter 구조 때문에 같은 이름을 쓸 수 없는 경우다.
+  - 글자 내용: `children` 대신 `label`(Button·Checkbox·Radio·Switch·Tag·TextButton). Flutter 위젯은 글자를 자식으로 받지 않는다.
+  - 그림: `src` 대신 `image`(`ImageProvider`). 네트워크·파일·애셋을 한 타입으로 받는다.
+  - 기본 모양: `variant`의 `default`는 Dart 예약어라 `base`.
+  - 입력 제어: `controller`, `focusNode`, `autofocus`, `autofillHints`는 Flutter에만 있다.
+  - 방향: `orientation`의 타입은 Flutter `Axis`(`Axis.horizontal`).
 - Flutter는 `onPress`가 `null`이어도 비활성이 되지 않는다. 비활성은 언제나 `isDisabled`로만 정한다. 세 플랫폼의 동작을 같게 하기 위해서다.
 
 ### 상태와 토큰

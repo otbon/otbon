@@ -102,7 +102,7 @@ class _OtbonSearchFieldState extends State<OtbonSearchField> with OtbonOwnedText
               controller: controller,
               focusNode: focusNode,
               style: s.valueType.copyWith(color: disabled ? i.disabled.fg : i.base.fg),
-              semanticLabel: widget.label,
+              accessibilityLabel: widget.label,
               placeholder: widget.placeholder,
               placeholderColor: i.base.placeholder,
               enabled: !disabled,

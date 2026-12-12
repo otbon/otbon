@@ -42,7 +42,7 @@ Seed(56, 아이콘 24, extended 48·글자 16 bold)를 따랐다. 그림자 `ele
 
 ## 접근성
 
-- 버튼. 이름은 `label`, 아이콘만이면 `accessibilityLabel`(필수, Flutter `semanticLabel`).
+- 버튼. 이름은 `label`, 아이콘만이면 `accessibilityLabel`(필수, Flutter `accessibilityLabel`).
 
 ## 쓰는 토큰
 
@@ -57,7 +57,7 @@ Seed(56, 아이콘 24, extended 48·글자 16 bold)를 따랐다. 그림자 `ele
 | --- | --- | --- | --- | --- |
 | `icon` | ReactNode | | | 모두 |
 | `label` | string | | 있으면 extended | 모두 |
-| `accessibilityLabel` | string | | 아이콘만일 때 필수. Flutter는 `semanticLabel` | 모두 |
+| `accessibilityLabel` | string | | 아이콘만일 때 필수. Flutter는 `accessibilityLabel` | 모두 |
 | `onPress` | () => void | | | 모두 |
 | `variant` | `'accent' \| 'neutral'` | `accent` | | 모두 |
 | `placement` | `'bottom-end' \| 'bottom-center' \| 'none'` | `bottom-end` | | 모두 |

@@ -69,7 +69,7 @@ class OtbonButton extends StatelessWidget {
     this.iconEnd,
     this.isPending = false,
     this.isFullWidth = false,
-    this.semanticLabel,
+    this.accessibilityLabel,
     this.focusNode,
     this.autofocus = false,
     this.borderRadius,
@@ -94,7 +94,7 @@ class OtbonButton extends StatelessWidget {
   final bool isFullWidth;
 
   /// 라벨만으로 뜻이 부족할 때 읽어 줄 이름
-  final String? semanticLabel;
+  final String? accessibilityLabel;
   final FocusNode? focusNode;
   final bool autofocus;
 
@@ -155,7 +155,7 @@ class OtbonButton extends StatelessWidget {
                     OtbonSpinner(
                       size: size == OtbonButtonSize.sm ? OtbonSpinnerSize.sm : OtbonSpinnerSize.md,
                       color: fg,
-                      semanticLabel: null,
+                      accessibilityLabel: null,
                     ),
                   ],
                 )
@@ -171,10 +171,10 @@ class OtbonButton extends StatelessWidget {
         container: true,
         button: true,
         enabled: !disabled && !isPending,
-        label: semanticLabel,
+        label: accessibilityLabel,
         child: OtbonPressable(
           pressScale: true,
-          excludeChildSemantics: semanticLabel != null,
+          excludeChildSemantics: accessibilityLabel != null,
           focusNode: focusNode,
           autofocus: autofocus,
           onPress: disabled || isPending ? null : (onPress ?? () {}),

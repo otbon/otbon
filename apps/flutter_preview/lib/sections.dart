@@ -139,10 +139,10 @@ final sections = <Demo>[
       Stateful<bool>(
         initial: false,
         builder: (context, on, set) =>
-            OtbonIconButton(icon: heart, selectedIcon: heartFill, semanticLabel: '찜하기', isSelected: on, onPress: () => set(!on)),
+            OtbonIconButton(icon: heart, selectedIcon: heartFill, accessibilityLabel: '찜하기', isSelected: on, onPress: () => set(!on)),
       ),
-      OtbonIconButton(icon: heart, semanticLabel: '찜하기', variant: OtbonButtonVariant.outline, onPress: () {}),
-      OtbonIconButton(icon: heart, semanticLabel: '찜하기', variant: OtbonButtonVariant.secondary, size: OtbonButtonSize.lg, onPress: () {}),
+      OtbonIconButton(icon: heart, accessibilityLabel: '찜하기', variant: OtbonButtonVariant.outline, onPress: () {}),
+      OtbonIconButton(icon: heart, accessibilityLabel: '찜하기', variant: OtbonButtonVariant.secondary, size: OtbonButtonSize.lg, onPress: () {}),
       OtbonTextButton(label: '비밀번호 찾기', onPress: () {}),
       OtbonTextButton(label: '더보기', variant: OtbonTextButtonVariant.neutral, size: OtbonTextButtonSize.sm, onPress: () {}),
       OtbonTextButton(label: '이용 약관', isLink: true, isExternal: true, onPress: () {}),
@@ -191,7 +191,7 @@ final sections = <Demo>[
           initial: const ['new'],
           builder: (context, v, set) => OtbonCheckboxGroup<String>(
             label: '상태',
-            axis: Axis.horizontal,
+            orientation: Axis.horizontal,
             value: v,
             onChange: set,
             children: const [
@@ -204,7 +204,7 @@ final sections = <Demo>[
           initial: 'a',
           builder: (context, v, set) => OtbonRadioGroup<String>(
             label: '배송',
-            axis: Axis.horizontal,
+            orientation: Axis.horizontal,
             value: v,
             onChange: set,
             children: const [
@@ -252,7 +252,7 @@ final sections = <Demo>[
           const OtbonAvatar(name: '김옷본', size: OtbonAvatarSize.lg),
           const OtbonAvatar(),
           OtbonAvatarGroup(
-            semanticLabel: '참여자 6명',
+            accessibilityLabel: '참여자 6명',
             max: 3,
             avatars: [for (final n in '가나다라마바'.split('')) OtbonAvatar(name: n)],
           ),
@@ -275,7 +275,7 @@ final sections = <Demo>[
           children: [
             Expanded(
               child: OtbonCard(
-                semanticLabel: '응원봉 키링',
+                accessibilityLabel: '응원봉 키링',
                 onPress: () {},
                 children: const [
                   OtbonCardMedia(image: sample),
@@ -350,8 +350,8 @@ final sections = <Demo>[
     '겹침',
     (context) => row([
       OtbonTooltip(
-        message: '찜하기',
-        child: OtbonIconButton(icon: heart, semanticLabel: '찜하기', variant: OtbonButtonVariant.outline, onPress: () {}),
+        content: '찜하기',
+        child: OtbonIconButton(icon: heart, accessibilityLabel: '찜하기', variant: OtbonButtonVariant.outline, onPress: () {}),
       ),
       OtbonButton(label: '메뉴', variant: OtbonButtonVariant.secondary, onPress: () => _openMenu(context)),
     ]),
@@ -369,7 +369,7 @@ final sections = <Demo>[
           onBack: () {},
           withSafeArea: false,
           isScrolled: true,
-          actions: [OtbonIconButton(icon: heart, semanticLabel: '찜하기', size: OtbonButtonSize.lg, onPress: () {})],
+          end: [OtbonIconButton(icon: heart, accessibilityLabel: '찜하기', size: OtbonButtonSize.lg, onPress: () {})],
         ),
         Stateful<String>(
           initial: 'a',
@@ -691,9 +691,9 @@ final sections = <Demo>[
           ),
         ),
         row([
-          OtbonFab(icon: heart, semanticLabel: '추가', placement: OtbonFabPlacement.none, onPress: () {}),
+          OtbonFab(icon: heart, accessibilityLabel: '추가', placement: OtbonFabPlacement.none, onPress: () {}),
           OtbonFab(icon: heart, label: '글쓰기', placement: OtbonFabPlacement.none, onPress: () {}),
-          OtbonFab(icon: heart, semanticLabel: '추가', variant: OtbonFabVariant.neutral, placement: OtbonFabPlacement.none, onPress: () {}),
+          OtbonFab(icon: heart, accessibilityLabel: '추가', variant: OtbonFabVariant.neutral, placement: OtbonFabPlacement.none, onPress: () {}),
         ]),
         OtbonSplitButton(
           label: '저장',

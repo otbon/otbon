@@ -14,7 +14,7 @@ void main() {
           mainAxisSize: MainAxisSize.min,
           children: [
             OtbonBadge('배송 중', tone: OtbonBadgeTone.success),
-            OtbonBadge.count(120, semanticLabel: '읽지 않은 알림 120개'),
+            OtbonBadge.count(120, accessibilityLabel: '읽지 않은 알림 120개'),
             OtbonBadge.count(0),
             OtbonBadge.dot(),
           ],
@@ -52,7 +52,7 @@ void main() {
     await tester.pumpWidget(
       wrap(
         OtbonAvatarGroup(
-          semanticLabel: '참여자 6명',
+          accessibilityLabel: '참여자 6명',
           avatars: [for (final n in '가나다라마바'.split('')) OtbonAvatar(name: n)],
         ),
       ),
@@ -122,7 +122,7 @@ void main() {
           width: 200,
           child: OtbonCard(
             variant: OtbonCardVariant.outline,
-            semanticLabel: '린넨 셔츠, 39,000원',
+            accessibilityLabel: '린넨 셔츠, 39,000원',
             onPress: () => n++,
             children: const [
               OtbonCardBody(children: [OtbonCardTitle('린넨 셔츠'), OtbonCardMeta('39,000원')]),

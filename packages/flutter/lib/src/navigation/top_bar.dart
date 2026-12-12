@@ -30,7 +30,7 @@ class OtbonTopBar extends StatelessWidget implements PreferredSizeWidget {
     this.onBack,
     this.backLabel = '뒤로 가기',
     this.leading,
-    this.actions = const [],
+    this.end = const [],
     this.isScrolled = false,
     this.withSafeArea = true,
   });
@@ -45,7 +45,7 @@ class OtbonTopBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? leading;
 
   /// 끝 쪽 버튼들(보통 IconButton)
-  final List<Widget> actions;
+  final List<Widget> end;
 
   /// 스크롤되었으면 아래 경계선
   final bool isScrolled;
@@ -66,13 +66,13 @@ class OtbonTopBar extends StatelessWidget implements PreferredSizeWidget {
     final startNode = switch (start) {
       OtbonTopBarStart.back => OtbonIconButton(
         icon: const OtbonPathIcon(OtbonIcons.caretLeft),
-        semanticLabel: backLabel,
+        accessibilityLabel: backLabel,
         size: OtbonButtonSize.lg,
         onPress: back,
       ),
       OtbonTopBarStart.close => OtbonIconButton(
         icon: const OtbonPathIcon(OtbonIcons.x),
-        semanticLabel: '닫기',
+        accessibilityLabel: '닫기',
         size: OtbonButtonSize.lg,
         onPress: back,
       ),
@@ -119,13 +119,13 @@ class OtbonTopBar extends StatelessWidget implements PreferredSizeWidget {
                             ),
                           )
                         : null,
-                    trailing: actions.isEmpty
+                    trailing: end.isEmpty
                         ? null
                         : Padding(
                             padding: EdgeInsets.only(
-                              right: actions.every((a) => a is OtbonIconButton) ? 0 : t.layout.margin.mobile - tb.paddingX,
+                              right: end.every((a) => a is OtbonIconButton) ? 0 : t.layout.margin.mobile - tb.paddingX,
                             ),
-                            child: Row(mainAxisSize: MainAxisSize.min, children: actions),
+                            child: Row(mainAxisSize: MainAxisSize.min, children: end),
                           ),
                     middleSpacing: t.space.sm,
                   ),

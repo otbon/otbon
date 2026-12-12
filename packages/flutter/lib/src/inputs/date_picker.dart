@@ -210,7 +210,7 @@ class _OtbonCalendarState extends State<OtbonCalendar> {
                   children: [
                     OtbonIconButton(
                       icon: const OtbonPathIcon(OtbonIcons.caretLeft),
-                      semanticLabel: '이전 달',
+                      accessibilityLabel: '이전 달',
                       isDisabled: widget.minValue != null && ym.compareTo(widget.minValue!.substring(0, 7)) <= 0,
                       onPress: () => _shift(-1),
                     ),
@@ -222,7 +222,7 @@ class _OtbonCalendarState extends State<OtbonCalendar> {
                     ),
                     OtbonIconButton(
                       icon: const OtbonPathIcon(OtbonIcons.caretRight),
-                      semanticLabel: '다음 달',
+                      accessibilityLabel: '다음 달',
                       isDisabled: widget.maxValue != null && ym.compareTo(widget.maxValue!.substring(0, 7)) >= 0,
                       onPress: () => _shift(1),
                     ),

@@ -17,12 +17,12 @@ class OtbonDivider extends StatelessWidget {
   const OtbonDivider({
     super.key,
     this.variant = OtbonDividerVariant.line,
-    this.axis = Axis.horizontal,
+    this.orientation = Axis.horizontal,
     this.inset = OtbonDividerInset.none,
   });
 
   final OtbonDividerVariant variant;
-  final Axis axis;
+  final Axis orientation;
 
   /// 시작 쪽을 비운다. listIcon·listAvatar는 ListItem 시작 요소 뒤부터
   final OtbonDividerInset inset;
@@ -43,7 +43,7 @@ class OtbonDivider extends StatelessWidget {
     };
     final color = thick ? t.divider.color.thick : t.divider.color.base;
     return ExcludeSemantics(
-      child: axis == Axis.vertical
+      child: orientation == Axis.vertical
           ? SizedBox(
               width: size,
               child: ColoredBox(color: color),

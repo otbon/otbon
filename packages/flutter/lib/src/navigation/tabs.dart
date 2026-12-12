@@ -38,7 +38,7 @@ class OtbonTabs extends StatefulWidget {
     this.onChange,
     this.variant = OtbonTabsVariant.fixed,
     this.size = OtbonTabsSize.md,
-    this.semanticLabel,
+    this.accessibilityLabel,
   });
 
   final List<OtbonTabsItem> items;
@@ -46,7 +46,7 @@ class OtbonTabs extends StatefulWidget {
   final ValueChanged<String>? onChange;
   final OtbonTabsVariant variant;
   final OtbonTabsSize size;
-  final String? semanticLabel;
+  final String? accessibilityLabel;
 
   @override
   State<OtbonTabs> createState() => _OtbonTabsState();
@@ -182,7 +182,7 @@ class _OtbonTabsState extends State<OtbonTabs> {
       ],
     );
     // 탭 목록 역할은 탭들을 바로 감싸야 한다(스크롤 노드가 사이에 끼면 접근성 검사에서 오류)
-    final list = Semantics(container: true, role: SemanticsRole.tabBar, explicitChildNodes: true, label: widget.semanticLabel, child: row);
+    final list = Semantics(container: true, role: SemanticsRole.tabBar, explicitChildNodes: true, label: widget.accessibilityLabel, child: row);
     return DecoratedBox(
       decoration: BoxDecoration(
         border: Border(

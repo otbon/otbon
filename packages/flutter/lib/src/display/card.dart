@@ -32,7 +32,7 @@ class OtbonCard extends StatelessWidget {
     required this.children,
     this.variant = OtbonCardVariant.plain,
     this.onPress,
-    this.semanticLabel,
+    this.accessibilityLabel,
     this.padding,
   });
 
@@ -42,7 +42,7 @@ class OtbonCard extends StatelessWidget {
   final VoidCallback? onPress;
 
   /// 카드 전체를 누를 때 읽을 이름. 없으면 안의 글자를 이어 읽는다
-  final String? semanticLabel;
+  final String? accessibilityLabel;
 
   /// 기본: plain은 none, 나머지는 md
   final OtbonCardPadding? padding;
@@ -90,9 +90,9 @@ class OtbonCard extends StatelessWidget {
       Semantics(
         container: true,
         button: true,
-        label: semanticLabel,
+        label: accessibilityLabel,
         child: OtbonPressable(
-          excludeChildSemantics: semanticLabel != null,
+          excludeChildSemantics: accessibilityLabel != null,
           onPress: onPress,
           builder: (context, state) =>
               OtbonFocusRing(visible: state.focusVisible, radius: radius, child: box(state.pressed ? t.opacity.v64 : 1)),
@@ -104,12 +104,12 @@ class OtbonCard extends StatelessWidget {
 
 /// 카드 이미지. 위에 찜 버튼·Badge를 겹칠 수 있다
 class OtbonCardMedia extends StatelessWidget {
-  const OtbonCardMedia({super.key, required this.image, this.semanticLabel, this.aspectRatio = 1, this.overlay});
+  const OtbonCardMedia({super.key, required this.image, this.accessibilityLabel, this.aspectRatio = 1, this.overlay});
 
   final ImageProvider image;
 
   /// 대체 글. 없으면 장식
-  final String? semanticLabel;
+  final String? accessibilityLabel;
 
   /// 1, 4/3, 16/9, 3/4
   final double aspectRatio;
@@ -130,8 +130,8 @@ class OtbonCardMedia extends StatelessWidget {
               Image(
                 image: image,
                 fit: BoxFit.cover,
-                semanticLabel: semanticLabel,
-                excludeFromSemantics: semanticLabel == null,
+                semanticLabel: accessibilityLabel,
+                excludeFromSemantics: accessibilityLabel == null,
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
               ?overlay,

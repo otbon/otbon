@@ -74,14 +74,14 @@ void main() {
     expect(find.text('주문 내역'), findsNothing);
   });
 
-  testWidgets('Fab: 아이콘만이면 semanticLabel, 글자면 글자', (tester) async {
+  testWidgets('Fab: 아이콘만이면 accessibilityLabel, 글자면 글자', (tester) async {
     var pressed = 0;
     await tester.pumpWidget(
       wrap(
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            OtbonFab(icon: const OtbonPathIcon(OtbonIcons.heart), semanticLabel: '추가', placement: OtbonFabPlacement.none, onPress: () => pressed++),
+            OtbonFab(icon: const OtbonPathIcon(OtbonIcons.heart), accessibilityLabel: '추가', placement: OtbonFabPlacement.none, onPress: () => pressed++),
             const OtbonFab(icon: OtbonPathIcon(OtbonIcons.heart), label: '글쓰기', placement: OtbonFabPlacement.none),
           ],
         ),

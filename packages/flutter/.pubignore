@@ -9,3 +9,4 @@ package.json
 tool/
 test/
 analysis_options.yaml
+NEXT.md

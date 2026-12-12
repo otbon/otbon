@@ -14,16 +14,16 @@ class OtbonBadge extends StatelessWidget {
       count = null,
       max = 99,
       isOutlined = false,
-      semanticLabel = null;
+      accessibilityLabel = null;
 
   /// 빨간 숫자. 0이면 그리지 않는다. [max]를 넘으면 "99+"
-  const OtbonBadge.count(int this.count, {super.key, this.max = 99, this.isOutlined = false, this.semanticLabel})
+  const OtbonBadge.count(int this.count, {super.key, this.max = 99, this.isOutlined = false, this.accessibilityLabel})
     : _kind = _BadgeKind.count,
       label = null,
       tone = OtbonBadgeTone.danger;
 
   /// 새 소식 점
-  const OtbonBadge.dot({super.key, this.isOutlined = false, this.semanticLabel})
+  const OtbonBadge.dot({super.key, this.isOutlined = false, this.accessibilityLabel})
     : _kind = _BadgeKind.dot,
       label = null,
       count = null,
@@ -40,7 +40,7 @@ class OtbonBadge extends StatelessWidget {
   final bool isOutlined;
 
   /// 숫자·점의 뜻("읽지 않은 알림 3개"). 없으면 숫자만 읽고 점은 읽지 않는다
-  final String? semanticLabel;
+  final String? accessibilityLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -56,12 +56,12 @@ class OtbonBadge extends StatelessWidget {
           height: b.dot,
           decoration: BoxDecoration(color: b.count.bg, shape: BoxShape.circle, border: ring),
         );
-        return semanticLabel == null ? ExcludeSemantics(child: dot) : Semantics(label: semanticLabel, child: dot);
+        return accessibilityLabel == null ? ExcludeSemantics(child: dot) : Semantics(label: accessibilityLabel, child: dot);
       case _BadgeKind.count:
         if ((count ?? 0) <= 0) return const SizedBox.shrink();
         final text = count! > max ? '$max+' : '$count';
         return Semantics(
-          label: semanticLabel ?? text,
+          label: accessibilityLabel ?? text,
           excludeSemantics: true,
           child: Container(
             constraints: BoxConstraints(minWidth: b.height),

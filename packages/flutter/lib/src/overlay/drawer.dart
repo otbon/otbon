@@ -136,7 +136,7 @@ class _DrawerPanel extends StatelessWidget {
                         if (showClose)
                           OtbonIconButton(
                             icon: const OtbonPathIcon(OtbonIcons.x),
-                            semanticLabel: '닫기',
+                            accessibilityLabel: '닫기',
                             onPress: () => Navigator.of(context).pop(),
                           ),
                       ],

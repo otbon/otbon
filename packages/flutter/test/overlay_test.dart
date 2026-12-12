@@ -10,8 +10,8 @@ void main() {
     await tester.pumpWidget(
       wrap(
         OtbonTooltip(
-          message: '찜하기',
-          child: OtbonIconButton(icon: const OtbonPathIcon(OtbonIcons.check), semanticLabel: '찜하기', onPress: () => taps++),
+          content: '찜하기',
+          child: OtbonIconButton(icon: const OtbonPathIcon(OtbonIcons.check), accessibilityLabel: '찜하기', onPress: () => taps++),
         ),
       ),
     );

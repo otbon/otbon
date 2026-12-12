@@ -78,12 +78,12 @@ class OtbonAvatar extends StatelessWidget {
 
 /// 겹친 Avatar 묶음. 넘치면 "+n". 각 Avatar는 장식이고 묶음 이름만 읽는다
 class OtbonAvatarGroup extends StatelessWidget {
-  const OtbonAvatarGroup({super.key, required this.avatars, required this.semanticLabel, this.max = 4, this.size = OtbonAvatarSize.sm});
+  const OtbonAvatarGroup({super.key, required this.avatars, required this.accessibilityLabel, this.max = 4, this.size = OtbonAvatarSize.sm});
 
   final List<OtbonAvatar> avatars;
 
   /// 묶음 전체 이름("참여자 8명")
-  final String semanticLabel;
+  final String accessibilityLabel;
   final int max;
   final OtbonAvatarSize size;
 
@@ -122,7 +122,7 @@ class OtbonAvatarGroup extends StatelessWidget {
     ];
     return Semantics(
       image: true,
-      label: semanticLabel,
+      label: accessibilityLabel,
       excludeSemantics: true,
       child: SizedBox(
         width: step * (items.length - 1) + px + ringW * 2,

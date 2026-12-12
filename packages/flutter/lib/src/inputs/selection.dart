@@ -207,7 +207,7 @@ class OtbonCheckboxGroup<T> extends StatelessWidget {
     this.isInvalid = false,
     this.isRequired = false,
     this.isDisabled = false,
-    this.axis = Axis.vertical,
+    this.orientation = Axis.vertical,
   });
 
   final String label;
@@ -220,7 +220,7 @@ class OtbonCheckboxGroup<T> extends StatelessWidget {
   final bool isInvalid;
   final bool isRequired;
   final bool isDisabled;
-  final Axis axis;
+  final Axis orientation;
 
   @override
   Widget build(BuildContext context) {
@@ -231,7 +231,7 @@ class OtbonCheckboxGroup<T> extends StatelessWidget {
       description: description,
       errorMessage: errorMessage,
       invalid: invalid,
-      axis: axis,
+      orientation: orientation,
       child: (list) => _CheckboxGroupScope(
         values: value,
         disabled: isDisabled,
@@ -251,7 +251,7 @@ class _Group extends StatelessWidget {
     required this.description,
     required this.errorMessage,
     required this.invalid,
-    required this.axis,
+    required this.orientation,
     required this.child,
     required this.children,
   });
@@ -261,14 +261,14 @@ class _Group extends StatelessWidget {
   final String? description;
   final String? errorMessage;
   final bool invalid;
-  final Axis axis;
+  final Axis orientation;
   final Widget Function(Widget list) child;
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
     final t = OtbonTheme.of(context);
-    final list = axis == Axis.horizontal
+    final list = orientation == Axis.horizontal
         ? Wrap(spacing: t.space.lg, children: children)
         : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: children);
     return Semantics(
@@ -313,7 +313,7 @@ class OtbonRadioGroup<T> extends StatelessWidget {
     this.isInvalid = false,
     this.isRequired = false,
     this.isDisabled = false,
-    this.axis = Axis.vertical,
+    this.orientation = Axis.vertical,
   });
 
   final String label;
@@ -328,7 +328,7 @@ class OtbonRadioGroup<T> extends StatelessWidget {
   final bool isInvalid;
   final bool isRequired;
   final bool isDisabled;
-  final Axis axis;
+  final Axis orientation;
 
   @override
   Widget build(BuildContext context) {
@@ -339,7 +339,7 @@ class OtbonRadioGroup<T> extends StatelessWidget {
       description: description,
       errorMessage: errorMessage,
       invalid: invalid,
-      axis: axis,
+      orientation: orientation,
       child: (list) => _RadioGroupScope(
         value: value,
         disabled: isDisabled,

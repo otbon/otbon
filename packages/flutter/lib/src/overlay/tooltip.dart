@@ -9,18 +9,18 @@ enum OtbonTooltipPlacement { top, bottom }
 
 /// 짧은 이름표. 앱에서는 길게 누르면 보이고 1.5초 뒤 사라진다. 마우스는 올리면 보인다. docs/specs/tooltip.md
 ///
-/// 이름은 감싼 버튼의 semanticLabel이 이미 읽으므로 Tooltip 글은 스크린리더에서 숨긴다.
+/// 이름은 감싼 버튼의 accessibilityLabel이 이미 읽으므로 Tooltip 글은 스크린리더에서 숨긴다.
 /// Navigator(Overlay) 아래에 있어야 한다.
 class OtbonTooltip extends StatefulWidget {
   const OtbonTooltip({
     super.key,
-    required this.message,
+    required this.content,
     required this.child,
     this.placement = OtbonTooltipPlacement.top,
     this.isDisabled = false,
   });
 
-  final String message;
+  final String content;
 
   /// 보통 [OtbonIconButton] 하나
   final Widget child;
@@ -80,7 +80,7 @@ class _OtbonTooltipState extends State<OtbonTooltip> {
                   padding: EdgeInsets.symmetric(horizontal: tt.paddingX, vertical: tt.paddingY),
                   decoration: BoxDecoration(color: tt.color.bg, borderRadius: BorderRadius.circular(tt.radius)),
                   child: Text(
-                    widget.message,
+                    widget.content,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: tt.type.copyWith(color: tt.color.fg),

@@ -13,7 +13,7 @@ class OtbonEditable extends StatefulWidget {
     required this.controller,
     required this.focusNode,
     required this.style,
-    this.semanticLabel,
+    this.accessibilityLabel,
     this.placeholder,
     this.placeholderColor,
     this.obscureText = false,
@@ -38,7 +38,7 @@ class OtbonEditable extends StatefulWidget {
   final TextStyle style;
 
   /// 스크린리더가 읽을 입력칸 이름(보이는 라벨과 같게)
-  final String? semanticLabel;
+  final String? accessibilityLabel;
   final String? placeholder;
   final Color? placeholderColor;
   final bool obscureText;
@@ -146,7 +146,7 @@ class _OtbonEditableState extends State<OtbonEditable> implements TextSelectionG
     );
     final placeholder = widget.placeholder;
     return Semantics(
-      label: widget.semanticLabel,
+      label: widget.accessibilityLabel,
       hint: placeholder,
       enabled: widget.enabled,
       child: _gestures.buildGestureDetector(

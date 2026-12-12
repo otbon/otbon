@@ -244,7 +244,7 @@ class OtbonFileUpload extends StatelessWidget {
           if (onRemove != null)
             OtbonIconButton(
               icon: const OtbonPathIcon(OtbonIcons.x),
-              semanticLabel: '${item.name} 지우기',
+              accessibilityLabel: '${item.name} 지우기',
               size: OtbonButtonSize.sm,
               onPress: () => onRemove!(item.id),
             ),

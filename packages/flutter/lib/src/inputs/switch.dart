@@ -97,7 +97,7 @@ class OtbonSwitch extends StatelessWidget {
                           shape: BoxShape.circle,
                         ),
                         child: isPending
-                            ? OtbonSpinner(size: OtbonSpinnerSize.sm, color: on ? c.trackOn : c.trackOff, semanticLabel: null)
+                            ? OtbonSpinner(size: OtbonSpinnerSize.sm, color: on ? c.trackOn : c.trackOff, accessibilityLabel: null)
                             : null,
                       ),
                     ),
