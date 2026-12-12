@@ -127,6 +127,24 @@
         "$value": "{font-weight.bold}",
         "$description": "토스·당근 700, 원티드랩·뱅크샐러드 500"
       }
+    },
+    "text-roll": {
+      "$description": "마우스를 올리면 글자가 위로 밀려 올라가고 같은 글자가 아래에서 올라온다. 국내 서비스에는 없다(component-metrics 34절). 시간은 국내 메뉴 전환(0.18~0.35초)보다 조금 길게, 곡선은 갤러리 사이트의 주류인 expo-out",
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.400}",
+        "$description": "토스 메뉴 0.18~0.3초, 원티드랩 0.35초, 당근 0.2~0.3초. 끝이 길게 멈추는 곡선이라 0.4초여도 빠르게 느껴진다"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "$description": "빠르게 출발해 길게 멈추는 expo-out. 갤러리 사이트 11곳의 주류(디자인 레퍼런스 노트)"
+      }
     }
   }
 }

@@ -1,0 +1,46 @@
+/*
+ * 글자 롤링 (docs/recipes/text-roll.md)
+ *
+ * <a href="/work"><span data-recipe="text-roll"><span>작업</span></span></a>
+ *
+ * 링크·버튼에 마우스를 올리거나 키보드로 닿으면 글자가 위로 밀려 올라가고, 같은 글자가 아래에서 올라온다.
+ * 아래 글자는 글자 그림자(text-shadow)로 그려서 화면 읽기 프로그램에는 한 번만 읽힌다.
+ * 한 줄 글자에만 쓴다.
+ */
+
+[data-recipe~='text-roll'] {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+[data-recipe~='text-roll'] > span {
+  display: inline-block;
+  text-shadow: 0 1lh currentcolor;
+  transition: translate var(--ob-recipe-text-roll-duration) var(--ob-recipe-text-roll-easing);
+}
+
+:is(a, button, [role='button'], [data-recipe-trigger]):focus-visible [data-recipe~='text-roll'] > span {
+  translate: 0 -1lh;
+}
+
+@media (hover: hover) {
+  :is(a, button, [role='button'], [data-recipe-trigger]):hover [data-recipe~='text-roll'] > span,
+  [data-recipe~='text-roll']:hover > span {
+    translate: 0 -1lh;
+  }
+}
+
+/* 동작 줄이기: 글자가 움직이지 않는다. 링크 밑줄 같은 기본 hover 표시만 남는다 */
+@media (prefers-reduced-motion: reduce) {
+  [data-recipe~='text-roll'] > span {
+    text-shadow: none;
+    transition: none;
+  }
+
+  :is(a, button, [role='button'], [data-recipe-trigger]):is(:hover, :focus-visible) [data-recipe~='text-roll'] > span,
+  [data-recipe~='text-roll']:hover > span {
+    translate: none;
+  }
+}
