@@ -25,7 +25,8 @@ describe.each(recipes)('%s', (file) => {
     expect(css).toMatch(new RegExp(`var\\(--ob-recipe-${name}-`));
   });
 
-  it('동작 줄이기를 켜면 움직임을 끈다', () => {
+  it('움직이는 레시피는 동작 줄이기를 켜면 움직임을 끈다', () => {
+    if (!/transition|animation/.test(css)) return;
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
   });
 });

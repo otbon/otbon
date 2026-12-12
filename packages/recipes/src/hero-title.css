@@ -1,0 +1,24 @@
+/*
+ * 화면 폭에 맞춰 커지는 큰 제목 (docs/recipes/hero-title.md)
+ *
+ * <h1 data-recipe="hero-title">  375 너비에서 40px로 시작해 1440에서 96px까지 화면 폭을 따라 커진다.
+ * 글자 크기에 rem을 섞어서, 사용자가 브라우저 글자 크기를 키우면 함께 커진다.
+ */
+
+[data-recipe~='hero-title'] {
+  margin: 0;
+  font-family: var(--ob-font-family-sans);
+  font-size: clamp(
+    var(--ob-recipe-hero-title-size-min),
+    calc(var(--ob-recipe-hero-title-size-base) + var(--ob-recipe-hero-title-size-slope) * 1vw),
+    var(--ob-recipe-hero-title-size-max)
+  );
+  font-weight: var(--ob-recipe-hero-title-font-weight);
+  line-height: var(--ob-recipe-hero-title-line-height);
+  letter-spacing: var(--ob-recipe-hero-title-letter-spacing);
+  text-wrap: balance;
+
+  /* 한글은 낱말 중간에서 줄을 바꾸지 않는다 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
