@@ -32,7 +32,7 @@
 
 | 토큰 | 기본 | |
 | --- | --- | --- |
-| `recipe.text-roll.duration` | `duration.400` (0.4초) | 국내 메뉴 전환 0.18~0.35초 |
+| `recipe.text-roll.duration` | `duration.400` (0.4초) | 국내 서비스 메뉴 전환 0.18~0.35초 |
 | `recipe.text-roll.easing` | cubic-bezier(0.16, 1, 0.3, 1) | 갤러리 사이트의 expo-out |
 
 근거: [component-metrics 34절](../research/component-metrics.md)

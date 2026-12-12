@@ -174,3 +174,38 @@ export function rewriteHref(href: string, sourceFile: string): string {
 }
 
 export const githubUrl = (rel: string) => `${GITHUB}/blob/main/${rel}`;
+
+// ── 레시피 ─────────────────────────────────────────────────────
+export interface Recipe {
+  slug: string;
+  name: string;
+  /** README 표의 '이럴 때' */
+  when: string;
+  intro: string;
+  body: string;
+  source: string;
+}
+
+/** docs/recipes/README.md 의 표 순서. 레시피 글에는 값을 정한 근거가 섞여 있어 컴포넌트처럼 걸러 낸다 */
+export function getRecipes(): Recipe[] {
+  const rows: { slug: string; when: string }[] = [];
+  for (const line of read('docs/recipes/README.md').split('\n')) {
+    const m = /^\| \[[^\]]+\]\(([\w-]+)\.md\) \| ([^|]+) \|/.exec(line);
+    if (m) rows.push({ slug: m[1], when: m[2].trim() });
+  }
+  return rows.map(({ slug, when }) => {
+    const source = `docs/recipes/${slug}.md`;
+    const { title, intro, body } = split(read(source));
+    return { slug, name: title, when, intro: withoutBasis(intro), body: withoutBasis(body), source };
+  });
+}
+
+export const getRecipe = (slug: string) => getRecipes().find((r) => r.slug === slug);
+
+/** 레시피 README에서 표를 뺀 설치 안내와 공통 규칙 */
+export function getRecipeCommon() {
+  const md = read('docs/recipes/README.md');
+  const intro = md.slice(md.indexOf('\n') + 1, md.indexOf('\n| 레시피')).trim();
+  const i = md.indexOf('## 공통 규칙');
+  return withoutBasis(`## 설치\n\n${intro.split('\n\n').slice(1).join('\n\n')}\n\n${i < 0 ? '' : md.slice(i)}`);
+}

@@ -4,6 +4,7 @@ import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '@otbon/tokens/css';
 import '../themes.css';
 import '@otbon/react/styles.css';
+import '@otbon/recipes/styles.css';
 import '../site.css';
 import { ToastProvider } from '@otbon/react';
 import { SiteHeader } from '@/components/SiteHeader';

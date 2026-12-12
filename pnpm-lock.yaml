@@ -141,6 +141,9 @@ importers:
       '@otbon/react':
         specifier: workspace:*
         version: link:../../packages/react
+      '@otbon/recipes':
+        specifier: workspace:*
+        version: link:../../packages/recipes
       '@otbon/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens

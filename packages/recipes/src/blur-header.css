@@ -22,6 +22,10 @@
 
 [data-recipe~='blur-header'] {
   --_bg-opacity: var(--ob-recipe-blur-header-bg-opacity);
+
+  /* 안에 옷본 TopBar가 있으면 TopBar 자체 바탕과 선을 끄고 이 레시피의 것을 쓴다 */
+  --ob-top-bar-color-bg: transparent;
+  --ob-top-bar-color-border: transparent;
   --ob-blur-header-shadow: inset 0 calc(-1 * var(--ob-border-width-1)) 0
     color-mix(in srgb, var(--ob-recipe-blur-header-border) calc(var(--ob-blur-header-line) * 100%), transparent);
 
