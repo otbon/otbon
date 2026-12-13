@@ -2,6 +2,8 @@
 
 옷본 디자인 토큰. 원본은 저장소의 `tokens/`(W3C DTCG 2025.10 JSON)이고, 이 패키지는 그것을 Style Dictionary v5로 빌드한 결과다.
 
+[토큰·기초 문서](https://otbon.yunjichoi.dev/foundations/)
+
 빌드된 결과만 쓰는 프로젝트(`@otbon/react`, `@otbon/react-native`)는 다른 패키지를 더 받지 않는다. 브랜드 토큰을 다시 만드는 도구(Style Dictionary, culori)는 `@otbon/cli`를 설치할 때 함께 들어온다.
 
 ## 출력

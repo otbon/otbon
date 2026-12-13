@@ -2,6 +2,8 @@
 
 옷본 디자인 시스템이 연결된 새 프로젝트를 만든다.
 
+[시작하기](https://otbon.yunjichoi.dev/start/)
+
 ```bash
 npm create otbon-app            # 폴더, 템플릿, 브랜드 값을 차례로 묻는다
 npm create otbon-app shop -- --template next --color "#00b386" --gray neutral --shape rounded --density default

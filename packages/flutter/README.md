@@ -2,6 +2,8 @@
 
 옷본(Otbon) 디자인 시스템의 Flutter 구현. 웹(`@otbon/react`)·React Native(`@otbon/react-native`)와 같은 스펙을 따르고, 브랜드 테마를 바꿔 끼운다.
 
+[컴포넌트 문서](https://otbon.yunjichoi.dev/components/)
+
 ## 설치
 
 새 프로젝트는 시작 템플릿으로 만든다. 브랜드 테마(`lib/otbon_theme.dart`)와 첫 화면까지 들어 있다.

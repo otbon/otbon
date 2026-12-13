@@ -2,6 +2,8 @@
 
 컴포넌트·화면 CSS에서 색·여백·모서리·글자 값을 직접 쓰지 못하게 막는 stylelint 규칙 (ADR-0002).
 
+[문서 사이트](https://otbon.yunjichoi.dev)
+
 ```js
 // stylelint.config.js
 export default { extends: ['@otbon/lint-config/stylelint'] };

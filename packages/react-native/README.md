@@ -2,6 +2,8 @@
 
 React Native(Expo SDK 58, React Native 0.88) 컴포넌트. 웹(`@otbon/react`)과 같은 스펙, 같은 props 이름을 쓴다.
 
+[컴포넌트 문서](https://otbon.yunjichoi.dev/components/)
+
 ```tsx
 import { OtbonProvider, Button } from '@otbon/react-native';
 

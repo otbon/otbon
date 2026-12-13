@@ -28,4 +28,4 @@ import '@otbon/recipes/styles.css';
 - 한 화면에 두세 개까지만 써요.
 - 지금은 웹만 있어요.
 
-쓰는 법과 미리보기: https://otbon.yunjichoi.dev/recipes/
+[쓰는 법과 미리보기](https://otbon.yunjichoi.dev/recipes/)
