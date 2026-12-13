@@ -53,6 +53,13 @@ try {
   const webOut = run(web, 'init', 'client-b', ...brandArgs, '--out', 'src/otbon', '--design-md', 'none');
   assert(webOut.includes("import './otbon/dist/css/tokens.css'") && !existsSync(join(web, 'DESIGN.md')), 'init: 웹 사용법, --out, --design-md none');
   rmSync(web, { recursive: true, force: true });
+
+  const font = mkdtempSync(join(tmpdir(), 'otbon-init-'));
+  writeFileSync(join(font, 'package.json'), JSON.stringify({ name: 'portfolio' }));
+  run(font, 'init', ...brandArgs, '--font', 'IBM Plex Sans KR');
+  const fontMd = readFileSync(join(font, 'DESIGN.md'), 'utf8');
+  assert(fontMd.includes('fontFamily: "IBM Plex Sans KR"') && !fontMd.includes('fontFamily: Pretendard') && fontMd.includes('글꼴은 IBM Plex Sans KR 하나'), 'init --font: DESIGN.md 글자에도 브랜드 글꼴');
+  rmSync(font, { recursive: true, force: true });
 } finally {
   rmSync(project, { recursive: true, force: true });
 }

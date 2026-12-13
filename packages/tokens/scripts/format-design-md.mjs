@@ -55,7 +55,8 @@ export function formatDesignMd(resolved, { brand, config }) {
   const cref = (p) => `{colors.${colorName(p)}}`;
 
   // ── 글자
-  const family = 'Pretendard';
+  // 브랜드 글꼴(otbon.config.json의 font)이 font.family.sans 맨 앞에 온다. 가변 글꼴 이름의 ' Variable'은 뺀다
+  const family = String([v('font.family.sans')].flat()[0] ?? 'Pretendard').replace(/ Variable$/, '');
   const typography = {};
   for (const p of Object.keys(L).filter((p) => p.startsWith('type.'))) {
     const t = v(p);
@@ -161,7 +162,7 @@ export function formatDesignMd(resolved, { brand, config }) {
 옷본은 브랜드 값만 바꿔 여러 서비스에 입히는 디자인 시스템이다. 바탕은 무채색에 가까운 중립 회색(${cfg.grayTemperature ?? 'cool'})이고, 브랜드 색(${hex(v('color.bg.accent'))})은 주요 버튼·선택 표시처럼 꼭 필요한 곳에만 쓴다.
 분위기는 **깔끔하고 친근하며 정보가 잘 읽히는 화면**: 테두리보다 면, 큰 글자보다 또렷한 위계, 장식보다 여백.
 
-- 글꼴은 Pretendard 하나. 화면 글자는 줄 높이 1.375, 길게 읽는 글만 1.6.
+- 글꼴은 ${family} 하나. 화면 글자는 줄 높이 1.375, 길게 읽는 글만 1.6.
 - 모서리는 높이에 비례해 커진다(작은 컨트롤 ${rounded.control}, 큰 버튼 ${rounded['control-lg']}, 카드 ${rounded.card}).
 - 선택·강조 상태는 브랜드 색보다 **진한 글자색**(중립)으로 먼저 표현한다. 브랜드 색은 행동(버튼)에 아낀다.
 - 라이트·다크 모두 지원한다. 다크 값은 아래 표에 함께 적었다.
