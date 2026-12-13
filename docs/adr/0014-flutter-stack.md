@@ -17,8 +17,7 @@ Phase 7은 세 번째 구현인 Flutter(`otbon_flutter`)다. 웹(@otbon/react)·
 
 1. **패키지**: `packages/flutter`(Dart 패키지 이름 `otbon_flutter`).
    - 처음에는 git 의존성으로 썼고, 0.3.0부터 pub.dev에 올린다(ADR-0006 고친 것).
-   - 태그는 Changesets가 npm 배포 때 만드는 `@otbon/cli@<버전>`을 쓴다(모든 패키지가 같은 번호). 시작 템플릿(`npm create otbon-app --template flutter`)이 이 태그로 고정한다.
-   - 안정되면 pub.dev에 올린다.
+   - (0.3.0 전까지) 태그는 Changesets가 npm 배포 때 만드는 `@otbon/cli@<버전>`을 썼고, 시작 템플릿이 이 태그로 고정했다. 지금은 시작 템플릿도 pub.dev 버전을 받는다.
    - 최소 버전은 Dart 3.8 / Flutter 3.32이다. 검사는 지금 안정판(3.50)으로 한다.
 2. **토큰은 타입이 있는 객체로 넘긴다**
    - 토큰 빌드가 Dart 파일 두 개를 만든다.
@@ -81,3 +80,8 @@ Phase 7은 세 번째 구현인 Flutter(`otbon_flutter`)다. 웹(@otbon/react)·
 - 브랜드를 바꾸면 `otbon_theme.dart` 한 파일만 바뀐다. 컴포넌트 코드는 그대로다(웹·RN과 같은 원리).
 - 기존 고정 상수 Dart 출력(`otbon_tokens.dart`)은 없앤다. 0.x라 바꿀 수 있고, 아직 쓰는 곳이 없다.
 - Android 기기 확인은 다른 플랫폼과 함께 Phase 9에 한다.
+
+## 고친 것 (2026-12-13)
+
+- 0.3.0부터 pub.dev에 올리고 있다. 시작 템플릿(`--template flutter`)도 git 태그 대신 pub.dev 버전을 받는다.
+- Android 기기 확인은 Phase 9에서 마쳤다(달력 시트 높이, 이미지 테두리, 뒤로 가기 등을 고쳤다).

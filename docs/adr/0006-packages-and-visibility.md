@@ -59,3 +59,9 @@
 ## 고친 것 (2026-12-10)
 
 - `otbon_flutter`를 0.3.0부터 pub.dev에 올린다. 저장소는 비공개로 두기로 해서, git 의존성으로는 다른 사람이 받을 수 없었다. 버전 번호는 npm의 `@otbon/*`와 같게 맞춘다(`pnpm version-packages`가 pubspec 버전과 변경 기록을 함께 고친다).
+
+## 고친 것 (2026-12-13)
+
+- 저장소는 '첫 패키지 배포 때 공개'로 정했지만, 지금은 비공개로 두고 있다. 공개 시점은 다시 정한다. 패키지(npm, pub.dev)와 문서 사이트는 공개다.
+- 위 표의 `@otbon/icons`는 만들지 않았다(ADR-0004 덧붙임). 아이콘은 플랫폼마다 Phosphor를 받아 쓰고, Flutter는 `otbon_flutter`의 `OtbonPhosphor`를 쓴다.
+- `@otbon/recipes`(ADR-0015)가 0.5.0부터 같은 번호로 함께 나간다.

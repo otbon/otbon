@@ -58,3 +58,8 @@ font.family.mono = ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
 - 웹·RN·Flutter가 같은 글꼴로 같은 줄바꿈·글자 폭을 갖는다.
 - 감수할 것: 앱 용량이 늘어난다(정적 글꼴 4개). 대신 서브셋을 쓰지 않아 깨지는 글자가 없다.
 - 다시 볼 조건: Expo·RN의 가변 글꼴 지원이 최소 지원 Android 버전까지 안정되면, 앱도 가변 글꼴 1개로 바꾼다.
+
+## 덧붙임 (2026-12-13)
+
+- Flutter는 ADR-0014에서 Pretendard 정적 글꼴 4개를 `otbon_flutter` 패키지에 넣기로 바꿨다. 위 '옷본 패키지 안에 글꼴 파일을 넣어 재배포하지 않는다'는 웹(`pretendard` npm 패키지로 자체 호스팅)과 React Native(앱이 `expo-font`로 넣음)에만 해당한다.
+- 바꾸지 않은 원본 글꼴을 라이선스와 함께 소프트웨어에 넣어 배포하는 것은 OFL 1.1이 허용한다. 예약된 이름('Pretendard')의 제한은 글꼴 파일을 고쳤을 때만 걸린다. 그래서 파일을 고치지 않고, OFL 전문(`fonts/OFL.txt`)과 고지(`THIRD_PARTY_LICENSES`)를 함께 넣는다.

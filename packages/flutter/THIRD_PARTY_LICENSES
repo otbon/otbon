@@ -1,6 +1,6 @@
 otbon_flutter에 포함된 외부 자료
 
-Phosphor Icons (lib/src/foundation/icons.dart 의 아이콘 경로)
+Phosphor Icons (lib/src/foundation/icons.dart 의 아이콘 경로, lib/src/foundation/phosphor.g.dart 의 OtbonPhosphor 전체)
 https://github.com/phosphor-icons/core
 
 MIT License

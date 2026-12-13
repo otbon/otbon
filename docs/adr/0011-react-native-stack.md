@@ -38,3 +38,7 @@ Phase 5에서 `@otbon/react-native`을 만든다. 웹(`@otbon/react`, ADR-0003)�
 - 웹과 같은 props, 같은 토큰으로 앱 화면을 만들 수 있다. 브랜드 테마는 CLI가 만든 native 토큰 하나로 바뀐다.
 - 감수할 것: 상태 층·포커스 링·겹침을 직접 그려야 한다. 손으로 끄는 시트의 부드러움은 Reanimated 기반 라이브러리보다 못할 수 있다.
 - 다시 볼 조건: Expo SDK 59가 나오면 버전을 올린다(SDK는 1년에 세 번). `@expo/ui`가 모양을 충분히 바꿀 수 있게 되면 BottomSheet를 다시 본다.
+
+## 고친 것 (2026-12-13)
+
+- 6번의 `@otbon/icons`는 만들지 않았다(ADR-0004 덧붙임). 앱에서 쓰는 아이콘은 `phosphor-react-native`를 받아 쓰고, 컴포넌트 안의 작은 아이콘만 내부 SVG로 둔다.

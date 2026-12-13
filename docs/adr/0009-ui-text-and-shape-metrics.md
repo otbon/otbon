@@ -5,7 +5,7 @@
 
 ## 상황
 
-토큰과 스펙만으로 그린 화면 시안(`apps/screens`)이 "구분은 되지만 딱딱하고 묘하게 어색하다"는 검토를 받았다. DESIGN.md 모음에는 컴포넌트별 숫자가 없어서, 공개 디자인 시스템(Seed·Montage)의 소스 값과 국내 서비스 5곳(당근·무신사·오늘의집·토스·29CM)의 웹 화면을 재서 비교했다. 자료: [docs/research/component-metrics.md](../research/component-metrics.md)
+토큰과 스펙만으로 그린 화면 시안(`apps/screens`)을 직접 보니 "구분은 되지만 딱딱하고 묘하게 어색했다". DESIGN.md 모음에는 컴포넌트별 숫자가 없어서, 공개 디자인 시스템(Seed·Montage)의 소스 값과 국내 서비스 5곳(당근·무신사·오늘의집·토스·29CM)의 웹 화면을 재서 비교했다. 자료: [docs/research/component-metrics.md](../research/component-metrics.md)
 
 차이가 컸던 것:
 
@@ -31,13 +31,11 @@
 
 - 2026-12-09 2차 실측(국내 서비스 25곳, docs/research/component-metrics.md 7): 1차 결정이 대부분 맞았다. 두 가지를 더했다. rounded 테마의 `radius.card`를 12에서 16으로(면으로 된 덩어리 모서리 중앙값 16), 검색창은 테두리 없는 면 모양(TextField `variant="search"`). 커머스 피드는 줄 높이 1.2~1.3으로 더 촘촘하다. 밀도 compact에서 줄 높이를 좁히는 것은 남은 일로 둔다.
 
-- 2026-12-09 촘촘한 글자 단계: 화면이 크고 눈에 덜 들어온다는 검토를 받았다. 1차 값이 국내 서비스 중 글자가 큰 편인 Seed(당근)에 기울어 있었다. 국내 25곳의 가운데 값으로 한 단계씩 줄이고 크기 차이를 넓혔다: title-lg 24→22, title-md 20→18, title-sm 18→16, body-lg 18→16, body-md 16→15, label-lg 16→15. 본문 자간도 좁힌다(13px −0.1, 14~16px −0.2). 입력 글자만 16(`input.value-type`, iOS Safari 확대 방지), 입력 라벨은 14.
+- 2026-12-09 촘촘한 글자 단계: 시안을 다시 보니 화면이 크고 눈에 덜 들어왔다. 1차 값이 국내 서비스 중 글자가 큰 편인 Seed(당근)에 기울어 있었다. 국내 25곳의 가운데 값으로 한 단계씩 줄이고 크기 차이를 넓혔다: title-lg 24→22, title-md 20→18, title-sm 18→16, body-lg 18→16, body-md 16→15, label-lg 16→15. 본문 자간도 좁힌다(13px −0.1, 14~16px −0.2). 입력 글자만 16(`input.value-type`, iOS Safari 확대 방지), 입력 라벨은 14.
 
-- 2026-12-09 레퍼런스를 국내 서비스로 한정하고, 선호 서비스(토스·원티드·뱅크샐러드·오늘의집)를 우선해 다시 봤다(component-metrics 16절). 테마 모양에 `radius.sheet-bottom`(화면 아래 시트의 위 모서리)을 더했다: sharp 8, rounded 28, pill 32. 토스 28·원티드 32·오늘의집 16의 가운데 값. Dialog의 `radius.sheet`(20)는 그대로다. 탐색 묶음 실측(15절)으로 Tabs는 선택 굵기를 바꾸지 않고 모든 탭을 굵게 둔다(7번의 'Tabs 선택 700'을 대신한다).
+- 2026-12-09 레퍼런스를 국내 서비스로 한정하고, 기준 서비스(토스·원티드·뱅크샐러드·오늘의집)를 먼저 다시 봤다(component-metrics 16절). 테마 모양에 `radius.sheet-bottom`(화면 아래 시트의 위 모서리)을 더했다: sharp 8, rounded 28, pill 32. 토스 28·원티드 32·오늘의집 16의 가운데 값. Dialog의 `radius.sheet`(20)는 그대로다. 탐색 묶음 실측(15절)으로 Tabs는 선택 굵기를 바꾸지 않고 모든 탭을 굵게 둔다(7번의 'Tabs 선택 700'을 대신한다).
 
-- 2026-12-09 토스 쪽으로 다시 맞춤(component-metrics 17절): rounded 테마 모서리 control 8→10, control-lg 12→14, 새 control-xl 16, sheet 20→24(pill 24→28). 버튼 글자 md 15·lg 16·xl 17(새 `label-2xl`), 회색 면 Button `neutral`. 기본 테마 회색은 cool. Toast 알약 모양, Badge 완전히 둥글게·굵게, ListItem 제목 16·설명 14, 입력 라벨 14·도움말 13, Menu 항목 끝까지, BottomSheet는 띄운 모양.
-
-- 2026-12-09 토스 색을 덜어 냄(component-metrics 18절): 토스만 쓰는 모양(띄운 시트, 알약 Toast·Badge, 확인 창 모서리 24, 버튼 md 15)을 다른 국내 서비스 값으로 되돌렸다. rounded 테마 sheet 24→20, sheet-bottom 28→24.
+- 2026-12-09 기준 서비스 비교(component-metrics 17·18절): 기준 서비스 넷을 나란히 재 보니 한 서비스(토스)의 값에 가깝게 맞춘 항목이 생겼다. 높이에 비례하는 모서리(control 8→10, control-lg 12→14, 새 control-xl 16), 버튼 글자 lg 16·xl 17(새 `label-2xl`), 회색 면 Button `neutral`, 기본 회색 cool, ListItem 제목 16·설명 14, 입력 라벨 14·도움말 13, Menu 항목 끝까지처럼 여러 서비스가 함께 쓰는 값은 남겼다. 그 서비스에서만 보이는 모양(띄운 시트, 알약 Toast·Badge, 확인 창 모서리 24, 버튼 md 15)은 '한 서비스를 따르면 그 서비스의 개성까지 따라온다'(아래 대안)는 이유로 다른 국내 서비스의 공통값으로 되돌렸다. 최종 rounded 테마 sheet 20, sheet-bottom 24.
 
 ## 검토한 대안
 

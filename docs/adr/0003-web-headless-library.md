@@ -22,7 +22,7 @@
 
 ## 검토한 대안
 
-- **Radix Primitives**: API가 단순하고 생태계가 크다(shadcn/ui의 기반). 하지만 WorkOS 인수 뒤 유지 보수 속도에 대한 우려가 꾸준히 나왔고, DatePicker가 없다. props는 `onClick`·`disabled` 등 웹 관례라 RN과 맞추려면 한 겹 더 감싸야 한다.
+- **Radix Primitives**: API가 단순하고 생태계가 크다(shadcn/ui의 기반). 다만 DatePicker가 없고, 운영 회사가 바뀐 뒤(WorkOS) 업데이트 속도를 걱정하는 이야기가 커뮤니티에 있었다. props는 `onClick`·`disabled` 등 웹 관례라 RN과 맞추려면 한 겹 더 감싸야 한다.
 - **Base UI** (MUI, Radix·Floating UI 제작자들): 2025년 12월 v1이 나왔고 매달 릴리스가 나온다. Radix와 비슷한 쉬운 API에 MUI 팀이 유지한다. 가장 강한 차선책이다. RN과의 props 정렬, 국제화 깊이에서 React Aria에 밀린다.
 - **Ark UI** (Chakra 팀, Zag.js 상태 기계): React·Vue·Solid·Svelte를 같은 API로 지원한다. 외주에서 Vue를 자주 쓰게 되면 다시 볼 만하다. 지금은 React만 쓰므로 장점이 크지 않다.
 - **직접 구현**: 26개 컴포넌트의 접근성을 혼자 검증할 여유가 없다.
