@@ -17,7 +17,7 @@ export default function Settings() {
       <TopBar title="설정" start="back" onBack={() => history.back()} />
       <main className={styles.main}>
         <List aria-label="내 정보">
-          <ListItem start={<Avatar name="최윤지" size="lg" isDecorative />} title="최윤지" description="yunji@moa.example" end={chevron} href="#" />
+          <ListItem start={<Avatar name="김옷본" size="lg" isDecorative />} title="김옷본" description="otbon@moa.example" end={chevron} href="#" />
         </List>
 
         <section className={styles.group} aria-labelledby="s-notify">

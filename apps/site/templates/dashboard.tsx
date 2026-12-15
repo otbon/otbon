@@ -68,7 +68,7 @@ export default function Dashboard() {
               label="계정"
               trigger={
                 <button className={styles.account} aria-label="계정 메뉴">
-                  <Avatar name="최윤지" size="sm" isDecorative />
+                  <Avatar name="김옷본" size="sm" isDecorative />
                 </button>
               }
               placement="bottom end"
